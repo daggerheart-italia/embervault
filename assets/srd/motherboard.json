@@ -1,0 +1,233 @@
+{
+  "augments": [
+    {
+      "name": "Force",
+      "icon": "force",
+      "tier": 1,
+      "effect": "+1 damage",
+      "materials": {
+        "gears": 3,
+        "lenses": 2,
+        "aluminum": 4,
+        "capacitor": 1
+      }
+    },
+    {
+      "name": "Guard",
+      "icon": "guard",
+      "tier": 1,
+      "effect": "+1 Armor Score",
+      "materials": {
+        "wires": 3,
+        "silver": 2,
+        "platinum": 2,
+        "fuses": 3
+      }
+    },
+    {
+      "name": "Converge",
+      "icon": "converge",
+      "tier": 1,
+      "effect": "+1 to attack rolls",
+      "materials": {
+        "coils": 4,
+        "crystals": 2,
+        "gold": 5,
+        "discs": 3
+      }
+    },
+    {
+      "name": "Amplify",
+      "icon": "amplify",
+      "tier": 1,
+      "effect": "On a successful attack, roll an additional damage die and drop the lowest result",
+      "materials": {
+        "crystals": 4,
+        "cobalt": 4,
+        "copper": 4,
+        "capacitors": 4
+      }
+    },
+    {
+      "name": "Scope",
+      "icon": "scope",
+      "tier": 1,
+      "effect": "Increase range by one step (Melee to Very Close, Close to Far, etc.)",
+      "materials": {
+        "lenses": 5,
+        "silver": 3,
+        "circuits": 2,
+        "relays": 2
+      }
+    },
+    {
+      "name": "Deny",
+      "icon": "deny",
+      "tier": 1,
+      "effect": "+2 Armor Score",
+      "materials": {
+        "coils": 6,
+        "wire": 3,
+        "copper": 2,
+        "batteries": 4
+      }
+    },
+    {
+      "name": "Target",
+      "icon": "target",
+      "tier": 1,
+      "effect": "+2 to attack rolls",
+      "materials": {
+        "wires": 10,
+        "gold": 7,
+        "fuses": 5,
+        "circuits": 5,
+        "batteries": 2
+      }
+    },
+    {
+      "name": "Split",
+      "icon": "split",
+      "tier": 1,
+      "effect": "When you make an attack, mark a Stress to target another creature within range",
+      "materials": {
+        "gears": 12,
+        "lenses": 5,
+        "aluminum": 15,
+        "relays": 9
+      }
+    },
+    {
+      "name": "Fix",
+      "icon": "fix",
+      "tier": 1,
+      "effect": "When you deal Severe damage, clear a Hit Point",
+      "materials": {
+        "coils": 6,
+        "wires": 4,
+        "crystal": 1,
+        "cobalt": 5,
+        "silver": 5,
+        "relays": 7,
+        "batteries": 2
+      }
+    },
+    {
+      "name": "Scare",
+      "icon": "scare",
+      "tier": 1,
+      "effect": "When you critically succeed on an attack, the target must mark a Stress",
+      "materials": {
+        "triggers": 6,
+        "copper": 8,
+        "aluminum": 9,
+        "discs": 10
+      }
+    },
+    {
+      "name": "Sear",
+      "icon": "sear",
+      "tier": 2,
+      "effect": "+2 damage",
+      "precompile": true,
+      "materials": {
+        "triggers": 11,
+        "platinum": 11,
+        "circuits": 11,
+        "discs": 7
+      }
+    },
+    {
+      "name": "Absorb",
+      "icon": "absorb",
+      "tier": 2,
+      "effect": "You can mark an additional Armor Slot against incoming damage",
+      "precompile": true,
+      "materials": {
+        "gears": 26,
+        "gold": 13,
+        "relays": 15,
+        "batteries": 8
+      }
+    },
+    {
+      "name": "Kick",
+      "icon": "kick",
+      "tier": 2,
+      "effect": "On a successful attack, you can mark 2 Stress to force the target to mark an additional Hit Point",
+      "precompile": true,
+      "materials": {
+        "triggers": 33,
+        "crystals": 13,
+        "cobalt": 23,
+        "discs": 16
+      }
+    },
+    {
+      "name": "Block",
+      "icon": "block",
+      "tier": 2,
+      "effect": "+3 Armor Score; −1 Evasion",
+      "precompile": true,
+      "materials": {
+        "crystals": 27,
+        "aluminum": 67,
+        "relays": 33,
+        "capacitors": 4,
+        "batteries": 5
+      }
+    },
+    {
+      "name": "Zip",
+      "icon": "zip",
+      "tier": 3,
+      "effect": "Move up to Far range as part of an attack",
+      "precompile": true,
+      "materials": {
+        "coils": 37,
+        "silver": 43,
+        "fuses": 67,
+        "capacitors": 12
+      }
+    },
+    {
+      "name": "Bury",
+      "icon": "bury",
+      "tier": 3,
+      "effect": "+3 damage",
+      "precompile": true,
+      "materials": {
+        "triggers": 28,
+        "circuits": 28,
+        "relays": 28,
+        "relic": 1
+      }
+    },
+    {
+      "name": "Follow",
+      "icon": "follow",
+      "tier": 3,
+      "effect": "Mark 2 Stress to reroll your attack",
+      "precompile": true,
+      "materials": {
+        "gears": 75,
+        "lenses": 67,
+        "copper": 30,
+        "circuits": 33
+      }
+    },
+    {
+      "name": "Override",
+      "icon": "override",
+      "tier": 4,
+      "effect": "Attack rolls have advantage",
+      "precompile": true,
+      "materials": {
+        "wires": 63,
+        "gold": 71,
+        "discs": 58,
+        "relics": 5
+      }
+    }
+  ]
+}

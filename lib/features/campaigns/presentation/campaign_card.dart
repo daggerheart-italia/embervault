@@ -1,0 +1,158 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/widgets/context_menu_region.dart';
+import '../domain/campaign.dart';
+
+class CampaignCard extends StatelessWidget {
+  const CampaignCard({
+    super.key,
+    required this.summary,
+    required this.isActive,
+    required this.onOpen,
+    required this.onEdit,
+    required this.onDelete,
+    required this.onExport,
+  });
+
+  final CampaignSummary summary;
+  final bool isActive;
+  final VoidCallback onOpen;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+  final VoidCallback onExport;
+
+  @override
+  Widget build(BuildContext context) {
+    final campaign = summary.campaign;
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
+    return ContextMenuRegion(
+      actions: [
+        ContextMenuAction(
+          label: l10n.edit,
+          icon: Icons.edit_outlined,
+          onSelected: onEdit,
+        ),
+        ContextMenuAction(
+          label: l10n.exportCampaignAction,
+          icon: Icons.ios_share_outlined,
+          onSelected: onExport,
+        ),
+        ContextMenuAction(
+          label: l10n.delete,
+          icon: Icons.delete_outline,
+          isDestructive: true,
+          onSelected: onDelete,
+        ),
+      ],
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(
+            color: isActive ? theme.colorScheme.primary : theme.dividerColor,
+            width: isActive ? 1.5 : 1,
+          ),
+        ),
+        child: InkWell(
+          onTap: onOpen,
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        campaign.name,
+                        style: theme.textTheme.titleMedium,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (isActive)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: Chip(
+                          label: Text(l10n.activeBadge),
+                          visualDensity: VisualDensity.compact,
+                          labelStyle: theme.textTheme.labelLarge,
+                        ),
+                      ),
+                    PopupMenuButton<_CampaignAction>(
+                      key: const Key('campaignCardMenu'),
+                      onSelected: (action) => switch (action) {
+                        _CampaignAction.edit => onEdit(),
+                        _CampaignAction.export => onExport(),
+                        _CampaignAction.delete => onDelete(),
+                      },
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: _CampaignAction.edit,
+                          child: Text(l10n.edit),
+                        ),
+                        PopupMenuItem(
+                          value: _CampaignAction.export,
+                          child: Text(l10n.exportCampaignAction),
+                        ),
+                        PopupMenuItem(
+                          value: _CampaignAction.delete,
+                          child: Text(l10n.delete),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  campaign.description.isEmpty
+                      ? l10n.noDescription
+                      : campaign.description,
+                  style: theme.textTheme.bodySmall,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Icon(
+                      Icons.event_note_outlined,
+                      size: 16,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        l10n.sessionCount(summary.sessionCount),
+                        style: theme.textTheme.bodySmall,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        l10n.updatedOn(
+                          DateFormat.yMMMd().format(campaign.updatedAt),
+                        ),
+                        style: theme.textTheme.bodySmall,
+                        textAlign: TextAlign.end,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum _CampaignAction { edit, export, delete }

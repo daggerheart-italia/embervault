@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/theme/app_theme.dart';
+import '../features/settings/presentation/language_picker_screen.dart';
+import '../features/settings/presentation/locale_controller.dart';
+import '../l10n/generated/app_localizations.dart';
+import '../shared/hotkeys/app_shortcuts.dart';
+import 'router/app_router.dart';
+
+class EmbervaultApp extends ConsumerWidget {
+  const EmbervaultApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeControllerProvider);
+
+    // First launch: no language chosen yet. Gate the whole app behind a
+    // one-time picker instead of routing to it, so there's no flash of the
+    // real UI (in the wrong language) before the choice is made.
+    if (locale == null) {
+      return const LanguagePickerScreen();
+    }
+
+    final router = ref.watch(appRouterProvider);
+
+    return MaterialApp.router(
+      title: 'Embervault',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.dark(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.dark,
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: router,
+      builder: (context, child) => AppShortcuts(child: child!),
+    );
+  }
+}

@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../l10n/generated/app_localizations.dart';
+import '../../settings/presentation/locale_controller.dart';
+import '../data/srd_reference_providers.dart';
+import '../domain/srd_reference_entry.dart';
+import 'srd_reference_detail.dart';
+
+/// Search + list for a single SRD reference category (classes, weapons,
+/// ...). One of these becomes its own top-level Library tab — see
+/// `LibraryScreen`, which flattens every category into one menu instead of
+/// nesting a category picker inside a "Reference" tab.
+class SrdCategoryTab extends ConsumerStatefulWidget {
+  const SrdCategoryTab({super.key, required this.category});
+
+  final String category;
+
+  @override
+  ConsumerState<SrdCategoryTab> createState() => _SrdCategoryTabState();
+}
+
+class _SrdCategoryTabState extends ConsumerState<SrdCategoryTab> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final locale = ref.watch(localeControllerProvider)?.languageCode ?? 'en';
+    final entriesAsync = ref.watch(
+      srdReferenceByCategoryProvider((widget.category, locale)),
+    );
+
+    return Scaffold(
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: l10n.searchReferenceHint,
+                isDense: true,
+              ),
+              onChanged: (value) =>
+                  setState(() => _query = value.trim().toLowerCase()),
+            ),
+          ),
+          Expanded(
+            child: entriesAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (error, stackTrace) => Center(child: Text('$error')),
+              data: (entries) {
+                final filtered = _query.isEmpty
+                    ? entries
+                    : entries
+                          .where((e) => e.name.toLowerCase().contains(_query))
+                          .toList();
+                if (filtered.isEmpty) {
+                  return Center(child: Text(l10n.noReferenceResults));
+                }
+                return ListView.builder(
+                  itemCount: filtered.length,
+                  itemBuilder: (context, index) =>
+                      _ReferenceCard(entry: filtered[index]),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReferenceCard extends StatelessWidget {
+  const _ReferenceCard({required this.entry});
+
+  final SrdReferenceEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: ExpansionTile(
+        expandedAlignment: Alignment.centerLeft,
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        title: Text(entry.name),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        children: [SrdReferenceDetail(data: entry.data)],
+      ),
+    );
+  }
+}

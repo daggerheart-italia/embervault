@@ -1,0 +1,334 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/constants/entity_types.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../entity_links/data/entity_link_providers.dart';
+import '../../entity_links/presentation/entity_links_section.dart';
+import '../data/note_link_sync.dart';
+import '../data/note_providers.dart';
+import '../domain/note.dart';
+import '../domain/wikilink.dart';
+import 'entity_tags_editor.dart';
+import 'note_preview.dart';
+
+class NoteEditorScreen extends ConsumerStatefulWidget {
+  const NoteEditorScreen({
+    super.key,
+    required this.campaignId,
+    required this.noteId,
+  });
+
+  final String campaignId;
+  final String noteId;
+
+  @override
+  ConsumerState<NoteEditorScreen> createState() => _NoteEditorScreenState();
+}
+
+class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
+  final _titleController = TextEditingController();
+  final _contentController = TextEditingController();
+  final _contentFocusNode = FocusNode();
+
+  Timer? _debounce;
+  bool _loadedInitial = false;
+  bool _isPreview = false;
+  String? _wikilinkQuery;
+
+  // Cached from the last build so `_save` (which can run after a pop, when
+  // `context` may no longer be safe to use) never needs to touch
+  // AppLocalizations directly.
+  String _untitledNoteFallback = 'Untitled note';
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _titleController.dispose();
+    _contentController.dispose();
+    _contentFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _scheduleSave() {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 600), _save);
+  }
+
+  Future<void> _save() async {
+    _debounce?.cancel();
+    final repository = ref.read(noteRepositoryProvider);
+    final title = _titleController.text.trim();
+    final content = _contentController.text;
+
+    await repository.update(
+      widget.noteId,
+      title: title.isEmpty ? _untitledNoteFallback : title,
+      contentMarkdown: content,
+    );
+    await syncNoteWikilinks(
+      noteRepository: repository,
+      entityLinkRepository: ref.read(entityLinkRepositoryProvider),
+      campaignId: widget.campaignId,
+      noteId: widget.noteId,
+      content: content,
+    );
+  }
+
+  void _onContentChanged(String text) {
+    _scheduleSave();
+    final cursor = _contentController.selection.baseOffset;
+    setState(() {
+      _wikilinkQuery = cursor >= 0
+          ? openWikilinkQueryBefore(text, cursor)
+          : null;
+    });
+  }
+
+  void _insertWikilinkCompletion(String title) {
+    final text = _contentController.text;
+    final cursor = _contentController.selection.baseOffset;
+    final upToCursor = text.substring(0, cursor);
+    final openIndex = upToCursor.lastIndexOf('[[');
+    if (openIndex == -1) return;
+
+    final newText = text.replaceRange(openIndex + 2, cursor, '$title]]');
+    final newCursor = openIndex + 2 + title.length + 2;
+    _contentController.value = TextEditingValue(
+      text: newText,
+      selection: TextSelection.collapsed(offset: newCursor),
+    );
+    setState(() => _wikilinkQuery = null);
+    _contentFocusNode.requestFocus();
+    _scheduleSave();
+  }
+
+  Future<void> _openWikilink(String title) async {
+    await _save();
+    final repository = ref.read(noteRepositoryProvider);
+    var target = await repository.findByTitle(widget.campaignId, title);
+    target ??= await repository.create(
+      campaignId: widget.campaignId,
+      title: title,
+    );
+    if (mounted) {
+      context.push('/campaigns/${widget.campaignId}/notes/${target.id}');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    _untitledNoteFallback = l10n.untitledNote;
+    final noteAsync = ref.watch(noteByIdProvider(widget.noteId));
+
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) _save();
+      },
+      child: Scaffold(
+        body: noteAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stackTrace) =>
+              Center(child: Text(l10n.failedToLoadNote(error.toString()))),
+          data: (note) {
+            if (note == null) {
+              return Center(child: Text(l10n.noteNoLongerExists));
+            }
+            if (!_loadedInitial) {
+              _titleController.text = note.title;
+              _contentController.text = note.contentMarkdown;
+              _loadedInitial = true;
+            }
+            return _buildEditor(context, l10n, note);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEditor(BuildContext context, AppLocalizations l10n, Note note) {
+    final theme = Theme.of(context);
+
+    return Column(
+      children: [
+        AppBar(
+          title: TextField(
+            key: const Key('noteTitleField'),
+            controller: _titleController,
+            style: theme.textTheme.titleMedium,
+            decoration: InputDecoration(
+              border: InputBorder.none,
+              hintText: l10n.untitledNote,
+            ),
+            onChanged: (_) => _scheduleSave(),
+          ),
+          actions: [
+            IconButton(
+              icon: Icon(
+                note.isPinned ? Icons.push_pin : Icons.push_pin_outlined,
+              ),
+              tooltip: note.isPinned ? l10n.unpinTooltip : l10n.pinTooltip,
+              onPressed: () => ref
+                  .read(noteRepositoryProvider)
+                  .update(widget.noteId, isPinned: !note.isPinned),
+            ),
+            IconButton(
+              icon: Icon(note.isFavorite ? Icons.star : Icons.star_border),
+              tooltip: note.isFavorite
+                  ? l10n.unfavoriteTooltip
+                  : l10n.favoriteTooltip,
+              onPressed: () => ref
+                  .read(noteRepositoryProvider)
+                  .update(widget.noteId, isFavorite: !note.isFavorite),
+            ),
+            IconButton(
+              icon: Icon(
+                _isPreview ? Icons.edit_outlined : Icons.visibility_outlined,
+              ),
+              tooltip: _isPreview ? l10n.editTooltip : l10n.previewTooltip,
+              onPressed: () => setState(() => _isPreview = !_isPreview),
+            ),
+            IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: l10n.deleteNoteTooltip,
+              onPressed: _confirmDelete,
+            ),
+            const SizedBox(width: 8),
+          ],
+        ),
+        Expanded(
+          child: _isPreview
+              ? NotePreview(
+                  content: _contentController.text,
+                  onWikilinkTap: _openWikilink,
+                )
+              : Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: TextField(
+                    key: const Key('noteContentField'),
+                    controller: _contentController,
+                    focusNode: _contentFocusNode,
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      hintText: l10n.writeMarkdownHint,
+                    ),
+                    maxLines: null,
+                    expands: true,
+                    textAlignVertical: TextAlignVertical.top,
+                    onChanged: _onContentChanged,
+                  ),
+                ),
+        ),
+        if (_wikilinkQuery != null)
+          _WikilinkSuggestions(
+            campaignId: widget.campaignId,
+            query: _wikilinkQuery!,
+            excludeNoteId: widget.noteId,
+            onSelected: _insertWikilinkCompletion,
+          ),
+        const Divider(height: 1),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              EntityTagsEditor(
+                campaignId: widget.campaignId,
+                entityType: EntityTypes.note,
+                entityId: widget.noteId,
+              ),
+              const SizedBox(height: 16),
+              EntityLinksSection(
+                campaignId: widget.campaignId,
+                entityType: EntityTypes.note,
+                entityId: widget.noteId,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _confirmDelete() async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.deleteNoteTitle),
+        content: Text(l10n.deleteNoteContent),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      _debounce?.cancel();
+      await ref.read(noteRepositoryProvider).delete(widget.noteId);
+      if (mounted) context.pop();
+    }
+  }
+}
+
+class _WikilinkSuggestions extends ConsumerWidget {
+  const _WikilinkSuggestions({
+    required this.campaignId,
+    required this.query,
+    required this.excludeNoteId,
+    required this.onSelected,
+  });
+
+  final String campaignId;
+  final String query;
+  final String excludeNoteId;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notesAsync = ref.watch(notesForCampaignProvider(campaignId));
+    final matches = (notesAsync.value ?? const [])
+        .where((note) => note.id != excludeNoteId)
+        .where(
+          (note) =>
+              query.isEmpty ||
+              note.title.toLowerCase().contains(query.toLowerCase()),
+        )
+        .take(6)
+        .toList();
+
+    if (matches.isEmpty) return const SizedBox.shrink();
+
+    return Container(
+      constraints: const BoxConstraints(maxHeight: 160),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
+      ),
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          for (final note in matches)
+            ListTile(
+              dense: true,
+              leading: const Icon(Icons.description_outlined, size: 18),
+              title: Text(note.title),
+              onTap: () => onSelected(note.title),
+            ),
+        ],
+      ),
+    );
+  }
+}

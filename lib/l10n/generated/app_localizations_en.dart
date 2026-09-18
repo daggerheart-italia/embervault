@@ -1,0 +1,995 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get campaignsNavLabel => 'Campaigns';
+
+  @override
+  String get libraryNavLabel => 'Library';
+
+  @override
+  String get settingsNavLabel => 'Settings';
+
+  @override
+  String get campaignsTitle => 'Campaigns';
+
+  @override
+  String get newCampaignTooltip => 'New campaign';
+
+  @override
+  String failedToLoadCampaigns(String error) {
+    return 'Failed to load campaigns: $error';
+  }
+
+  @override
+  String get noCampaignsYetTitle => 'No campaigns yet';
+
+  @override
+  String get noCampaignsYetSubtitle =>
+      'Create your first campaign to get started';
+
+  @override
+  String get deleteCampaignTitle => 'Delete campaign?';
+
+  @override
+  String deleteCampaignContent(String name) {
+    return 'This permanently deletes \"$name\" and everything in it (sessions, notes, and any other campaign data). This cannot be undone.';
+  }
+
+  @override
+  String get activeBadge => 'Active';
+
+  @override
+  String get noDescription => 'No description';
+
+  @override
+  String sessionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '$count session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get editCampaignTitle => 'Edit campaign';
+
+  @override
+  String get newCampaignTitle => 'New campaign';
+
+  @override
+  String get editCampaignTooltip => 'Edit campaign';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get nameRequired => 'Name is required';
+
+  @override
+  String get descriptionLabel => 'Description';
+
+  @override
+  String failedToLoadCampaign(String error) {
+    return 'Failed to load campaign: $error';
+  }
+
+  @override
+  String get campaignNoLongerExists => 'This campaign no longer exists.';
+
+  @override
+  String get noDescriptionYet => 'No description yet.';
+
+  @override
+  String get overviewTitle => 'Overview';
+
+  @override
+  String get createdLabel => 'Created';
+
+  @override
+  String get lastUpdatedLabel => 'Last updated';
+
+  @override
+  String get comingSoonTitle => 'Coming soon';
+
+  @override
+  String get comingSoonBody =>
+      'NPCs, Locations and Factions for this campaign arrive in the next milestones.';
+
+  @override
+  String get loadingEllipsis => 'Loading…';
+
+  @override
+  String noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '$count note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesTitle => 'Notes';
+
+  @override
+  String get newNoteTooltip => 'New note';
+
+  @override
+  String get searchNotesHint => 'Search notes';
+
+  @override
+  String failedToLoadNotes(String error) {
+    return 'Failed to load notes: $error';
+  }
+
+  @override
+  String get noNotesYet => 'No notes yet — create one to get started.';
+
+  @override
+  String noNotesMatch(String query) {
+    return 'No notes match \"$query\".';
+  }
+
+  @override
+  String get untitledNote => 'Untitled note';
+
+  @override
+  String get pinTooltip => 'Pin';
+
+  @override
+  String get unpinTooltip => 'Unpin';
+
+  @override
+  String get favoriteTooltip => 'Favorite';
+
+  @override
+  String get unfavoriteTooltip => 'Unfavorite';
+
+  @override
+  String get previewTooltip => 'Preview';
+
+  @override
+  String get editTooltip => 'Edit';
+
+  @override
+  String get deleteNoteTooltip => 'Delete note';
+
+  @override
+  String get writeMarkdownHint =>
+      'Write in Markdown. Use [[Note Title]] to link.';
+
+  @override
+  String get deleteNoteTitle => 'Delete note?';
+
+  @override
+  String get deleteNoteContent => 'This cannot be undone.';
+
+  @override
+  String get noteNoLongerExists => 'This note no longer exists.';
+
+  @override
+  String failedToLoadNote(String error) {
+    return 'Failed to load note: $error';
+  }
+
+  @override
+  String get linkedFromTitle => 'Linked from';
+
+  @override
+  String get nothingHereYet => 'Nothing here yet.';
+
+  @override
+  String get addTagAction => 'Add tag';
+
+  @override
+  String get tagNameHint => 'Tag name';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get windowSectionTitle => 'Window';
+
+  @override
+  String get windowNotSupported =>
+      'Window management is only available on desktop.';
+
+  @override
+  String get fullscreenWindowedLabel => 'Fullscreen / windowed';
+
+  @override
+  String get toggleFullscreenButton => 'Toggle fullscreen (F11)';
+
+  @override
+  String get windowSizePresetLabel => 'Window size preset';
+
+  @override
+  String get presetCompact => 'Compact';
+
+  @override
+  String get presetMedium => 'Medium';
+
+  @override
+  String get presetLarge => 'Large';
+
+  @override
+  String get presetUltrawide => 'Ultrawide';
+
+  @override
+  String get presetCustom => 'Custom';
+
+  @override
+  String get languageSectionTitle => 'Language';
+
+  @override
+  String get languageSettingSubtitle => 'Choose the app\'s display language.';
+
+  @override
+  String get chooseLanguageTitle => 'Choose your language';
+
+  @override
+  String get chooseLanguageSubtitle =>
+      'You can change this later from Settings.';
+
+  @override
+  String get charactersTitle => 'Characters';
+
+  @override
+  String get newCharacterTooltip => 'New character';
+
+  @override
+  String get newCharacterTitle => 'New character';
+
+  @override
+  String get editCharacterTitle => 'Edit character';
+
+  @override
+  String failedToLoadCharacters(String error) {
+    return 'Failed to load characters: $error';
+  }
+
+  @override
+  String get noCharactersYet => 'No characters yet.';
+
+  @override
+  String get classLabel => 'Class';
+
+  @override
+  String get levelLabel => 'Level';
+
+  @override
+  String get hpMaxLabel => 'HP max';
+
+  @override
+  String get stressMaxLabel => 'Stress max';
+
+  @override
+  String get armorMaxLabel => 'Armor max';
+
+  @override
+  String get hopeLabel => 'Hope';
+
+  @override
+  String get hpLabel => 'HP';
+
+  @override
+  String get stressLabel => 'Stress';
+
+  @override
+  String get armorLabel => 'Armor';
+
+  @override
+  String levelLine(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String classAndLevelLine(String className, int level) {
+    return '$className · Level $level';
+  }
+
+  @override
+  String get deleteCharacterTitle => 'Delete character?';
+
+  @override
+  String deleteCharacterContent(String name) {
+    return 'This permanently deletes \"$name\". This cannot be undone.';
+  }
+
+  @override
+  String characterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count characters',
+      one: '$count character',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fearTitle => 'Fear';
+
+  @override
+  String get resetAction => 'Reset';
+
+  @override
+  String get completeAction => 'Complete';
+
+  @override
+  String get reopenAction => 'Reopen';
+
+  @override
+  String get newCountdownTitle => 'New countdown';
+
+  @override
+  String get newCountdownTooltip => 'New countdown';
+
+  @override
+  String get countdownTypeLabel => 'Type';
+
+  @override
+  String get countdownTypeNumeric => 'Numeric';
+
+  @override
+  String get countdownTypeSegmented => 'Segmented';
+
+  @override
+  String get countdownMaxLabel => 'Max';
+
+  @override
+  String get countdownMaxInvalid => 'Must be at least 1';
+
+  @override
+  String get countdownsTitle => 'Countdowns';
+
+  @override
+  String get noCountdownsYet => 'No countdowns yet.';
+
+  @override
+  String get sessionCardTitle => 'Session';
+
+  @override
+  String get noActiveSession => 'No active session';
+
+  @override
+  String sessionInProgress(int number) {
+    return 'Session $number in progress';
+  }
+
+  @override
+  String get startSessionAction => 'Start session';
+
+  @override
+  String get resumeSessionAction => 'Resume session';
+
+  @override
+  String sessionAppBarTitle(int number) {
+    return 'Session $number';
+  }
+
+  @override
+  String get endSessionAction => 'End session';
+
+  @override
+  String get endSessionTitle => 'End this session?';
+
+  @override
+  String get endSessionContent =>
+      'You can save the scratchpad as a permanent note, or discard it.';
+
+  @override
+  String get endSessionWithoutSaving => 'Discard';
+
+  @override
+  String get endSessionSaveAsNote => 'Save as note';
+
+  @override
+  String sessionRecapNoteTitle(int number) {
+    return 'Session $number recap';
+  }
+
+  @override
+  String get sessionScratchpadTitle => 'Session notes';
+
+  @override
+  String get sessionScratchpadHint =>
+      'Quick notes for this session — you\'ll be offered to save these as a permanent note when you end the session.';
+
+  @override
+  String get libraryTitle => 'Library';
+
+  @override
+  String get adversariesTabLabel => 'Adversaries';
+
+  @override
+  String get environmentsTabLabel => 'Environments';
+
+  @override
+  String get aboutTabLabel => 'About';
+
+  @override
+  String get roleLabel => 'Role';
+
+  @override
+  String get tierLabel => 'Tier';
+
+  @override
+  String get typeLabel => 'Type';
+
+  @override
+  String get difficultyLabel => 'Difficulty';
+
+  @override
+  String get thresholdsLabel => 'Thresholds';
+
+  @override
+  String get attackLabel => 'Attack';
+
+  @override
+  String get motivesAndTacticsLabel => 'Motives & Tactics';
+
+  @override
+  String get impulsesLabel => 'Impulses';
+
+  @override
+  String get potentialAdversariesLabel => 'Potential adversaries';
+
+  @override
+  String get newAdversaryTooltip => 'New adversary';
+
+  @override
+  String get newAdversaryTitle => 'New adversary';
+
+  @override
+  String get editAdversaryTitle => 'Edit adversary';
+
+  @override
+  String get searchAdversariesHint => 'Search adversaries';
+
+  @override
+  String get noAdversariesFound => 'No adversaries found.';
+
+  @override
+  String tierLine(int tier) {
+    return 'Tier $tier';
+  }
+
+  @override
+  String tierAndRoleLine(int tier, String role) {
+    return 'Tier $tier · $role';
+  }
+
+  @override
+  String get newEnvironmentTooltip => 'New environment';
+
+  @override
+  String get newEnvironmentTitle => 'New environment';
+
+  @override
+  String get editEnvironmentTitle => 'Edit environment';
+
+  @override
+  String get searchEnvironmentsHint => 'Search environments';
+
+  @override
+  String get noEnvironmentsFound => 'No environments found.';
+
+  @override
+  String tierAndTypeLine(int tier, String type) {
+    return 'Tier $tier · $type';
+  }
+
+  @override
+  String get searchReferenceHint => 'Search reference';
+
+  @override
+  String get noReferenceResults => 'No results.';
+
+  @override
+  String get categoryClass => 'Classes';
+
+  @override
+  String get categorySubclass => 'Subclasses';
+
+  @override
+  String get categoryDomain => 'Domains';
+
+  @override
+  String get categoryAncestry => 'Ancestries';
+
+  @override
+  String get categoryCommunity => 'Communities';
+
+  @override
+  String get categoryAbility => 'Abilities';
+
+  @override
+  String get categoryWeapon => 'Weapons';
+
+  @override
+  String get categoryArmor => 'Armor';
+
+  @override
+  String get categoryItem => 'Items';
+
+  @override
+  String get categoryConsumable => 'Consumables';
+
+  @override
+  String get categoryTransformation => 'Transformations';
+
+  @override
+  String get categoryMotherboardAugment => 'Motherboard Augments';
+
+  @override
+  String get aboutSrdTitle => 'Daggerheart SRD';
+
+  @override
+  String get aboutSrdBody =>
+      'The Adversaries, Environments and Reference content in this Library come from the Daggerheart System Reference Document, used under license — see the attribution below. Content you create yourself (homebrew) is marked separately and is never overwritten by app updates.';
+
+  @override
+  String get fieldCharacterDescription => 'Character description';
+
+  @override
+  String get fieldClothes => 'Clothes';
+
+  @override
+  String get fieldEyes => 'Eyes';
+
+  @override
+  String get fieldBody => 'Body';
+
+  @override
+  String get fieldSkin => 'Skin';
+
+  @override
+  String get fieldAttitude => 'Attitude';
+
+  @override
+  String get fieldDomain1 => 'Domain 1';
+
+  @override
+  String get fieldDomain2 => 'Domain 2';
+
+  @override
+  String get fieldEvasion => 'Evasion';
+
+  @override
+  String get fieldStartingItems => 'Starting items';
+
+  @override
+  String get fieldSubclass1 => 'Subclass 1';
+
+  @override
+  String get fieldSubclass2 => 'Subclass 2';
+
+  @override
+  String get fieldSuggestedTraits => 'Suggested traits';
+
+  @override
+  String get fieldSuggestedPrimary => 'Suggested primary weapon';
+
+  @override
+  String get fieldSuggestedSecondary => 'Suggested secondary weapon';
+
+  @override
+  String get fieldSuggestedArmor => 'Suggested armor';
+
+  @override
+  String get fieldClassFeats => 'Class feats';
+
+  @override
+  String get fieldBackgrounds => 'Backgrounds';
+
+  @override
+  String get fieldFeats => 'Feats';
+
+  @override
+  String get fieldFoundations => 'Foundations';
+
+  @override
+  String get fieldSpecializations => 'Specializations';
+
+  @override
+  String get fieldSpellcastTrait => 'Spellcast trait';
+
+  @override
+  String get fieldRecall => 'Recall cost';
+
+  @override
+  String get fieldPrimaryOrSecondary => 'Primary/Secondary';
+
+  @override
+  String get fieldPhysicalOrMagical => 'Physical/Magical';
+
+  @override
+  String get fieldTrait => 'Trait';
+
+  @override
+  String get fieldRange => 'Range';
+
+  @override
+  String get fieldDamage => 'Damage';
+
+  @override
+  String get fieldBurden => 'Burden';
+
+  @override
+  String get fieldBaseThresholds => 'Base thresholds';
+
+  @override
+  String get fieldBaseScore => 'Base armor score';
+
+  @override
+  String get fieldRoll => 'Roll';
+
+  @override
+  String get fieldSource => 'Source';
+
+  @override
+  String get fieldCredits => 'Credits';
+
+  @override
+  String get fieldEffect => 'Effect';
+
+  @override
+  String get fieldMaterials => 'Materials';
+
+  @override
+  String get fieldActions => 'Actions';
+
+  @override
+  String get encountersTitle => 'Encounters';
+
+  @override
+  String get newEncounterTooltip => 'New encounter';
+
+  @override
+  String get newEncounterTitle => 'New encounter';
+
+  @override
+  String get noEncountersYet => 'No encounters yet.';
+
+  @override
+  String encounterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count encounters',
+      one: '$count encounter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get encounterStatusPrepared => 'Prepared';
+
+  @override
+  String get encounterStatusActive => 'Active';
+
+  @override
+  String get encounterStatusCompleted => 'Completed';
+
+  @override
+  String get encounterNoLongerExists => 'This encounter no longer exists.';
+
+  @override
+  String get environmentLabel => 'Environment';
+
+  @override
+  String get noEnvironmentSelected => 'No environment selected';
+
+  @override
+  String get selectAction => 'Select';
+
+  @override
+  String get selectEnvironmentTitle => 'Select environment';
+
+  @override
+  String get clearSelectionAction => 'Clear selection';
+
+  @override
+  String get addAdversaryTitle => 'Add adversary';
+
+  @override
+  String get doneAction => 'Done';
+
+  @override
+  String get objectivesLabel => 'Objectives';
+
+  @override
+  String get notesLabel => 'Notes';
+
+  @override
+  String get rewardsLabel => 'Rewards';
+
+  @override
+  String get deleteEncounterTitle => 'Delete encounter?';
+
+  @override
+  String get deleteEncounterContent => 'This cannot be undone.';
+
+  @override
+  String get startEncounterAction => 'Start encounter';
+
+  @override
+  String get completeEncounterAction => 'Complete encounter';
+
+  @override
+  String get duplicateAction => 'Duplicate';
+
+  @override
+  String get removeAction => 'Remove';
+
+  @override
+  String get defeatedLabel => 'Defeated';
+
+  @override
+  String get commandPaletteTooltip => 'Command palette (Ctrl+K)';
+
+  @override
+  String get commandPaletteHint => 'Search or type a command...';
+
+  @override
+  String get commandGoToCampaigns => 'Go to Campaigns';
+
+  @override
+  String get commandGoToLibrary => 'Go to Library';
+
+  @override
+  String get commandGoToSettings => 'Go to Settings';
+
+  @override
+  String get commandToggleFullscreen => 'Toggle fullscreen';
+
+  @override
+  String get noCommandResults => 'No matches.';
+
+  @override
+  String get shortcutsSectionTitle => 'Shortcuts';
+
+  @override
+  String get shortcutCommandPaletteLabel => 'Open command palette';
+
+  @override
+  String get shortcutToggleFullscreenLabel => 'Toggle fullscreen';
+
+  @override
+  String get changeShortcutAction => 'Change';
+
+  @override
+  String get recordShortcutTitle => 'Press a key combination';
+
+  @override
+  String get pressKeysHint =>
+      'Press the new key combination now, or Cancel to keep the current one.';
+
+  @override
+  String get shortcutConflict =>
+      'That combination is already used by another shortcut.';
+
+  @override
+  String get graphViewTitle => 'Knowledge Graph';
+
+  @override
+  String get localGraphTitle => 'Local Graph';
+
+  @override
+  String get showFullGraphAction => 'Show full graph';
+
+  @override
+  String get noGraphDataYet =>
+      'No connections yet — link some entities to see them here.';
+
+  @override
+  String get viewInGraphAction => 'View in graph';
+
+  @override
+  String linkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count connections',
+      one: '$count connection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storyCanvasTitle => 'Story Canvas';
+
+  @override
+  String get addStickyNoteAction => 'Add sticky note';
+
+  @override
+  String get addEntityToCanvasAction => 'Add entity';
+
+  @override
+  String get emptyCanvasHint =>
+      'Empty canvas — add an entity or a sticky note to get started.';
+
+  @override
+  String get removeFromCanvasAction => 'Remove from canvas';
+
+  @override
+  String get stickyNoteHint => 'Write a note...';
+
+  @override
+  String canvasNodeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '$count item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linksSectionTitle => 'Links';
+
+  @override
+  String get addLinkAction => 'Add link';
+
+  @override
+  String get linkToEntityTitle => 'Link to...';
+
+  @override
+  String get searchToLinkHint => 'Search to link';
+
+  @override
+  String get typeToSearchHint => 'Type to search';
+
+  @override
+  String get noOutgoingLinks => 'No outgoing links.';
+
+  @override
+  String get noBacklinksYet => 'Nothing links here yet.';
+
+  @override
+  String get removeLinkTooltip => 'Remove link';
+
+  @override
+  String get exportCampaignAction => 'Export campaign...';
+
+  @override
+  String get exportCampaignSuccess => 'Campaign exported.';
+
+  @override
+  String get exportCampaignFailed =>
+      'Couldn\'t export the campaign — check the logs.';
+
+  @override
+  String get importCampaignTooltip => 'Import campaign...';
+
+  @override
+  String importCampaignSuccess(String name) {
+    return 'Imported \"$name\".';
+  }
+
+  @override
+  String importCampaignAlreadyExists(String name) {
+    return '\"$name\" is already imported.';
+  }
+
+  @override
+  String get importCampaignInvalidFile =>
+      'That doesn\'t look like a valid .dhcampaign file.';
+
+  @override
+  String get importCampaignUnsupportedFormat =>
+      'This campaign file was exported by a newer version of Embervault.';
+
+  @override
+  String get backupsSectionTitle => 'Backups';
+
+  @override
+  String get backupNowAction => 'Back up now';
+
+  @override
+  String get backupCreated => 'Backup created.';
+
+  @override
+  String get backupFailed => 'Backup failed — check the logs.';
+
+  @override
+  String get noBackupsYet => 'No backups yet.';
+
+  @override
+  String get restoreAction => 'Restore';
+
+  @override
+  String get deleteBackupTooltip => 'Delete backup';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this backup?';
+
+  @override
+  String get restoreConfirmContent =>
+      'This replaces everything with the state from this backup, but only after you restart the app — nothing is lost until then.';
+
+  @override
+  String get restoreStagedTitle => 'Restart required';
+
+  @override
+  String get restoreStagedContent =>
+      'Close and reopen Embervault to finish restoring this backup.';
+
+  @override
+  String get closeAppAction => 'Close app now';
+
+  @override
+  String get syncSectionTitle => 'Sync';
+
+  @override
+  String get syncLocalOnlyExplanation =>
+      'Embervault stores everything on this device only. Cloud sync and a Player View for other devices are planned for a future update — see ADR-007.';
+
+  @override
+  String get syncStatusLocalOnly => 'Local only';
+
+  @override
+  String get syncStatusConnected => 'Connected';
+
+  @override
+  String get syncStatusSyncing => 'Syncing...';
+
+  @override
+  String get syncStatusError => 'Sync error';
+
+  @override
+  String get playerViewTitle => 'Player View';
+
+  @override
+  String get playerViewEntryTitle => 'Player View';
+
+  @override
+  String get dataSectionTitle => 'Data';
+
+  @override
+  String get refreshSrdContentAction => 'Refresh SRD content';
+
+  @override
+  String get refreshSrdContentSubtitle =>
+      'Re-reads the bundled SRD files from disk — use this after editing a translation file, without waiting for an app update. Never affects your own homebrew content.';
+
+  @override
+  String get srdContentRefreshed => 'SRD content refreshed.';
+
+  @override
+  String get srdContentRefreshFailed =>
+      'Couldn\'t refresh SRD content — check the logs.';
+}

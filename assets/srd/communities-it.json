@@ -1,0 +1,221 @@
+[
+    {
+        "name": "Privilegiata",
+        "original": "Highborne",
+        "description": "Far parte di una comunità di privilegiati significa essere abituati a una vita di eleganza, opulenza e prestigio all’interno delle alte sfere della società. Tradizionalmente, i membri di una comunità privilegiata possiedono un’incredibile ricchezza materiale. Anche se questa può assumere diverse forme a seconda della comunità –oro e altri minerali, terre o il controllo dei mezzi di produzione– questo status è sempre accompagnato da potere e influenza. I privilegiati attribuiscono grande valore ai titoli e ai possedimenti e la mobilità sociale all’interno dei loro ranghi è scarsa. I membri di una comunità privilegiata spesso controllano la politica e l’economia delle aree in cui vivono grazie alla loro abilità di influenzare le persone con la loro sostanziale ricchezza. La salute e la sicurezza dei ceti meno abbienti che vivono in questi luoghi dipendono spesso dall’abilità di questa classe dirigente di dare priorità al benessere dei propri sudditi rispetto al profitto.",
+        "note": "I privilegiati sono spesso amabili, candidi, conniventi, intraprendenti, ostentatori e imperturbabili.",
+        "feats": [
+            {
+                "name": "Privilegio",
+                "text": "Avete vantaggio nei tiri per interagire con la nobiltà, contrattare un prezzo o sfruttare la vostra reputazione per ottenere ciò che volete.\n"
+            }
+        ]
+    },
+    {
+        "name": "Erudita",
+        "original": "Loreborne",
+        "description": "Far parte di una comunità di eruditi significa appartenere a una cultura che dà priorità alla conoscenza e alle capacità politiche. Le comunità erudite attribuiscono grande valore al sapere, spesso sotto forma di conservazione della memoria storica, avanzamento politico, studio scientifico, sviluppo di abilità o raccolta di leggende e mitologie. La maggior parte dei membri di queste comunità svolge attività di ricerca in istituzioni che costituiscono le stesse fondamenta della civiltà, mentre alcuni eclettici membri si dedicano allo studio del mondo naturale. Alcuni possono essere isolati, operando in piccole enclave, scuole o gilde e seguendo la propria etica. Altri ancora esercitano il loro sapere su scala più ampia, compiendo abili manovre politiche in tutti i contesti di governo e amministrazione.",
+        "note": "Gli eruditi sono spesso diretti, eloquenti, curiosi, pazienti, rapsodici e spiritosi.",
+        "feats": [
+            {
+                "name": "Acculturato",
+                "text": "Avete vantaggio ai tiri che riguardano la storia, la cultura o l'orientamento politico di un individuo o di una regione.\n"
+            }
+        ]
+    },
+    {
+        "name": "Austera",
+        "original": "Orderborne",
+        "description": "Far parte di una comunità austera significa provenire da una cultura che si concentra sulla disciplina o sulla fede e che sostiene con forza una serie di principi che riflettono la propria esperienza. Le comunità austere sono spesso tra le più potenti tra quelle circostanti. Allineando i membri della loro società attorno a un valore o a un obiettivo comune, come una divinità, una dottrina, un’etica o persino un’attività o un commercio condivisi, gli organi di governo di queste società sono in grado di mobilitare popolazioni numerose con minor sforzo. Sebbene le comunità austere assumano una varietà di forme, alcune anche profondamente pacifiste, forse le più temute sono quelle che si strutturano attorno alla prodezza militare. In tal caso, non è raro che siano loro a fornire soldati e mercenari ad altre città o nazioni.",
+        "note": "Gli austeri sono spesso ambiziosi, benevoli, pensosi, prudenti, sardonici e stoici.",
+        "feats": [
+            {
+                "name": "Dedizione",
+                "text": "Annotate tre detti o valori che la vostra educazione vi ha trasmesso. Una volta per riposo, quando descrivete come incarnate questi principi attraverso l'azione che state compiendo, potete tirare un **d20** come dado Speranza.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "shortRest"
+            }
+        ]
+    },
+    {
+        "name": "Montanara",
+        "original": "Ridgeborne",
+        "description": "Far parte di una comunità montanara significa chiamare casa le cime rocciose e i dirupi aguzzi delle alte vette. Coloro che hanno vissuto in montagna spesso si considerano più resistenti della maggior parte degli altri perché hanno prosperato nelle regioni più pericolose delle terre emerse. Questi gruppi sono avvezzi alla versatilità, e sviluppano tecnologie e attrezzature uniche per spostare persone e prodotti su terreni difficili. Per questo motivo, i montanari sono cresciuti arrampicandosi e scalando, il che li rende robusti e volitivi. Le località di montagna si presentano in forme diverse: alcune città scavano intere pareti rocciose, altre costruiscono castelli di pietra e altre ancora vivono in piccole case sulle cime spazzate dal vento. Le forze esterne spesso faticano ad attaccare queste comunità, in quanto le piccole milizie e le grandi forze militari delle montagne sono molto abili nell’utilizzare il vantaggio di luoghi impervi e facilmente difendibili.",
+        "note": "I montanari sono spesso audaci, resistenti, indomiti, leali, riservati e testardi.",
+        "feats": [
+            {
+                "name": "Costanza",
+                "text": "Avete vantaggio ai tiri per attraversare scogliere e sporgenze pericolose, orientarvi in ambienti difficili e sfruttare le vostre conoscenze di sopravvivenza.\n"
+            }
+        ]
+    },
+    {
+        "name": "Marittima",
+        "original": "Seaborne",
+        "description": "Far parte di una comunità marittima significa vivere su o vicino a un grande specchio d’acqua. Le comunità marittime sono costruite, sia fisicamente che culturalmente, intorno alle acque che chiamano casa. Alcuni di questi gruppi vivono lungo la costa, costruendo porti per gli abitanti del luogo e per i viaggiatori. Questi porti fungono da centri di commercio, attrazioni turistiche o anche solo punti sicuri dove riposare dopo settimane di viaggio. Altre comunità marittime vivono sull’acqua in piccole imbarcazioni o a bordo di grandi vascelli, con un’idea di “casa” che comprende la nave e il suo equipaggio, piuttosto che la terraferma. Indipendentemente dalla loro esatta ubicazione, le comunità marittime sono strettamente legate alle maree dell’oceano e alle creature che lo abitano. Chi vive sull’acqua impara a pescare fin da piccolo e si allena dalla nascita a trattenere il respiro e a nuotare anche nelle acque più tumultuose. Gli individui di questi gruppi sono molto ricercati per le loro abilità di navigazione e molti diventano capitani di navi, sia all’interno della propria comunità, sia per conto di un’altra o addirittura al timone di una potente flotta.",
+        "note": "I marittimi sono spesso candidi, cooperativi, esuberanti, feroci, risoluti e resistenti alle intemperie.",
+        "feats": [
+            {
+                "name": "Sentire la Marea",
+                "text": "Potete percepire il flusso e il rifluso della vita. Quando tirate con Paura, posizionate un gettone sulla carta comunità. Potete posizionare un numero massimo di gettoni pari al vostro livello. Prima di effettuare un tiro azione, potete spendere un numero qualsiasi di questi gettoni per ottenere bonus +1 al tiro per ogni gettone speso. Alla fine di ogni sessione, rimuovete tutti i gettoni non spesi.\n",
+                "tracked": true,
+                "use_amount": "level",
+                "condition": "session"
+            }
+        ]
+    },
+    {
+        "name": "Bassifondi",
+        "original": "Slyborne",
+        "description": "Far parte di una comunità dei bassifondi significa appartenere a un gruppo che opera al di fuori della legge e che comprende ogni sorta di criminali, truffatori e artisti del raggiro. I membri delle comunità dei bassifondi sono accomunati da obiettivi disdicevoli e dai mezzi astuti di cui si servono per raggiungerli. Molte persone in queste comunità hanno una serie spregiudicata di capacità: falsificazione, furto, contrabbando e violenza. Possono appartenere ai bassifondi persone di qualsiasi ceto sociale, da chi ha accumulato grandi ricchezze e influenza a chi non ha una moneta nelle tasche. A un occhio esterno, la gente dei bassifondi può sembrare una congrega di canaglie senza alcuna lealtà, ma queste comunità possiedono alcuni dei più rigidi codici d’onore che, se infranti, possono causare una fine terrificante per il trasgressore.",
+        "note": "Coloro che vivono nei bassifondi sono spesso calcolatori, intelligenti, formidabili, perspicaci, scaltri e tenaci.",
+        "feats": [
+            {
+                "name": "Furfante",
+                "text": "Avete vantaggio ai tiri per negoziare con i criminali, per riconoscere le menzogne o per trovare un posto sicuro dove nascondervi."
+            }
+        ]
+    },
+    {
+        "name": "Sotterranea",
+        "original": "Underborne",
+        "description": "Far parte di una comunità sotterranea significa appartenere a una società che si è sviluppata sotto la superficie. Molti appartenenti a una cultura sotterranea vivono letteralmente sotto le città e i villaggi di altre comunità, mentre altri si spingono ancor di più in profondità. Queste comunità vanno da piccoli gruppi familiari in piccole grotte a enormi metropoli in immense caverne di pietra. In molti luoghi, gli appartenenti a una comunità del sottosuolo sono conosciuti per la loro incredibile audacia e abilità, che permette grandi imprese di architettura e ingegneria. La gente del sottosuolo viene regolarmente ingaggiata per il suo coraggio, poiché anche il meno audace tra loro ha probabilmente incontrato formidabili creature provenienti dalle viscere della terra, e imparare ad affrontarle è una pratica e una necessità fondamentale tra queste società. A causa dei pericoli del loro ambiente, molte comunità sotterranee sviluppano linguaggi non verbali unici che si rivelano altrettanto utili in superficie.",
+        "note": "Gli abitanti del sottosuolo sono spesso composti, sfuggenti, indomiti, innovativi, pieni di risorse e senza pretese.",
+        "feats": [
+            {
+                "name": "Vivere nel Crepuscolo",
+                "text": "Quando vi trovate in un'area in penombra o nell'oscurità, avete vantaggio ai tiri per nascondersi, indagare o percepire i dettagli.\n"
+            }
+        ]
+    },
+    {
+        "name": "Nomade",
+        "original": "Wanderborne",
+        "description": "Far parte di una comunità nomade significa aver condotto una vita errante, rinunciando a una casa permanente e sperimentando un’ampia varietà di culture. A differenza di molte comunità che sono definite dal luogo in cui vivono, i nomadi sono definiti dal loro stile di vita itinerante. A causa delle loro frequenti migrazioni, i nomadi danno meno valore all’accumulo di beni materiali a favore dell’acquisizione di informazioni, competenze e contatti. Mentre alcuni nomadi riconoscono un’etica comune, come una religione o un insieme di valori politici o economici, altri si uniscono dopo una tragedia condivisa, come la perdita della casa o della terra. Indipendentemente dal motivo, i pericoli posti dalla vita sulla strada e la scelta di continuare a percorrerla insieme fanno sì che i nomadi siano noti per la loro salda lealtà.",
+        "note": "I nomadi sono spesso imperscrutabili, magnanimi, allegri, affidabili, astuti e poco ortodossi.",
+        "feats": [
+            {
+                "name": "Sacca da Viaggio",
+                "text": "Aggiungete una Sacca da Viaggio al vostro inventario. Una volta per sessione, potete **spendere una Speranza** per rovistare nella sacca in cerca di un oggetto comune utile per la situazione. Discutete con il GM per scoprire quale oggetto state per estrarre.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "session"
+            }
+        ]
+    },
+    {
+        "name": "Forestale",
+        "original": "Wildborne",
+        "description": "Far parte di una comunità forestale significa vivere nel profondo dei boschi. Le comunità forestali sono definite dalla loro dedizione alla conservazione della loro terra natia e molte hanno forti legami religiosi o culturali con la fauna con cui vivono. Ciò si traduce in innovazioni architettoniche e tecnologiche uniche, che privilegiano la sostenibilità rispetto ai risultati a breve termine e ad alto rendimento. È un tratto distintivo delle società forestali integrare i loro villaggi e le loro città con l’ambiente naturale ed evitare di disturbare la vita vegetale e animale. Mentre alcuni costruiscono le loro dimore in alto sui rami degli alberi, altri stabiliscono le loro case a terra sotto la chioma della foresta. Non è raro che coloro che provengono da una comunità forestale rimangano solitari e nascosti nelle loro case nei boschi.",
+        "note": "Le genti della foresta sono spesso resistenti, leali, accudenti, solitari, sagaci e vivaci.",
+        "feats": [
+            {
+                "name": "Piè Leggero",
+                "text": "Il vostro movimento è naturalmente silenzioso. Avete vantaggio ai tiri per muovervi senza essere uditi."
+            }
+        ]
+    },
+    {
+        "name": "Desertica",
+        "original": "Duneborne",
+        "description": "Far parte di una comunità desertica significa aver costruito una casa tra le sabbie mutevoli e il clima arido del deserto. Ogni enclave desertica sviluppa metodi specifici per proteggersi dal sole cocente, muoversi tra le sabbie roventi e procurarsi e conservare risorse preziose. Alcuni membri della comunità desertica viaggiano attraverso le loro terre d'origine, muovendosi tra le dune per condurre il bestiame al pascolo, mentre altri si radunano intorno alle oasi, collaborando tra loro per mantenere e condividere una rara area di risorse abbondanti. Gli insediamenti Desertici sono noti per un'architettura che sfrutta il vento per rinfrescare le abitazioni e per sistemi di irrigazione che attingono a riserve d'acqua sotterranee, permettendo di coltivare anche nelle condizioni più difficili. Molti membri della comunità desertica pongono grande enfasi sui legami familiari e sulla necessità che ognuno contribuisca al benessere della collettività.",
+        "note": "Le genti del deserto sono spesso adattabili, centrate, collaborative devote, allegre ed osservanti.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Oasi",
+                "text": "Durante un riposo breve, voi o un alleato potete ritirare un dado usato per una mossa di interludio e tenere il risultato più alto.\n"
+            }
+        ]
+    },
+    {
+        "name": "Campagnola",
+        "original": "Hearthborne",
+        "description": "Far parte di una comunità campagnola significa provenire da umili origini, avendo vissuto in un modesto villaggio o in una pittoresca zona rurale. Queste comunità sono spesso piccoli gruppi che vivono in aree ricche di risorse e pacifiche che permettono a famiglie e vicini di sviluppare relazioni strette, invece di competere per risorse scarse. Le comunità campagnole sono per lo più agricole e pastorali ed organizzano i propri villaggi intorno alle coltivazioni ed agli animali. I centri cittadini presentano tipicamente una serie di botteghe a conduzione locale gestite da artigiani esperti come fabbri, calzolai, alchimisti, e simili. A volte le comunità campagnole hanno governanti lontani ma potenti, proprietari delle terre su cui gli abitanti del villaggio vivono e lavorano; in questi casi, le risorse sono controllate dai ricchi, anche se il lavoro viene svolto dalla gente del posto, e i lavoratori potrebbero faticare a permettersi il necessario per sopravvivere. Sebbene alcuni campagnoli possano essere diffidenti verso gli estranei, la maggior parte è nota per essere accogliente, pacifica e ospitale.",
+        "note": "I campagnoli sono spesso prudenti, generosi, riservati, loquaci, sorridenti e tradizionalisti.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Affetto Profondo",
+                "text": "Una volta per riposo lungo, potete **spendere un qualsiasi numero di Speranze** per concedere a un alleato entro distanza Lontana un numero pari di Speranze.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "longRest"
+            }
+        ]
+    },
+    {
+        "name": "Affrancata",
+        "original": "Freeborne",
+        "description": "Far parte di una comunità affrancata significa appartenere a un collettivo che un tempo viveva sotto un dominio tirannico ma che ora è libero. Sebbene non esistano due enclavi affrancate uguali, tutte sono unite dall'esperienza di aver lottato per preservare la propria cultura mentre altri cercavano di sradicarla. Che fosse a causa della religione, delle risorse, della posizione o della cultura, i gruppi affrancati sono stati un tempo sottomessi da un'altra comunità. Per alcuni, questa sottomissione potrebbe essere terminata solo di recente; per altri, anche se la libertà è stata conquistata da tempo, le cicatrici della tirannia possono persistere, legando famiglie e vicini per decenni o persino generazioni. Molti collettivi Affrancati si uniscono per ricostruire le terre riconquistate dai propri oppressori o in una terra natale da cui erano stati portati via. Altri considerano \"casa\" un insieme di persone che si prendono cura le une delle altre, indipendentemente da dove risiedano.\n\nMolti Affrancati celebrano con passione le proprie festività, la loro arte, il loro cibo, le loro decorazioni ed altri costumi unici, sia che si tratti di tradizioni di lunga data sia di nuove pratiche nate dalla liberazione. Le loro esperienze passate forgiano spesso in loro un forte spirito di protezione verso la propria comunità e un altrettanto forte fervore nel celebrare la propria cultura.",
+        "note": "Gli Affrancati sono spesso ottimisti, cauti, coraggiosi, gioiosi, sovversivi e segnati da traumi.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Senza Catene",
+                "text": "Una volta per sessione, quando tirate con Paura, potete invece trasformarlo in un tiro con Speranza.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "session"
+            }
+        ]
+    },
+    {
+        "name": "Rinati",
+        "original": "Reborne",
+        "description": "Un tempo eravate membri di una comunità diversa di cui ora non fate più parte. A differenza dei membri di collettivi legati dalla familiarità, dal luogo condiviso, dalla storia e dalla cultura, i Rinati sono individui che potrebbero non incontrarsi mai e sono uniti solo dall'esperienza condivisa della solitudine. Che se ne siano andati per scelta o siano stati strappati alla propria comunità, tutti i Rinati sono scollegati dal luogo a cui un tempo appartenevano, e portano con sé quella ferita.\n\nAlcuni Rinati sono isolati dalla propria comunità perché hanno scelto di rifiutarla o rinnegarla, oppure potrebbero essere stati espulsi con la forza da altri membri. Questi casi sono spesso dovuti a un conflitto, come divergenze ideologiche, una rottura con la propria gente, o un evento che li ha costretti ad andarsene. Altri Rinati non hanno alcuna conoscenza della propria cultura, sia a causa della loro educazione, sia perché potrebbero aver perso la memoria a causa di una ferita o della magia. Alcuni sono persino tornati da oltre il velo dopo la morte senza alcun ricordo della loro vita precedente, né della cultura che l'ha plasmata.\n\nSpesso gli individui Rinati cercano instancabilmente il proprio passato o sentono che non apparterranno mai a un collettivo, ma a tutti viene data l'opportunità di guardare al futuro e ridefinire se stessi costruendo nuovi legami con coloro che arrivano a conoscere e amare.",
+        "note": "I Rinati sono spesso curiosi, speranzosi, innocenti, isolati, malinconici e inquietanti.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Famiglia Elettiva",
+                "text": "Una volta per riposo, potete **spendere una Speranza** per usare l'Esperienza di un alleato come se fosse la vostra. Quando lo fate, descrivete come il tempo trascorso con quell'alleato vi ha preparato per questo momento.\n\nQuando vi unite a una nuova comunità o riscoprite quella vecchia, potete scambiare permanentemente questa carta con quella nuova.",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "perRest"
+            }
+        ]
+    },
+    {
+        "name": "Glaciale",
+        "original": "Frostborne",
+        "description": "Far parte di una comunità Glaciale significa provenire da un luogo di neve e ghiaccio. Forgiate da un freddo pungente e implacabile, le comunità Glaciali sono abituate a sopravvivere nelle condizioni più difficili. I ghiacciai e le tundre che chiamano casa spesso mancano di legno, quindi questi gruppi utilizzano materiali più facilmente reperibili come ghiaccio, pietra, ossa e pellicce animali per costruire rifugi e conservare il calore. Sono abili nel far durare a lungo le proprie provviste e nell'assicurarsi che tutta la loro gente abbia accesso all'essenziale per sopravvivere. Come parte dei loro sistemi di sopravvivenza, molti Glaciali monitorano attentamente i modelli meteorologici, il sorgere e il tramontare del sole e i bisogni della flora e della fauna locali. A causa del vento ululante e della neve pungente, alcune comunità Glaciali sviluppano mezzi di comunicazione non verbale, così da poter coprire il volto per sicurezza durante le condizioni meteorologiche pericolose.",
+        "note": "I Glaciali sono spesso astuti, socievoli, intrepidi, determinati, silenziosi e calorosi.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Tempra",
+                "text": "Quando effettuate un riposo, recuperate un Punto Ferita.\n"
+            }
+        ]
+    },
+    {
+        "name": "Bellica",
+        "original": "Warborne",
+        "description": "Far parte di una comunità Bellica significa provenire da un luogo devastato, o un tempo devastato, dalla guerra. Questi gruppi possono essere composti da civili che vivono in una zona di guerra attiva, soldati che hanno prestato servizio insieme nelle forze armate, o cittadini di nazioni in conflitto da decenni. Che siano civili o militari, i Bellici sono tipicamente abili nell'autodifesa, anche se le loro tattiche sono incentrate sull'evitare gli scontri piuttosto che sull'azione offensiva.\n\nI Bellici che difendono la propria patria sono noti per sfruttare l'ambiente a proprio vantaggio, mentre i Bellici invasori potrebbero fare affidamento esclusivamente sulla propria potenza militare. Indipendentemente dalla loro origine, la vita di un Bellico è definita almeno in parte dall'ingegnosità. Chi vive in un territorio occupato potrebbe dover intraprendere massicci sforzi di ricostruzione per riparare e preservare case, fattorie, luoghi di lavoro o monumenti culturali: i resti di un edificio diventano spesso i materiali per ripararne un altro. Nel frattempo, i Bellici che fanno parte di un esercito invasore tipicamente portano con sé pochi averi personali e devono fare affidamento sul razziare le zone di guerra che occupano. Che si trovino dalla parte vincente o perdente di un conflitto, chi proviene da comunità Belliche porta probabilmente traumi per il resto della propria vita, il proprio senso di sicurezza e di mortalità segnato per sempre dalle enormi perdite e dalla distruzione della guerra.",
+        "note": "I Bellici sono spesso strategici, devastati, determinati, calcolatori, incrollabili e devoti.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Faccia Tosta",
+                "text": "Una volta per sessione, quando sareste costretti a marcare uno Stress, potete invece **spendere una Speranza**.",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "session"
+            }
+        ]
+    }
+]

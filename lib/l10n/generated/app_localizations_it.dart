@@ -1,0 +1,996 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Italian (`it`).
+class AppLocalizationsIt extends AppLocalizations {
+  AppLocalizationsIt([String locale = 'it']) : super(locale);
+
+  @override
+  String get cancel => 'Annulla';
+
+  @override
+  String get save => 'Salva';
+
+  @override
+  String get create => 'Crea';
+
+  @override
+  String get edit => 'Modifica';
+
+  @override
+  String get delete => 'Elimina';
+
+  @override
+  String get campaignsNavLabel => 'Campagne';
+
+  @override
+  String get libraryNavLabel => 'Libreria';
+
+  @override
+  String get settingsNavLabel => 'Impostazioni';
+
+  @override
+  String get campaignsTitle => 'Campagne';
+
+  @override
+  String get newCampaignTooltip => 'Nuova campagna';
+
+  @override
+  String failedToLoadCampaigns(String error) {
+    return 'Impossibile caricare le campagne: $error';
+  }
+
+  @override
+  String get noCampaignsYetTitle => 'Nessuna campagna';
+
+  @override
+  String get noCampaignsYetSubtitle =>
+      'Crea la tua prima campagna per iniziare';
+
+  @override
+  String get deleteCampaignTitle => 'Eliminare la campagna?';
+
+  @override
+  String deleteCampaignContent(String name) {
+    return 'Questo elimina definitivamente \"$name\" e tutto ciò che contiene (sessioni, note e ogni altro dato della campagna). L\'operazione non può essere annullata.';
+  }
+
+  @override
+  String get activeBadge => 'Attiva';
+
+  @override
+  String get noDescription => 'Nessuna descrizione';
+
+  @override
+  String sessionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni',
+      one: '$count sessione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String updatedOn(String date) {
+    return 'Aggiornata il $date';
+  }
+
+  @override
+  String get editCampaignTitle => 'Modifica campagna';
+
+  @override
+  String get newCampaignTitle => 'Nuova campagna';
+
+  @override
+  String get editCampaignTooltip => 'Modifica campagna';
+
+  @override
+  String get nameLabel => 'Nome';
+
+  @override
+  String get nameRequired => 'Il nome è obbligatorio';
+
+  @override
+  String get descriptionLabel => 'Descrizione';
+
+  @override
+  String failedToLoadCampaign(String error) {
+    return 'Impossibile caricare la campagna: $error';
+  }
+
+  @override
+  String get campaignNoLongerExists => 'Questa campagna non esiste più.';
+
+  @override
+  String get noDescriptionYet => 'Ancora nessuna descrizione.';
+
+  @override
+  String get overviewTitle => 'Panoramica';
+
+  @override
+  String get createdLabel => 'Creata il';
+
+  @override
+  String get lastUpdatedLabel => 'Ultimo aggiornamento';
+
+  @override
+  String get comingSoonTitle => 'Prossimamente';
+
+  @override
+  String get comingSoonBody =>
+      'PNG, Luoghi e Fazioni per questa campagna arriveranno nelle prossime milestone.';
+
+  @override
+  String get loadingEllipsis => 'Caricamento…';
+
+  @override
+  String noteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count note',
+      one: '$count nota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notesTitle => 'Note';
+
+  @override
+  String get newNoteTooltip => 'Nuova nota';
+
+  @override
+  String get searchNotesHint => 'Cerca nelle note';
+
+  @override
+  String failedToLoadNotes(String error) {
+    return 'Impossibile caricare le note: $error';
+  }
+
+  @override
+  String get noNotesYet => 'Ancora nessuna nota — creane una per iniziare.';
+
+  @override
+  String noNotesMatch(String query) {
+    return 'Nessuna nota corrisponde a \"$query\".';
+  }
+
+  @override
+  String get untitledNote => 'Nota senza titolo';
+
+  @override
+  String get pinTooltip => 'Fissa';
+
+  @override
+  String get unpinTooltip => 'Rimuovi fissaggio';
+
+  @override
+  String get favoriteTooltip => 'Aggiungi ai preferiti';
+
+  @override
+  String get unfavoriteTooltip => 'Rimuovi dai preferiti';
+
+  @override
+  String get previewTooltip => 'Anteprima';
+
+  @override
+  String get editTooltip => 'Modifica';
+
+  @override
+  String get deleteNoteTooltip => 'Elimina nota';
+
+  @override
+  String get writeMarkdownHint =>
+      'Scrivi in Markdown. Usa [[Titolo Nota]] per creare un collegamento.';
+
+  @override
+  String get deleteNoteTitle => 'Eliminare la nota?';
+
+  @override
+  String get deleteNoteContent => 'L\'operazione non può essere annullata.';
+
+  @override
+  String get noteNoLongerExists => 'Questa nota non esiste più.';
+
+  @override
+  String failedToLoadNote(String error) {
+    return 'Impossibile caricare la nota: $error';
+  }
+
+  @override
+  String get linkedFromTitle => 'Collegata da';
+
+  @override
+  String get nothingHereYet => 'Ancora nulla da mostrare.';
+
+  @override
+  String get addTagAction => 'Aggiungi tag';
+
+  @override
+  String get tagNameHint => 'Nome del tag';
+
+  @override
+  String get settingsTitle => 'Impostazioni';
+
+  @override
+  String get windowSectionTitle => 'Finestra';
+
+  @override
+  String get windowNotSupported =>
+      'La gestione della finestra è disponibile solo su desktop.';
+
+  @override
+  String get fullscreenWindowedLabel => 'Schermo intero / finestra';
+
+  @override
+  String get toggleFullscreenButton => 'Attiva/disattiva schermo intero (F11)';
+
+  @override
+  String get windowSizePresetLabel => 'Dimensione finestra predefinita';
+
+  @override
+  String get presetCompact => 'Compatta';
+
+  @override
+  String get presetMedium => 'Media';
+
+  @override
+  String get presetLarge => 'Grande';
+
+  @override
+  String get presetUltrawide => 'Ultrawide';
+
+  @override
+  String get presetCustom => 'Personalizzata';
+
+  @override
+  String get languageSectionTitle => 'Lingua';
+
+  @override
+  String get languageSettingSubtitle => 'Scegli la lingua dell\'app.';
+
+  @override
+  String get chooseLanguageTitle => 'Scegli la lingua';
+
+  @override
+  String get chooseLanguageSubtitle =>
+      'Potrai cambiarla in seguito dalle Impostazioni.';
+
+  @override
+  String get charactersTitle => 'Personaggi';
+
+  @override
+  String get newCharacterTooltip => 'Nuovo personaggio';
+
+  @override
+  String get newCharacterTitle => 'Nuovo personaggio';
+
+  @override
+  String get editCharacterTitle => 'Modifica personaggio';
+
+  @override
+  String failedToLoadCharacters(String error) {
+    return 'Impossibile caricare i personaggi: $error';
+  }
+
+  @override
+  String get noCharactersYet => 'Ancora nessun personaggio.';
+
+  @override
+  String get classLabel => 'Classe';
+
+  @override
+  String get levelLabel => 'Livello';
+
+  @override
+  String get hpMaxLabel => 'PF massimi';
+
+  @override
+  String get stressMaxLabel => 'Stress massimo';
+
+  @override
+  String get armorMaxLabel => 'Armatura massima';
+
+  @override
+  String get hopeLabel => 'Speranza';
+
+  @override
+  String get hpLabel => 'PF';
+
+  @override
+  String get stressLabel => 'Stress';
+
+  @override
+  String get armorLabel => 'Armatura';
+
+  @override
+  String levelLine(int level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String classAndLevelLine(String className, int level) {
+    return '$className · Livello $level';
+  }
+
+  @override
+  String get deleteCharacterTitle => 'Eliminare il personaggio?';
+
+  @override
+  String deleteCharacterContent(String name) {
+    return 'Questo elimina definitivamente \"$name\". L\'operazione non può essere annullata.';
+  }
+
+  @override
+  String characterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personaggi',
+      one: '$count personaggio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fearTitle => 'Paura';
+
+  @override
+  String get resetAction => 'Azzera';
+
+  @override
+  String get completeAction => 'Completa';
+
+  @override
+  String get reopenAction => 'Riapri';
+
+  @override
+  String get newCountdownTitle => 'Nuovo countdown';
+
+  @override
+  String get newCountdownTooltip => 'Nuovo countdown';
+
+  @override
+  String get countdownTypeLabel => 'Tipo';
+
+  @override
+  String get countdownTypeNumeric => 'Numerico';
+
+  @override
+  String get countdownTypeSegmented => 'A segmenti';
+
+  @override
+  String get countdownMaxLabel => 'Massimo';
+
+  @override
+  String get countdownMaxInvalid => 'Deve essere almeno 1';
+
+  @override
+  String get countdownsTitle => 'Countdown';
+
+  @override
+  String get noCountdownsYet => 'Ancora nessun countdown.';
+
+  @override
+  String get sessionCardTitle => 'Sessione';
+
+  @override
+  String get noActiveSession => 'Nessuna sessione attiva';
+
+  @override
+  String sessionInProgress(int number) {
+    return 'Sessione $number in corso';
+  }
+
+  @override
+  String get startSessionAction => 'Avvia sessione';
+
+  @override
+  String get resumeSessionAction => 'Riprendi sessione';
+
+  @override
+  String sessionAppBarTitle(int number) {
+    return 'Sessione $number';
+  }
+
+  @override
+  String get endSessionAction => 'Termina sessione';
+
+  @override
+  String get endSessionTitle => 'Terminare questa sessione?';
+
+  @override
+  String get endSessionContent =>
+      'Puoi salvare gli appunti come nota permanente, oppure scartarli.';
+
+  @override
+  String get endSessionWithoutSaving => 'Scarta';
+
+  @override
+  String get endSessionSaveAsNote => 'Salva come nota';
+
+  @override
+  String sessionRecapNoteTitle(int number) {
+    return 'Resoconto sessione $number';
+  }
+
+  @override
+  String get sessionScratchpadTitle => 'Appunti di sessione';
+
+  @override
+  String get sessionScratchpadHint =>
+      'Appunti rapidi per questa sessione — alla fine ti verrà proposto di salvarli come nota permanente.';
+
+  @override
+  String get libraryTitle => 'Libreria';
+
+  @override
+  String get adversariesTabLabel => 'Avversari';
+
+  @override
+  String get environmentsTabLabel => 'Ambienti';
+
+  @override
+  String get aboutTabLabel => 'Info';
+
+  @override
+  String get roleLabel => 'Ruolo';
+
+  @override
+  String get tierLabel => 'Livello';
+
+  @override
+  String get typeLabel => 'Tipo';
+
+  @override
+  String get difficultyLabel => 'Difficoltà';
+
+  @override
+  String get thresholdsLabel => 'Soglie';
+
+  @override
+  String get attackLabel => 'Attacco';
+
+  @override
+  String get motivesAndTacticsLabel => 'Motivazioni e tattiche';
+
+  @override
+  String get impulsesLabel => 'Impulsi';
+
+  @override
+  String get potentialAdversariesLabel => 'Possibili avversari';
+
+  @override
+  String get newAdversaryTooltip => 'Nuovo avversario';
+
+  @override
+  String get newAdversaryTitle => 'Nuovo avversario';
+
+  @override
+  String get editAdversaryTitle => 'Modifica avversario';
+
+  @override
+  String get searchAdversariesHint => 'Cerca avversari';
+
+  @override
+  String get noAdversariesFound => 'Nessun avversario trovato.';
+
+  @override
+  String tierLine(int tier) {
+    return 'Livello $tier';
+  }
+
+  @override
+  String tierAndRoleLine(int tier, String role) {
+    return 'Livello $tier · $role';
+  }
+
+  @override
+  String get newEnvironmentTooltip => 'Nuovo ambiente';
+
+  @override
+  String get newEnvironmentTitle => 'Nuovo ambiente';
+
+  @override
+  String get editEnvironmentTitle => 'Modifica ambiente';
+
+  @override
+  String get searchEnvironmentsHint => 'Cerca ambienti';
+
+  @override
+  String get noEnvironmentsFound => 'Nessun ambiente trovato.';
+
+  @override
+  String tierAndTypeLine(int tier, String type) {
+    return 'Livello $tier · $type';
+  }
+
+  @override
+  String get searchReferenceHint => 'Cerca nel riferimento';
+
+  @override
+  String get noReferenceResults => 'Nessun risultato.';
+
+  @override
+  String get categoryClass => 'Classi';
+
+  @override
+  String get categorySubclass => 'Sottoclassi';
+
+  @override
+  String get categoryDomain => 'Domini';
+
+  @override
+  String get categoryAncestry => 'Ascendenze';
+
+  @override
+  String get categoryCommunity => 'Comunità';
+
+  @override
+  String get categoryAbility => 'Abilità';
+
+  @override
+  String get categoryWeapon => 'Armi';
+
+  @override
+  String get categoryArmor => 'Armature';
+
+  @override
+  String get categoryItem => 'Oggetti';
+
+  @override
+  String get categoryConsumable => 'Consumabili';
+
+  @override
+  String get categoryTransformation => 'Trasformazioni';
+
+  @override
+  String get categoryMotherboardAugment => 'Potenziamenti Scheda Madre';
+
+  @override
+  String get aboutSrdTitle => 'Daggerheart SRD';
+
+  @override
+  String get aboutSrdBody =>
+      'I contenuti di Avversari, Ambienti e Riferimento in questa Libreria provengono dal System Reference Document di Daggerheart, usato su licenza — vedi l\'attribuzione qui sotto. I contenuti che crei tu (homebrew) sono contrassegnati separatamente e non vengono mai sovrascritti dagli aggiornamenti dell\'app.';
+
+  @override
+  String get fieldCharacterDescription => 'Descrizione del personaggio';
+
+  @override
+  String get fieldClothes => 'Abiti';
+
+  @override
+  String get fieldEyes => 'Occhi';
+
+  @override
+  String get fieldBody => 'Corporatura';
+
+  @override
+  String get fieldSkin => 'Pelle';
+
+  @override
+  String get fieldAttitude => 'Atteggiamento';
+
+  @override
+  String get fieldDomain1 => 'Dominio 1';
+
+  @override
+  String get fieldDomain2 => 'Dominio 2';
+
+  @override
+  String get fieldEvasion => 'Schivata';
+
+  @override
+  String get fieldStartingItems => 'Oggetti iniziali';
+
+  @override
+  String get fieldSubclass1 => 'Sottoclasse 1';
+
+  @override
+  String get fieldSubclass2 => 'Sottoclasse 2';
+
+  @override
+  String get fieldSuggestedTraits => 'Caratteristiche suggerite';
+
+  @override
+  String get fieldSuggestedPrimary => 'Arma primaria suggerita';
+
+  @override
+  String get fieldSuggestedSecondary => 'Arma secondaria suggerita';
+
+  @override
+  String get fieldSuggestedArmor => 'Armatura suggerita';
+
+  @override
+  String get fieldClassFeats => 'Tratti di classe';
+
+  @override
+  String get fieldBackgrounds => 'Background';
+
+  @override
+  String get fieldFeats => 'Tratti';
+
+  @override
+  String get fieldFoundations => 'Fondamenta';
+
+  @override
+  String get fieldSpecializations => 'Specializzazioni';
+
+  @override
+  String get fieldSpellcastTrait => 'Caratteristica d\'incantesimo';
+
+  @override
+  String get fieldRecall => 'Costo di richiamo';
+
+  @override
+  String get fieldPrimaryOrSecondary => 'Primaria/Secondaria';
+
+  @override
+  String get fieldPhysicalOrMagical => 'Fisico/Magico';
+
+  @override
+  String get fieldTrait => 'Caratteristica';
+
+  @override
+  String get fieldRange => 'Gittata';
+
+  @override
+  String get fieldDamage => 'Danno';
+
+  @override
+  String get fieldBurden => 'Ingombro';
+
+  @override
+  String get fieldBaseThresholds => 'Soglie base';
+
+  @override
+  String get fieldBaseScore => 'Punteggio armatura base';
+
+  @override
+  String get fieldRoll => 'Tiro';
+
+  @override
+  String get fieldSource => 'Fonte';
+
+  @override
+  String get fieldCredits => 'Crediti';
+
+  @override
+  String get fieldEffect => 'Effetto';
+
+  @override
+  String get fieldMaterials => 'Materiali';
+
+  @override
+  String get fieldActions => 'Azioni';
+
+  @override
+  String get encountersTitle => 'Encounter';
+
+  @override
+  String get newEncounterTooltip => 'Nuovo encounter';
+
+  @override
+  String get newEncounterTitle => 'Nuovo encounter';
+
+  @override
+  String get noEncountersYet => 'Ancora nessun encounter.';
+
+  @override
+  String encounterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count encounter',
+      one: '$count encounter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get encounterStatusPrepared => 'In preparazione';
+
+  @override
+  String get encounterStatusActive => 'Attivo';
+
+  @override
+  String get encounterStatusCompleted => 'Completato';
+
+  @override
+  String get encounterNoLongerExists => 'Questo encounter non esiste più.';
+
+  @override
+  String get environmentLabel => 'Ambiente';
+
+  @override
+  String get noEnvironmentSelected => 'Nessun ambiente selezionato';
+
+  @override
+  String get selectAction => 'Seleziona';
+
+  @override
+  String get selectEnvironmentTitle => 'Seleziona ambiente';
+
+  @override
+  String get clearSelectionAction => 'Rimuovi selezione';
+
+  @override
+  String get addAdversaryTitle => 'Aggiungi avversario';
+
+  @override
+  String get doneAction => 'Fatto';
+
+  @override
+  String get objectivesLabel => 'Obiettivi';
+
+  @override
+  String get notesLabel => 'Note';
+
+  @override
+  String get rewardsLabel => 'Ricompense';
+
+  @override
+  String get deleteEncounterTitle => 'Eliminare l\'encounter?';
+
+  @override
+  String get deleteEncounterContent =>
+      'L\'operazione non può essere annullata.';
+
+  @override
+  String get startEncounterAction => 'Avvia encounter';
+
+  @override
+  String get completeEncounterAction => 'Completa encounter';
+
+  @override
+  String get duplicateAction => 'Duplica';
+
+  @override
+  String get removeAction => 'Rimuovi';
+
+  @override
+  String get defeatedLabel => 'Sconfitto';
+
+  @override
+  String get commandPaletteTooltip => 'Tavolozza comandi (Ctrl+K)';
+
+  @override
+  String get commandPaletteHint => 'Cerca o digita un comando...';
+
+  @override
+  String get commandGoToCampaigns => 'Vai a Campagne';
+
+  @override
+  String get commandGoToLibrary => 'Vai a Libreria';
+
+  @override
+  String get commandGoToSettings => 'Vai a Impostazioni';
+
+  @override
+  String get commandToggleFullscreen => 'Attiva/disattiva schermo intero';
+
+  @override
+  String get noCommandResults => 'Nessun risultato.';
+
+  @override
+  String get shortcutsSectionTitle => 'Scorciatoie';
+
+  @override
+  String get shortcutCommandPaletteLabel => 'Apri tavolozza comandi';
+
+  @override
+  String get shortcutToggleFullscreenLabel => 'Attiva/disattiva schermo intero';
+
+  @override
+  String get changeShortcutAction => 'Cambia';
+
+  @override
+  String get recordShortcutTitle => 'Premi una combinazione di tasti';
+
+  @override
+  String get pressKeysHint =>
+      'Premi ora la nuova combinazione di tasti, oppure Annulla per mantenere quella attuale.';
+
+  @override
+  String get shortcutConflict =>
+      'Questa combinazione è già usata da un\'altra scorciatoia.';
+
+  @override
+  String get graphViewTitle => 'Grafo della Conoscenza';
+
+  @override
+  String get localGraphTitle => 'Grafo Locale';
+
+  @override
+  String get showFullGraphAction => 'Mostra grafo completo';
+
+  @override
+  String get noGraphDataYet =>
+      'Ancora nessun collegamento — collega alcune entità per vederle qui.';
+
+  @override
+  String get viewInGraphAction => 'Vedi nel grafo';
+
+  @override
+  String linkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count collegamenti',
+      one: '$count collegamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storyCanvasTitle => 'Story Canvas';
+
+  @override
+  String get addStickyNoteAction => 'Aggiungi nota adesiva';
+
+  @override
+  String get addEntityToCanvasAction => 'Aggiungi entità';
+
+  @override
+  String get emptyCanvasHint =>
+      'Bacheca vuota — aggiungi un\'entità o una nota adesiva per iniziare.';
+
+  @override
+  String get removeFromCanvasAction => 'Rimuovi dalla bacheca';
+
+  @override
+  String get stickyNoteHint => 'Scrivi una nota...';
+
+  @override
+  String canvasNodeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi',
+      one: '$count elemento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linksSectionTitle => 'Collegamenti';
+
+  @override
+  String get addLinkAction => 'Aggiungi collegamento';
+
+  @override
+  String get linkToEntityTitle => 'Collega a...';
+
+  @override
+  String get searchToLinkHint => 'Cerca per collegare';
+
+  @override
+  String get typeToSearchHint => 'Digita per cercare';
+
+  @override
+  String get noOutgoingLinks => 'Nessun collegamento in uscita.';
+
+  @override
+  String get noBacklinksYet => 'Ancora nessun collegamento verso qui.';
+
+  @override
+  String get removeLinkTooltip => 'Rimuovi collegamento';
+
+  @override
+  String get exportCampaignAction => 'Esporta campagna...';
+
+  @override
+  String get exportCampaignSuccess => 'Campagna esportata.';
+
+  @override
+  String get exportCampaignFailed =>
+      'Impossibile esportare la campagna — controlla i log.';
+
+  @override
+  String get importCampaignTooltip => 'Importa campagna...';
+
+  @override
+  String importCampaignSuccess(String name) {
+    return '\"$name\" importata.';
+  }
+
+  @override
+  String importCampaignAlreadyExists(String name) {
+    return '\"$name\" è già stata importata.';
+  }
+
+  @override
+  String get importCampaignInvalidFile =>
+      'Questo non sembra un file .dhcampaign valido.';
+
+  @override
+  String get importCampaignUnsupportedFormat =>
+      'Questo file campagna è stato esportato da una versione più recente di Embervault.';
+
+  @override
+  String get backupsSectionTitle => 'Backup';
+
+  @override
+  String get backupNowAction => 'Esegui backup ora';
+
+  @override
+  String get backupCreated => 'Backup creato.';
+
+  @override
+  String get backupFailed => 'Backup non riuscito — controlla i log.';
+
+  @override
+  String get noBackupsYet => 'Ancora nessun backup.';
+
+  @override
+  String get restoreAction => 'Ripristina';
+
+  @override
+  String get deleteBackupTooltip => 'Elimina backup';
+
+  @override
+  String get restoreConfirmTitle => 'Ripristinare questo backup?';
+
+  @override
+  String get restoreConfirmContent =>
+      'Questo sostituirà tutto con lo stato di questo backup, ma solo dopo aver riavviato l\'app — fino ad allora non perdi nulla.';
+
+  @override
+  String get restoreStagedTitle => 'Riavvio necessario';
+
+  @override
+  String get restoreStagedContent =>
+      'Chiudi e riapri Embervault per completare il ripristino di questo backup.';
+
+  @override
+  String get closeAppAction => 'Chiudi l\'app ora';
+
+  @override
+  String get syncSectionTitle => 'Sincronizzazione';
+
+  @override
+  String get syncLocalOnlyExplanation =>
+      'Embervault salva tutto solo su questo dispositivo. La sincronizzazione cloud e una Player View per altri dispositivi sono previste in un futuro aggiornamento — vedi ADR-007.';
+
+  @override
+  String get syncStatusLocalOnly => 'Solo locale';
+
+  @override
+  String get syncStatusConnected => 'Connesso';
+
+  @override
+  String get syncStatusSyncing => 'Sincronizzazione...';
+
+  @override
+  String get syncStatusError => 'Errore di sincronizzazione';
+
+  @override
+  String get playerViewTitle => 'Player View';
+
+  @override
+  String get playerViewEntryTitle => 'Player View';
+
+  @override
+  String get dataSectionTitle => 'Dati';
+
+  @override
+  String get refreshSrdContentAction => 'Aggiorna contenuti SRD';
+
+  @override
+  String get refreshSrdContentSubtitle =>
+      'Rilegge dal disco i file SRD inclusi nell\'app — usalo dopo aver modificato un file di traduzione, senza aspettare un aggiornamento dell\'app. Non tocca mai i tuoi contenuti homebrew.';
+
+  @override
+  String get srdContentRefreshed => 'Contenuti SRD aggiornati.';
+
+  @override
+  String get srdContentRefreshFailed =>
+      'Impossibile aggiornare i contenuti SRD — controlla i log.';
+}

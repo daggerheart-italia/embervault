@@ -1,0 +1,411 @@
+[
+    {
+        "name": "Clank",
+        "original": "Clank",
+        "description": "I clank sono esseri meccanici senzienti costruiti con diversi materiali, tra cui metallo, legno e pietra. Possono assomigliare a umanoidi, animali o persino a oggetti inanimati. Come gli esseri organici, i loro corpi sono disponibili in un’ampia gamma di fattezze e dimensioni. A causa della loro costruzione su misura, molti clank hanno configurazioni fisiche altamente specializzate, come mani artigliate per afferrare, ruote per muoversi o armi incorporate.\n\n È pratica diffusa per un clank adottare modifiche al proprio corpo sia per senso estetico che per uno scopo funzionale, e i membri di altre origini spesso si rivolgono agli artigiani clank per costruire ausili alla mobilità e ornamenti fisici personalizzati. Altre origini possono creare clank, anche utilizzando i propri tratti peculiari come ispirazione, ma è altrettanto comune che i clank si costruiscano a vicenda. La durata della vita di un clank si estende fino a quando è in grado di acquisire o creare nuove parti, rendendo la sua forma fisica potenzialmente immortale. Tuttavia, le loro menti sono soggette agli effetti del tempo e si deteriorano quando la magia che le alimenta perde potenza.",
+        "feats": [
+            {
+                "name": "Scopo Preciso",
+                "text": "Decidete chi vi ha creato e per quale scopo. Alla creazione del personaggio, scegliete una delle vostre Esperienze che meglio si allinea con tale finalità e guadagnate bonus +1 permanente a essa.\n"
+            },
+            {
+                "name": "Efficiente",
+                "text": "Quando effettuate un riposo breve, potete scegliere una mossa di riposo lungo invece che una mossa di riposo breve.\n"
+            }
+        ]
+    },
+    {
+        "name": "Drakona",
+        "original": "Drakona",
+        "description": "I drakona somigliano a draghi senza ali in forma umanoide e possiedono un potente soffio elementale. Tutti i drakona hanno scaglie spesse che forniscono un’eccellente armatura naturale contro gli attacchi e le forze della natura. Sono esseri di grandi dimensioni, in media tra il metro e mezzo e oltre i due metri, e hanno denti lunghi e affilati. Nuovi denti crescono continuamente durante i circa 350 anni di vita di un drakona, quindi non rischiano mai di perdere un incisivo in modo definitivo. A differenza dei loro antenati draghi, i drakona non hanno ali e non possono volare senza ausilio magico. I membri di questa origine tramandano ai discendenti l’elemento del loro soffio attraverso le generazioni, anche se in rari casi il potere elementale di un drakona differisce da quello del resto della sua famiglia.",
+        "feats": [
+            {
+                "name": "Scaglie",
+                "text": "Le scaglie fungono da protezione naturale. Quando subite danni Gravi, potete **marcare uno Stress** per subire 1 Punto Ferita in meno.\n"
+            },
+            {
+                "name": "Soffio Elementale",
+                "text": "Scegliete un elemento per il vostro Soffio Elementale (come elettricità, fuoco o ghiaccio). Potete rivolgere il vostro soffio contro un bersaglio o un gruppo di bersagli entro distanza Prossima, trattandolo come un'arma basata sull'Istinto che infligge **d8** danni magici applicando la vostra Competenza.\n"
+            }
+        ]
+    },
+    {
+        "name": "Nani",
+        "original": "Dwarf",
+        "description": "I nani sono facilmente riconoscibili come umanoidi di bassa statura con ossatura quadrata, muscolatura densa e capelli folti. La loro altezza media varia tra il metro e venti e il metro e mezzo; nonostante ciò, hanno spesso spalle larghe per la loro statura. La pelle e le unghie contengono un’elevata quantità di cheratina, che le rende naturalmente resistenti. Questo permette ai nani di incastonare pietre preziose nel corpo e di decorarsi con tatuaggi o piercing. Hanno folto pelo corporeo, di solito sul capo e sul viso. Ai nani di tutti i sessi possono crescere peli sul volto, che spesso acconciano in modo elaborato. In genere, i nani vivono fino a 250 anni, mantenendo la loro massa muscolare anche in età avanzata.",
+        "feats": [
+            {
+                "name": "Pelle Dura",
+                "text": "Quando subite un danno Minore, potete **marcare 2 Stress** invece di subire un Punto Ferita.\n"
+            },
+            {
+                "name": "Resistenza Aumentata",
+                "text": "Spendete 3 Speranze per dimezzare i danni fisici in arrivo.\n"
+            }
+        ]
+    },
+    {
+        "name": "Elfi",
+        "original": "Elf",
+        "description": "Gli elfi sono in genere umanoidi alti, con orecchie a punta e sensi molto acuti. Le loro orecchie variano per dimensione e forma appuntita e, con l’avanzare dell’età, le punte iniziano ad abbassarsi. Sebbene gli elfi presentino un’ampia gamma di tipologie corporee, sono tutti piuttosto alti, con una statura che supera facilmente il metro e ottanta. Tutti gli elfi hanno l’abilità di cadere in una trance trasognante invece di dormire, e questo permette loro di riposare efficacemente in un breve lasso di tempo.\n\nAlcuni elfi possiedono la cosiddetta “forma mistica”, che si verifica quando un elfo si è dedicato allo studio o alla protezione del mondo naturale così profondamente da alterare il suo sembiante. Queste caratteristiche possono includere lentiggini luminose, la presenza di foglie, liane o fiori nei capelli, occhi che tremolano come piccole fiammelle e altro ancora. A volte questi tratti sono ereditati dai genitori, ma se un elfo cambia ambiente o è soggetto a una fonte di magia, il suo aspetto muta con lo scorrere del tempo. Poiché gli elfi vivono circa 350 anni, questi tratti possono cambiare più di una volta nel corso della loro vita.",
+        "feats": [
+            {
+                "name": "Reazione Istintiva",
+                "text": "**Marcate uno Stress** per ottenere vantaggio in un tiro reazione.\n"
+            },
+            {
+                "name": "Dormiveglia",
+                "text": "Durante un riposo, potete cadere in trance per scegliere una mossa di interludio aggiuntiva.\n"
+            }
+        ]
+    },
+    {
+        "name": "Fatati",
+        "original": "Faerie",
+        "description": "I fatati sono creature umanoidi alate con tratti da insetto. Queste caratteristiche coprono un ampio spettro che va dall’umanoide all’insettoide: alcuni possiedono braccia aggiuntive, occhi composti, organi fotofori (che emettono luce), esoscheletri chitinosi o pungiglioni. A causa del loro stretto legame con il mondo naturale, spesso possiedono anche caratteristiche che permettono loro di confondersi con la vegetazione. L’altezza media di un fatato varia da poco oltre il mezzo metro al metro e mezzo, ma alcuni di essi possono superare i due metri. Tutti i fatati possiedono ali membranose e attraversano un processo di metamorfosi. Il processo e i cambiamenti così indotti variano da fatato a fatato, ma durante questa trasformazione ogni individuo manifesta l’aspetto unico che porterà con sé per il resto della sua vita di circa 50 anni.",
+        "feats": [
+            {
+                "name": "Portafortuna",
+                "text": "Una volta per sessione, dopo che voi o un alleato consenziente entro distanza Ravvicinata effettuate un tiro azione, potete **spendere 3 Speranze** per rilanciare i Dadi Dualità.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "session"
+            },
+            {
+                "name": "Ali",
+                "text": "Potete volare. Mentre siete in volo, potete **marcare uno Stress** dopo che un avversario ha effettuato un attacco nei vostri confronti per ottenere bonus +2 alla vostra Evasione contro l'attacco.\n"
+            }
+        ]
+    },
+    {
+        "name": "Fauni",
+        "original": "Faun",
+        "description": "I fauni assomigliano a capre, pecore, stambecchi o camosci umanoidi con corna ricurve, pupille quadrate e zoccoli fessi. Anche se il loro aspetto può variare, la maggior parte dei fauni ha un busto umanoide e una parte inferiore del corpo simile a quella di una capra, ricoperta da una folta pelliccia. I volti dei fauni possono essere più caprini o più umani e hanno un’ampia varietà di forme di orecchie e corna. Queste ultime possono variare da corte, con una curvatura minima, a molto più grandi e a spirale come quelle di un ariete. L’altezza media di un Fauno varia tra il metro e trenta e il metro e sessanta, ma la sua statura può cambiare drasticamente da un momento all’altro in base alla postura assunta. La maggior parte dei fauni ha arti proporzionalmente lunghi, indipendentemente dalla loro dimensione o forma, e sono noti per la loro abilità nello sferrare colpi potenti con i loro zoccoli. I fauni vivono circa 225 anni e, con l’età, il loro aspetto può diventare sempre più simile a quello di una capra.",
+        "feats": [
+            {
+                "name": "Balzo Caprino",
+                "text": "Potete saltare entro qualsiasi punto a distanza Ravvicinata come se usaste un normale movimento, il che vi consente di superare ostacoli, saltare attraverso spazi vuoti o scalare barriere con facilità.\n"
+            },
+            {
+                "name": "Calcio",
+                "text": "Quando riuscite a sferrarne un attacco contro un bersaglio in Mischia, potete **marcare uno Stress** per scalciare via il bersaglio o voi stessi, infliggendo **2d6** danni aggiuntivi e spostando voi o il bersaglio in qualsiasi punto entro una distanza Prossima.\n"
+            }
+        ]
+    },
+    {
+        "name": "Firbolg",
+        "original": "Firbolg",
+        "description": "I firbolg sono umanoidi dai tratti bovini tipicamente riconoscibili per il naso largo e le orecchie lunghe e cadenti. Alcuni hanno un volto che è un misto tra umanoide e bisonte, bue, mucca o altre creature bovine. Altri, anche conosciuti come minotauri, hanno teste che ricordano completamente i bovini. Sono creature alte e muscolose, con un’altezza che varia da circa un metro e mezzo a oltre i due metri, e possiedono una forza notevole indipendentemente dalla loro età. Alcuni firbolg sono famigerati per usare questa forza per caricare gli avversari, un’azione particolarmente efficace per coloro che sfoggiano una delle molte varietà di corna comunemente presenti in questa origine. Sebbene le loro caratteristiche uniche possano variare, tutti i firbolg sono ricoperti di pelliccia, che può essere di colore tenue e terroso o di una varietà di colori pastello, come il rosa tenue e il blu. In media, i firbolg vivono circa 150 anni.",
+        "feats": [
+            {
+                "name": "Carica",
+                "text": "Quando riuscite in un Tiro Agilità per spostarvi da distanza Lontana o Remota a distanza di Mischia con uno o più bersagli, potete **marcare uno Stress** per infliggere **1d12** danni fisici a tutti i bersagli entro distanza di Mischia.\n"
+            },
+            {
+                "name": "Irremovibile",
+                "text": "Quando dovreste marcare uno Stress, tirate un **d6**. Con un risultato di 6, non dovete marcarlo.\n"
+            }
+        ]
+    },
+    {
+        "name": "Fungril",
+        "original": "Fungril",
+        "description": "I fungril assomigliano a funghi umanoidi. Possono avere un aspetto più umanoide o più fungino e si presentano in una moltitudine di colori, dalle tonalità della terra ai rossi, gialli, viola e blu brillanti. I fungril presentano un’incredibile varietà di corpi, volti e arti, poiché non esiste un’unica forma comune. Anche le loro altezze variano da poco più di mezzo metro fino a due metri e più. Sebbene la durata di vita media dei fungril sia stimata in circa 300 anni, vi sono testimonianze di individui che hanno vissuto molto più a lungo. I fungril sono in grado di comunicare in modo non verbale e molti membri di questa origine utilizzano una combinazione di strutture micellari e spore per scambiare chimicamente informazioni con altri fungril su lunghe distanze.",
+        "feats": [
+            {
+                "name": "Cerchio dei Fungril",
+                "text": "Effettuate un **Tiro Istinto (12)** per utilizzare la vostra struttura micellare per comunicare con altri fungril. In caso di successo, potete comunicare a qualsiasi distanza.\n"
+            },
+            {
+                "name": "Connessione con i Morti",
+                "text": "Toccando un cadavere morto di recente, potete **marcare uno Stress** per estrarre dal cadavere un ricordo legato a un'emozione o sensazione specifica a vostra scelta.\n"
+            }
+        ]
+    },
+    {
+        "name": "Galapa",
+        "original": "Galapa",
+        "description": "I galapa assomigliano a tartarughe antropomorfe con grandi gusci a cupola in cui possono rinchiudersi. In media, la loro altezza è compresa tra poco più di un metro fino al metro e ottanta, e la forma della testa e del corpo può richiamare qualsiasi specie di tartaruga. I galapa fanno mostra di diverse tonalità della terra - più spesso sfumature di verde e marrone - e possiedono disegni unici sui loro gusci. I membri di questa origine sono in grado di ritrarre testa, braccia e gambe all’interno del guscio per proteggersi e usarlo come scudo naturale quando sono costretti a difendersi. Alcuni completano la tenuta o l’aspetto del loro guscio applicandovi una corazzatura aggiuntiva o intagliandovi disegni unici, ma il processo è estremamente doloroso. La maggior parte dei galapa si muove lentamente, indipendentemente dall’età, e può vivere fino a 150 anni.",
+        "feats": [
+            {
+                "name": "Guscio",
+                "text": "Guadagnate un bonus alle soglie di danno pari alla vostra Competenza.\n",
+                "bonus": {
+                    "thresholds": "proficiency"
+                }
+            },
+            {
+                "name": "Rinchiudersi",
+                "text": "**Marcate uno Stress** per ritrarvi nel vostro guscio. Quando siete nel guscio, guadagnate resistenza ai danni fisici, ma avete svantaggio ai tiri azione e non potete muovervi.\n"
+            }
+        ]
+    },
+    {
+        "name": "Giganti",
+        "original": "Giant",
+        "description": "I giganti sono umanoidi imponenti con spalle larghe, braccia lunghe e da uno a tre occhi. I giganti adulti hanno un’altezza compresa tra i due e i tre metri e sono naturalmente muscolosi, indipendentemente dalla corporatura. Sono facilmente riconoscibili per la loro ampia ossatura e per le braccia e il collo allungati. Sebbene possano avere fino a tre occhi, tutti i giganti nascono senza occhi e rimangono privi di vista per il primo anno di vita. Finché un gigante non raggiunge l’età di 10 anni e i suoi tratti fisici non si sviluppano completamente, le tempistiche di sviluppo degli occhi possono variare radicalmente. Gli individui con un solo occhio sono comunemente conosciuti come ciclopi. L’aspettativa di vita media per un gigante è di circa 75 anni.",
+        "feats": [
+            {
+                "name": "Resistenza",
+                "text": "Guadagnate una casella aggiuntiva nei Punti Ferita alla creazione del personaggio.\n",
+                "bonus": {
+                    "hp": "+1"
+                }
+            },
+            {
+                "name": "Raggiungere",
+                "text": "Potete considerare qualsiasi arma, abilità, incantesimo o altra caratteristica che abbia una portata di Mischia come se avesse invece una portata Prossima.\n"
+            }
+        ]
+    },
+    {
+        "name": "Goblin",
+        "original": "Goblin",
+        "description": "I goblin sono piccoli umanoidi facilmente riconoscibili per i loro grandi occhi e le ampie orecchie membranose. Grazie all’udito fino e alla vista acuta, percepiscono i dettagli sia a grandi distanze che nell’oscurità, consentendo loro di muoversi con facilità negli ambienti meno illuminati. I colori della loro pelle e dei loro occhi sono incredibilmente vari, e non c’è una tonalità, vivace o tenue, che sia più diffusa di un’altra. Un goblin tipico è alto tra il metro e il metro e mezzo e ciascuna delle sue orecchie è grande quanto la sua testa. È risaputo che i goblin usino la posizione delle orecchie per comunicare in modo molto specifico e non verbale. La durata media della vita di un goblin è di circa 100 anni, e molti mantengono il loro udito e la loro vista acuta anche in età avanzata.",
+        "feats": [
+            {
+                "name": "Piè Fermo",
+                "text": "Ignorate qualsiasi svantaggio sui Tiri Agilità.\n"
+            },
+            {
+                "name": "Senso del Pericolo",
+                "text": "Una volta per riposo, **marcate uno Stress** per costringere un avversario a ripetere un attacco contro di voi o contro un alleato entro una distanza Prossima.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "shortRest"
+            }
+        ]
+    },
+    {
+        "name": "Halfling",
+        "original": "Halfling",
+        "description": "Gli halfling sono umanoidi di piccole dimensioni, con grandi piedi pelosi e orecchie prominenti e arrotondate. In media, gli halfling sono alti tra il metro e il metro e trenta e le loro orecchie, il naso e i piedi sono più grandi in proporzione al resto del corpo. I membri di questa stirpe raggiungono i 150 anni e l’aspetto di un halfling è destinato a rimanere giovanile anche una volta raggiunta la vecchiaia. Gli halfling sono naturalmente sintonizzati con i campi magnetici del Regno dei Mortali, il che garantisce loro un’innata bussola interna. Possiedono anche un udito e un olfatto acuti e spesso riescono a riconoscere le persone che gli sono familiari dal suono dei loro movimenti.",
+        "feats": [
+            {
+                "name": "Quadrifoglio",
+                "text": "All'inizio di ogni sessione, tutti i membri del gruppo di cui fate parte (voi compresi) ottengono una Speranza.\n"
+            },
+            {
+                "name": "Bussola Interna",
+                "text": "Quando ottenete un 1 sul Dado Speranza, potete rilanciarlo.\n"
+            }
+        ]
+    },
+    {
+        "name": "Umani",
+        "original": "Human",
+        "description": "Gli umani sono facilmente riconoscibili per le loro mani abili, le orecchie arrotondate e una struttura corporea naturalmente adatta a essere resistente. La loro altezza media varia da poco meno di un metro e mezzo a circa un metro e ottanta. Hanno un’ampia varietà di corporature: alcuni sono piuttosto larghi, altri snelli e molti incarnano tutta la gamma di fisionomie intermedie. Gli umani sono fisicamente versatili e si adattano ai climi rigidi con relativa facilità. In generale, gli umani raggiungono il secolo di vita, con il corpo che cambia drasticamente tra gli anni della giovinezza e quelli della senilità.",
+        "feats": [
+            {
+                "name": "Vigore",
+                "text": "Guadagnate una casella Stress aggiuntiva alla creazione del personaggio.\n",
+                "bonus": {
+                    "stress": "+1"
+                }
+            },
+            {
+                "name": "Versatilità",
+                "text": "Quando fallite un tiro che utilizza una delle vostre Esperienze, potete **marcare uno Stress** per ripetere il tiro.\n"
+            }
+        ]
+    },
+    {
+        "name": "Infernis",
+        "original": "Infernis",
+        "description": "Gli infernis sono umanoidi che possiedono canini affilati, orecchie a punta e corna. Sono i discendenti dei demoni delle Cerchie Infere. In media, gli infernis hanno un’altezza che va dal metro e mezzo a oltre due metri e sono noti per avere dita lunghe e unghie appuntite. Alcuni hanno code lunghe, sottili e lisce che terminano con una punta, una freccia o si biforcano. È comune che gli infernis abbiano due o quattro corna, anche se alcuni hanno una corona di molte corna o una sola. Queste corna possono anche crescere in modo asimmetrico, formando forme uniche, spesso curve, che gli infernis valorizzano con intagli e ornamenti. La loro pelle, i capelli e le corna fanno sfoggio di un variegato assortimento di colori e sfumature che può includere tenui pastelli, toni spuri o tonalità più vibranti, come lo scarlatto rosato, il viola profondo e il nero pece.\n\nGli infernis possiedono un “volto spaventoso” che si manifesta sia involontariamente, come quando provano paura o altre forti emozioni, sia intenzionalmente, come quando vogliono intimidire un avversario. Questo aspetto può modificare brevemente alcune caratteristiche fisiche in vari modi, tra cui l’allungamento dei denti e delle unghie, il cambiamento del colore degli occhi, la torsione delle corna o l’aumento della statura. In media, gli Infernis vivono fino a 350 anni e alcuni attribuiscono questa durata di vita alla loro ascendenza demoniaca.",
+        "feats": [
+            {
+                "name": "Senzapaura",
+                "text": "Quando tirate con Paura, potete **marcare 2 Stress** per trasformarlo in un tiro con Speranza.\n"
+            },
+            {
+                "name": "Volto Spaventoso",
+                "text": "Avete vantaggio ai tiri per intimidire le creature ostili.\n"
+            }
+        ]
+    },
+    {
+        "name": "Katàri",
+        "original": "Katari",
+        "description": "I katàri sono umanoidi felini con artigli retrattili, pupille a fessura verticale e orecchie alte e triangolari. Possono anche avere piccoli canini appuntiti, pelliccia morbida e lunghi baffi che incrementano le loro percezioni e il senso dell’orientamento. Le loro orecchie sono in grado di ruotare di quasi 180 gradi per seguire i suoni, il che accresce ulteriormente i loro sensi acuti. I katàri possono avere un aspetto più o meno felino o umanoide, con attributi felini sotto forma di peli, baffi e muso. Circa la metà dei katàri ha la coda. La loro pelle e la loro pelliccia possiedono un ampio repertorio di tonalità e modelli, tra cui colori a tinta unita, tonalità calico, strisce da soriano e una serie di macchie, chiazze, marmorizzazioni o bande. La loro altezza varia tra il metro e il metro e ottanta e vivono incirca fino a 150 anni.",
+        "feats": [
+            {
+                "name": "Istinti Felini",
+                "text": "Quando effettuate un Tiro Agilità, potete **spendere 2 Speranze** per rilanciare il Dado Speranza.\n"
+            },
+            {
+                "name": "Artigli Retrattili",
+                "text": "Effettuate un **Tiro Agilità** per graffiare un bersaglio in Mischia. In caso di successo, il bersaglio diventa temporaneamente *Vulnerabile*."
+            }
+        ]
+    },
+    {
+        "name": "Orchi",
+        "original": "Orc",
+        "description": "Gli orchi sono umanoidi facilmente riconoscibili per i loro tratti spigolosi e per le zanne simili a quelle di un cinghiale che sporgono dalla mascella inferiore. Le zanne sono di varie dimensioni e, sebbene si estendano dalla bocca, non vengono utilizzate per consumare il cibo. Molti orchi scelgono invece di decorare le loro Zanne con vistosi ornamenti. Gli orchi vivono in genere 125 anni e, a meno che non subiscano traumi o fratture, le loro zanne continuano a crescere per tutto il corso della loro vita. Le orecchie sono appuntite; capelli e pelle hanno tipicamente toni verdi, blu, rosa o grigi. Gli orchi tendono ad avere una corporatura muscolosa e la loro altezza media varia da un metro e mezzo a un metro e ottanta.",
+        "feats": [
+            {
+                "name": "Robusto",
+                "text": "Quando vi resta 1 Punto Ferita, gli attacchi nei vostri confronti hanno svantaggio.\n"
+            },
+            {
+                "name": "Zanne",
+                "text": "Quando riuscite in un attacco contro un bersaglio in Mischia, potete **spendere una Speranza** per sventrare il bersaglio con le zanne, infliggendo ***1d6*** danni extra.\n"
+            }
+        ]
+    },
+    {
+        "name": "Ribbet",
+        "original": "Ribbet",
+        "description": "I ribbet somigliano a rane antropomorfe con occhi sporgenti e mani e piedi palmati. Hanno una pelle umida e liscia (anche se a volte verrucosa) e occhi posizionati su entrambi i lati della testa. Alcuni ribbet hanno zampe posteriori lunghe più del doppio del busto, mentre altri hanno arti corti. Indipendentemente dalle loro dimensioni (che variano da circa un metro a un metro e mezzo), i ribbet si muovono principalmente saltellando. Tutti i ribbet hanno appendici palmate che permettono loro di nuotare con facilità. Alcuni ribbet possiedono una mimetizzazione naturale verde e marrone, mentre altri sono di colori vibranti con motivi vivaci. Indipendentemente dal loro aspetto, tutti i ribbet nascono da uova deposte in acqua, si schiudono in girini e, dopo circa 6-7 anni, diventano anfibi in grado di muoversi sulla terraferma. I ribbet possono raggiungere il secolo di vita.",
+        "feats": [
+            {
+                "name": "Anfibio",
+                "text": "Potete respirare e muovervi naturalmente sott'acqua.\n"
+            },
+            {
+                "name": "Lingualunga",
+                "text": "Potete usare la lingua lunga per afferrare oggetti entro una distanza Ravvicinata. **Marcate uno Stress** per usare la lingua come un'arma Ravvicinata basata su Astuzia che infligge **d12** danni fisici applicando la vostra Competenza.\n"
+            }
+        ]
+    },
+    {
+        "name": "Simiah",
+        "original": "Simiah",
+        "description": "I simiah assomigliano a scimmie e scimmie antropomorfe con arti lunghi e piedi prensili. Sebbene il loro aspetto rifletta tutte le creature scimmiesche, dal più grande gorilla alla più piccola marmosetta, le loro dimensioni non sono in linea con le loro controparti animali e possono essere alte da mezzo metro fino a sfiorare i due metri. Tutti i simiah possono usare i loro piedi prensili per la comunicazione non verbale, il lavoro e il combattimento. Inoltre, alcuni hanno anche code che possono afferrare oggetti o aiutare a mantenere l’equilibrio durante i movimenti più complessi. Queste caratteristiche conferiscono ai membri di questa origine un’agilità unica che li aiuta in un’ampia varietà di compiti. In particolare, i simiah sono abili arrampicatori e possono passare facilmente dal movimento bipede alla camminata sulle nocche, all’arrampicata e viceversa. In media, i simiah vivono circa un secolo.",
+        "feats": [
+            {
+                "name": "Scalatore Naturale",
+                "text": "Avete vantaggio sui Tiri Agilità che riguardano l'equilibrio e l'arrampicata."
+            },
+            {
+                "name": "Scioltezza",
+                "text": "Guadagnate bonus +1 permanente all'Evasione alla creazione del personaggio.",
+                "bonus": {
+                    "evasion": "+1"
+                }
+            }
+        ]
+    },
+    {
+        "name": "Earthkin",
+        "original": "Earthkin",
+        "description": "Gli Earthkin (Stirpe della Terra) sono umanoidi i cui corpi sono composti da carne e terra. Discendenti dagli elementali, i membri di questa stirpe sono composti di carne, roccia, cristallo, argilla, fango o una combinazione di questi materiali. Alcuni sono composti principalmente di carne e di sangue con appena una caratteristica terrosa, come il colore della pelle o o formazioni di cristalli che decorano la loro testa come capelli. Altri sono una combinazione, spesso un'unione asimmetrica di muscoli e minerali naturali. Altri ancora sono completamente di terra e roccia. Gli appartenenti a questa stirpe possono scegliere di plasmare e decorare le porzioni minerali del loro corpo incidendo disegni, incastonando gemme e metalli o anche piantando semi che sbocciano in fronde decorative. Il loro colore dipende dalla loro discendenza elementale, tanto che persino quelli che sono fatti principalmente di carne possono avere tonalità che ricordano il marmo, le gemme, la sabbia, il terreno o altro ancora.\n\nGli Earthkin iniziano la loro vita come protuberanze del terreno, come un masso, una palla d'argilla o una formazione di cristalli. Anche se svilupperanno abbastanza in fretta dei tratti umanoidi, gli Earthkin invecchiano lentamente per la maggior parte della loro vita, di circa 300 anni. La loro altezza media varia da 1,5 a 2 metri e la forma del loro corpo è profondamente influenzata dal materiale di cui sono composti. Molte delle loro ferite appaiono come fessure nella nella roccia; anche molto tempo dopo che il danno iniziale è guarito, queste crepe continuano a ripararsi lentamente. Alla loro morte, gli Earthkin si dissolvono lentamente in mucchietti di polvere.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Pelle di Pietra",
+                "text": "Ottenete un bonus permanente +1 al vostro Punteggio di Armatura e alle vostre soglie di danno alla creazione del personaggio.\n",
+                "bonus": {
+                    "armor_score": "+1",
+                    "thresholds": "+1"
+                }
+            },
+            {
+                "name": "Inamovibile",
+                "text": "Finché toccate il suolo, non potete essere sollevati o spostati contro la vostra volontà.\n"
+            }
+        ]
+    },
+    {
+        "name": "Skykin",
+        "original": "Skykin",
+        "description": "Gli Skykin (Stirpe del Cielo) sono umanoidi i cui corpi sono fatti di carne e aria. Discendenti degli elementali dell'aria, gli skykin hanno una pelle mutevole che riflette i grigi pallidi e gli azzurri di un cielo mattutino limpido, gli aranci ardenti e i fucsia del sole al tramonto, o i profondi neri e viola di una notte punteggiata di stelle. Questa stirpe spesso ha una pelle semitrasparente, capelli fluttuanti simili a fumo sottile o nuvole, o piccole brezze che agitano costantemente i loro vestiti. L'intensità di queste caratteristiche aumenta o diminuisce in base alla forza delle loro emozioni. Gli skykin raggiungono in media 1,65-2,10 metri, e alcuni hanno tratti allungati, incluse le orecchie a punta, il collo, le mani, i piedi o gli arti.\n\nGli skykin nascono come sbuffi d'aria o piccole nuvole, spesso difficili da vedere e afferrare. Finché non maturano e diventano più solidi, vengono custoditi in vasi o altri contenitori simili. Anche se gli skykin diventano più umanoidi durante l'adolescenza, i loro corpi restano flessibili, e alcuni adulti possono modificare la propria forma per tutta la vita, anche se ciò richiede tempo e impegno. Gli skykin vivono circa 300 anni e, quando esalano l'ultimo respiro, si dissolvono nell'aria.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Forza di Burrasca",
+                "text": "**Marcate uno Stress** per evocare una raffica di vento che trasporta voi o un alleato a distanza Prossima fino a distanza Remota. Inoltre, potete sempre controllare la velocità con cui cadete.\n"
+            },
+            {
+                "name": "Occhio del Ciclone",
+                "text": "**Spendete 2 Speranze** per concedere a voi o a un alleato entro distanza di Mischia un bonus +1 all'Evasione finché non subite danno Grave o non usate di nuovo questo privilegio.\n"
+            }
+        ]
+    },
+    {
+        "name": "Tidekin",
+        "original": "Tidekin",
+        "description": "I Tidekin (Stirpe delle Maree) sono umanoidi i cui corpi sono fatti di carne e acqua. Discendenti degli elementali dell'acqua, i tidekin possiedono orecchie simili a pinne e membrane tra le dita. Il colore della loro pelle, dei capelli e degli occhi riflette le molte forme dell'acqua, mostrando in alcuni casi tonalità brillanti di acquamarina, verde e verde mare come fiumi poco profondi od oceani tropicali, mentre altre mostrano sfumature blu scuro e viola tipiche degli oceani più profondi. Talvolta, questi colori fluttuano, sotto la pelle semitrasparente, come onde. I tidekin potrebbero avere formazioni d'acqua che adornano la testa come capelli o onde che si muovono e fluiscono sul corpo. Invece di esprimere le emozioni tramite le lacrime, le loro formazioni d'acqua cambiano con lo stato emotivo, e possono usare, volontariamente o accidentalmente, i colori mutevoli o le formazioni d'acqua come metodo di comunicazione non verbale.\n\nI tidekin nascono come una piccola quantità d'acqua, come una pozzanghera o una sfera liquida. Da bambini, vengono spesso tenuti in contenitori a tenuta stagna come ciotole e bottiglie, e tendono ad avere un aspetto fluido per tutta l'infanzia finché non acquisiscono una forma umanoide più solida verso l'adolescenza. I tidekin adulti sono alti da 1,50 a 2 metri, anche se la forma generale del loro corpo è influenzata dalla fluidità dell'acqua e potrebbe cambiare, con un certo sforzo, nel corso della loro vita di circa 300 anni. Quando i membri di questa stirpe muoiono, si dissolvono in acqua e scorrono via.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Anfibio",
+                "text": "Potete respirare e muovervi naturalmente sott'acqua.\n"
+            },
+            {
+                "name": "Sorgente di Vita",
+                "text": "Una volta per riposo, quando avete accesso a una piccola quantità d'acqua, potete **marcare uno Stress** per recuperare un Punto Ferita su voi stessi o su un alleato entro distanza Prossima.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "perRest"
+            }
+        ]
+    },
+    {
+        "name": "Emberkin",
+        "original": "Emberkin",
+        "description": "Gli Emberkin sono umanoidi i cui corpi sono fatti di carne e fuoco. Discendenti degli elementali del fuoco, gli emberkin possono manifestare la loro eredità infuocata attraverso capelli fiammeggianti, occhi di brace, rivoli luminosi che danzano sulla pelle, un aspetto fumante o un bagliore che pulsa attraverso muscoli, vene, organi o punte delle dita. Tutte queste caratteristiche sono note per mutare o intensificarsi a seconda delle loro emozioni e in alcuni individui questi tratti possono essere più mutevoli che in altri. Il colore della loro pelle e dei capelli ricorda le tonalità del fuoco: rosso acceso, arancione, giallo, carbone o persino sfumature di blu. Le loro orecchie si incurvano e si assottigliano come lingue di fuoco, e tendono ad avere una temperatura più calda, sia volontariamente che per natura, in alcuni casi risultando addirittura roventi.\n\nI neonati di questa stirpe assomigliano a piccole palle di fuoco o mucchietti di braci e, poiché non hanno ancora la capacità di controllare la propria temperatura, spesso devono essere posti in contenitori a prova di fuoco come uova di drago, focolari o pentole. Le loro caratteristiche umanoidi si sviluppano durante l'adolescenza finché non si consolidano nella forma adulta. Gli appartenenti a questa stirpe sono alti da 1,50 a 2,10 metri e vivono circa 250 anni, con la loro luce e il loro calore che si affievoliscono con l'età. Quando muoiono, brillano intensamente per un istante, poi si consumano in cenere.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Ignifugo",
+                "text": "Siete immuni ai danni da fiamme magiche o mondane.\n"
+            },
+            {
+                "name": "Innesco",
+                "text": "**Marcate uno Stress** per avvolgere la vostra arma primaria nelle fiamme fino alla fine della scena. Mentre l'arma è in fiamme, emette una luce intensa e ottenete un bonus di **1d6** ai tiri di danno con quell'arma."
+            }
+        ]
+    },
+    {
+        "name": "Aetheris",
+        "original": "Aetheris",
+        "description": "Gli Aetheris sono umanoidi riconoscibili tipicamente per le loro ali e i loro segni sacri. Sono i discendenti degli angeli provenienti dalle Lande Sacre Superiori. Gli aetheris sono generalmente alti tra 1,50 e 2,10 metri, e alcuni possono avere arti allungati. Spesso hanno occhi, capelli e pelle dai colori vivaci, anche se la loro colorazione può includere toni terrosi e pastello. Molti membri di questa stirpe nascono con segni sacri, come sigilli luminosi o intricati motivi di linee e simboli, ma tutti gli aetheris li sviluppano man mano che maturano. Questi simboli cambiano con l'età, spesso a causa di profezie, rivelazioni e guida divina proveniente dalle Lande Sacre Superiori.\n\nTutti gli aetheris possiedono un'\"aura sacra\" che può manifestarsi volontariamente, ad esempio quando invocano il proprio potere, oppure involontariamente, ad esempio quando provano gioia o altre forti emozioni. Quando evocano questo splendore, i loro occhi e i loro corpi possono risplendere, i loro segni possono diventare più evidenti o spostarsi sulla pelle, oppure può comparire un'aureola sopra o intorno alla loro testa. Queste aureole sono uniche come un'impronta digitale e possono presentare somiglianze con altri membri della famiglia. Forse a causa della loro discendenza angelica, gli aetheris vivono generalmente 350 anni, e mantengono un bagliore giovanile anche mentre invecchiano.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Aura Consacrata",
+                "text": "Una volta per riposo lungo, quando un alleato entro distanza Ravvicinata tira con Paura, potete invece trasformarlo in un tiro con Speranza.\n",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "longRest"
+            },
+            {
+                "name": "Ali Celestiali",
+                "text": "Possedete ali che vi permettono di volare. Una volta per scena mentre volate, potete **spendere una Speranza** invece di marcare una Casella Armatura.\n"
+            }
+        ]
+    },
+    {
+        "name": "Gnomo",
+        "original": "Gnome",
+        "description": "Gli gnomi sono tipicamente umanoidi di piccola statura con teste coniche e la capacità di teletrasportarsi su brevi distanze. Mentre lo gnomo medio è alto circa 1 metro, le loro braccia proporzionalmente lunghe e le mani grandi conferiscono loro una portata estesa rispetto alla statura. Al contrario, i loro corpi squadrati hanno torso e gambe più corti. Oltre a queste caratteristiche, gli gnomi si riconoscono facilmente per le orecchie leggermente appuntite e gli occhi grandi. Le loro teste sono grandi, e la forma conica varia da famiglia a famiglia. Gli gnomi ereditano anche la loro minore capacità di teletrasporto dai genitori, con ogni famiglia che mostra manifestazioni proprie nel momento in cui scompaiono e riappaiono. Questi effetti possono includere piccole nubi di fumo, scintille di luce, o semplicemente l'apparenza di svanire nel nulla. Gli gnomi sono noti per iniziare ad afferrare e tenere in mano oggetti fin da piccolissimi, e le loro mani restano agili e scattanti per tutta la loro vita di circa 200 anni, anche quando i loro corpi rallentano a causa dell'età.",
+        "source": "Hope & Fear",
+        "credits": "The Void",
+        "void": false,
+        "feats": [
+            {
+                "name": "Dita Agili",
+                "text": "Quando effettuate un Tiro Astuzia, potete **spendere 2 Speranze** per ritirare il vostro Dado Speranza."
+            },
+            {
+                "name": "Passo Scintillante",
+                "text": "Una volta per scena, potete teletrasportarvi in un altro punto visibile entro distanza Lontana.",
+                "tracked": true,
+                "use_amount": "1",
+                "condition": "scene"
+            }
+        ]
+    }
+]

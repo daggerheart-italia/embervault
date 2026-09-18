@@ -1,0 +1,322 @@
+import 'dart:convert';
+
+import 'package:archive/archive.dart';
+import 'package:drift/drift.dart';
+
+import '../../../data/db/app_database.dart' as db;
+import '../../../data/db/tables/adversaries_table.dart' as db;
+import '../domain/campaign_import_result.dart';
+import '../domain/campaign_portability_exceptions.dart';
+
+const _formatVersion = 1;
+const _dataFileName = 'data.json';
+
+/// Exports/imports a single campaign as a `.dhcampaign` file — a zip
+/// containing one `data.json` with every row that belongs to that campaign,
+/// across every table. A GM can hand this file to another GM, or use it as
+/// a manual backup of one campaign.
+///
+/// Row ids are preserved as-is rather than remapped on import — see
+/// `CampaignAlreadyExistsException`. Two references don't survive a plain
+/// id copy, though: an Encounter's `environmentId` and an
+/// `EncounterAdversary`'s `adversaryId` can point at a *builtin* (SRD)
+/// Environment/Adversary, and builtin rows get fresh, install-specific ids
+/// the first time `SrdImportService` seeds them (see ARCHITECTURE.md) — the
+/// same "Frost Wolf" has a different id on every install. Those two are
+/// exported with an extra name field and re-resolved by name on import
+/// instead of by id.
+class CampaignPortabilityService {
+  CampaignPortabilityService(this._db);
+
+  final db.AppDatabase _db;
+
+  Future<Uint8List> exportCampaign(String campaignId) async {
+    final campaign = await (_db.select(
+      _db.campaigns,
+    )..where((t) => t.id.equals(campaignId))).getSingle();
+
+    final notes = await (_db.select(
+      _db.notes,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final sessions = await (_db.select(
+      _db.sessions,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final tags = await (_db.select(
+      _db.tags,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final characters = await (_db.select(
+      _db.characters,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final countdowns = await (_db.select(
+      _db.countdowns,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final adversaries = await (_db.select(
+      _db.adversaries,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final environments = await (_db.select(
+      _db.environments,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final encounters = await (_db.select(
+      _db.encounters,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final canvasNodes = await (_db.select(
+      _db.canvasNodes,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final fearHistory = await (_db.select(
+      _db.fearHistory,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+
+    final tagIds = tags.map((t) => t.id).toSet();
+    final entityTags = tagIds.isEmpty
+        ? const <db.EntityTag>[]
+        : await (_db.select(
+            _db.entityTags,
+          )..where((t) => t.tagId.isIn(tagIds))).get();
+
+    final entityLinks = await (_db.select(
+      _db.entityLinks,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+
+    final encounterIds = encounters.map((e) => e.id).toSet();
+    final encounterAdversaries = encounterIds.isEmpty
+        ? const <db.EncounterAdversary>[]
+        : await (_db.select(
+            _db.encounterAdversaries,
+          )..where((t) => t.encounterId.isIn(encounterIds))).get();
+
+    // Resolve builtin-template names once, in bulk, for the two references
+    // that don't survive a plain id copy (see class doc).
+    final referencedAdversaryIds = encounterAdversaries
+        .map((e) => e.adversaryId)
+        .toSet();
+    final referencedEnvironmentIds = encounters
+        .map((e) => e.environmentId)
+        .whereType<String>()
+        .toSet();
+    final builtinAdversaryNames = await _builtinAdversaryNamesById(
+      referencedAdversaryIds,
+    );
+    final builtinEnvironmentNames = await _builtinEnvironmentNamesById(
+      referencedEnvironmentIds,
+    );
+
+    final data = <String, dynamic>{
+      'manifest': {
+        'formatVersion': _formatVersion,
+        'exportedAt': DateTime.now().toIso8601String(),
+        'campaignName': campaign.name,
+      },
+      'campaign': campaign.toJson(),
+      'notes': notes.map((e) => e.toJson()).toList(),
+      'sessions': sessions.map((e) => e.toJson()).toList(),
+      'tags': tags.map((e) => e.toJson()).toList(),
+      'characters': characters.map((e) => e.toJson()).toList(),
+      'countdowns': countdowns.map((e) => e.toJson()).toList(),
+      'adversaries': adversaries.map((e) => e.toJson()).toList(),
+      'environments': environments.map((e) => e.toJson()).toList(),
+      'encounters': [
+        for (final e in encounters)
+          {
+            ...e.toJson(),
+            'builtinEnvironmentName': e.environmentId == null
+                ? null
+                : builtinEnvironmentNames[e.environmentId],
+          },
+      ],
+      'canvasNodes': canvasNodes.map((e) => e.toJson()).toList(),
+      'fearHistory': fearHistory.map((e) => e.toJson()).toList(),
+      'entityTags': entityTags.map((e) => e.toJson()).toList(),
+      'entityLinks': entityLinks.map((e) => e.toJson()).toList(),
+      'encounterAdversaries': [
+        for (final ea in encounterAdversaries)
+          {
+            ...ea.toJson(),
+            'builtinAdversaryName': builtinAdversaryNames[ea.adversaryId],
+          },
+      ],
+    };
+
+    final jsonBytes = utf8.encode(jsonEncode(data));
+    final archive = Archive()
+      ..addFile(ArchiveFile(_dataFileName, jsonBytes.length, jsonBytes));
+    final zipBytes = ZipEncoder().encode(archive);
+    return Uint8List.fromList(zipBytes);
+  }
+
+  /// [ids] -> name, but only for the ones that are builtin (global,
+  /// `campaignId == null`) — homebrew rows are already in the export by id,
+  /// so they don't need name resolution.
+  Future<Map<String, String>> _builtinAdversaryNamesById(
+    Set<String> ids,
+  ) async {
+    if (ids.isEmpty) return const {};
+    final rows = await (_db.select(
+      _db.adversaries,
+    )..where((t) => t.id.isIn(ids) & t.campaignId.isNull())).get();
+    return {for (final r in rows) r.id: r.name};
+  }
+
+  Future<Map<String, String>> _builtinEnvironmentNamesById(
+    Set<String> ids,
+  ) async {
+    if (ids.isEmpty) return const {};
+    final rows = await (_db.select(
+      _db.environments,
+    )..where((t) => t.id.isIn(ids) & t.campaignId.isNull())).get();
+    return {for (final r in rows) r.id: r.name};
+  }
+
+  Future<CampaignImportResult> importCampaign(Uint8List zipBytes) async {
+    final Archive archive;
+    try {
+      archive = ZipDecoder().decodeBytes(zipBytes);
+    } catch (_) {
+      throw const InvalidCampaignFileException('Not a valid .dhcampaign file.');
+    }
+    final dataFile = archive.findFile(_dataFileName);
+    if (dataFile == null) {
+      throw const InvalidCampaignFileException('Not a valid .dhcampaign file.');
+    }
+
+    final Map<String, dynamic> data;
+    try {
+      data =
+          jsonDecode(utf8.decode(dataFile.content as List<int>))
+              as Map<String, dynamic>;
+    } catch (_) {
+      throw const InvalidCampaignFileException('Not a valid .dhcampaign file.');
+    }
+
+    final manifest = data['manifest'] as Map<String, dynamic>?;
+    final formatVersion = manifest?['formatVersion'] as int?;
+    if (formatVersion == null) {
+      throw const InvalidCampaignFileException('Not a valid .dhcampaign file.');
+    }
+    if (formatVersion > _formatVersion) {
+      throw const UnsupportedCampaignFormatException();
+    }
+
+    final campaignJson = Map<String, dynamic>.from(data['campaign'] as Map);
+    final campaignId = campaignJson['id'] as String;
+    final campaignName =
+        manifest!['campaignName'] as String? ?? campaignJson['name'] as String;
+
+    final existing = await (_db.select(
+      _db.campaigns,
+    )..where((t) => t.id.equals(campaignId))).getSingleOrNull();
+    if (existing != null) {
+      throw CampaignAlreadyExistsException(campaignName);
+    }
+
+    await _db.transaction(() async {
+      await _db
+          .into(_db.campaigns)
+          .insert(db.Campaign.fromJson(campaignJson).toCompanion(false));
+
+      for (final row in _rows(data, 'notes')) {
+        await _db
+            .into(_db.notes)
+            .insert(db.Note.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'sessions')) {
+        await _db
+            .into(_db.sessions)
+            .insert(db.Session.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'tags')) {
+        await _db
+            .into(_db.tags)
+            .insert(db.Tag.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'characters')) {
+        await _db
+            .into(_db.characters)
+            .insert(db.Character.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'countdowns')) {
+        await _db
+            .into(_db.countdowns)
+            .insert(db.Countdown.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'adversaries')) {
+        await _db
+            .into(_db.adversaries)
+            .insert(db.Adversary.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'environments')) {
+        await _db
+            .into(_db.environments)
+            .insert(db.Environment.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'encounters')) {
+        var companion = db.Encounter.fromJson(row).toCompanion(false);
+        final builtinName = row['builtinEnvironmentName'] as String?;
+        if (builtinName != null) {
+          final template =
+              await (_db.select(_db.environments)..where(
+                    (t) =>
+                        t.campaignId.isNull() &
+                        t.source.equalsValue(db.AdversarySource.builtin) &
+                        t.name.equals(builtinName),
+                  ))
+                  .getSingleOrNull();
+          companion = companion.copyWith(environmentId: Value(template?.id));
+        }
+        await _db.into(_db.encounters).insert(companion);
+      }
+      for (final row in _rows(data, 'canvasNodes')) {
+        await _db
+            .into(_db.canvasNodes)
+            .insert(db.CanvasNode.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'fearHistory')) {
+        await _db
+            .into(_db.fearHistory)
+            .insert(db.FearHistoryEntry.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'entityTags')) {
+        await _db
+            .into(_db.entityTags)
+            .insert(db.EntityTag.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'entityLinks')) {
+        await _db
+            .into(_db.entityLinks)
+            .insert(db.EntityLink.fromJson(row).toCompanion(false));
+      }
+      for (final row in _rows(data, 'encounterAdversaries')) {
+        var companion = db.EncounterAdversary.fromJson(row).toCompanion(false);
+        final builtinName = row['builtinAdversaryName'] as String?;
+        if (builtinName != null) {
+          final template =
+              await (_db.select(_db.adversaries)..where(
+                    (t) =>
+                        t.campaignId.isNull() &
+                        t.source.equalsValue(db.AdversarySource.builtin) &
+                        t.name.equals(builtinName),
+                  ))
+                  .getSingleOrNull();
+          if (template == null) {
+            // The SRD adversary this instance used no longer exists (or was
+            // renamed) on this install — skip it rather than insert a
+            // dangling reference.
+            continue;
+          }
+          companion = companion.copyWith(adversaryId: Value(template.id));
+        }
+        await _db.into(_db.encounterAdversaries).insert(companion);
+      }
+    });
+
+    return CampaignImportResult(
+      campaignId: campaignId,
+      campaignName: campaignName,
+    );
+  }
+
+  List<Map<String, dynamic>> _rows(Map<String, dynamic> data, String key) {
+    final list = data[key] as List?;
+    if (list == null) return const [];
+    return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  }
+}

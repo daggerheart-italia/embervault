@@ -1,0 +1,730 @@
+﻿[
+	{
+		"name": "Bardo",
+		"description": "I bardi sono le figure più carismatiche di tutti i reami. I membri di questa classe sono maestri nell’attirare l’attenzione e si specializ-zano in diversi tipi di esibizione, tra cui cantare, suonare strumenti musicali, tessere storie o raccontare barzellette. Sia che si esibiscano per un pubblico o che si rivolgano a un singolo interlocutore, i bardi danno il meglio nelle situazioni sociali. I membri di questa professione si legano e si addestrano in scuole o gilde, ma possono anche essere soggetti all’egocentrismo. Sebbene siano la classe più adatta a riunire le persone, un bardo di cattivo umore può altrettanto facilmente distruggere una festa.",
+		"character_description": {
+			"clothes": ["stravaganti", "lussuosi", "vistosi", "di una taglia in più", "cenciosi", "eleganti", "grezzi"],
+			"eyes": ["vivaci,", "del colore della terra", "l’oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita,", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["taverniere", "prestigiatore", "circense", "rockstar", "smargiasso"]
+		},
+		"domain_1": "Grazia",
+		"domain_2": "Codice",
+		"evasion": "10",
+		"hp": "5",
+		"items": "Un romanzo sentimentale o una lettera mai aperta",
+		"hope_icon": "makeascene",
+		"hope_feat_name": "Sceneggiata",
+		"hope_feat_text": ": Spendete 3 Speranze per Distrarre temporaneamente un bersaglio a distanza Ravvicinata, infliggendogli penalità −2 alla Difficoltà",
+		"subclass_1": "Trovatore",
+		"subclass_2": "Oratore",
+		"suggested_traits": "0, -1, +1, 0, +2, +1",
+		"suggested_primary": "Stocco",
+		"suggested_secondary": "Stiletto",
+		"suggested_armor": "Gambesone",
+		"class_feats": [
+			{
+				"name": "Chiamata A Raccolta",
+				"text": "Una volta per sessione, descrivete come radunate il gruppo; poi, date a voi stessi e a ciascuno dei vostri alleati un Dado A Raccolta. Al livello 1, il Dado A Raccolta è un d6. Un PG può spendere il suo Dado A Raccolta per tirarlo, aggiungendo il risultato al suo tiro azione, al tiro reazione, al tiro di danno oppure cancellando un numero di Stress pari al risultato. Alla fine di ogni sessione, cancellate tutti i Dadi A Raccolta non spesi. Al 5° livello, il Dado A Raccolta aumenta a un d8.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "session",
+				"icon": "rally"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Chi nella vostra comunità vi ha insegnato ad avere tanta fiducia in voi stessi?"
+			},
+			{
+				"question": "Siete stati innamorati una volta. Chi avete amato e come vi ha ferito?"
+			},
+			{
+				"question": "Avete sempre ammirato un altro bardo. Chi è e perché lo idolatrate?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Cosa ti ha fatto capire che saremmo diventati così buoni amici?"
+			},
+			{
+				"question": "Cosa faccio che ti infastidisce?"
+			},
+			{
+				"question": "Perché mi afferri la mano di notte?"
+			}
+		]
+	},
+	{
+		"name": "Druido",
+		"description": "Diventare un druido è più di un’occupazione: è una chiamata per coloro che desiderano imparare e proteggere la magia della natura incontaminata. Mentre si potrebbe sottovalutare un druido gentile che in silenzio si prende cura della vegetazione, i druidi che incanalano le forze indomite della natura sono terrificanti a vedersi. I druidi coltivano le loro abilità in piccoli gruppi, spesso legati da un’etica o da un luogo specifico, ma alcuni scelgono di lavorare da soli. Attraverso anni di studio e dedizione, i druidi possono imparare a trasformarsi in bestie e a plasmare la natura stessa.",
+		"character_description": {
+			"clothes": ["mimetici", "di fibre vegetali", "confortevoli", "naturali", "di pezze cucite insieme", "regali", "stracci"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["esplosivo", "astuto come una volpe", "da guida nella foresta", "come un figlio dei fiori", "stregonesco"]
+		},
+		"domain_1": "Saggezza",
+		"domain_2": "Arcano",
+		"evasion": "10",
+		"hp": "6",
+		"items": "Un piccolo sacchetto di rocce e ossa o uno strano ciondolo trovato nella terra",
+		"hope_icon": "evolution",
+		"hope_feat_name": "Evoluzione",
+		"hope_feat_text": "Spendete 3 Speranze per trasformarvi in Forma Bestiale senza marcare uno Stress. Quando lo fate, aumentate un tratto di +1 finché non annullate la Forma Bestiale.",
+		"subclass_1": "Custode degli Elementi",
+		"subclass_2": "Custode del Rinnovamento",
+		"extras": "# OPZIONI DI FORMA BESTIALE\n\nQuando usate la caratteristica “Forma Bestiale”, scegliete una categoria di creature del vostro rango o inferiore. A discrezione del GM, potete descrivere la vostra trasformazione in qualsiasi animale che rientri ragionevolmente in quella categoria.\n\nLe categorie di Forma Bestiale sono divise per rango. Ogni voce include i seguenti dettagli:\n\n- **Categoria della Creatura:** Il nome di ogni categoria descrive il ruolo o il comportamento comune delle creature di quella categoria (come Esploratore Scattante). Il nome è seguito da alcuni esempi di animali che rientrano in quella categoria (in questo esempio, volpe, topo e donnola).\n- **Tratti del Personaggio:** Durante la trasformazione, ottenete bonus al tratto indicato. Ad esempio, quando vi trasformate in un Esploratore Scattante, ottenete bonus +1 all’Agilità. Quando abbandonate questa forma, perdete questo bonus.\n- **•\tTiri Attacco:** Quando effettuate un attacco mentre siete trasformati, usate la distanza, il tratto e i dadi di danno della creatura, ma applicate la vostra Competenza. Ad esempio, come Esploratore Scattante, potete attaccare un bersaglio in Mischia usando la vostra Agilità. In caso di successo, infliggete d4 danni fisici applicando la vostra Competenza.\n- **Evasione:** Durante la trasformazione, aggiungete il bonus di Evasione della creatura alla vostra Evasione. Ad esempio, se la vostra Evasione è normalmente 8 e la vostra Forma Bestiale riporta “Evasione +2”, la vostra Evasione diventa 10 mentre siete in tale forma.\n- **Vantaggi:** La vostra forma vi rende particolarmente adatti a determinate azioni. Quando effettuate un tiro azione o reazione legato a uno dei verbi elencati per quella categoria di creature, ottenete vantaggio a quel tiro. Ad esempio, un Esploratore Scattante guadagna vantaggio sui tiri per muoversi furtivamente, cercare oggetti o creature e attività correlate.\n- **•\tCaratteristiche:** Ogni forma include privilegi unici. Ad esempio, un Esploratore Scattante eccelle nei movimenti silenziosi e destri, ma è anche fragile, il che rende più probabile terminare la Forma Bestiale.\n\n## RANGO 1\n\n### ESPLORATORE SCATTANTE\n\n(Donnola, Topo, Volpe, ecc.)\n\n> Agilità +1 | Evasione +2 | Mischia Agilità d4 fisico  \n> **Vantaggio:** ingannare, localizzare, sgattaiolare\n\n***Agilità:*** Il vostro movimento è silenzioso e potete spendere una Speranza per muovervi fino a distanza Lontana senza tirare.\n\n***Fragile:*** Quando subite un danno Maggiore o superiore, abbandonate la Forma Bestiale.\n\n### ANIMALE DOMESTICO\n\n(Cane, Coniglio, Gatto, ecc.)\n\n> Istinto +1 | Evasione +2 | Mischia Istinto d6 fisico  \n> **Vantaggio:** arrampicarsi, localizzare, proteggere\n\n***Compagno:*** Quando aiutate un alleato, tirate un d8 come dado vantaggio.\n\n***Fragile:*** Quando subite un danno Maggiore o superiore, abbandonate la Forma Bestiale.\n\n### ERBIVORO RAPIDO\n\n(Capra, Cervo, Gazzella, ecc.)\n\n> Agilità +1 | Evasione +3 | Mischia Agilità d6 fisico  \n> **Vantaggio:** saltare, sgattaiolare, scattare\n\n***Preda Sfuggente:*** Quando un tiro di attacco contro di voi avrebbe successo, potete marcare uno Stress e tirare un d4. Aggiungete il risultato alla vostra Evasione contro questo attacco.\n\n***Fragile:*** Quando subite un danno Maggiore o superiore, abbandonate la Forma Bestiale.\n\n### CACCIATORE IN BRANCO\n\n(Coyote, Iena, Lupo, ecc.)\n\n> Forza +2 | Evasion +2 | Mischia Forza d8+2 fisico  \n> **Vantaggio:** attaccare, scattare, inseguire\n\n***Colpo Azzoppante:*** Quando colpite un bersaglio in Mischia, potete marcare uno Stress per rendere il bersaglio temporaneamente Vulnerabile.\n\n***Caccia del Branco:*** Quando colpite lo stesso bersaglio di un alleato che agisce immediatamente prima di voi, aggiungete un d8 al tiro per i danni.\n\n### ESPLORATORE ACQUATICO\n\n(Anguilla, Pesce, Polpo, ecc.)\n\n> Agilità +1 | Evasione +2 | Mischia Agilità d4 fisico  \n> **Vantaggio:** orientarsi, sgattaiolare, nuotare\n\n***Acquatico:*** Potete respirare e muovervi naturalmente sott’acqua.\n\n***Fragile:*** Quando subite un danno Maggiore o superiore, abbandonate la Forma Bestiale.\n\n### ARACNIDE IN AGGUATO\n\n(Ragno Lupo, Tarantola, ecc.)\n\n> Astuzia +1 | Evasione +2 | Mischia Astuzia d6+1 fisico  \n> **Vantaggio:** attaccare, scalare, sgattaiolare\n\n***Morso Velenoso:*** Quando colpite un bersaglio in Mischia, questo viene temporaneamente Avvelenato. Una creatura Avvelenata subisce 1d10 danni fisici diretti ogni volta che agisce.\n\n***Lanciatore di Ragnatele:*** Potete creare una robusta ragnatela utile sia per l’avventura che per la battaglia. La ragnatela è abbastanza resistente da sostenere una creatura. Potete Trattenere temporaneamente un bersaglio a distanza Ravvicinata superando un Tiro Astuzia contro di lui.\n\n## RANGO 2\n\n### SENTINELLA CORAZZATA\n\n(Armadillo, Pangolino, Tartaruga, ecc.)\n\n> Forza +1 | Evasione +1 | Mischia Forza d8+2 fisico  \n> **Vantaggio:** scavare, localizzare, proteggere\n\n***Guscio Corazzato:*** La corazza indurita vi conferisce resistenza ai danni fisici. Inoltre, segnate una Casella Armatura per ritrarvi nel guscio. Quando siete nel guscio, i danni fisici sono ridotti di un numero pari al vostro Punteggio di Armatura (dopo aver applicato la resistenza), ma non potete compiere altre azioni senza abbandonare questa forma\n\n***Palla di Cannone:*** Marcate uno Stress per consentire a un alleato di scagliarvi o lanciatevi direttamente contro un avversario. Per farlo, l’alleato effettua un tiro attacco con Agilità o Forza (a sua scelta) contro un bersaglio a distanza Ravvicinata. In caso di successo, l’avversario subisce d12+2 danni fisici in base alla Competenza del lanciatore. Potete spendere una Speranza per colpire un altro avversario a distanza Prossima dal primo. Il secondo bersaglio subisce la metà dei danni inflitti al primo.\n\n### BESTIA POSSENTE\n\n(Alce, Orso, Toro, ecc.)\n\n> Forza +3 | Evasione +1 | Mischia Forza d10+4 fisico  \n> **Vantaggio:** orientarsi, proteggere, spaventare\n\n***Furia Belluina:*** Quando tirate 1 su un dado di danno, potete tirare un d10 e aggiungere il risultato al tiro di danno. Inoltre, prima di effettuare un tiro attacco, potete marcare uno Stress per ottenere bonus +1 alla Competenza per quell’attacco.\n\n***Pelle Coriacea:*** Guadagnate bonus +2 alle soglie di danno.\n\n### CORRIDORE POTENTE\n\n(Cammello, Cavallo, Zebra, ecc.)\n\n> Agilità +1 | Evasione +2 | Mischia Agilità d8+1 fisico  \n> **Vantaggio:** saltare, orientarsi, scattare\n\n***Animale da Sella:*** Potete portare con voi fino a due alleati consenzienti quando vi muovete.\n\n***Travolgere:*** Marcate uno Stress per muovervi in linea retta fino a distanza Ravvicinata ed effettuate un attacco contro tutti i bersagli entro distanza di Mischia dalla linea che state percorrendo. I bersagli colpiti subiscono d8+1 danni fisici applicando la vostra Competenza e sono temporaneamente Vulnerabili.\n\n### SERPE SCATTANTE\n\n(Cobra, Serpente a Sonagli, Vipera, ecc.)\n\n> Astuzia +1 | Evasione +2 | Prossima Astuzia d8+4 fisica  \n> **Vantaggio:** arrampicarsi, ingannare, scattare\n\n***Colpo Velenoso:*** Effettuate un attacco contro un numero qualsiasi di bersagli a distanza Prossima. In caso di successo, ogni bersaglio colpito viene temporaneamente Avvelenato. Una creatura Avvelenata subisce 1d10 danni fisici diretti ogni volta che agisce.\n\n***Sibilo Minaccioso:*** Marcate uno Stress per costringere un numero qualsiasi di bersagli in Mischia ad arretrare a distanza Prossima.\n\n### PREDATORE FELINO\n\n(Ghepardo, Leone, Pantera, ecc.)\n\n> Istinto +1 | Evasione +3 | Mischia Istinto d8+6 fisico  \n> **Vantaggio:** attaccare, scalare, sgattaiolare\n\n***Fuga:*** Spendete una Speranza per spostarvi fino a una distanza Lontana senza tirare.\n\n***Bloccare la Fuga:*** Marcate uno Stress per entrare in Mischia con un bersaglio ed effettuare un tiro attacco contro di esso. In caso di successo, ottenete bonus +2 alla Competenza per questo attacco e il bersaglio deve marcare uno Stress.\n\n### BESTIA ALATA\n\n(Corvo, Falco, Gufo, ecc.)\n\n> Astuzia +1 | Evasione +3 | Mischia Astuzia d4+2 fisico  \n> **Vantaggio:** ingannare, individuare, spaventare\n\n***Vista a Volo d’Uccello:*** Potete volare a volontà. Una volta per riposo, mentre siete in volo, ponete al GM una domanda sul paesaggio sottostante senza dover tirare. La prima volta che effettuate qualsiasi tiro per sfruttare queste informazioni, ottenete vantaggio su quel tiro.\n\n***Ossa Cave:*** Subite penalità −2 alle soglie di danno.\n\n## RANGO 3\n\n### GRANDE PREDATORE\n\n(Lupo Terribile, Tigre dai Denti a Sciabola, Velociraptor, ecc.)\n\n> Forza +2 | Evasione +2 | Mischia Forza d12+8 fisico  \n> **Vantaggio:** attaccare, furtività, scattare\n\n***Animale da Sella:*** Potete trasportare fino a due alleati consenzienti quando vi muovete.\n\n***Mazzata Feroce:*** Quando avete successo in un attacco contro un bersaglio, potete spendere una Speranza per renderlo temporaneamente Vulnerabile e guadagnare bonus +1 alla Competenza per questo attacco.\n\n### LUCERTOLA POSSENTE\n\n(Alligatore, Coccodrillo, Mostro di Gila, ecc.)\n\n> Istinto +2 | Evasione +1 | Mischia Istinto d10+7 fisico  \n> **Vantaggio:** attaccare, muoversi furtivamente, inseguire\n\n***Difesa Fisica:*** Guadagnate bonus +3 alle soglie di danno.\n\n***Azzannare:*** Quando avete successo in un attacco contro un bersaglio in Mischia, potete spendere una Speranza per serrare l’avversario nelle vostre fauci, rendendolo temporaneamente Trattenuto e Vulnerabile.\n\n### GRANDE BESTIA ALATA\n\n(Aquila Gigante, Falco, ecc.)\n\n> Astuzia +2 | Evasione +3 | Mischia Astuzia d8+6 fisico  \n> **Vantaggio:** ingannare, distrarre, individuare\n\n***Vista a Volo d’Uccello:*** Potete volare a volontà. Una volta per riposo, mentre siete in volo, ponete al GM una domanda sul paesaggio sottostante senza dover tirare. La prima volta che effettuate un tiro qualsiasi servendovi di queste informazioni, ottenete vantaggio a quel tiro.\n\n***Animale da Sella:*** Quando vi muovete, potete trasportare fino a due alleati consenzienti.\n\n### PREDATORE ACQUATICO\n\n(Delfino, Orca, Squalo, ecc.)\n\n> Agilità +2 | Evasione +4 | Mischia Agilità d10+6 fisico  \n> **Vantaggio:** attaccare, nuotare, inseguire\n\n***Acquatico:*** Potete respirare e muovervi naturalmente sott’acqua.\n\n***Mazzata Feroce:*** Quando riuscite in un attacco contro un bersaglio, potete spendere una Speranza per renderlo Vulnerabile e guadagnare bonus +1 alla Competenza per questo attacco.\n\n### BESTIA LEGGENDARIA\n\n(Opzioni di Rango 1 Potenziate)\n\n***Evoluto:*** Scegliete un’opzione di Forma Bestiale di Rango 1 e diventate una versione più grande e potente di quella creatura. Quando siete in questa forma, mantenete tutti i tratti e i privilegi della forma originale e in aggiunta ottenete i seguenti bonus:\n\n- +6 ai tiri di danno\n- +1 al tratto utilizzato da questa forma\n- +2 all’Evasione\n\n### IBRIDO LEGGENDARIO\n\n(Grifone, Sfinge, ecc.)\n\n> Forza +2 | Evasione +3 | Mischia Forza d10+8 fisico\n\n***Privilegio dell’Ibrido:*** To transform into this creature, mark an additional Stress. Per trasformarvi in questa creatura, marcate uno Stress aggiuntivo. Scegliete due opzioni di Forma Bestiale dai gradi 1–2. Scegliere un totale di quattro vantaggi e due privilegi da queste opzioni.\n\n## RANGO 4\n\n### MASTODONTE COLOSSALE\n\n(Elefante, Mammut, Rinoceronte, ecc.)\n\n> Forza +3 | Evasione +1 | Mischia Forza d12+12 fisico  \n> **Vantaggio:** individuare, proteggere, spaventare, scattare\n\n***Animale da Sella:*** Potete trasportare fino a quattro alleati consenzienti quando vi muovete.\n\n***Demolire:*** Spendete una Speranza per muovervi in linea retta fino a distanza Lontana ed effettuare un attacco contro tutti i bersagli entro distanza di Mischia da tale linea. I bersagli colpiti subiscono d8+10 danni fisici applicando la vostra Competenza e sono temporaneamente Vulnerabili.\n\n***Imperturbabile:*** Ottenete bonus +2 a tutte le soglie di danno.\n\n### LUCERTOLA TERRIBILE\n\n(Brachiosauro, Tirannosauro, ecc.)\n\n> Forza +3 | Evasione +2 | Mischia Forza d12+10 fisico  \n> **Vantaggio:** attaccare, ingannare, spaventare, inseguire\n\n***Colpi Devastanti:*** Quando infliggete un danno Grave a un bersaglio in Mischia, potete marcare uno Stress per infligger-gli un Punto Ferita aggiuntivo.\n\n***Passo Massiccio:*** Potete muovervi fino a distanza Lontana senza tirare. Ignorate il terreno accidentato (a discrezione del GM) grazie alla vostra taglia.\n\n### SIGNORE DEI CIELI\n\n(Drago, Pterodattilo, Roc, Viverna, ecc.)\n\n> Astuzia +3 | Evasione +4 | Mischia Astuzia d10+11 fisico  \n> **Vantaggio:** attaccare, ingannare, localizzare, orientarvi\n\n***Animale da Sella:*** Potete trasportare fino a tre alleati consenzienti quando vi muovete.\n\n***Rapace Letale:*** Potete volare a piacimento e muovervi fino a distanza Lontana come parte della vostra azione. Quando vi muovete in linea retta fino alla distanza di Mischia da un bersaglio (partendo almeno da distanza Ravvicinata) ed effettuate un attacco contro quel bersaglio nella medesima azione, potete ripetere tutti i tiri di danno con un risultato inferiore alla vostra Competenza.\n\n### BESTIA ACQUATICA EPICA\n\n(Balena, Calamaro Gigante, ecc.)\n\n> Agilità +3 | Evasione +3 | Mischia Agilità d10+10 fisico  \n> **Vantaggio:** localizzare, proteggere, spaventare, inseguire\n\n***Signore dell’Oceano:*** Potete respirare e muovervi naturalmente sott’acqua. Quando avete successo in un attacco contro un bersaglio in Mischia, lo potete temporaneamente Trattenere.\n\n***Inflessibile:*** Quando usate una Casella Armatura, tirate un d6. Con un risultato pari o superiore a 5, riducete la gravità di una soglia senza usare la Casella Armatura.\n\n### BESTIA MITICA\n\n(Opzioni di Rango 1 o 2 Potenziate)\n\n***Evoluto:*** Scegliete una Forma Bestiale di Rango 1 o 2 e diventate una versione più grande e potente di quella creatura. Quando siete in questa forma, mantenete tutti i tratti e i privilegi della forma originale e ottenete i seguenti bonus:\n\n- +9 ai tiri di danno\n- +2 ai tratti utilizzati da questa forma\n- +3 all’Evasione\n- •\til dado di danno aumenta di una taglia (d6 diventa d8, d8 diventa d10, ecc.).\n\n### IBRIDO MITICO\n\n(Chimera, Coccatrice, Manticora, ecc.)\n\n> Forza +3 | Evasione +2 | Mischia Forza d12+10 fisico  \n\n***Privilegio dell’ibrido:*** Per trasformarvi in questa creatura, marcate 2 Stress aggiuntivi. Scegliete tre opzioni di Forma Bestiale dai gradi 1–3. Scegliete un totale di cinque vantaggi e tre privilegi da queste opzioni.",
+		"suggested_traits": "+1, 0, +1, +2, -1, 0",
+		"suggested_primary": "Verga",
+		"suggested_secondary": "Scudo Rotella",
+		"suggested_armor": "Corazza di Cuoio",
+		"class_feats": [
+			{
+				"name": "Forma Bestiale",
+				"text": "Marcate uno Stress per trasformarvi magicamente in una creatura del vostro rango o inferiore dall’elenco delle Forme Bestiali. Potete abbandonare questa forma in qualsiasi momento. Durante la trasformazione, non potete usare armi o lanciare incantesimi dalle carte dominio, ma potete servirvi di altri privilegi o abilità a cui abbiate accesso. Gli incantesimi lanciati prima della trasformazione rimangono attivi e durano normalmente, e potete continuare a parlare e a comunicare senza difficoltà. Inoltre, ottenete i privilegi della Forma Bestiale, aggiungete il suo bonus di Evasione alla vostra Evasione e utilizzate il tratto specificato nelle sue statistiche per gli attacchi. Mentre siete in Forma Bestiale, l’armatura diventa parte del vostro corpo e utilizzate le Caselle Armatura come di consueto; quando abbandonate la Forma Bestiale, le Caselle Armatura segnate rimangono tali. Se subite l’ultimo Punto Ferita, la Forma Bestiale termina immediatamente.",
+				"icon": "beastform"
+			},
+			{
+				"name": "Tocco della Natura",
+				"text": "Potete eseguire a volontà effetti innocui e minori che coinvolgono la natura, come far crescere rapidamente un fiore, evocare una leggera folata di vento o accendere della legna per il fuoco.",
+				"icon": "wildtouch"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Perché la comunità in cui siete cresciuti era così legata alla natura e alle sue creature?"
+			},
+			{
+				"question": "Quale è stato il primo animale selvatico con cui avete stretto amicizia? Perché il vostro legame è finito?"
+			},
+			{
+				"question": "Chi ha cercato di darvi la caccia? Cosa vogliono da voi?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Cosa mi hai confidato che mi fa correre ogni volta dei rischi per te?"
+			},
+			{
+				"question": "Quale animale ti ho detto che mi ricordi?"
+			},
+			{
+				"question": "Quale soprannome affettuoso mi hai dato?"
+			}
+		]
+	},
+	{
+		"name": "Guardiano",
+		"description": "Il titolo di guardiano comprende una serie di professioni marziali che si riferiscono più alla loro bussola morale e all’incrollabile forza d’animo che ai mezzi con cui combattono. Sebbene molti guardiani si uniscano a gruppi militanti per un paese o una causa, è più probabile che seguano quei pochi a cui tengono veramente, senza curarsi degli altri. I guardiani sono famosi per ingaggiare battaglia senza quartiere anche quando le probabilità sono sfavorevoli, difendendo i loro protetti sopra ogni altra cosa. Guai a chi fa del male all’alleato di un guardiano, perché quest’ultimo risponderà con altrettanta forza.",
+		"character_description": {
+			"clothes": ["casual", "ornati", "confortevoli", "imbottiti", "regali", "tattici", "consunti"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["di un capitano", "di un guardiano", "di un elefante", "di un generale", "di un lottatore"]
+		},
+		"domain_1": "Valore",
+		"domain_2": "Lame",
+		"evasion": "9",
+		"hp": "7",
+		"items": "Un dono del tuo mentore o una chiave misteriosa",
+		"hope_icon": "frontlinetank",
+		"hope_feat_name": "Baluardo in Prima Linea",
+		"hope_feat_text": "Spendete 3 Speranze per cancellare 2 Caselle Armatura.",
+		"subclass_1": "Valoroso",
+		"subclass_2": "Vendicatore",
+		"suggested_traits": "+1, +2, -1, 0, +1, 0",
+		"suggested_primary": "Ascia da Battaglia",
+		"suggested_armor": "Cotta di Maglia",
+		"class_feats": [
+			{
+				"name": "Inarrestabile",
+				"text": "Una volta per riposo lungo potete diventare Inarrestabili. Guadagnate un Dado Inarrestabile: al 1° livello, il Dado Inarrestabile è il d4. Posizionatelo sulla scheda del personaggio nell’apposito spazio, iniziando con il valore 1 rivolto verso l’alto. Dopo aver effettuato un tiro per i danni che infligge 1 o più Punti Ferita a un bersaglio, aumentate di uno il valore del Dado Inarrestabile. Quando il valore del dado supera il suo valore massimo o quando la scena finisce, rimuovete il dado e non siete più Inarrestabili. Al 5° livello, il Dado Inarrestabile aumenta a d6.\n\nQuando siete Inarrestabili ottenete i seguenti benefici:\n\n- Riducete la gravità dei danni fisici di una soglia (da Grave a Maggiore, da Maggiore a Minore, da Minore a Nessuno).\n- Aggiungete il valore attuale del Dado Inarrestabile al tiro per i danni.\n- Non potete essere Trattenuti o Vulnerabili.\n\n> ***Suggerimento:*** *Se il vostro Dado Inarrestabile è un d4 e il 4 è attualmente rivolto verso l’alto, rimuoverete il dado la prossima volta che lo aumenterete. Tuttavia, se il vostro Dado Inarrestabile è aumentato a d6 e il 4 è attualmente rivolto verso l’alto, lo trasformerete in 5 la prossima volta che lo aumenterete. In questo caso, rimuoverete il dado dopo che lo avrete aumentato oltre il 6.*",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "unstoppable"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Chi della vostra comunità non siete riusciti a proteggere e perché pensate ancora a loro?"
+			},
+			{
+				"question": "Siete stati incaricati di proteggere qualcosa di importante e di consegnarlo in un luogo pericoloso. Che cos’è e dove dovete portarlo?"
+			},
+			{
+				"question": "Considerate un aspetto di voi stessi come una debolezza. Di cosa si tratta e come vi ha influenzato?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Come ti ho salvato la vita la prima volta che ci siamo incontrati?"
+			},
+			{
+				"question": "Quale piccolo regalo mi hai fatto e hai notato che lo porto sempre con me?"
+			},
+			{
+				"question": "Quale bugia mi hai raccontato su di te, a cui ho assolutamente creduto?"
+			}
+		]
+	},
+	{
+		"name": "Ranger",
+		"description": "I ranger sono cacciatori altamente qualificati che, nonostante le loro abilità marziali, raramente prestano le loro capacità a un esercito. Grazie alla padronanza del corpo e alla profonda conoscenza della natura selvaggia, i ranger diventano astuti tattici, che inseguono le loro prede con intuito e pazienza. Molti ranger conducono battute di caccia e combattono al fianco di un compagno animale con il quale hanno stretto un potente legame spirituale. Affinando le loro abilità nelle terre selvagge, i ranger diventano esperti inseguitori, tanto propensi a intrappolare i loro nemici quanto ad assalirli frontalmente.",
+		"character_description": {
+			"clothes": ["fluenti", "dai colori spenti", "naturali", "macchiati", "tattici", "aderenti", "di lana o di lino", "belli", "puliti", "ordinari", "a strati", "rattoppati", "aderenti"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["di un bambino", "spettrale", "di un survivalista", "di un insegnante", "di un cande da guardia"]
+		},
+		"domain_1": "Ossa",
+		"domain_2": "Saggezza",
+		"evasion": "12",
+		"hp": "6",
+		"items": "Un trofeo della vostra prima uccisione o una bussola apparentemente rotta",
+		"hope_icon": "holdthemoff",
+		"hope_feat_name": "Tienili a Bada",
+		"hope_feat_text": "Quando riuscite a portare a segno un attacco con un’arma, spendete 3 Speranze per usare lo stesso tiro contro altri due avversari alla stessa distanza dell’attacco riuscito.",
+		"subclass_1": "Ferale",
+		"subclass_2": "Apripista",
+		"suggested_traits": "+2, 0, +1, +1, -1, 0",
+		"suggested_primary": "Arco Corto",
+		"suggested_armor": "Corazza di Cuoio",
+		"class_feats": [
+			{
+				"name": "Focus del Ranger",
+				"text": "Spendete una Speranza ed effettuate un attacco contro un bersaglio. Se l’attacco ha successo, infliggete i normali danni dell’attacco e rendete temporaneamente il bersaglio dell’attacco il vostro Focus. Finché questo privilegio non termina o non scegliete un’altra creatura, ottenete i seguenti benefici contro il Focus:\n\n- Sapete esattamente in che direzione si trova.\n- Quando le infliggete danno, deve marcare uno Stress.\n- Quando fallite un attacco contro di essa, potete terminare l’effetto di questo privilegio per rilanciare i Dadi Dualità.",
+				"icon": "rangersfocus"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Una terribile creatura ha ferito la vostra comunità e avete giurato di darle la caccia. Che creatura è e quali tracce o segni particolari lascia dietro di sé?"
+			},
+			{
+				"question": "La prima creatura che avete abbattuto ha quasi ucciso anche voi. Che cosa è stato e quale parte di voi non è più stata la stessa dopo quell’evento?"
+			},
+			{
+				"question": "Avete viaggiato in molte terre pericolose, ma qual è il posto in cui vi rifiutate di andare?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Quale competizione amichevole c’è fra noi?"
+			},
+			{
+				"question": "Perché ti comporti in modo diverso quando siamo soli rispetto a quando ci sono altri?"
+			},
+			{
+				"question": "Quale minaccia mi hai chiesto di tenere d’occhio e perché sei preoccupato?"
+			}
+		]
+	},
+	{
+		"name": "Fuorilegge",
+		"description": "I fuorilegge sono furfanti, spesso sia nell’atteggiamento che nello stile di vita. Conosciuti in generale come bugiardi e criminali, i migliori di questa classe si muovono nel mondo in modo anonimo, senza lasciare tracce. Utilizzando il loro ingegno e le loro lame affilate, i fuorilegge ingannano i loro nemici attraverso la manipolazione sociale con la stessa facilità con cui scassinano serrature, si arrampicano attraverso le finestre o infliggono colpi subdoli. Questi maestri della magia manipolano l’ombra e il movimento, aggiungendo al loro repertorio una serie di strumenti utili e letali. I fuorilegge fondano spesso delle gilde per incontrare futuri complici, trovare incarichi e affinare abilità segrete, dimostrando che c’è onore tra i ladri per coloro che sanno dove cercare.",
+		"character_description": {
+			"clothes": ["puliti", "scuri", "anonimi", "in pelle", "inquietanti", "mimetici", "tattici", "aderenti"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["ceneri", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["da bandito", "da truffatore", "da giocatore d'azzardo", "da capobanda", "da pirata"]
+		},
+		"domain_1": "Mezzanotte",
+		"domain_2": "Grazia",
+		"evasion": "12",
+		"hp": "6",
+		"items": "Un set di strumenti di contraffazione o un rampino",
+		"hope_icon": "roguesdodge",
+		"hope_feat_name": "Schivata del Fuorilegge",
+		"hope_feat_text": "Spendete 3 Speranze per ottenere bonus +2 all’Evasione fino al successivo attacco riuscito contro di voi. Diversamente, questo bonus dura fino al riposo successivo.",
+		"subclass_1": "Ombra Notturna",
+		"subclass_2": "Ladro",
+		"suggested_traits": "+1, -1, +2, 0, +1, 0",
+		"suggested_primary": "Pugnale",
+		"suggested_secondary": "Stiletto",
+		"suggested_armor": "Gambesone",
+		"class_feats": [
+			{
+				"name": "Ammantato",
+				"text": "Ogni volta che sareste Nascosti, siete invece Ammantati. Oltre ai benefici della condizione di Nascosto, quando siete Ammantati rimanete invisibili se siete fermi quando un avversario si sposta dove normalmente vi vedrebbe. Quando vi spostate entro la linea di vista di un avversario o effettuate un attacco, non siete più Ammantati.",
+				"icon": "cloaked"
+			},
+			{
+				"name": "Attacco Furtivo",
+				"text": "Quando colpite mentre siete Ammantati o mentre un alleato si trova a distanza di Mischia dal bersaglio, aggiungete al tiro per i danni un numero di d6 pari al vostro rango.\n\n- Livello 1 → Rango 1\n- Livelli 2–4 → Rango 2\n- Livelli 5–7 → Rango 3\n- Livelli 8–10 → Rango 4",
+				"icon": "sneakattack"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Cosa hai fatto per essere esiliato dalla tua comunità?"
+			},
+			{
+				"question": "Avevi una vita diversa, ma hai cercato di lasciartela alle spalle. Chi del tuo passato ti sta ancora inseguendo?"
+			},
+			{
+				"question": "A chi hai detto addio con più dispiacere?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Cosa ti ho convinto a fare di recente che ci ha messo entrambi nei guai?"
+			},
+			{
+				"question": "Cosa ho scoperto del tuo passato che tengo nascosto agli altri?"
+			},
+			{
+				"question": "Chi conosci del mio passato e come ha influenzato i tuoi sentimenti nei miei confronti?"
+			}
+		]
+	},
+	{
+		"name": "Consacrato",
+		"description": "I consacrati sono combattenti e guaritori divini, dotati di uno scopo sacro. Nei regni esistono molte divinità, che fungono da patrono per diversi ordini di consacrati. La loro etica si allinea tradizionalmente con il dominio o gli obiettivi di tale dio, come la difesa dei deboli, la vendetta, la protezione di una terra o di un artefatto o la difesa di una particolare fede. Alcuni consacrati si alleano con un esercito o un regno, con grande soddisfazione dei loro governanti, ma altri crociati combattono in opposizione alle follie di dominio del Regno Mortale. È meglio essere alleati di un consacrato che suoi avversari, poiché sono nemici terrificanti per coloro che si oppongono al loro credo.",
+		"character_description": {
+			"clothes": ["splendenti", "ondeggianti", "ornati", "aderenti", "modesti", "strani", "naturali"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["angelico", "di un medico", "di un predicatore", "monastico", "sacerdotale"]
+		},
+		"domain_1": "Splendore",
+		"domain_2": "Valore",
+		"evasion": "9",
+		"hp": "7",
+		"items": "Alcune offerte votive o un simbolo sacro del proprio dio",
+		"hope_icon": "lifesupport",
+		"hope_feat_name": "Proteggere la Vita",
+		"hope_feat_text": "Spendete 3 Speranze per annullare la perdita di un Punto Ferita di un alleato entro distanza Ravvicinata.",
+		"subclass_1": "Emissario Divino",
+		"subclass_2": "Sentinella Alata",
+		"suggested_traits": "0, +2, 0, +1, +1, -1",
+		"suggested_primary": "Ascia Consacrata",
+		"suggested_secondary": "Scudo Rotella",
+		"suggested_armor": "Cotta di Maglia",
+		"class_feats": [
+			{
+				"name": "Dado Preghiera",
+				"text": "All’inizio di ogni sessione, tirate un numero di d4 pari al tratto da Incantatore della vostra sottoclasse e metteteli sulla scheda del personaggio nell’apposito spazio. Questi sono i vostri Dadi Preghiera. Potete spendere un numero qualsiasi di Dadi Preghiera per aiutare voi stessi o un alleato entro distanza Lontana. Il valore di un dado speso può essere utilizzato per ridurre i danni in arrivo, per aggiungere il risultato a un tiro dopo che è stato effettuato o per guadagnare Speranza pari al risultato. Alla fine di ogni sessione, rimuovete tutti i Dadi Preghiera non spesi.",
+				"tracked": true,
+				"use_amount": "custom",
+				"dice_type": "d4",
+				"dice_amount": "spellcast",
+				"condition": "session",
+				"icon": "prayerdice"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "A quale divinità vi siete votati? Quale incredibile miracolo ha compiuto per voi in un momento di disperazione?"
+			},
+			{
+				"question": "Come è cambiato il vostro aspetto dopo il vostro giuramento sacro?"
+			},
+			{
+				"question": "In quale modo strano o unico comunicate con la vostra divinità?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Quale promessa mi hai fatto accettare, se tu dovessi morire sul campo di battaglia?"
+			},
+			{
+				"question": "Perché mi fai tante domande sulla mia divinità?"
+			},
+			{
+				"question": "Mi hai detto di proteggere un membro del nostro gruppo più di tutti gli altri, anche di te stesso. Chi è e perché me lo hai chiesto?"
+			}
+		]
+	},
+	{
+		"name": "Stregone",
+		"description": "Non tutti gli utilizzatori di magia innata scelgono di affinare il loro dono, ma quelli che lo fanno possono diventare potenti stregoni. I doni di questi stregoni vengono tramandati attraverso le generazioni, anche se la famiglia non ne è consapevole o è riluttante a metterli in pratica. Le abilità di uno stregone possono spaziare dal dominio sugli elementi alla creazione di realistiche illusioni e altro ancora, e molti praticanti si riuniscono in confraternite basate sui loro talenti. Il percorso che porta a diventare un formidabile stregone non consiste nell’acquisire altro potere, ma nell’imparare a coltivare e controllare il potere che già si possiede. La magia di uno stregone mal consigliato o indisciplinato è una forza davvero pericolosa.",
+		"character_description": {
+			"clothes": ["a strati", "aderenti", "decorati", "poco appariscenti", "sempre in movimento", "sgargianti"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["burlone", "da celebrità", "da condottiero", "da politico", "da lupo travestito da agnello"]
+		},
+		"domain_1": "Arcano",
+		"domain_2": "Mezzanotte",
+		"evasion": "10",
+		"hp": "6",
+		"items": "Un globo sussurrante o un cimelio di famiglia",
+		"hope_icon": "volatilemagic",
+		"hope_feat_name": "Magia Volatile",
+		"hope_feat_text": "Spendete 3 Speranze per rilanciare un numero qualsiasi di dadi di danno in un attacco che infligge danni magici.",
+		"subclass_1": "Potere Elementale",
+		"subclass_2": "Potere Primordiale",
+		"suggested_traits": "0, -1, +1, +2, +1, 0",
+		"suggested_primary": "Bastone Doppio",
+		"suggested_armor": "Gambesone",
+		"class_feats": [
+			{
+				"name": "Percezione Arcana",
+				"text": "Potete percepire la presenza di persone che possiedono il dono della magia e di oggetti incantati a distanza Ravvicinata.",
+				"icon": "arcanesense"
+
+			},
+			{
+				"name": "Illusione minore",
+				"text": "Effettuate un Tiro Incantesimo (10). Se l’esito è positivo, create un’illusione visiva minore, non più grande della vostra taglia, entro una distanza Ravvicinata. Questa illusione è convincente per chiunque si trovi a distanza Ravvicinata o maggiore.",
+				"icon": "minorillusion"
+
+			},
+			{
+				"name": "Incanalare il Potere Grezzo",
+				"text": "Una volta per riposo lungo, potete spostare una carta dominio dalla propria Dotazione alla riserva e scegliere di:\n\n- Guadagnare Speranza pari al livello della carta.\n- Potenziare un incantesimo che infligge danni, ottenendo un bonus al tiro di danno pari al doppio del livello della carta.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "channelpower"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Cosa avete fatto che ha reso le persone della vostra comunità diffidenti nei vostri confronti?"
+			},
+			{
+				"question": "Quale mentore vi ha insegnato a controllare la vostra magia indomita e perché non è più in grado di guidarvi?"
+			},
+			{
+				"question": "Avete una paura profonda che nascondete a tutti. Di cosa si tratta e perché vi spaventa?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Perché ti fidi così tanto di me?"
+			},
+			{
+				"question": "Cosa ho fatto che ti rende cauto verso di me?"
+			},
+			{
+				"question": "Perché teniamo segreto il nostro passato comune?"
+			}
+		]
+	},
+	{
+		"name": "Guerriero",
+		"description": "Diventare un guerriero richiede anni, spesso una vita intera, di allenamento e dedizione all’esercizio delle armi e della violenza. Mentre molti di coloro che combattono pensano solo alla forza bruta, i guerrieri comprendono l’importanza di un corpo e di una mente agili, il che li rende alcuni dei combattenti più ricercati in tutti i regni. Spesso i guerrieri trovano impiego in un esercito, in una banda di mercenari o persino nella guardia reale, ma il loro potenziale è sprecato in qualsiasi posizione in cui non possano continuare a migliorare ed espandere le proprie capacità. Si sa che i guerrieri hanno un’arma preferita; mettersi tra loro e la loro lama è sempre un grave errore.",
+		"character_description": {
+			"clothes": ["provocanti", "rattoppati", "rinforzati", "regali", "eleganti", "di ricambio", "consunti"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["da toro", "da soldato fedele", "da gladiatore", "eroico", "da mercenario"]
+		},
+		"domain_1": "Lame",
+		"domain_2": "Ossa",
+		"evasion": "11",
+		"hp": "6",
+		"items": "Il disegno di un amante o una pietra per affilare",
+		"hope_icon": "nomercy",
+		"hope_feat_name": "Nessuna Tregua",
+		"hope_feat_text": "Spendi 3 Speranze per ottenere bonus +1 ai tiri attacco fino al prossimo riposo.",
+		"subclass_1": "Chiamata del Coraggio",
+		"subclass_2": "Chiamata dello Sterminatore",
+		"suggested_traits": "+2, +1, 0, +1, -1, 0",
+		"suggested_primary": "Spada Lunga",
+		"suggested_armor": "Cotta di Maglia",
+		"class_feats": [
+			{
+				"name": "Attacco di Opportunità",
+				"text": "Se un avversario entro distanza di Mischia tenta di uscirne, effettuate un tiro di reazione usando un tratto a vostra scelta contro la sua Difficoltà. Scegliete un effetto in caso di successo, o due in caso di successo critico:\n\n- Non può spostarsi da dove si trova.\n- Subisce un danno pari al danno della vostra arma primaria.\n- Vi muovete con loro.",
+				"icon": "attackofopportunity"
+			},
+			{
+				"name": "Addestrato al Combattimento",
+				"text": "Ignorate l’impugnatura quando equipaggiate le vostre armi. Quando infliggete danno fisico, ottenete un bonus al tiro per i danni pari al vostro livello.",
+				"icon": "combattraining"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Chi vi ha insegnato a combattere e perché è rimasto indietro quando avete lasciato la vostra casa?"
+			},
+			{
+				"question": "Qualcuno vi ha sconfitto in battaglia anni fa e vi ha lasciati a morire. Chi era e come vi ha tradito?"
+			},
+			{
+				"question": "Quale luogo leggendario avete sempre voluto visitare e perché è così speciale?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Ci conoscevamo da molto prima che questo gruppo si riunisse. Come?"
+			},
+			{
+				"question": "In quale compito o attività mi aiuti fuori dal campo di battaglia?"
+			},
+			{
+				"question": "Quale paura ti sto aiutando a superare?"
+			}
+		]
+	},
+	{
+		"name": "Witch",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Witches are magical practitioners who commune with the forces of nature and entities from realms beyond. These spellcasters call forth power through craft, combining the tangible and ephemeral by casting spells, murmuring incantations, creating talismans, weaving illusions, and maintaining other personalized practices. They can protect their allies and harm their enemies by invoking powerful forces beyond themselves—supernatural beings such as ancestors, deities, or aspects of nature. Often, their magical knowledge is passed down from these entities or through many generations of practitioners who gather in small groups known as covens. Witches are frequently feared and misunderstood, as their methods can appear mysterious, strange, and even macabre to the uninitiated. Whichever path they walk, a witch treads the boundary between light and shadow without fear.",
+		"character_description": {
+			"clothes": ["diaphanous", "flowing", "foreboding", "ragged", "stately", "uniquely patterned"],
+			"eyes": ["carnations", "earth", "endless ocean", "fire", "ivy", "lilacs", "night", "seafoam", "winter"],
+			"body": ["broad", "carved", "curvy", "lanky", "rotund", "short", "stocky", "tall", "thin", "tiny", "toned"],
+			"skin": ["ashes", "clover", "falling snow", "fine sand", "obsidian", "rose", "sapphire", "wisteria"],
+			"attitude": ["a candle flame", "a cat", "a doctor", "an old tree", "an oracle", "a spider", "a sunny day"]
+		},
+		"domain_1": "Sage",
+		"domain_2": "Dread",
+		"evasion": "10",
+		"hp": "6",
+		"items": "A small harmless pet or a scrying stone",
+		"hope_icon": "witchscharm",
+		"hope_feat_name": "Witch's Charm",
+		"hope_feat_text": "When you or an ally within Far range rolls a failure on an action roll, you can spend 3 Hope to change it into a success with Fear instead.",
+		"subclass_1": "Hedge",
+		"subclass_2": "Moon",
+		"suggested_traits": "0, -1, 0, +2, +1, +1",
+		"suggested_primary": "Casting Dagger",
+		"suggested_secondary": "Rune Shield",
+		"suggested_armor": "Mage Robes",
+		"class_feats": [
+			{
+				"name": "Hex",
+				"text": "Mark a Stress to temporarily Hex a target within Far range. While Hexed, the target gains a penalty to their damage rolls and Difficulty equal to your tier. The maximum number of creatures you can Hex at one time is equal to your Spellcast trait.",
+				"icon": "hex"
+			},
+			{
+				"name": "Commune",
+				"text": "Once per long rest during a moment of calm, you can commune with an ancestor, a deity, a spirit, or an otherworldly being. Ask them a question, then roll a number of d6s equal to your Spellcast trait. Choose one of the results and reference the chart below for the effect.\n\nRoll | Effect\n--- | ---\n1–3 | You taste a flavor, smell a scent, or feel a sensation relevant to the answer.\n4–5 | You hear sounds or see a vision relevant to the answer.\n6 | You psychically experience a scene relevant to the answer as if you were there.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "commune"
+			}
+		],
+		"backgrounds": [
+			{"question": "Who from your community feared your magical craft? What rumor did they spread about you, and what truth did it contain?"},
+			{"question": "You once used your power to help someone in a dire situation. Who were they, and why did they come to you?"},
+			{"question": "Your magic once opened a door best left closed. Who or what was on the other side?"}
+		],
+		"connections": [
+			{"question": "What unique ritual or practice have I taught you that we now perform together?"},
+			{"question": "I once appeared to you in a dream and shared a vision of the future. What did I tell you?"},
+			{"question": "What do you typically come to me for advice about?"}
+		]
+	},
+	{
+		"name": "Assassin",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Assassins are masters at inflicting deadly injuries with precise strikes. Unlike those who wield violence as only a means to an end, assassins approach death as a profession. Many members of this class believe theirs is a worthy, if not sacred, trade, and some join guilds to hone their craft, define their beliefs, and earn money. People from all walks of life hire assassins for their skills: powerful rulers looking to avoid all-out war, business leaders seeking to eliminate the competition, and even average people hoping to settle a grudge. Often, an assassin is the last resort for killing those previously believed to be unkillable. While some of these deadly professionals will destroy anyone in their path for the right reasons or the right price, others hold strict moral codes or personal rules that dictate their targets. Those who end up the target of an assassin should count themselves among the dead.",
+		"character_description": {
+			"clothes": ["finely tailored", "hooded", "incognito", "padded for silence", "sinister", "weathered"],
+			"eyes": ["carnations", "earth", "endless ocean", "fire", "ivy", "lilacs", "night", "seafoam", "winter"],
+			"body": ["broad", "carved", "curvy", "lanky", "rotund", "short", "stocky", "tall", "thin", "tiny", "toned"],
+			"skin": ["ashes", "clover", "falling snow", "fine sand", "obsidian", "rose", "sapphire", "wisteria"],
+			"attitude": ["a butcher", "a coiled viper", "a hidden razor", "a hunter", "a judge", "a merchant", "an owl"]
+		},
+		"domain_1": "Blade",
+		"domain_2": "Midnight",
+		"evasion": "12",
+		"hp": "5",
+		"items": "A list of names with several marked off or a rusted blade inscribed with an insignia",
+		"hope_icon": "deadlydetermination",
+		"hope_feat_name": "Deadly Determination",
+		"hope_feat_text": "Spend 3 Hope to clear 2 Stress.",
+		"subclass_1": "Executioners Guild",
+		"subclass_2": "Poisoners Guild",
+		"suggested_traits": "+2, -1, +1, 0, 0, +1",
+		"suggested_primary": "Katana",
+		"suggested_armor": "Brigandine Armor",
+		"class_feats": [
+			{
+				"name": "Marked for Death",
+				"text": "On a successful weapon attack, you can mark a Stress to make the target Marked for Death. When you deal damage to a target you’ve Marked for Death, add a number of d4s equal to your tier to the damage roll.\n\nYou can have only one adversary Marked for Death at a time. This condition lasts until you take a rest, the current adversary Marked for Death is defeated, or the GM spends a number of Fear equal to your tier to clear it.",
+				"icon": "markedfordeath"
+			},
+			{
+				"name": "Get In & Get Out",
+				"text": "Spend a Hope to ask the GM for a quick or inconspicuous way into or out of a place you can see. The next roll you make that acts on this information has advantage.",
+				"icon": "getinandgetout"
+			}
+		],
+		"backgrounds": [
+			{"question": "You once killed someone you were close to. What happened, and how did it change you?"},
+			{"question": "What organization trained you in the art of killing, and how did you become a member?"},
+			{"question": "Throughout your career, one target has eluded you. Who are they, and how have they slipped through your fingers?"}
+		],
+		"connections": [
+			{"question": "I’ve killed someone for you. Who were they?"},
+			{"question": "How did you save me when I was on the brink of death? What have I promised you as repayment?"},
+			{"question": "What secret about myself did I tell you, and how did it change your view of me?"}
+		]
+	},
+	{
+		"name": "Warlock",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Those who’ve traded their lives—or perhaps even their souls—to an otherworldly patron in exchange for incredible power are known as warlocks. Often, these mortals have reached a point of desperation that leads them to make this sacrifice: they hope to protect themselves or a loved one, aid their community, seek vengeance, increase their status, or otherwise further their ambitions. The powerful entities they entreat are as varied as the warlocks themselves: gods, spirits, demons, or other beings unknown to even the mortal who makes the pact. The entities each have their own sphere of influence that defines their otherworldly power, and those that collect souls are rarely known for their benevolence. Thus, a warlock’s power is defined by the relationship they maintain with their benefactor. Despite their terrifying magic, warlocks might find that someone or something else is pulling their strings.",
+		"character_description": {
+			"clothes": ["billowing", "lavish", "luminous", "mended", "neat", "sacred", "shadowy", "smoking"],
+			"eyes": ["carnations", "earth", "endless ocean", "fire", "ivy", "lilacs", "night", "seafoam", "winter"],
+			"body": ["broad", "carved", "curvy", "lanky", "rotund", "short", "stocky", "tall", "thin", "tiny", "toned"],
+			"skin": ["ashes", "clover", "falling snow", "fine sand", "obsidian", "rose", "sapphire", "wisteria"],
+			"attitude": ["a coming storm", "a devotee", "a hot mess", "a jester", "a live wire", "a monarch", "a soothsayer"]
+		},
+		"domain_1": "Dread",
+		"domain_2": "Grace",
+		"evasion": "11",
+		"hp": "5",
+		"items": "A carving that symbolizes your patron or a ring you can't remove",
+		"hope_icon": "patronsboon",
+		"hope_feat_name": "Patron's Boon",
+		"hope_feat_text": "When you fail a roll, you can spend 3 Hope to reroll with advantage.",
+		"subclass_1": "Pact of the Endless",
+		"subclass_2": "Pact of the Wrathful",
+		"suggested_traits": "+1, -1, 0, +1, +2, 0",
+		"suggested_primary": "Scimitar",
+		"suggested_secondary": "Fighting Cloak",
+		"suggested_armor": "Mage Robes",
+		"class_feats": [
+			{
+				"name": "Patron’s Pact",
+				"text": "You have committed yourself to a supernatural entity—such as a god, fae, or demon—in exchange for power. Write their name on your character sheet, then work with your GM to determine their sphere of influence (such as Nature, Chaos, Wisdom, Mischief, Love, War, Justice, or Death). Before making an action roll that relates to your patron’s sphere of influence, you can spend a Favor to call upon their aid, rolling your Patron Die and adding its result to the total. Your Patron Die starts at a d6 and increases to a d8 at level 5.",
+				"icon": "patronspact"
+			},
+			{
+				"name": "Favor",
+				"text": "You start with 3 Favor. You can use a downtime move to show tribute to your patron. Describe how and gain Favor equal to your Spellcast trait. Additionally, when you succeed on an action roll with Hope, you can choose to gain a Favor instead of a Hope.",
+				"tracked": true,
+				"use_amount": "3",
+				"condition": "custom",
+				"icon": "favor"
+			}
+		],
+		"backgrounds": [
+			{"question": "Who from your community shunned you after you made a pact with your patron?"},
+			{"question": "What desperate situation led you to pledge your life to your patron?"},
+			{"question": "Your patron has given you one task you must accomplish above all else. What is it, and why does it worry you?"}
+		],
+		"connections": [
+			{"question": "Why do you think I confide in you about what my patron says and does?"},
+			{"question": "Our relationship has changed since you saw me show tribute to my patron. What did you see, and how has it affected you?"},
+			{"question": "I once did something very foolish, and you’ve never let me live it down. What was it?"}
+		]
+	},
+	{
+		"name": "Brawler",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Experts in unarmed combat, brawlers hone their bodies into lethal weapons. Whether they learned from formal training, studied with a mentor, or picked up their skills one fight at a time, the process is always rigorous as brawlers develop their body and mind to work as one. Brawlers are valued for their power and versatility and typically join a party or a cause when the need or desire arises. Because a brawler’s body is their strongest weapon, they typically seek out new challenges or consistent sparring partners so they can maintain their skills and add new techniques to their repertoire. Though they might appear unassuming to those accustomed to foes who are armed to the teeth, brawlers often accomplish more with bare knuckles than an average soldier with a sword.",
+		"character_description": {
+			"clothes": ["bright", "haphazard", "practical", "pristine", "someone else's", "standard-issue"],
+			"eyes": ["carnations", "earth", "endless ocean", "fire", "ivy", "lilacs", "night", "seafoam", "winter"],
+			"body": ["broad", "carved", "curvy", "lanky", "rotund", "short", "stocky", "tall", "thin", "tiny", "toned"],
+			"skin": ["ashes", "clover", "falling snow", "fine sand", "obsidian", "rose", "sapphire", "wisteria"],
+			"attitude": ["a flowing river", "a golden retriever", "a loose cannon", "a parent", "a protector", "a veteran"]
+		},
+		"domain_1": "Valor",
+		"domain_2": "Bone",
+		"evasion": "10",
+		"hp": "6",
+		"items": "Hand wraps from a mentor or a book about your secret hobby",
+		"hope_icon": "squareup",
+		"hope_feat_name": "Square Up",
+		"hope_feat_text": "Spend 3 Hope to intimidate a target within Close range, making them temporarily Vulnerable.",
+		"subclass_1": "Juggernaut",
+		"subclass_2": "Martial Artist",
+		"suggested_traits": "+1, +1, 0, +2, 0, -1",
+		"suggested_primary": "Brawler's Strike",
+		"suggested_armor": "Brigandine Armor",
+		"class_feats": [
+			{
+				"name": "I Am the Weapon",
+				"text": "Your barehanded attacks are as strong as any blade. You have a primary weapon called Brawler’s Strike equipped while you have no other Active Weapons. It uses a trait of your choice, has Melee range, and deals d8+d6 physical damage using your Proficiency (both the d8 and d6 scale off your Proficiency). While this weapon is active, you gain a +1 bonus to your Evasion.",
+				"icon": "iamtheweapon"
+			},
+			{
+				"name": "Combo Strike",
+				"text": "After rolling damage on a successful attack with a Melee weapon, you can mark a Stress to start a combo strike. When you do, roll your Combo Die and note the result, then continue rolling your Combo Die until the result of your latest roll is lower than the roll that preceded it. You deal extra damage equal to the total of all rolled Combo Die results on this attack. The results can’t be modified by any means.\n\nYour Combo Die starts as a d4. Once per tier, you can increase your Combo Die by one step as a level advancement option.",
+				"icon": "combostrike"
+			}
+		],
+		"backgrounds": [
+			{"question": "Where did you spend time during your formative years that taught you, directly or indirectly, how to fight in the style you use?"},
+			{"question": "What organization has vowed to kill you on sight, and what did you do to invoke their ire?"},
+			{"question": "Who did you recently lose a fight to that you’re desperate for a rematch against?"}
+		],
+		"connections": [
+			{"question": "What is one thing we’re both afraid of?"},
+			{"question": "What do I rely on you for during our travels? How do you feel about it?"},
+			{"question": "I still haven’t forgiven you for something you said to me. What was it, and why did you say it?"}
+		]
+	},
+	{
+		"name": "Mago",
+		"description": "Attraverso un’istituzione o uno studio individuale, i maghi acquisiscono e affinano un immenso potere magico nel corso di anni di apprendimento utilizzando una varietà di strumenti, tra cui libri, pietre, pozioni ed erbe. Alcuni maghi dedicano la loro vita a padroneggiare una particolare scuola di magia, mentre altri imparano da un’ampia varietà di discipline. Molti maghi diventano figure sagge e potenti nelle loro comunità, consigliando i governanti, fornendo rimedi e guarigioni e persino guidando i consigli di guerra. Sebbene questi maghi lavorino tutti per l’obiettivo comune di raccogliere conoscenze magiche, essi sono spesso i più conflittuali al loro interno, poiché l’acquisizione, la conservazione e la condivisione di potenti segreti è un argomento di intenso dibattito che ha causato innumerevoli morti.",
+		"character_description": {
+			"clothes": ["belli", "puliti", "ordinari", "fluenti", "a strati", "rattoppati", "aderenti"],
+			"eyes": ["vivaci", "del colore della terra", "l'oceano", "di fuoco", "verde edera", "lillà", "la notte", "schiuma del mare", "gelidi"],
+			"body": ["spalle larghe", "scolpita", "formosa", "allampanata", "tondeggiante", "piccola statura", "robusta", "alta", "slanciata", "minuta", "allenata"],
+			"skin": ["cenere", "nivea", "sabbia", "ossidiana", "rosea", "trifoglio", "zaffiro", "glicine"],
+			"attitude": ["eccentrico", "da bibliotecario", "di una miccia accesa", "da filosofo", "da professore"]
+		},
+		"domain_1": "Codice",
+		"domain_2": "Splendore",
+		"evasion": "11",
+		"hp": "5",
+		"items": "Un libro che state cercando di tradurre o un piccolo e innocuo animaletto elementale",
+		"hope_feat_name": "Non Questa Volta",
+		"hope_feat_text": "Spendete 3 Speranze per costringere un avversario fino a distanza Lontana a ripetere un tiro attacco o di danno.",
+		"hope_icon": "notthistime",
+		"subclass_1": "Scuola della Conoscenza",
+		"subclass_2": "Scuola della Guerra",
+		"suggested_traits": "-1, 0, 0, +1, +1, +2",
+		"suggested_primary": "Bordone",
+		"suggested_armor": "Corazza di Cuoio",
+		"class_feats": [
+			{
+				"name": "Prestidigitazione",
+				"text": "Potete eseguire effetti magici innocui e di piccola entità a volontà. Ad esempio, potete cambiare il colore di un abito, creare un odore, accendere una candela, far galleggiare un ninnolo, illuminare una stanza o riparare un piccolo oggetto.",
+				"icon": "prestidigitation"
+			},
+			{
+				"name": "Segni Misteriosi",
+				"text": "Scegliete un numero compreso tra 1 e 12. Quando tirate quel numero su un Dado Dualità, guadagnate una Speranza o rimuo-vete uno Stress.\n\nPotete cambiare il numero scelto quando fate un riposo lungo.",
+				"icon": "strangepatterns"
+			}
+		],
+		"backgrounds": [
+			{
+				"question": "Per quali responsabilità la comunità contava su di voi? In che modo li avete delusi?"
+			},
+			{
+				"question": "Avete trascorso la vita alla ricerca di un libro o di un oggetto di grande significato. Di cosa si tratta e perché è così importante?"
+			},
+			{
+				"question": "Avete un potente rivale. Chi è e perché siete così determinati a sconfiggerlo?"
+			}
+		],
+		"connections": [
+			{
+				"question": "Quale favore ti ho chiesto che non sei sicuro di poter soddisfare?"
+			},
+			{
+				"question": "Quale strano hobby o strano interesse condividiamo?"
+			},
+			{
+				"question": "Quale segreto hai affidato solo a me?"
+			}
+		]
+	}
+]
