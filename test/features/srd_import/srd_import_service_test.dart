@@ -50,6 +50,31 @@ void main() {
     expect(acidBurrower.feats, isNotEmpty);
   });
 
+  test('assigns deterministic canonical ids to SRD adversaries', () async {
+    await service.importAll();
+
+    final library = await adversaries.watchLibraryForCampaign(campaignId).first;
+    final acidBurrower = library.firstWhere((a) => a.name == 'Acid Burrower');
+
+    expect(acidBurrower.id, 'srd:adversary:acid-burrower');
+  });
+
+  test('imports Italian adversary translations resolved by active locale',
+      () async {
+    await service.importAll();
+
+    final italian =
+        await adversaries.watchLibraryForCampaign(campaignId, locale: 'it').first;
+    final acidBurrower = italian.firstWhere(
+      (a) => a.originalName == 'Acid Burrower',
+    );
+
+    expect(acidBurrower.id, 'srd:adversary:acid-burrower');
+    expect(acidBurrower.name, 'Sciogliterra');
+    expect(acidBurrower.role, 'Solitario');
+    expect(acidBurrower.attackName, 'Artigli');
+  });
+
   test('imports a known environment', () async {
     await service.importAll();
 
@@ -57,6 +82,32 @@ void main() {
         .watchLibraryForCampaign(campaignId)
         .first;
     expect(library.any((e) => e.name == 'Abandoned Grove'), isTrue);
+  });
+
+  test('assigns deterministic canonical ids to SRD environments', () async {
+    await service.importAll();
+
+    final library =
+        await environments.watchLibraryForCampaign(campaignId).first;
+    final grove = library.firstWhere((e) => e.name == 'Abandoned Grove');
+
+    expect(grove.id, 'srd:environment:abandoned-grove');
+  });
+
+  test('imports Italian environment translations resolved by active locale',
+      () async {
+    await service.importAll();
+
+    final italian = await environments
+        .watchLibraryForCampaign(campaignId, locale: 'it')
+        .first;
+    final grove = italian.firstWhere(
+      (e) => e.originalName == 'Abandoned Grove',
+    );
+
+    expect(grove.id, 'srd:environment:abandoned-grove');
+    expect(grove.name, 'Bosco Abbandonato');
+    expect(grove.type, 'Esplorazione');
   });
 
   test(

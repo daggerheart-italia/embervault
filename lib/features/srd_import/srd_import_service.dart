@@ -30,7 +30,7 @@ class SrdImportService {
 
   /// Bump this when the bundled `assets/srd/*.json` files change, so
   /// existing installs re-import on next launch.
-  static const int bundledDataVersion = 1;
+  static const int bundledDataVersion = 2;
 
   static const _versionSettingKey = 'srd.importedVersion';
 
@@ -88,54 +88,132 @@ class SrdImportService {
   }
 
   Future<void> _importAdversaries() async {
-    final list = await _loadJsonList('adversaries.json');
-    for (final raw in list) {
+    // Pass 1 — English is the source of truth: it fixes the canonical id
+    // (deterministic slug) and the language-independent mechanics.
+    final enList = await _loadJsonList('adversaries.json');
+    for (final raw in enList) {
+      final name = _string(raw, 'name');
+      if (name.isEmpty) continue;
       await adversaryRepository.upsertBuiltin(
-        Adversary(
-          id: '',
-          campaignId: null,
-          name: _string(raw, 'name'),
-          tier: _int(raw, 'tier'),
-          role: _string(raw, 'type'),
-          description: _string(raw, 'description'),
-          motivesAndTactics: _string(raw, 'motives_and_tactics'),
-          difficulty: _int(raw, 'difficulty'),
-          thresholds: _string(raw, 'thresholds'),
-          hpMax: _int(raw, 'hp'),
-          stressMax: _int(raw, 'stress'),
-          attackModifier: _string(raw, 'atk'),
-          attackName: _string(raw, 'attack'),
-          attackRange: _string(raw, 'range'),
-          damage: _string(raw, 'damage'),
-          experience: _string(raw, 'experience'),
-          feats: _feats(raw),
-          source: AdversarySource.builtin,
-          isFavorite: false,
+        _adversaryFromJson(raw, id: _adversaryId(name), locale: 'en'),
+        locale: 'en',
+      );
+    }
+
+    // Pass 2 — Italian translations, matched to the canonical id through the
+    // `"original"` field (which carries the original English name). The parent
+    // row already exists, so only the translation row is written here.
+    final itList = await _loadJsonList('adversaries-it.json');
+    for (final raw in itList) {
+      final original = _string(raw, 'original');
+      if (original.isEmpty) continue;
+      await adversaryRepository.upsertBuiltin(
+        _adversaryFromJson(
+          raw,
+          id: _adversaryId(original),
+          locale: 'it',
+          originalName: original,
         ),
+        locale: 'it',
       );
     }
   }
 
   Future<void> _importEnvironments() async {
-    final list = await _loadJsonList('environments.json');
-    for (final raw in list) {
+    final enList = await _loadJsonList('environments.json');
+    for (final raw in enList) {
+      final name = _string(raw, 'name');
+      if (name.isEmpty) continue;
       await environmentRepository.upsertBuiltin(
-        Environment(
-          id: '',
-          campaignId: null,
-          name: _string(raw, 'name'),
-          tier: _int(raw, 'tier'),
-          type: _string(raw, 'type'),
-          description: _string(raw, 'description'),
-          impulses: _string(raw, 'impulses'),
-          difficulty: _string(raw, 'difficulty'),
-          potentialAdversaries: _string(raw, 'potential_adversaries'),
-          feats: _feats(raw),
-          source: EnvironmentSource.builtin,
-          isFavorite: false,
-        ),
+        _environmentFromJson(raw, id: _environmentId(name), locale: 'en'),
+        locale: 'en',
       );
     }
+
+    final itList = await _loadJsonList('environments-it.json');
+    for (final raw in itList) {
+      final original = _string(raw, 'original');
+      if (original.isEmpty) continue;
+      await environmentRepository.upsertBuiltin(
+        _environmentFromJson(
+          raw,
+          id: _environmentId(original),
+          locale: 'it',
+          originalName: original,
+        ),
+        locale: 'it',
+      );
+    }
+  }
+
+  Adversary _adversaryFromJson(
+    Map<String, dynamic> raw, {
+    required String id,
+    required String locale,
+    String originalName = '',
+  }) => Adversary(
+    id: id,
+    campaignId: null,
+    name: _string(raw, 'name'),
+    originalName: originalName,
+    tier: _int(raw, 'tier'),
+    role: _string(raw, 'type'),
+    description: _string(raw, 'description'),
+    motivesAndTactics: _string(raw, 'motives_and_tactics'),
+    difficulty: _int(raw, 'difficulty'),
+    thresholds: _string(raw, 'thresholds'),
+    hpMax: _int(raw, 'hp'),
+    stressMax: _int(raw, 'stress'),
+    attackModifier: _string(raw, 'atk'),
+    attackName: _string(raw, 'attack'),
+    attackRange: _string(raw, 'range'),
+    damage: _string(raw, 'damage'),
+    experience: _string(raw, 'experience'),
+    feats: _feats(raw),
+    source: AdversarySource.builtin,
+    sourceBook: 'core',
+    defaultLocale: 'en',
+    activeLocale: locale,
+    isFavorite: false,
+  );
+
+  Environment _environmentFromJson(
+    Map<String, dynamic> raw, {
+    required String id,
+    required String locale,
+    String originalName = '',
+  }) => Environment(
+    id: id,
+    campaignId: null,
+    name: _string(raw, 'name'),
+    originalName: originalName,
+    tier: _int(raw, 'tier'),
+    type: _string(raw, 'type'),
+    description: _string(raw, 'description'),
+    impulses: _string(raw, 'impulses'),
+    difficulty: _string(raw, 'difficulty'),
+    potentialAdversaries: _string(raw, 'potential_adversaries'),
+    feats: _feats(raw),
+    source: EnvironmentSource.builtin,
+    sourceBook: 'core',
+    defaultLocale: 'en',
+    activeLocale: locale,
+    isFavorite: false,
+  );
+
+  /// Deterministic canonical id for an SRD adversary — e.g.
+  /// `srd:adversary:acid-burrower`. Same input always yields the same id on
+  /// every install, so encounters can reference it without name lookups.
+  String _adversaryId(String name) => 'srd:adversary:${_slugify(name)}';
+
+  String _environmentId(String name) => 'srd:environment:${_slugify(name)}';
+
+  String _slugify(String name) {
+    return name
+        .toLowerCase()
+        .split(RegExp(r'[^a-z0-9]+'))
+        .where((part) => part.isNotEmpty)
+        .join('-');
   }
 
   Future<void> _importReferenceFile({
