@@ -105,4 +105,30 @@ void main() {
     final results = await repository.watchSearch('broad', 'en').first;
     expect(results.map((e) => e.name), ['Broadsword']);
   });
+
+  test('watchSearch matches original names and dedupes translations', () async {
+    await repository.upsert(
+      entry(
+        category: 'adversary',
+        locale: 'en',
+        name: 'Acid Burrower',
+        data: {'name': 'Acid Burrower'},
+      ),
+    );
+    await repository.upsert(
+      entry(
+        category: 'adversary',
+        locale: 'it',
+        name: 'Sciogliterra',
+        data: {'name': 'Sciogliterra', 'original': 'Acid Burrower'},
+      ),
+    );
+
+    final byEnglish = await repository.watchSearch('acid', 'it').first;
+    expect(byEnglish.map((e) => e.name), ['Sciogliterra']);
+
+    final byItalian =
+        await repository.watchSearch('sciogliterra', 'it').first;
+    expect(byItalian.map((e) => e.name), ['Sciogliterra']);
+  });
 }

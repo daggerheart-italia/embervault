@@ -119,10 +119,23 @@ class _AdversaryCard extends ConsumerWidget {
           expandedAlignment: Alignment.centerLeft,
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           title: Text(adversary.name),
-          subtitle: Text(
-            adversary.role.isEmpty
-                ? l10n.tierLine(adversary.tier)
-                : l10n.tierAndRoleLine(adversary.tier, adversary.role),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                adversary.role.isEmpty
+                    ? l10n.tierLine(adversary.tier)
+                    : l10n.tierAndRoleLine(adversary.tier, adversary.role),
+              ),
+              if (adversary.originalName.isNotEmpty &&
+                  adversary.originalName != adversary.name)
+                Text(
+                  'ing. ${adversary.originalName}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.hintColor,
+                  ),
+                ),
+            ],
           ),
           trailing: adversary.source == AdversarySource.homebrew
               ? IconButton(

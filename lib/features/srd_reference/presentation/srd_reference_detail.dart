@@ -12,7 +12,7 @@ class SrdReferenceDetail extends StatelessWidget {
 
   final Map<String, dynamic> data;
 
-  static const _skipKeys = {'name', 'icon', 'vtt', 'id', 'void'};
+  static const _skipKeys = {'name', 'icon', 'vtt', 'id', 'void', 'original'};
 
   /// Rendered as a leading paragraph with no label, like a book would —
   /// not as "Description: ...".

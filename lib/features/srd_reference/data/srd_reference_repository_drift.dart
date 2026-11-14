@@ -32,12 +32,22 @@ class SrdReferenceRepositoryDrift implements SrdReferenceRepository {
   Stream<List<SrdReferenceEntry>> watchSearch(String query, String locale) {
     final pattern = '%$query%';
     final q = _db.select(_db.srdReferenceEntries)
-      ..where((t) => t.name.like(pattern))
+      ..where((t) => t.name.like(pattern) | t.dataJson.like(pattern))
       ..orderBy([(t) => OrderingTerm.asc(t.name)]);
     return q.watch().map((rows) {
+      final needle = query.toLowerCase();
       final byKey = <String, db.SrdReferenceEntry>{};
       for (final row in rows) {
-        final key = '${row.category}::${row.name}';
+        final original = _originalName(row.dataJson);
+        final matches =
+            row.name.toLowerCase().contains(needle) ||
+            (original?.toLowerCase().contains(needle) ?? false);
+        if (!matches) continue;
+
+        // Deduplicate translations of the same entry: the English row has no
+        // `original`, while the translated row carries it, so both collapse
+        // to the same key. Prefer the requested locale.
+        final key = '${row.category}::${original ?? row.name}';
         final existing = byKey[key];
         if (existing == null ||
             (existing.locale != locale && row.locale == locale)) {
@@ -46,6 +56,19 @@ class SrdReferenceRepositoryDrift implements SrdReferenceRepository {
       }
       return byKey.values.map(_toDomain).toList();
     });
+  }
+
+  String? _originalName(String dataJson) {
+    try {
+      final data = jsonDecode(dataJson);
+      if (data is Map<String, dynamic>) {
+        final original = data['original'];
+        if (original is String && original.isNotEmpty) return original;
+      }
+    } catch (_) {
+      // Malformed dataJson: fall back to the translated name.
+    }
+    return null;
   }
 
   @override
