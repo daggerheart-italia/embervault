@@ -484,11 +484,22 @@ milestone actually builds real sync, table by table, as needed.
 
 Schema changes bump `AppDatabase.schemaVersion` and add a branch to
 `onUpgrade` (see `app_database.dart`) — never edit a migration that has
-already shipped. Migration tests hand-build the *old* schema with raw SQL
-(`sqlite3` package) rather than Drift's schema-snapshot tooling — simpler to
-set up for a young project with one migration so far; worth switching to
-`drift_dev`'s schema export/`SchemaVerifier` if migrations get numerous
-enough that hand-writing old-schema SQL becomes error-prone.
+already shipped. 
+
+Starting with schema v6 (ADR-008), official Drift schema snapshots are
+exported to `drift_schemas/drift_schema_v<version>.json` via:
+```bash
+dart run drift_dev schema dump lib/data/db/app_database.dart drift_schemas/drift_schema_v<version>.json
+```
+Testing migrations combines two complementary approaches:
+- **Data preservation tests** (`test/data/db/app_database_migration_test.dart`):
+  hand-build legacy database states with raw SQL (`sqlite3` package) and
+  verify that user data (campaigns, sessions, notes, character stats, and
+  translations) is preserved and correctly transformed without loss.
+- **Structural DDL verification**: uses `drift_dev`'s schema export tooling
+  under `drift_schemas/` as formal checkpoints to ensure that migrated
+  databases and freshly created databases produce identical schemas for future
+  version upgrades (v6 -> v7+).
 
 ## What Milestone 0 deliberately does not include
 

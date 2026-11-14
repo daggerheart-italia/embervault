@@ -43,8 +43,32 @@ class Adversaries extends Table {
   TextColumn get source => textEnum<AdversarySource>().withDefault(
     Constant(AdversarySource.homebrew.name),
   )();
+  TextColumn get sourceBook => text().withDefault(const Constant('core'))();
+  TextColumn get defaultLocale => text().withDefault(const Constant('en'))();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('AdversaryTranslation')
+class AdversaryTranslations extends Table {
+  TextColumn get adversaryId => text().references(
+    Adversaries,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  TextColumn get locale => text()();
+  TextColumn get name => text().withLength(min: 1, max: 200)();
+  TextColumn get originalName => text().withDefault(const Constant(''))();
+  TextColumn get role => text().withDefault(const Constant(''))();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  TextColumn get motivesAndTactics => text().withDefault(const Constant(''))();
+  TextColumn get attackName => text().withDefault(const Constant(''))();
+  TextColumn get attackRange => text().withDefault(const Constant(''))();
+  TextColumn get experience => text().withDefault(const Constant(''))();
+  TextColumn get featsJson => text().withDefault(const Constant('[]'))();
+
+  @override
+  Set<Column> get primaryKey => {adversaryId, locale};
 }

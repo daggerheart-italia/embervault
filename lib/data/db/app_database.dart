@@ -36,7 +36,9 @@ part 'app_database.g.dart';
     Countdowns,
     FearHistory,
     Adversaries,
+    AdversaryTranslations,
     Environments,
+    EnvironmentTranslations,
     SrdReferenceEntries,
     Encounters,
     EncounterAdversaries,
@@ -47,7 +49,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -77,6 +79,40 @@ class AppDatabase extends _$AppDatabase {
       if (from < 5) {
         // Milestone 6: Knowledge system (backlinks, Graph View, Story Canvas).
         await m.createTable(canvasNodes);
+      }
+      if (from < 6) {
+        // Milestone 4 / ADR-008: i18n for Adversaries & Environments.
+        if (from >= 3) {
+          // If from < 3, createTable(adversaries/environments) above already
+          // created them with the new columns.
+          await m.addColumn(adversaries, adversaries.sourceBook);
+          await m.addColumn(adversaries, adversaries.defaultLocale);
+          await m.addColumn(environments, environments.sourceBook);
+          await m.addColumn(environments, environments.defaultLocale);
+        }
+        await m.createTable(adversaryTranslations);
+        await m.createTable(environmentTranslations);
+
+        // Migrate existing rows to have default translation (en)
+        await customStatement('''
+          INSERT INTO adversary_translations (
+            adversary_id, locale, name, original_name, role, description,
+            motives_and_tactics, attack_name, attack_range, experience, feats_json
+          )
+          SELECT id, 'en', name, name, role, description,
+                 motives_and_tactics, attack_name, attack_range, experience, feats_json
+          FROM adversaries;
+        ''');
+
+        await customStatement('''
+          INSERT INTO environment_translations (
+            environment_id, locale, name, original_name, type, description,
+            impulses, potential_adversaries, feats_json
+          )
+          SELECT id, 'en', name, name, type, description,
+                 impulses, potential_adversaries, feats_json
+          FROM environments;
+        ''');
       }
     },
     beforeOpen: (details) async {

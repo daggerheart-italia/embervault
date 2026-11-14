@@ -30,8 +30,31 @@ class Environments extends Table {
   TextColumn get source => textEnum<AdversarySource>().withDefault(
     Constant(AdversarySource.homebrew.name),
   )();
+  TextColumn get sourceBook => text().withDefault(const Constant('core'))();
+  TextColumn get defaultLocale => text().withDefault(const Constant('en'))();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('EnvironmentTranslation')
+class EnvironmentTranslations extends Table {
+  TextColumn get environmentId => text().references(
+    Environments,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  TextColumn get locale => text()();
+  TextColumn get name => text().withLength(min: 1, max: 200)();
+  TextColumn get originalName => text().withDefault(const Constant(''))();
+  TextColumn get type => text().withDefault(const Constant(''))();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  TextColumn get impulses => text().withDefault(const Constant(''))();
+  TextColumn get potentialAdversaries =>
+      text().withDefault(const Constant(''))();
+  TextColumn get featsJson => text().withDefault(const Constant('[]'))();
+
+  @override
+  Set<Column> get primaryKey => {environmentId, locale};
 }

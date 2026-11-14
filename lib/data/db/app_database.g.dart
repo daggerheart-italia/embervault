@@ -4789,6 +4789,30 @@ class $AdversariesTable extends Adversaries
         requiredDuringInsert: false,
         defaultValue: Constant(AdversarySource.homebrew.name),
       ).withConverter<AdversarySource>($AdversariesTable.$convertersource);
+  static const VerificationMeta _sourceBookMeta = const VerificationMeta(
+    'sourceBook',
+  );
+  @override
+  late final GeneratedColumn<String> sourceBook = GeneratedColumn<String>(
+    'source_book',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('core'),
+  );
+  static const VerificationMeta _defaultLocaleMeta = const VerificationMeta(
+    'defaultLocale',
+  );
+  @override
+  late final GeneratedColumn<String> defaultLocale = GeneratedColumn<String>(
+    'default_locale',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('en'),
+  );
   static const VerificationMeta _isFavoriteMeta = const VerificationMeta(
     'isFavorite',
   );
@@ -4824,6 +4848,8 @@ class $AdversariesTable extends Adversaries
     experience,
     featsJson,
     source,
+    sourceBook,
+    defaultLocale,
     isFavorite,
   ];
   @override
@@ -4951,6 +4977,21 @@ class $AdversariesTable extends Adversaries
         featsJson.isAcceptableOrUnknown(data['feats_json']!, _featsJsonMeta),
       );
     }
+    if (data.containsKey('source_book')) {
+      context.handle(
+        _sourceBookMeta,
+        sourceBook.isAcceptableOrUnknown(data['source_book']!, _sourceBookMeta),
+      );
+    }
+    if (data.containsKey('default_locale')) {
+      context.handle(
+        _defaultLocaleMeta,
+        defaultLocale.isAcceptableOrUnknown(
+          data['default_locale']!,
+          _defaultLocaleMeta,
+        ),
+      );
+    }
     if (data.containsKey('is_favorite')) {
       context.handle(
         _isFavoriteMeta,
@@ -5040,6 +5081,14 @@ class $AdversariesTable extends Adversaries
           data['${effectivePrefix}source'],
         )!,
       ),
+      sourceBook: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_book'],
+      )!,
+      defaultLocale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}default_locale'],
+      )!,
       isFavorite: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_favorite'],
@@ -5084,6 +5133,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
   /// ARCHITECTURE.md on generic reference content.
   final String featsJson;
   final AdversarySource source;
+  final String sourceBook;
+  final String defaultLocale;
   final bool isFavorite;
   const Adversary({
     required this.id,
@@ -5104,6 +5155,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     required this.experience,
     required this.featsJson,
     required this.source,
+    required this.sourceBook,
+    required this.defaultLocale,
     required this.isFavorite,
   });
   @override
@@ -5133,6 +5186,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
         $AdversariesTable.$convertersource.toSql(source),
       );
     }
+    map['source_book'] = Variable<String>(sourceBook);
+    map['default_locale'] = Variable<String>(defaultLocale);
     map['is_favorite'] = Variable<bool>(isFavorite);
     return map;
   }
@@ -5159,6 +5214,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
       experience: Value(experience),
       featsJson: Value(featsJson),
       source: Value(source),
+      sourceBook: Value(sourceBook),
+      defaultLocale: Value(defaultLocale),
       isFavorite: Value(isFavorite),
     );
   }
@@ -5189,6 +5246,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
       source: $AdversariesTable.$convertersource.fromJson(
         serializer.fromJson<String>(json['source']),
       ),
+      sourceBook: serializer.fromJson<String>(json['sourceBook']),
+      defaultLocale: serializer.fromJson<String>(json['defaultLocale']),
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
     );
   }
@@ -5216,6 +5275,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
       'source': serializer.toJson<String>(
         $AdversariesTable.$convertersource.toJson(source),
       ),
+      'sourceBook': serializer.toJson<String>(sourceBook),
+      'defaultLocale': serializer.toJson<String>(defaultLocale),
       'isFavorite': serializer.toJson<bool>(isFavorite),
     };
   }
@@ -5239,6 +5300,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     String? experience,
     String? featsJson,
     AdversarySource? source,
+    String? sourceBook,
+    String? defaultLocale,
     bool? isFavorite,
   }) => Adversary(
     id: id ?? this.id,
@@ -5259,6 +5322,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     experience: experience ?? this.experience,
     featsJson: featsJson ?? this.featsJson,
     source: source ?? this.source,
+    sourceBook: sourceBook ?? this.sourceBook,
+    defaultLocale: defaultLocale ?? this.defaultLocale,
     isFavorite: isFavorite ?? this.isFavorite,
   );
   Adversary copyWithCompanion(AdversariesCompanion data) {
@@ -5299,6 +5364,12 @@ class Adversary extends DataClass implements Insertable<Adversary> {
           : this.experience,
       featsJson: data.featsJson.present ? data.featsJson.value : this.featsJson,
       source: data.source.present ? data.source.value : this.source,
+      sourceBook: data.sourceBook.present
+          ? data.sourceBook.value
+          : this.sourceBook,
+      defaultLocale: data.defaultLocale.present
+          ? data.defaultLocale.value
+          : this.defaultLocale,
       isFavorite: data.isFavorite.present
           ? data.isFavorite.value
           : this.isFavorite,
@@ -5326,13 +5397,15 @@ class Adversary extends DataClass implements Insertable<Adversary> {
           ..write('experience: $experience, ')
           ..write('featsJson: $featsJson, ')
           ..write('source: $source, ')
+          ..write('sourceBook: $sourceBook, ')
+          ..write('defaultLocale: $defaultLocale, ')
           ..write('isFavorite: $isFavorite')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     campaignId,
     name,
@@ -5351,8 +5424,10 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     experience,
     featsJson,
     source,
+    sourceBook,
+    defaultLocale,
     isFavorite,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5375,6 +5450,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
           other.experience == this.experience &&
           other.featsJson == this.featsJson &&
           other.source == this.source &&
+          other.sourceBook == this.sourceBook &&
+          other.defaultLocale == this.defaultLocale &&
           other.isFavorite == this.isFavorite);
 }
 
@@ -5397,6 +5474,8 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
   final Value<String> experience;
   final Value<String> featsJson;
   final Value<AdversarySource> source;
+  final Value<String> sourceBook;
+  final Value<String> defaultLocale;
   final Value<bool> isFavorite;
   final Value<int> rowid;
   const AdversariesCompanion({
@@ -5418,6 +5497,8 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     this.experience = const Value.absent(),
     this.featsJson = const Value.absent(),
     this.source = const Value.absent(),
+    this.sourceBook = const Value.absent(),
+    this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -5440,6 +5521,8 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     this.experience = const Value.absent(),
     this.featsJson = const Value.absent(),
     this.source = const Value.absent(),
+    this.sourceBook = const Value.absent(),
+    this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : name = Value(name);
@@ -5462,6 +5545,8 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     Expression<String>? experience,
     Expression<String>? featsJson,
     Expression<String>? source,
+    Expression<String>? sourceBook,
+    Expression<String>? defaultLocale,
     Expression<bool>? isFavorite,
     Expression<int>? rowid,
   }) {
@@ -5484,6 +5569,8 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
       if (experience != null) 'experience': experience,
       if (featsJson != null) 'feats_json': featsJson,
       if (source != null) 'source': source,
+      if (sourceBook != null) 'source_book': sourceBook,
+      if (defaultLocale != null) 'default_locale': defaultLocale,
       if (isFavorite != null) 'is_favorite': isFavorite,
       if (rowid != null) 'rowid': rowid,
     });
@@ -5508,6 +5595,8 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     Value<String>? experience,
     Value<String>? featsJson,
     Value<AdversarySource>? source,
+    Value<String>? sourceBook,
+    Value<String>? defaultLocale,
     Value<bool>? isFavorite,
     Value<int>? rowid,
   }) {
@@ -5530,6 +5619,8 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
       experience: experience ?? this.experience,
       featsJson: featsJson ?? this.featsJson,
       source: source ?? this.source,
+      sourceBook: sourceBook ?? this.sourceBook,
+      defaultLocale: defaultLocale ?? this.defaultLocale,
       isFavorite: isFavorite ?? this.isFavorite,
       rowid: rowid ?? this.rowid,
     );
@@ -5594,6 +5685,12 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
         $AdversariesTable.$convertersource.toSql(source.value),
       );
     }
+    if (sourceBook.present) {
+      map['source_book'] = Variable<String>(sourceBook.value);
+    }
+    if (defaultLocale.present) {
+      map['default_locale'] = Variable<String>(defaultLocale.value);
+    }
     if (isFavorite.present) {
       map['is_favorite'] = Variable<bool>(isFavorite.value);
     }
@@ -5624,7 +5721,687 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
           ..write('experience: $experience, ')
           ..write('featsJson: $featsJson, ')
           ..write('source: $source, ')
+          ..write('sourceBook: $sourceBook, ')
+          ..write('defaultLocale: $defaultLocale, ')
           ..write('isFavorite: $isFavorite, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AdversaryTranslationsTable extends AdversaryTranslations
+    with TableInfo<$AdversaryTranslationsTable, AdversaryTranslation> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AdversaryTranslationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _adversaryIdMeta = const VerificationMeta(
+    'adversaryId',
+  );
+  @override
+  late final GeneratedColumn<String> adversaryId = GeneratedColumn<String>(
+    'adversary_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES adversaries (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _localeMeta = const VerificationMeta('locale');
+  @override
+  late final GeneratedColumn<String> locale = GeneratedColumn<String>(
+    'locale',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 200,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originalNameMeta = const VerificationMeta(
+    'originalName',
+  );
+  @override
+  late final GeneratedColumn<String> originalName = GeneratedColumn<String>(
+    'original_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _motivesAndTacticsMeta = const VerificationMeta(
+    'motivesAndTactics',
+  );
+  @override
+  late final GeneratedColumn<String> motivesAndTactics =
+      GeneratedColumn<String>(
+        'motives_and_tactics',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
+  static const VerificationMeta _attackNameMeta = const VerificationMeta(
+    'attackName',
+  );
+  @override
+  late final GeneratedColumn<String> attackName = GeneratedColumn<String>(
+    'attack_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _attackRangeMeta = const VerificationMeta(
+    'attackRange',
+  );
+  @override
+  late final GeneratedColumn<String> attackRange = GeneratedColumn<String>(
+    'attack_range',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _experienceMeta = const VerificationMeta(
+    'experience',
+  );
+  @override
+  late final GeneratedColumn<String> experience = GeneratedColumn<String>(
+    'experience',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _featsJsonMeta = const VerificationMeta(
+    'featsJson',
+  );
+  @override
+  late final GeneratedColumn<String> featsJson = GeneratedColumn<String>(
+    'feats_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    adversaryId,
+    locale,
+    name,
+    originalName,
+    role,
+    description,
+    motivesAndTactics,
+    attackName,
+    attackRange,
+    experience,
+    featsJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'adversary_translations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AdversaryTranslation> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('adversary_id')) {
+      context.handle(
+        _adversaryIdMeta,
+        adversaryId.isAcceptableOrUnknown(
+          data['adversary_id']!,
+          _adversaryIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_adversaryIdMeta);
+    }
+    if (data.containsKey('locale')) {
+      context.handle(
+        _localeMeta,
+        locale.isAcceptableOrUnknown(data['locale']!, _localeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_localeMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('original_name')) {
+      context.handle(
+        _originalNameMeta,
+        originalName.isAcceptableOrUnknown(
+          data['original_name']!,
+          _originalNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('motives_and_tactics')) {
+      context.handle(
+        _motivesAndTacticsMeta,
+        motivesAndTactics.isAcceptableOrUnknown(
+          data['motives_and_tactics']!,
+          _motivesAndTacticsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('attack_name')) {
+      context.handle(
+        _attackNameMeta,
+        attackName.isAcceptableOrUnknown(data['attack_name']!, _attackNameMeta),
+      );
+    }
+    if (data.containsKey('attack_range')) {
+      context.handle(
+        _attackRangeMeta,
+        attackRange.isAcceptableOrUnknown(
+          data['attack_range']!,
+          _attackRangeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('experience')) {
+      context.handle(
+        _experienceMeta,
+        experience.isAcceptableOrUnknown(data['experience']!, _experienceMeta),
+      );
+    }
+    if (data.containsKey('feats_json')) {
+      context.handle(
+        _featsJsonMeta,
+        featsJson.isAcceptableOrUnknown(data['feats_json']!, _featsJsonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {adversaryId, locale};
+  @override
+  AdversaryTranslation map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AdversaryTranslation(
+      adversaryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}adversary_id'],
+      )!,
+      locale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      originalName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_name'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      motivesAndTactics: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}motives_and_tactics'],
+      )!,
+      attackName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attack_name'],
+      )!,
+      attackRange: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attack_range'],
+      )!,
+      experience: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}experience'],
+      )!,
+      featsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}feats_json'],
+      )!,
+    );
+  }
+
+  @override
+  $AdversaryTranslationsTable createAlias(String alias) {
+    return $AdversaryTranslationsTable(attachedDatabase, alias);
+  }
+}
+
+class AdversaryTranslation extends DataClass
+    implements Insertable<AdversaryTranslation> {
+  final String adversaryId;
+  final String locale;
+  final String name;
+  final String originalName;
+  final String role;
+  final String description;
+  final String motivesAndTactics;
+  final String attackName;
+  final String attackRange;
+  final String experience;
+  final String featsJson;
+  const AdversaryTranslation({
+    required this.adversaryId,
+    required this.locale,
+    required this.name,
+    required this.originalName,
+    required this.role,
+    required this.description,
+    required this.motivesAndTactics,
+    required this.attackName,
+    required this.attackRange,
+    required this.experience,
+    required this.featsJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['adversary_id'] = Variable<String>(adversaryId);
+    map['locale'] = Variable<String>(locale);
+    map['name'] = Variable<String>(name);
+    map['original_name'] = Variable<String>(originalName);
+    map['role'] = Variable<String>(role);
+    map['description'] = Variable<String>(description);
+    map['motives_and_tactics'] = Variable<String>(motivesAndTactics);
+    map['attack_name'] = Variable<String>(attackName);
+    map['attack_range'] = Variable<String>(attackRange);
+    map['experience'] = Variable<String>(experience);
+    map['feats_json'] = Variable<String>(featsJson);
+    return map;
+  }
+
+  AdversaryTranslationsCompanion toCompanion(bool nullToAbsent) {
+    return AdversaryTranslationsCompanion(
+      adversaryId: Value(adversaryId),
+      locale: Value(locale),
+      name: Value(name),
+      originalName: Value(originalName),
+      role: Value(role),
+      description: Value(description),
+      motivesAndTactics: Value(motivesAndTactics),
+      attackName: Value(attackName),
+      attackRange: Value(attackRange),
+      experience: Value(experience),
+      featsJson: Value(featsJson),
+    );
+  }
+
+  factory AdversaryTranslation.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AdversaryTranslation(
+      adversaryId: serializer.fromJson<String>(json['adversaryId']),
+      locale: serializer.fromJson<String>(json['locale']),
+      name: serializer.fromJson<String>(json['name']),
+      originalName: serializer.fromJson<String>(json['originalName']),
+      role: serializer.fromJson<String>(json['role']),
+      description: serializer.fromJson<String>(json['description']),
+      motivesAndTactics: serializer.fromJson<String>(json['motivesAndTactics']),
+      attackName: serializer.fromJson<String>(json['attackName']),
+      attackRange: serializer.fromJson<String>(json['attackRange']),
+      experience: serializer.fromJson<String>(json['experience']),
+      featsJson: serializer.fromJson<String>(json['featsJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'adversaryId': serializer.toJson<String>(adversaryId),
+      'locale': serializer.toJson<String>(locale),
+      'name': serializer.toJson<String>(name),
+      'originalName': serializer.toJson<String>(originalName),
+      'role': serializer.toJson<String>(role),
+      'description': serializer.toJson<String>(description),
+      'motivesAndTactics': serializer.toJson<String>(motivesAndTactics),
+      'attackName': serializer.toJson<String>(attackName),
+      'attackRange': serializer.toJson<String>(attackRange),
+      'experience': serializer.toJson<String>(experience),
+      'featsJson': serializer.toJson<String>(featsJson),
+    };
+  }
+
+  AdversaryTranslation copyWith({
+    String? adversaryId,
+    String? locale,
+    String? name,
+    String? originalName,
+    String? role,
+    String? description,
+    String? motivesAndTactics,
+    String? attackName,
+    String? attackRange,
+    String? experience,
+    String? featsJson,
+  }) => AdversaryTranslation(
+    adversaryId: adversaryId ?? this.adversaryId,
+    locale: locale ?? this.locale,
+    name: name ?? this.name,
+    originalName: originalName ?? this.originalName,
+    role: role ?? this.role,
+    description: description ?? this.description,
+    motivesAndTactics: motivesAndTactics ?? this.motivesAndTactics,
+    attackName: attackName ?? this.attackName,
+    attackRange: attackRange ?? this.attackRange,
+    experience: experience ?? this.experience,
+    featsJson: featsJson ?? this.featsJson,
+  );
+  AdversaryTranslation copyWithCompanion(AdversaryTranslationsCompanion data) {
+    return AdversaryTranslation(
+      adversaryId: data.adversaryId.present
+          ? data.adversaryId.value
+          : this.adversaryId,
+      locale: data.locale.present ? data.locale.value : this.locale,
+      name: data.name.present ? data.name.value : this.name,
+      originalName: data.originalName.present
+          ? data.originalName.value
+          : this.originalName,
+      role: data.role.present ? data.role.value : this.role,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      motivesAndTactics: data.motivesAndTactics.present
+          ? data.motivesAndTactics.value
+          : this.motivesAndTactics,
+      attackName: data.attackName.present
+          ? data.attackName.value
+          : this.attackName,
+      attackRange: data.attackRange.present
+          ? data.attackRange.value
+          : this.attackRange,
+      experience: data.experience.present
+          ? data.experience.value
+          : this.experience,
+      featsJson: data.featsJson.present ? data.featsJson.value : this.featsJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdversaryTranslation(')
+          ..write('adversaryId: $adversaryId, ')
+          ..write('locale: $locale, ')
+          ..write('name: $name, ')
+          ..write('originalName: $originalName, ')
+          ..write('role: $role, ')
+          ..write('description: $description, ')
+          ..write('motivesAndTactics: $motivesAndTactics, ')
+          ..write('attackName: $attackName, ')
+          ..write('attackRange: $attackRange, ')
+          ..write('experience: $experience, ')
+          ..write('featsJson: $featsJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    adversaryId,
+    locale,
+    name,
+    originalName,
+    role,
+    description,
+    motivesAndTactics,
+    attackName,
+    attackRange,
+    experience,
+    featsJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AdversaryTranslation &&
+          other.adversaryId == this.adversaryId &&
+          other.locale == this.locale &&
+          other.name == this.name &&
+          other.originalName == this.originalName &&
+          other.role == this.role &&
+          other.description == this.description &&
+          other.motivesAndTactics == this.motivesAndTactics &&
+          other.attackName == this.attackName &&
+          other.attackRange == this.attackRange &&
+          other.experience == this.experience &&
+          other.featsJson == this.featsJson);
+}
+
+class AdversaryTranslationsCompanion
+    extends UpdateCompanion<AdversaryTranslation> {
+  final Value<String> adversaryId;
+  final Value<String> locale;
+  final Value<String> name;
+  final Value<String> originalName;
+  final Value<String> role;
+  final Value<String> description;
+  final Value<String> motivesAndTactics;
+  final Value<String> attackName;
+  final Value<String> attackRange;
+  final Value<String> experience;
+  final Value<String> featsJson;
+  final Value<int> rowid;
+  const AdversaryTranslationsCompanion({
+    this.adversaryId = const Value.absent(),
+    this.locale = const Value.absent(),
+    this.name = const Value.absent(),
+    this.originalName = const Value.absent(),
+    this.role = const Value.absent(),
+    this.description = const Value.absent(),
+    this.motivesAndTactics = const Value.absent(),
+    this.attackName = const Value.absent(),
+    this.attackRange = const Value.absent(),
+    this.experience = const Value.absent(),
+    this.featsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AdversaryTranslationsCompanion.insert({
+    required String adversaryId,
+    required String locale,
+    required String name,
+    this.originalName = const Value.absent(),
+    this.role = const Value.absent(),
+    this.description = const Value.absent(),
+    this.motivesAndTactics = const Value.absent(),
+    this.attackName = const Value.absent(),
+    this.attackRange = const Value.absent(),
+    this.experience = const Value.absent(),
+    this.featsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : adversaryId = Value(adversaryId),
+       locale = Value(locale),
+       name = Value(name);
+  static Insertable<AdversaryTranslation> custom({
+    Expression<String>? adversaryId,
+    Expression<String>? locale,
+    Expression<String>? name,
+    Expression<String>? originalName,
+    Expression<String>? role,
+    Expression<String>? description,
+    Expression<String>? motivesAndTactics,
+    Expression<String>? attackName,
+    Expression<String>? attackRange,
+    Expression<String>? experience,
+    Expression<String>? featsJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (adversaryId != null) 'adversary_id': adversaryId,
+      if (locale != null) 'locale': locale,
+      if (name != null) 'name': name,
+      if (originalName != null) 'original_name': originalName,
+      if (role != null) 'role': role,
+      if (description != null) 'description': description,
+      if (motivesAndTactics != null) 'motives_and_tactics': motivesAndTactics,
+      if (attackName != null) 'attack_name': attackName,
+      if (attackRange != null) 'attack_range': attackRange,
+      if (experience != null) 'experience': experience,
+      if (featsJson != null) 'feats_json': featsJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AdversaryTranslationsCompanion copyWith({
+    Value<String>? adversaryId,
+    Value<String>? locale,
+    Value<String>? name,
+    Value<String>? originalName,
+    Value<String>? role,
+    Value<String>? description,
+    Value<String>? motivesAndTactics,
+    Value<String>? attackName,
+    Value<String>? attackRange,
+    Value<String>? experience,
+    Value<String>? featsJson,
+    Value<int>? rowid,
+  }) {
+    return AdversaryTranslationsCompanion(
+      adversaryId: adversaryId ?? this.adversaryId,
+      locale: locale ?? this.locale,
+      name: name ?? this.name,
+      originalName: originalName ?? this.originalName,
+      role: role ?? this.role,
+      description: description ?? this.description,
+      motivesAndTactics: motivesAndTactics ?? this.motivesAndTactics,
+      attackName: attackName ?? this.attackName,
+      attackRange: attackRange ?? this.attackRange,
+      experience: experience ?? this.experience,
+      featsJson: featsJson ?? this.featsJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (adversaryId.present) {
+      map['adversary_id'] = Variable<String>(adversaryId.value);
+    }
+    if (locale.present) {
+      map['locale'] = Variable<String>(locale.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (originalName.present) {
+      map['original_name'] = Variable<String>(originalName.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (motivesAndTactics.present) {
+      map['motives_and_tactics'] = Variable<String>(motivesAndTactics.value);
+    }
+    if (attackName.present) {
+      map['attack_name'] = Variable<String>(attackName.value);
+    }
+    if (attackRange.present) {
+      map['attack_range'] = Variable<String>(attackRange.value);
+    }
+    if (experience.present) {
+      map['experience'] = Variable<String>(experience.value);
+    }
+    if (featsJson.present) {
+      map['feats_json'] = Variable<String>(featsJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AdversaryTranslationsCompanion(')
+          ..write('adversaryId: $adversaryId, ')
+          ..write('locale: $locale, ')
+          ..write('name: $name, ')
+          ..write('originalName: $originalName, ')
+          ..write('role: $role, ')
+          ..write('description: $description, ')
+          ..write('motivesAndTactics: $motivesAndTactics, ')
+          ..write('attackName: $attackName, ')
+          ..write('attackRange: $attackRange, ')
+          ..write('experience: $experience, ')
+          ..write('featsJson: $featsJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5764,6 +6541,30 @@ class $EnvironmentsTable extends Environments
         requiredDuringInsert: false,
         defaultValue: Constant(AdversarySource.homebrew.name),
       ).withConverter<AdversarySource>($EnvironmentsTable.$convertersource);
+  static const VerificationMeta _sourceBookMeta = const VerificationMeta(
+    'sourceBook',
+  );
+  @override
+  late final GeneratedColumn<String> sourceBook = GeneratedColumn<String>(
+    'source_book',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('core'),
+  );
+  static const VerificationMeta _defaultLocaleMeta = const VerificationMeta(
+    'defaultLocale',
+  );
+  @override
+  late final GeneratedColumn<String> defaultLocale = GeneratedColumn<String>(
+    'default_locale',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('en'),
+  );
   static const VerificationMeta _isFavoriteMeta = const VerificationMeta(
     'isFavorite',
   );
@@ -5792,6 +6593,8 @@ class $EnvironmentsTable extends Environments
     potentialAdversaries,
     featsJson,
     source,
+    sourceBook,
+    defaultLocale,
     isFavorite,
   ];
   @override
@@ -5871,6 +6674,21 @@ class $EnvironmentsTable extends Environments
         featsJson.isAcceptableOrUnknown(data['feats_json']!, _featsJsonMeta),
       );
     }
+    if (data.containsKey('source_book')) {
+      context.handle(
+        _sourceBookMeta,
+        sourceBook.isAcceptableOrUnknown(data['source_book']!, _sourceBookMeta),
+      );
+    }
+    if (data.containsKey('default_locale')) {
+      context.handle(
+        _defaultLocaleMeta,
+        defaultLocale.isAcceptableOrUnknown(
+          data['default_locale']!,
+          _defaultLocaleMeta,
+        ),
+      );
+    }
     if (data.containsKey('is_favorite')) {
       context.handle(
         _isFavoriteMeta,
@@ -5932,6 +6750,14 @@ class $EnvironmentsTable extends Environments
           data['${effectivePrefix}source'],
         )!,
       ),
+      sourceBook: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_book'],
+      )!,
+      defaultLocale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}default_locale'],
+      )!,
       isFavorite: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_favorite'],
@@ -5966,6 +6792,8 @@ class Environment extends DataClass implements Insertable<Environment> {
   final String potentialAdversaries;
   final String featsJson;
   final AdversarySource source;
+  final String sourceBook;
+  final String defaultLocale;
   final bool isFavorite;
   const Environment({
     required this.id,
@@ -5979,6 +6807,8 @@ class Environment extends DataClass implements Insertable<Environment> {
     required this.potentialAdversaries,
     required this.featsJson,
     required this.source,
+    required this.sourceBook,
+    required this.defaultLocale,
     required this.isFavorite,
   });
   @override
@@ -6001,6 +6831,8 @@ class Environment extends DataClass implements Insertable<Environment> {
         $EnvironmentsTable.$convertersource.toSql(source),
       );
     }
+    map['source_book'] = Variable<String>(sourceBook);
+    map['default_locale'] = Variable<String>(defaultLocale);
     map['is_favorite'] = Variable<bool>(isFavorite);
     return map;
   }
@@ -6020,6 +6852,8 @@ class Environment extends DataClass implements Insertable<Environment> {
       potentialAdversaries: Value(potentialAdversaries),
       featsJson: Value(featsJson),
       source: Value(source),
+      sourceBook: Value(sourceBook),
+      defaultLocale: Value(defaultLocale),
       isFavorite: Value(isFavorite),
     );
   }
@@ -6045,6 +6879,8 @@ class Environment extends DataClass implements Insertable<Environment> {
       source: $EnvironmentsTable.$convertersource.fromJson(
         serializer.fromJson<String>(json['source']),
       ),
+      sourceBook: serializer.fromJson<String>(json['sourceBook']),
+      defaultLocale: serializer.fromJson<String>(json['defaultLocale']),
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
     );
   }
@@ -6065,6 +6901,8 @@ class Environment extends DataClass implements Insertable<Environment> {
       'source': serializer.toJson<String>(
         $EnvironmentsTable.$convertersource.toJson(source),
       ),
+      'sourceBook': serializer.toJson<String>(sourceBook),
+      'defaultLocale': serializer.toJson<String>(defaultLocale),
       'isFavorite': serializer.toJson<bool>(isFavorite),
     };
   }
@@ -6081,6 +6919,8 @@ class Environment extends DataClass implements Insertable<Environment> {
     String? potentialAdversaries,
     String? featsJson,
     AdversarySource? source,
+    String? sourceBook,
+    String? defaultLocale,
     bool? isFavorite,
   }) => Environment(
     id: id ?? this.id,
@@ -6094,6 +6934,8 @@ class Environment extends DataClass implements Insertable<Environment> {
     potentialAdversaries: potentialAdversaries ?? this.potentialAdversaries,
     featsJson: featsJson ?? this.featsJson,
     source: source ?? this.source,
+    sourceBook: sourceBook ?? this.sourceBook,
+    defaultLocale: defaultLocale ?? this.defaultLocale,
     isFavorite: isFavorite ?? this.isFavorite,
   );
   Environment copyWithCompanion(EnvironmentsCompanion data) {
@@ -6117,6 +6959,12 @@ class Environment extends DataClass implements Insertable<Environment> {
           : this.potentialAdversaries,
       featsJson: data.featsJson.present ? data.featsJson.value : this.featsJson,
       source: data.source.present ? data.source.value : this.source,
+      sourceBook: data.sourceBook.present
+          ? data.sourceBook.value
+          : this.sourceBook,
+      defaultLocale: data.defaultLocale.present
+          ? data.defaultLocale.value
+          : this.defaultLocale,
       isFavorite: data.isFavorite.present
           ? data.isFavorite.value
           : this.isFavorite,
@@ -6137,6 +6985,8 @@ class Environment extends DataClass implements Insertable<Environment> {
           ..write('potentialAdversaries: $potentialAdversaries, ')
           ..write('featsJson: $featsJson, ')
           ..write('source: $source, ')
+          ..write('sourceBook: $sourceBook, ')
+          ..write('defaultLocale: $defaultLocale, ')
           ..write('isFavorite: $isFavorite')
           ..write(')'))
         .toString();
@@ -6155,6 +7005,8 @@ class Environment extends DataClass implements Insertable<Environment> {
     potentialAdversaries,
     featsJson,
     source,
+    sourceBook,
+    defaultLocale,
     isFavorite,
   );
   @override
@@ -6172,6 +7024,8 @@ class Environment extends DataClass implements Insertable<Environment> {
           other.potentialAdversaries == this.potentialAdversaries &&
           other.featsJson == this.featsJson &&
           other.source == this.source &&
+          other.sourceBook == this.sourceBook &&
+          other.defaultLocale == this.defaultLocale &&
           other.isFavorite == this.isFavorite);
 }
 
@@ -6187,6 +7041,8 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
   final Value<String> potentialAdversaries;
   final Value<String> featsJson;
   final Value<AdversarySource> source;
+  final Value<String> sourceBook;
+  final Value<String> defaultLocale;
   final Value<bool> isFavorite;
   final Value<int> rowid;
   const EnvironmentsCompanion({
@@ -6201,6 +7057,8 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     this.potentialAdversaries = const Value.absent(),
     this.featsJson = const Value.absent(),
     this.source = const Value.absent(),
+    this.sourceBook = const Value.absent(),
+    this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -6216,6 +7074,8 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     this.potentialAdversaries = const Value.absent(),
     this.featsJson = const Value.absent(),
     this.source = const Value.absent(),
+    this.sourceBook = const Value.absent(),
+    this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : name = Value(name);
@@ -6231,6 +7091,8 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     Expression<String>? potentialAdversaries,
     Expression<String>? featsJson,
     Expression<String>? source,
+    Expression<String>? sourceBook,
+    Expression<String>? defaultLocale,
     Expression<bool>? isFavorite,
     Expression<int>? rowid,
   }) {
@@ -6247,6 +7109,8 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
         'potential_adversaries': potentialAdversaries,
       if (featsJson != null) 'feats_json': featsJson,
       if (source != null) 'source': source,
+      if (sourceBook != null) 'source_book': sourceBook,
+      if (defaultLocale != null) 'default_locale': defaultLocale,
       if (isFavorite != null) 'is_favorite': isFavorite,
       if (rowid != null) 'rowid': rowid,
     });
@@ -6264,6 +7128,8 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     Value<String>? potentialAdversaries,
     Value<String>? featsJson,
     Value<AdversarySource>? source,
+    Value<String>? sourceBook,
+    Value<String>? defaultLocale,
     Value<bool>? isFavorite,
     Value<int>? rowid,
   }) {
@@ -6279,6 +7145,8 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
       potentialAdversaries: potentialAdversaries ?? this.potentialAdversaries,
       featsJson: featsJson ?? this.featsJson,
       source: source ?? this.source,
+      sourceBook: sourceBook ?? this.sourceBook,
+      defaultLocale: defaultLocale ?? this.defaultLocale,
       isFavorite: isFavorite ?? this.isFavorite,
       rowid: rowid ?? this.rowid,
     );
@@ -6324,6 +7192,12 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
         $EnvironmentsTable.$convertersource.toSql(source.value),
       );
     }
+    if (sourceBook.present) {
+      map['source_book'] = Variable<String>(sourceBook.value);
+    }
+    if (defaultLocale.present) {
+      map['default_locale'] = Variable<String>(defaultLocale.value);
+    }
     if (isFavorite.present) {
       map['is_favorite'] = Variable<bool>(isFavorite.value);
     }
@@ -6347,7 +7221,592 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
           ..write('potentialAdversaries: $potentialAdversaries, ')
           ..write('featsJson: $featsJson, ')
           ..write('source: $source, ')
+          ..write('sourceBook: $sourceBook, ')
+          ..write('defaultLocale: $defaultLocale, ')
           ..write('isFavorite: $isFavorite, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnvironmentTranslationsTable extends EnvironmentTranslations
+    with TableInfo<$EnvironmentTranslationsTable, EnvironmentTranslation> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnvironmentTranslationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _environmentIdMeta = const VerificationMeta(
+    'environmentId',
+  );
+  @override
+  late final GeneratedColumn<String> environmentId = GeneratedColumn<String>(
+    'environment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES environments (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _localeMeta = const VerificationMeta('locale');
+  @override
+  late final GeneratedColumn<String> locale = GeneratedColumn<String>(
+    'locale',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 200,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originalNameMeta = const VerificationMeta(
+    'originalName',
+  );
+  @override
+  late final GeneratedColumn<String> originalName = GeneratedColumn<String>(
+    'original_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _impulsesMeta = const VerificationMeta(
+    'impulses',
+  );
+  @override
+  late final GeneratedColumn<String> impulses = GeneratedColumn<String>(
+    'impulses',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _potentialAdversariesMeta =
+      const VerificationMeta('potentialAdversaries');
+  @override
+  late final GeneratedColumn<String> potentialAdversaries =
+      GeneratedColumn<String>(
+        'potential_adversaries',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      );
+  static const VerificationMeta _featsJsonMeta = const VerificationMeta(
+    'featsJson',
+  );
+  @override
+  late final GeneratedColumn<String> featsJson = GeneratedColumn<String>(
+    'feats_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    environmentId,
+    locale,
+    name,
+    originalName,
+    type,
+    description,
+    impulses,
+    potentialAdversaries,
+    featsJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'environment_translations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EnvironmentTranslation> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('environment_id')) {
+      context.handle(
+        _environmentIdMeta,
+        environmentId.isAcceptableOrUnknown(
+          data['environment_id']!,
+          _environmentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_environmentIdMeta);
+    }
+    if (data.containsKey('locale')) {
+      context.handle(
+        _localeMeta,
+        locale.isAcceptableOrUnknown(data['locale']!, _localeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_localeMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('original_name')) {
+      context.handle(
+        _originalNameMeta,
+        originalName.isAcceptableOrUnknown(
+          data['original_name']!,
+          _originalNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('impulses')) {
+      context.handle(
+        _impulsesMeta,
+        impulses.isAcceptableOrUnknown(data['impulses']!, _impulsesMeta),
+      );
+    }
+    if (data.containsKey('potential_adversaries')) {
+      context.handle(
+        _potentialAdversariesMeta,
+        potentialAdversaries.isAcceptableOrUnknown(
+          data['potential_adversaries']!,
+          _potentialAdversariesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('feats_json')) {
+      context.handle(
+        _featsJsonMeta,
+        featsJson.isAcceptableOrUnknown(data['feats_json']!, _featsJsonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {environmentId, locale};
+  @override
+  EnvironmentTranslation map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnvironmentTranslation(
+      environmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}environment_id'],
+      )!,
+      locale: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      originalName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_name'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      impulses: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}impulses'],
+      )!,
+      potentialAdversaries: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}potential_adversaries'],
+      )!,
+      featsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}feats_json'],
+      )!,
+    );
+  }
+
+  @override
+  $EnvironmentTranslationsTable createAlias(String alias) {
+    return $EnvironmentTranslationsTable(attachedDatabase, alias);
+  }
+}
+
+class EnvironmentTranslation extends DataClass
+    implements Insertable<EnvironmentTranslation> {
+  final String environmentId;
+  final String locale;
+  final String name;
+  final String originalName;
+  final String type;
+  final String description;
+  final String impulses;
+  final String potentialAdversaries;
+  final String featsJson;
+  const EnvironmentTranslation({
+    required this.environmentId,
+    required this.locale,
+    required this.name,
+    required this.originalName,
+    required this.type,
+    required this.description,
+    required this.impulses,
+    required this.potentialAdversaries,
+    required this.featsJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['environment_id'] = Variable<String>(environmentId);
+    map['locale'] = Variable<String>(locale);
+    map['name'] = Variable<String>(name);
+    map['original_name'] = Variable<String>(originalName);
+    map['type'] = Variable<String>(type);
+    map['description'] = Variable<String>(description);
+    map['impulses'] = Variable<String>(impulses);
+    map['potential_adversaries'] = Variable<String>(potentialAdversaries);
+    map['feats_json'] = Variable<String>(featsJson);
+    return map;
+  }
+
+  EnvironmentTranslationsCompanion toCompanion(bool nullToAbsent) {
+    return EnvironmentTranslationsCompanion(
+      environmentId: Value(environmentId),
+      locale: Value(locale),
+      name: Value(name),
+      originalName: Value(originalName),
+      type: Value(type),
+      description: Value(description),
+      impulses: Value(impulses),
+      potentialAdversaries: Value(potentialAdversaries),
+      featsJson: Value(featsJson),
+    );
+  }
+
+  factory EnvironmentTranslation.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnvironmentTranslation(
+      environmentId: serializer.fromJson<String>(json['environmentId']),
+      locale: serializer.fromJson<String>(json['locale']),
+      name: serializer.fromJson<String>(json['name']),
+      originalName: serializer.fromJson<String>(json['originalName']),
+      type: serializer.fromJson<String>(json['type']),
+      description: serializer.fromJson<String>(json['description']),
+      impulses: serializer.fromJson<String>(json['impulses']),
+      potentialAdversaries: serializer.fromJson<String>(
+        json['potentialAdversaries'],
+      ),
+      featsJson: serializer.fromJson<String>(json['featsJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'environmentId': serializer.toJson<String>(environmentId),
+      'locale': serializer.toJson<String>(locale),
+      'name': serializer.toJson<String>(name),
+      'originalName': serializer.toJson<String>(originalName),
+      'type': serializer.toJson<String>(type),
+      'description': serializer.toJson<String>(description),
+      'impulses': serializer.toJson<String>(impulses),
+      'potentialAdversaries': serializer.toJson<String>(potentialAdversaries),
+      'featsJson': serializer.toJson<String>(featsJson),
+    };
+  }
+
+  EnvironmentTranslation copyWith({
+    String? environmentId,
+    String? locale,
+    String? name,
+    String? originalName,
+    String? type,
+    String? description,
+    String? impulses,
+    String? potentialAdversaries,
+    String? featsJson,
+  }) => EnvironmentTranslation(
+    environmentId: environmentId ?? this.environmentId,
+    locale: locale ?? this.locale,
+    name: name ?? this.name,
+    originalName: originalName ?? this.originalName,
+    type: type ?? this.type,
+    description: description ?? this.description,
+    impulses: impulses ?? this.impulses,
+    potentialAdversaries: potentialAdversaries ?? this.potentialAdversaries,
+    featsJson: featsJson ?? this.featsJson,
+  );
+  EnvironmentTranslation copyWithCompanion(
+    EnvironmentTranslationsCompanion data,
+  ) {
+    return EnvironmentTranslation(
+      environmentId: data.environmentId.present
+          ? data.environmentId.value
+          : this.environmentId,
+      locale: data.locale.present ? data.locale.value : this.locale,
+      name: data.name.present ? data.name.value : this.name,
+      originalName: data.originalName.present
+          ? data.originalName.value
+          : this.originalName,
+      type: data.type.present ? data.type.value : this.type,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      impulses: data.impulses.present ? data.impulses.value : this.impulses,
+      potentialAdversaries: data.potentialAdversaries.present
+          ? data.potentialAdversaries.value
+          : this.potentialAdversaries,
+      featsJson: data.featsJson.present ? data.featsJson.value : this.featsJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnvironmentTranslation(')
+          ..write('environmentId: $environmentId, ')
+          ..write('locale: $locale, ')
+          ..write('name: $name, ')
+          ..write('originalName: $originalName, ')
+          ..write('type: $type, ')
+          ..write('description: $description, ')
+          ..write('impulses: $impulses, ')
+          ..write('potentialAdversaries: $potentialAdversaries, ')
+          ..write('featsJson: $featsJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    environmentId,
+    locale,
+    name,
+    originalName,
+    type,
+    description,
+    impulses,
+    potentialAdversaries,
+    featsJson,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnvironmentTranslation &&
+          other.environmentId == this.environmentId &&
+          other.locale == this.locale &&
+          other.name == this.name &&
+          other.originalName == this.originalName &&
+          other.type == this.type &&
+          other.description == this.description &&
+          other.impulses == this.impulses &&
+          other.potentialAdversaries == this.potentialAdversaries &&
+          other.featsJson == this.featsJson);
+}
+
+class EnvironmentTranslationsCompanion
+    extends UpdateCompanion<EnvironmentTranslation> {
+  final Value<String> environmentId;
+  final Value<String> locale;
+  final Value<String> name;
+  final Value<String> originalName;
+  final Value<String> type;
+  final Value<String> description;
+  final Value<String> impulses;
+  final Value<String> potentialAdversaries;
+  final Value<String> featsJson;
+  final Value<int> rowid;
+  const EnvironmentTranslationsCompanion({
+    this.environmentId = const Value.absent(),
+    this.locale = const Value.absent(),
+    this.name = const Value.absent(),
+    this.originalName = const Value.absent(),
+    this.type = const Value.absent(),
+    this.description = const Value.absent(),
+    this.impulses = const Value.absent(),
+    this.potentialAdversaries = const Value.absent(),
+    this.featsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EnvironmentTranslationsCompanion.insert({
+    required String environmentId,
+    required String locale,
+    required String name,
+    this.originalName = const Value.absent(),
+    this.type = const Value.absent(),
+    this.description = const Value.absent(),
+    this.impulses = const Value.absent(),
+    this.potentialAdversaries = const Value.absent(),
+    this.featsJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : environmentId = Value(environmentId),
+       locale = Value(locale),
+       name = Value(name);
+  static Insertable<EnvironmentTranslation> custom({
+    Expression<String>? environmentId,
+    Expression<String>? locale,
+    Expression<String>? name,
+    Expression<String>? originalName,
+    Expression<String>? type,
+    Expression<String>? description,
+    Expression<String>? impulses,
+    Expression<String>? potentialAdversaries,
+    Expression<String>? featsJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (environmentId != null) 'environment_id': environmentId,
+      if (locale != null) 'locale': locale,
+      if (name != null) 'name': name,
+      if (originalName != null) 'original_name': originalName,
+      if (type != null) 'type': type,
+      if (description != null) 'description': description,
+      if (impulses != null) 'impulses': impulses,
+      if (potentialAdversaries != null)
+        'potential_adversaries': potentialAdversaries,
+      if (featsJson != null) 'feats_json': featsJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EnvironmentTranslationsCompanion copyWith({
+    Value<String>? environmentId,
+    Value<String>? locale,
+    Value<String>? name,
+    Value<String>? originalName,
+    Value<String>? type,
+    Value<String>? description,
+    Value<String>? impulses,
+    Value<String>? potentialAdversaries,
+    Value<String>? featsJson,
+    Value<int>? rowid,
+  }) {
+    return EnvironmentTranslationsCompanion(
+      environmentId: environmentId ?? this.environmentId,
+      locale: locale ?? this.locale,
+      name: name ?? this.name,
+      originalName: originalName ?? this.originalName,
+      type: type ?? this.type,
+      description: description ?? this.description,
+      impulses: impulses ?? this.impulses,
+      potentialAdversaries: potentialAdversaries ?? this.potentialAdversaries,
+      featsJson: featsJson ?? this.featsJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (environmentId.present) {
+      map['environment_id'] = Variable<String>(environmentId.value);
+    }
+    if (locale.present) {
+      map['locale'] = Variable<String>(locale.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (originalName.present) {
+      map['original_name'] = Variable<String>(originalName.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (impulses.present) {
+      map['impulses'] = Variable<String>(impulses.value);
+    }
+    if (potentialAdversaries.present) {
+      map['potential_adversaries'] = Variable<String>(
+        potentialAdversaries.value,
+      );
+    }
+    if (featsJson.present) {
+      map['feats_json'] = Variable<String>(featsJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnvironmentTranslationsCompanion(')
+          ..write('environmentId: $environmentId, ')
+          ..write('locale: $locale, ')
+          ..write('name: $name, ')
+          ..write('originalName: $originalName, ')
+          ..write('type: $type, ')
+          ..write('description: $description, ')
+          ..write('impulses: $impulses, ')
+          ..write('potentialAdversaries: $potentialAdversaries, ')
+          ..write('featsJson: $featsJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8480,7 +9939,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CountdownsTable countdowns = $CountdownsTable(this);
   late final $FearHistoryTable fearHistory = $FearHistoryTable(this);
   late final $AdversariesTable adversaries = $AdversariesTable(this);
+  late final $AdversaryTranslationsTable adversaryTranslations =
+      $AdversaryTranslationsTable(this);
   late final $EnvironmentsTable environments = $EnvironmentsTable(this);
+  late final $EnvironmentTranslationsTable environmentTranslations =
+      $EnvironmentTranslationsTable(this);
   late final $SrdReferenceEntriesTable srdReferenceEntries =
       $SrdReferenceEntriesTable(this);
   late final $EncountersTable encounters = $EncountersTable(this);
@@ -8502,7 +9965,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     countdowns,
     fearHistory,
     adversaries,
+    adversaryTranslations,
     environments,
+    environmentTranslations,
     srdReferenceEntries,
     encounters,
     encounterAdversaries,
@@ -8596,10 +10061,26 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
+        'adversaries',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('adversary_translations', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
         'campaigns',
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('environments', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'environments',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('environment_translations', kind: UpdateKind.delete),
+      ],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -13682,6 +15163,8 @@ typedef $$AdversariesTableCreateCompanionBuilder =
       Value<String> experience,
       Value<String> featsJson,
       Value<AdversarySource> source,
+      Value<String> sourceBook,
+      Value<String> defaultLocale,
       Value<bool> isFavorite,
       Value<int> rowid,
     });
@@ -13705,6 +15188,8 @@ typedef $$AdversariesTableUpdateCompanionBuilder =
       Value<String> experience,
       Value<String> featsJson,
       Value<AdversarySource> source,
+      Value<String> sourceBook,
+      Value<String> defaultLocale,
       Value<bool> isFavorite,
       Value<int> rowid,
     });
@@ -13727,6 +15212,31 @@ final class $$AdversariesTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $AdversaryTranslationsTable,
+    List<AdversaryTranslation>
+  >
+  _adversaryTranslationsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.adversaryTranslations,
+        aliasName: 'adversaries__id__adversary_translations__adversary_id',
+      );
+
+  $$AdversaryTranslationsTableProcessedTableManager
+  get adversaryTranslationsRefs {
+    final manager = $$AdversaryTranslationsTableTableManager(
+      $_db,
+      $_db.adversaryTranslations,
+    ).filter((f) => f.adversaryId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _adversaryTranslationsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
@@ -13851,6 +15361,16 @@ class $$AdversariesTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
+  ColumnFilters<String> get sourceBook => $composableBuilder(
+    column: $table.sourceBook,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get defaultLocale => $composableBuilder(
+    column: $table.defaultLocale,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
     builder: (column) => ColumnFilters(column),
@@ -13877,6 +15397,32 @@ class $$AdversariesTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> adversaryTranslationsRefs(
+    Expression<bool> Function($$AdversaryTranslationsTableFilterComposer f) f,
+  ) {
+    final $$AdversaryTranslationsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.adversaryTranslations,
+          getReferencedColumn: (t) => t.adversaryId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AdversaryTranslationsTableFilterComposer(
+                $db: $db,
+                $table: $db.adversaryTranslations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 
   Expression<bool> encounterAdversariesRefs(
@@ -13999,6 +15545,16 @@ class $$AdversariesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get sourceBook => $composableBuilder(
+    column: $table.sourceBook,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get defaultLocale => $composableBuilder(
+    column: $table.defaultLocale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
     builder: (column) => ColumnOrderings(column),
@@ -14104,6 +15660,16 @@ class $$AdversariesTableAnnotationComposer
   GeneratedColumnWithTypeConverter<AdversarySource, String> get source =>
       $composableBuilder(column: $table.source, builder: (column) => column);
 
+  GeneratedColumn<String> get sourceBook => $composableBuilder(
+    column: $table.sourceBook,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get defaultLocale => $composableBuilder(
+    column: $table.defaultLocale,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
     builder: (column) => column,
@@ -14130,6 +15696,32 @@ class $$AdversariesTableAnnotationComposer
           ),
     );
     return composer;
+  }
+
+  Expression<T> adversaryTranslationsRefs<T extends Object>(
+    Expression<T> Function($$AdversaryTranslationsTableAnnotationComposer a) f,
+  ) {
+    final $$AdversaryTranslationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.adversaryTranslations,
+          getReferencedColumn: (t) => t.adversaryId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$AdversaryTranslationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.adversaryTranslations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 
   Expression<T> encounterAdversariesRefs<T extends Object>(
@@ -14174,6 +15766,7 @@ class $$AdversariesTableTableManager
           Adversary,
           PrefetchHooks Function({
             bool campaignId,
+            bool adversaryTranslationsRefs,
             bool encounterAdversariesRefs,
           })
         > {
@@ -14208,6 +15801,8 @@ class $$AdversariesTableTableManager
                 Value<String> experience = const Value.absent(),
                 Value<String> featsJson = const Value.absent(),
                 Value<AdversarySource> source = const Value.absent(),
+                Value<String> sourceBook = const Value.absent(),
+                Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AdversariesCompanion(
@@ -14229,6 +15824,8 @@ class $$AdversariesTableTableManager
                 experience: experience,
                 featsJson: featsJson,
                 source: source,
+                sourceBook: sourceBook,
+                defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
                 rowid: rowid,
               ),
@@ -14252,6 +15849,8 @@ class $$AdversariesTableTableManager
                 Value<String> experience = const Value.absent(),
                 Value<String> featsJson = const Value.absent(),
                 Value<AdversarySource> source = const Value.absent(),
+                Value<String> sourceBook = const Value.absent(),
+                Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AdversariesCompanion.insert(
@@ -14273,6 +15872,8 @@ class $$AdversariesTableTableManager
                 experience: experience,
                 featsJson: featsJson,
                 source: source,
+                sourceBook: sourceBook,
+                defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
                 rowid: rowid,
               ),
@@ -14285,10 +15886,15 @@ class $$AdversariesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({campaignId = false, encounterAdversariesRefs = false}) {
+              ({
+                campaignId = false,
+                adversaryTranslationsRefs = false,
+                encounterAdversariesRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
+                    if (adversaryTranslationsRefs) db.adversaryTranslations,
                     if (encounterAdversariesRefs) db.encounterAdversaries,
                   ],
                   addJoins:
@@ -14327,6 +15933,27 @@ class $$AdversariesTableTableManager
                       },
                   getPrefetchedDataCallback: (items) async {
                     return [
+                      if (adversaryTranslationsRefs)
+                        await $_getPrefetchedData<
+                          Adversary,
+                          $AdversariesTable,
+                          AdversaryTranslation
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AdversariesTableReferences
+                              ._adversaryTranslationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AdversariesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).adversaryTranslationsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.adversaryId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (encounterAdversariesRefs)
                         await $_getPrefetchedData<
                           Adversary,
@@ -14368,7 +15995,479 @@ typedef $$AdversariesTableProcessedTableManager =
       $$AdversariesTableUpdateCompanionBuilder,
       (Adversary, $$AdversariesTableReferences),
       Adversary,
-      PrefetchHooks Function({bool campaignId, bool encounterAdversariesRefs})
+      PrefetchHooks Function({
+        bool campaignId,
+        bool adversaryTranslationsRefs,
+        bool encounterAdversariesRefs,
+      })
+    >;
+typedef $$AdversaryTranslationsTableCreateCompanionBuilder =
+    AdversaryTranslationsCompanion Function({
+      required String adversaryId,
+      required String locale,
+      required String name,
+      Value<String> originalName,
+      Value<String> role,
+      Value<String> description,
+      Value<String> motivesAndTactics,
+      Value<String> attackName,
+      Value<String> attackRange,
+      Value<String> experience,
+      Value<String> featsJson,
+      Value<int> rowid,
+    });
+typedef $$AdversaryTranslationsTableUpdateCompanionBuilder =
+    AdversaryTranslationsCompanion Function({
+      Value<String> adversaryId,
+      Value<String> locale,
+      Value<String> name,
+      Value<String> originalName,
+      Value<String> role,
+      Value<String> description,
+      Value<String> motivesAndTactics,
+      Value<String> attackName,
+      Value<String> attackRange,
+      Value<String> experience,
+      Value<String> featsJson,
+      Value<int> rowid,
+    });
+
+final class $$AdversaryTranslationsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $AdversaryTranslationsTable,
+          AdversaryTranslation
+        > {
+  $$AdversaryTranslationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AdversariesTable _adversaryIdTable(_$AppDatabase db) => db.adversaries
+      .createAlias('adversary_translations__adversary_id__adversaries__id');
+
+  $$AdversariesTableProcessedTableManager get adversaryId {
+    final $_column = $_itemColumn<String>('adversary_id')!;
+
+    final manager = $$AdversariesTableTableManager(
+      $_db,
+      $_db.adversaries,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_adversaryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AdversaryTranslationsTableFilterComposer
+    extends Composer<_$AppDatabase, $AdversaryTranslationsTable> {
+  $$AdversaryTranslationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get motivesAndTactics => $composableBuilder(
+    column: $table.motivesAndTactics,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attackName => $composableBuilder(
+    column: $table.attackName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attackRange => $composableBuilder(
+    column: $table.attackRange,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get experience => $composableBuilder(
+    column: $table.experience,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get featsJson => $composableBuilder(
+    column: $table.featsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AdversariesTableFilterComposer get adversaryId {
+    final $$AdversariesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.adversaryId,
+      referencedTable: $db.adversaries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AdversariesTableFilterComposer(
+            $db: $db,
+            $table: $db.adversaries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AdversaryTranslationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AdversaryTranslationsTable> {
+  $$AdversaryTranslationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get motivesAndTactics => $composableBuilder(
+    column: $table.motivesAndTactics,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attackName => $composableBuilder(
+    column: $table.attackName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attackRange => $composableBuilder(
+    column: $table.attackRange,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get experience => $composableBuilder(
+    column: $table.experience,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get featsJson => $composableBuilder(
+    column: $table.featsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AdversariesTableOrderingComposer get adversaryId {
+    final $$AdversariesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.adversaryId,
+      referencedTable: $db.adversaries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AdversariesTableOrderingComposer(
+            $db: $db,
+            $table: $db.adversaries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AdversaryTranslationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AdversaryTranslationsTable> {
+  $$AdversaryTranslationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get locale =>
+      $composableBuilder(column: $table.locale, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get motivesAndTactics => $composableBuilder(
+    column: $table.motivesAndTactics,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get attackName => $composableBuilder(
+    column: $table.attackName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get attackRange => $composableBuilder(
+    column: $table.attackRange,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get experience => $composableBuilder(
+    column: $table.experience,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get featsJson =>
+      $composableBuilder(column: $table.featsJson, builder: (column) => column);
+
+  $$AdversariesTableAnnotationComposer get adversaryId {
+    final $$AdversariesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.adversaryId,
+      referencedTable: $db.adversaries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AdversariesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.adversaries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AdversaryTranslationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AdversaryTranslationsTable,
+          AdversaryTranslation,
+          $$AdversaryTranslationsTableFilterComposer,
+          $$AdversaryTranslationsTableOrderingComposer,
+          $$AdversaryTranslationsTableAnnotationComposer,
+          $$AdversaryTranslationsTableCreateCompanionBuilder,
+          $$AdversaryTranslationsTableUpdateCompanionBuilder,
+          (AdversaryTranslation, $$AdversaryTranslationsTableReferences),
+          AdversaryTranslation,
+          PrefetchHooks Function({bool adversaryId})
+        > {
+  $$AdversaryTranslationsTableTableManager(
+    _$AppDatabase db,
+    $AdversaryTranslationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AdversaryTranslationsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AdversaryTranslationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AdversaryTranslationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> adversaryId = const Value.absent(),
+                Value<String> locale = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> originalName = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> motivesAndTactics = const Value.absent(),
+                Value<String> attackName = const Value.absent(),
+                Value<String> attackRange = const Value.absent(),
+                Value<String> experience = const Value.absent(),
+                Value<String> featsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AdversaryTranslationsCompanion(
+                adversaryId: adversaryId,
+                locale: locale,
+                name: name,
+                originalName: originalName,
+                role: role,
+                description: description,
+                motivesAndTactics: motivesAndTactics,
+                attackName: attackName,
+                attackRange: attackRange,
+                experience: experience,
+                featsJson: featsJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String adversaryId,
+                required String locale,
+                required String name,
+                Value<String> originalName = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> motivesAndTactics = const Value.absent(),
+                Value<String> attackName = const Value.absent(),
+                Value<String> attackRange = const Value.absent(),
+                Value<String> experience = const Value.absent(),
+                Value<String> featsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AdversaryTranslationsCompanion.insert(
+                adversaryId: adversaryId,
+                locale: locale,
+                name: name,
+                originalName: originalName,
+                role: role,
+                description: description,
+                motivesAndTactics: motivesAndTactics,
+                attackName: attackName,
+                attackRange: attackRange,
+                experience: experience,
+                featsJson: featsJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $AdversaryTranslationsTable,
+                    AdversaryTranslation
+                  >(table),
+                  $$AdversaryTranslationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({adversaryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (adversaryId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.adversaryId,
+                                referencedTable:
+                                    $$AdversaryTranslationsTableReferences
+                                        ._adversaryIdTable(db),
+                                referencedColumn:
+                                    $$AdversaryTranslationsTableReferences
+                                        ._adversaryIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AdversaryTranslationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AdversaryTranslationsTable,
+      AdversaryTranslation,
+      $$AdversaryTranslationsTableFilterComposer,
+      $$AdversaryTranslationsTableOrderingComposer,
+      $$AdversaryTranslationsTableAnnotationComposer,
+      $$AdversaryTranslationsTableCreateCompanionBuilder,
+      $$AdversaryTranslationsTableUpdateCompanionBuilder,
+      (AdversaryTranslation, $$AdversaryTranslationsTableReferences),
+      AdversaryTranslation,
+      PrefetchHooks Function({bool adversaryId})
     >;
 typedef $$EnvironmentsTableCreateCompanionBuilder =
     EnvironmentsCompanion Function({
@@ -14383,6 +16482,8 @@ typedef $$EnvironmentsTableCreateCompanionBuilder =
       Value<String> potentialAdversaries,
       Value<String> featsJson,
       Value<AdversarySource> source,
+      Value<String> sourceBook,
+      Value<String> defaultLocale,
       Value<bool> isFavorite,
       Value<int> rowid,
     });
@@ -14399,6 +16500,8 @@ typedef $$EnvironmentsTableUpdateCompanionBuilder =
       Value<String> potentialAdversaries,
       Value<String> featsJson,
       Value<AdversarySource> source,
+      Value<String> sourceBook,
+      Value<String> defaultLocale,
       Value<bool> isFavorite,
       Value<int> rowid,
     });
@@ -14421,6 +16524,31 @@ final class $$EnvironmentsTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $EnvironmentTranslationsTable,
+    List<EnvironmentTranslation>
+  >
+  _environmentTranslationsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.environmentTranslations,
+        aliasName: 'environments__id__environment_translations__environment_id',
+      );
+
+  $$EnvironmentTranslationsTableProcessedTableManager
+  get environmentTranslationsRefs {
+    final manager = $$EnvironmentTranslationsTableTableManager(
+      $_db,
+      $_db.environmentTranslations,
+    ).filter((f) => f.environmentId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _environmentTranslationsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
@@ -14503,6 +16631,16 @@ class $$EnvironmentsTableFilterComposer
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
+  ColumnFilters<String> get sourceBook => $composableBuilder(
+    column: $table.sourceBook,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get defaultLocale => $composableBuilder(
+    column: $table.defaultLocale,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
     builder: (column) => ColumnFilters(column),
@@ -14529,6 +16667,32 @@ class $$EnvironmentsTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> environmentTranslationsRefs(
+    Expression<bool> Function($$EnvironmentTranslationsTableFilterComposer f) f,
+  ) {
+    final $$EnvironmentTranslationsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.environmentTranslations,
+          getReferencedColumn: (t) => t.environmentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EnvironmentTranslationsTableFilterComposer(
+                $db: $db,
+                $table: $db.environmentTranslations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 
   Expression<bool> encountersRefs(
@@ -14616,6 +16780,16 @@ class $$EnvironmentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get sourceBook => $composableBuilder(
+    column: $table.sourceBook,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get defaultLocale => $composableBuilder(
+    column: $table.defaultLocale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
     builder: (column) => ColumnOrderings(column),
@@ -14690,6 +16864,16 @@ class $$EnvironmentsTableAnnotationComposer
   GeneratedColumnWithTypeConverter<AdversarySource, String> get source =>
       $composableBuilder(column: $table.source, builder: (column) => column);
 
+  GeneratedColumn<String> get sourceBook => $composableBuilder(
+    column: $table.sourceBook,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get defaultLocale => $composableBuilder(
+    column: $table.defaultLocale,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
     builder: (column) => column,
@@ -14716,6 +16900,33 @@ class $$EnvironmentsTableAnnotationComposer
           ),
     );
     return composer;
+  }
+
+  Expression<T> environmentTranslationsRefs<T extends Object>(
+    Expression<T> Function($$EnvironmentTranslationsTableAnnotationComposer a)
+    f,
+  ) {
+    final $$EnvironmentTranslationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.environmentTranslations,
+          getReferencedColumn: (t) => t.environmentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EnvironmentTranslationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.environmentTranslations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 
   Expression<T> encountersRefs<T extends Object>(
@@ -14757,7 +16968,11 @@ class $$EnvironmentsTableTableManager
           $$EnvironmentsTableUpdateCompanionBuilder,
           (Environment, $$EnvironmentsTableReferences),
           Environment,
-          PrefetchHooks Function({bool campaignId, bool encountersRefs})
+          PrefetchHooks Function({
+            bool campaignId,
+            bool environmentTranslationsRefs,
+            bool encountersRefs,
+          })
         > {
   $$EnvironmentsTableTableManager(_$AppDatabase db, $EnvironmentsTable table)
     : super(
@@ -14783,6 +16998,8 @@ class $$EnvironmentsTableTableManager
                 Value<String> potentialAdversaries = const Value.absent(),
                 Value<String> featsJson = const Value.absent(),
                 Value<AdversarySource> source = const Value.absent(),
+                Value<String> sourceBook = const Value.absent(),
+                Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EnvironmentsCompanion(
@@ -14797,6 +17014,8 @@ class $$EnvironmentsTableTableManager
                 potentialAdversaries: potentialAdversaries,
                 featsJson: featsJson,
                 source: source,
+                sourceBook: sourceBook,
+                defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
                 rowid: rowid,
               ),
@@ -14813,6 +17032,8 @@ class $$EnvironmentsTableTableManager
                 Value<String> potentialAdversaries = const Value.absent(),
                 Value<String> featsJson = const Value.absent(),
                 Value<AdversarySource> source = const Value.absent(),
+                Value<String> sourceBook = const Value.absent(),
+                Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EnvironmentsCompanion.insert(
@@ -14827,6 +17048,8 @@ class $$EnvironmentsTableTableManager
                 potentialAdversaries: potentialAdversaries,
                 featsJson: featsJson,
                 source: source,
+                sourceBook: sourceBook,
+                defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
                 rowid: rowid,
               ),
@@ -14839,10 +17062,17 @@ class $$EnvironmentsTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({campaignId = false, encountersRefs = false}) {
+              ({
+                campaignId = false,
+                environmentTranslationsRefs = false,
+                encountersRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
-                  explicitlyWatchedTables: [if (encountersRefs) db.encounters],
+                  explicitlyWatchedTables: [
+                    if (environmentTranslationsRefs) db.environmentTranslations,
+                    if (encountersRefs) db.encounters,
+                  ],
                   addJoins:
                       <
                         T extends TableManagerState<
@@ -14879,6 +17109,27 @@ class $$EnvironmentsTableTableManager
                       },
                   getPrefetchedDataCallback: (items) async {
                     return [
+                      if (environmentTranslationsRefs)
+                        await $_getPrefetchedData<
+                          Environment,
+                          $EnvironmentsTable,
+                          EnvironmentTranslation
+                        >(
+                          currentTable: table,
+                          referencedTable: $$EnvironmentsTableReferences
+                              ._environmentTranslationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$EnvironmentsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).environmentTranslationsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.environmentId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (encountersRefs)
                         await $_getPrefetchedData<
                           Environment,
@@ -14920,7 +17171,437 @@ typedef $$EnvironmentsTableProcessedTableManager =
       $$EnvironmentsTableUpdateCompanionBuilder,
       (Environment, $$EnvironmentsTableReferences),
       Environment,
-      PrefetchHooks Function({bool campaignId, bool encountersRefs})
+      PrefetchHooks Function({
+        bool campaignId,
+        bool environmentTranslationsRefs,
+        bool encountersRefs,
+      })
+    >;
+typedef $$EnvironmentTranslationsTableCreateCompanionBuilder =
+    EnvironmentTranslationsCompanion Function({
+      required String environmentId,
+      required String locale,
+      required String name,
+      Value<String> originalName,
+      Value<String> type,
+      Value<String> description,
+      Value<String> impulses,
+      Value<String> potentialAdversaries,
+      Value<String> featsJson,
+      Value<int> rowid,
+    });
+typedef $$EnvironmentTranslationsTableUpdateCompanionBuilder =
+    EnvironmentTranslationsCompanion Function({
+      Value<String> environmentId,
+      Value<String> locale,
+      Value<String> name,
+      Value<String> originalName,
+      Value<String> type,
+      Value<String> description,
+      Value<String> impulses,
+      Value<String> potentialAdversaries,
+      Value<String> featsJson,
+      Value<int> rowid,
+    });
+
+final class $$EnvironmentTranslationsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $EnvironmentTranslationsTable,
+          EnvironmentTranslation
+        > {
+  $$EnvironmentTranslationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $EnvironmentsTable _environmentIdTable(_$AppDatabase db) =>
+      db.environments.createAlias(
+        'environment_translations__environment_id__environments__id',
+      );
+
+  $$EnvironmentsTableProcessedTableManager get environmentId {
+    final $_column = $_itemColumn<String>('environment_id')!;
+
+    final manager = $$EnvironmentsTableTableManager(
+      $_db,
+      $_db.environments,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_environmentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$EnvironmentTranslationsTableFilterComposer
+    extends Composer<_$AppDatabase, $EnvironmentTranslationsTable> {
+  $$EnvironmentTranslationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get impulses => $composableBuilder(
+    column: $table.impulses,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get potentialAdversaries => $composableBuilder(
+    column: $table.potentialAdversaries,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get featsJson => $composableBuilder(
+    column: $table.featsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$EnvironmentsTableFilterComposer get environmentId {
+    final $$EnvironmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.environmentId,
+      referencedTable: $db.environments,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnvironmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.environments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EnvironmentTranslationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EnvironmentTranslationsTable> {
+  $$EnvironmentTranslationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get locale => $composableBuilder(
+    column: $table.locale,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get impulses => $composableBuilder(
+    column: $table.impulses,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get potentialAdversaries => $composableBuilder(
+    column: $table.potentialAdversaries,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get featsJson => $composableBuilder(
+    column: $table.featsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$EnvironmentsTableOrderingComposer get environmentId {
+    final $$EnvironmentsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.environmentId,
+      referencedTable: $db.environments,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnvironmentsTableOrderingComposer(
+            $db: $db,
+            $table: $db.environments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EnvironmentTranslationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EnvironmentTranslationsTable> {
+  $$EnvironmentTranslationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get locale =>
+      $composableBuilder(column: $table.locale, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get impulses =>
+      $composableBuilder(column: $table.impulses, builder: (column) => column);
+
+  GeneratedColumn<String> get potentialAdversaries => $composableBuilder(
+    column: $table.potentialAdversaries,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get featsJson =>
+      $composableBuilder(column: $table.featsJson, builder: (column) => column);
+
+  $$EnvironmentsTableAnnotationComposer get environmentId {
+    final $$EnvironmentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.environmentId,
+      referencedTable: $db.environments,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnvironmentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.environments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EnvironmentTranslationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EnvironmentTranslationsTable,
+          EnvironmentTranslation,
+          $$EnvironmentTranslationsTableFilterComposer,
+          $$EnvironmentTranslationsTableOrderingComposer,
+          $$EnvironmentTranslationsTableAnnotationComposer,
+          $$EnvironmentTranslationsTableCreateCompanionBuilder,
+          $$EnvironmentTranslationsTableUpdateCompanionBuilder,
+          (EnvironmentTranslation, $$EnvironmentTranslationsTableReferences),
+          EnvironmentTranslation,
+          PrefetchHooks Function({bool environmentId})
+        > {
+  $$EnvironmentTranslationsTableTableManager(
+    _$AppDatabase db,
+    $EnvironmentTranslationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnvironmentTranslationsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$EnvironmentTranslationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$EnvironmentTranslationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> environmentId = const Value.absent(),
+                Value<String> locale = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> originalName = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> impulses = const Value.absent(),
+                Value<String> potentialAdversaries = const Value.absent(),
+                Value<String> featsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EnvironmentTranslationsCompanion(
+                environmentId: environmentId,
+                locale: locale,
+                name: name,
+                originalName: originalName,
+                type: type,
+                description: description,
+                impulses: impulses,
+                potentialAdversaries: potentialAdversaries,
+                featsJson: featsJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String environmentId,
+                required String locale,
+                required String name,
+                Value<String> originalName = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<String> impulses = const Value.absent(),
+                Value<String> potentialAdversaries = const Value.absent(),
+                Value<String> featsJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EnvironmentTranslationsCompanion.insert(
+                environmentId: environmentId,
+                locale: locale,
+                name: name,
+                originalName: originalName,
+                type: type,
+                description: description,
+                impulses: impulses,
+                potentialAdversaries: potentialAdversaries,
+                featsJson: featsJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $EnvironmentTranslationsTable,
+                    EnvironmentTranslation
+                  >(table),
+                  $$EnvironmentTranslationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({environmentId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (environmentId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.environmentId,
+                                referencedTable:
+                                    $$EnvironmentTranslationsTableReferences
+                                        ._environmentIdTable(db),
+                                referencedColumn:
+                                    $$EnvironmentTranslationsTableReferences
+                                        ._environmentIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EnvironmentTranslationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EnvironmentTranslationsTable,
+      EnvironmentTranslation,
+      $$EnvironmentTranslationsTableFilterComposer,
+      $$EnvironmentTranslationsTableOrderingComposer,
+      $$EnvironmentTranslationsTableAnnotationComposer,
+      $$EnvironmentTranslationsTableCreateCompanionBuilder,
+      $$EnvironmentTranslationsTableUpdateCompanionBuilder,
+      (EnvironmentTranslation, $$EnvironmentTranslationsTableReferences),
+      EnvironmentTranslation,
+      PrefetchHooks Function({bool environmentId})
     >;
 typedef $$SrdReferenceEntriesTableCreateCompanionBuilder =
     SrdReferenceEntriesCompanion Function({
@@ -16786,8 +19467,15 @@ class $AppDatabaseManager {
       $$FearHistoryTableTableManager(_db, _db.fearHistory);
   $$AdversariesTableTableManager get adversaries =>
       $$AdversariesTableTableManager(_db, _db.adversaries);
+  $$AdversaryTranslationsTableTableManager get adversaryTranslations =>
+      $$AdversaryTranslationsTableTableManager(_db, _db.adversaryTranslations);
   $$EnvironmentsTableTableManager get environments =>
       $$EnvironmentsTableTableManager(_db, _db.environments);
+  $$EnvironmentTranslationsTableTableManager get environmentTranslations =>
+      $$EnvironmentTranslationsTableTableManager(
+        _db,
+        _db.environmentTranslations,
+      );
   $$SrdReferenceEntriesTableTableManager get srdReferenceEntries =>
       $$SrdReferenceEntriesTableTableManager(_db, _db.srdReferenceEntries);
   $$EncountersTableTableManager get encounters =>
