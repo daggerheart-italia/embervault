@@ -13,4 +13,13 @@ abstract class SrdReferenceRepository {
 
   /// Used only by the SRD importer (ADR-006).
   Future<void> upsert(SrdReferenceEntry entry);
+
+  /// Deletes every entry in [category]/[locale] whose name is not in [names].
+  /// Used by the SRD importer to drop rows for entries that were renamed or
+  /// removed from the bundled JSON.
+  Future<void> deleteMissing(
+    String category,
+    String locale,
+    List<String> names,
+  );
 }

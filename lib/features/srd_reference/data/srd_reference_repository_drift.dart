@@ -76,6 +76,23 @@ class SrdReferenceRepositoryDrift implements SrdReferenceRepository {
     }
   }
 
+  @override
+  Future<void> deleteMissing(
+    String category,
+    String locale,
+    List<String> names,
+  ) async {
+    final query = _db.delete(_db.srdReferenceEntries)
+      ..where(
+        (t) => names.isEmpty
+            ? t.category.equals(category) & t.locale.equals(locale)
+            : t.category.equals(category) &
+                t.locale.equals(locale) &
+                t.name.isNotIn(names),
+      );
+    await query.go();
+  }
+
   SrdReferenceEntry _toDomain(db.SrdReferenceEntry row) => SrdReferenceEntry(
     id: row.id,
     category: row.category,

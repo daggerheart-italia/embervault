@@ -40,7 +40,7 @@ class SrdImportService {
 
   /// Bump this when the bundled `assets/srd/*.json` files change, so
   /// existing installs re-import on next launch.
-  static const int bundledDataVersion = 3;
+  static const int bundledDataVersion = 4;
 
   static const _versionSettingKey = 'srd.importedVersion';
 
@@ -201,9 +201,11 @@ class SrdImportService {
       }
     }
 
+    final augmentNames = <String>[];
     for (final augment in data.motherboardAugments) {
       final name = _string(augment, 'name');
       if (name.isEmpty) continue;
+      augmentNames.add(name);
       await srdReferenceRepository.upsert(
         SrdReferenceEntry(
           id: '',
@@ -215,6 +217,11 @@ class SrdImportService {
         ),
       );
     }
+    await srdReferenceRepository.deleteMissing(
+      'motherboardAugment',
+      'en',
+      augmentNames,
+    );
   }
 
   Adversary _adversaryFromJson(
@@ -665,9 +672,11 @@ class SrdImportService {
     String locale,
     List<Map<String, dynamic>> list,
   ) async {
+    final names = <String>[];
     for (final raw in list) {
       final name = _string(raw, 'name');
       if (name.isEmpty) continue;
+      names.add(name);
       await srdReferenceRepository.upsert(
         SrdReferenceEntry(
           id: '',
@@ -679,6 +688,10 @@ class SrdImportService {
         ),
       );
     }
+    // Drop rows whose entry was renamed or removed from the bundled JSON.
+    // Without this, a renamed translation (e.g. Assassin -> Assassino) would
+    // leave the old row behind and show up as a duplicate.
+    await srdReferenceRepository.deleteMissing(category, locale, names);
   }
 
   Future<List<Map<String, dynamic>>> _loadJsonList(String fileName) async {

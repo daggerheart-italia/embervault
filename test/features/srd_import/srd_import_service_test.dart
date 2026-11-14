@@ -4,7 +4,7 @@ import 'package:embervault/data/db/app_database.dart'
     as app
     hide Adversary, Environment;
 import 'package:embervault/data/db/app_database.dart'
-    hide Adversary, Environment;
+    hide Adversary, Environment, SrdReferenceEntry;
 import 'package:embervault/data/db/tables/adversaries_table.dart' as tbl;
 import 'package:embervault/features/adversaries/data/adversary_repository_drift.dart';
 import 'package:embervault/features/adversaries/domain/adversary.dart';
@@ -14,6 +14,7 @@ import 'package:embervault/features/environments/data/environment_repository_dri
 import 'package:embervault/features/environments/domain/environment.dart';
 import 'package:embervault/features/srd_import/srd_import_service.dart';
 import 'package:embervault/features/srd_reference/data/srd_reference_repository_drift.dart';
+import 'package:embervault/features/srd_reference/domain/srd_reference_entry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../test_utils/fake_local_settings_store.dart';
@@ -135,6 +136,28 @@ void main() {
       expect(domains.any((d) => d.name == 'Arcana'), isTrue);
     },
   );
+
+  test('re-import removes reference rows renamed or removed from the dataset',
+      () async {
+    await service.importAll();
+
+    // Simulate the stale Italian rows left behind before translations were
+    // renamed (e.g. Assassin -> Assassino).
+    await reference.upsert(const SrdReferenceEntry(
+      id: '',
+      category: 'class',
+      locale: 'it',
+      name: 'Assassin',
+      tier: null,
+      data: <String, dynamic>{},
+    ));
+
+    await service.importAll();
+
+    final classes = await reference.watchByCategory('class', 'it').first;
+    expect(classes.any((c) => c.name == 'Assassin'), isFalse);
+    expect(classes.any((c) => c.name == 'Assassino'), isTrue);
+  });
 
   test('imports the motherboard augments under their own category', () async {
     await service.importAll();

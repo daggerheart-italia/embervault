@@ -173,7 +173,9 @@ License). Architecturally:
 - `SrdImportService` seeds both from `assets/srd/*.json` on first launch
   (tracked via a `srd.importedVersion` setting, so it never re-runs
   needlessly, and re-running never duplicates rows or touches homebrew —
-  every builtin write is an upsert keyed by name). Settings > Data >
+  builtin writes are upserts keyed by name, and reference rows whose entry
+  was renamed or removed from the bundled JSON are deleted after each
+  category is written). Settings > Data >
   "Refresh SRD content" calls `forceReimport`, which re-reads the bundled
   files regardless of the stored version — for picking up an edited
   translation file without waiting for a version bump. `main.dart` and the
