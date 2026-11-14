@@ -1855,6 +1855,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t refresh SRD content — check the logs.'**
   String get srdContentRefreshFailed;
+
+  /// No description provided for @srdCleanupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean up duplicate SRD entries'**
+  String get srdCleanupTitle;
+
+  /// No description provided for @srdCleanupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} duplicate SRD entries left over from an older version of the app. Cleaning up re-points their references (encounters, canvas, tags) to the correct entry and removes the duplicates. Your homebrew content is never touched.'**
+  String srdCleanupSubtitle(int count);
+
+  /// No description provided for @srdCleanupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean up duplicates'**
+  String get srdCleanupAction;
+
+  /// No description provided for @srdCleanupConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean up duplicate SRD entries?'**
+  String get srdCleanupConfirmTitle;
+
+  /// No description provided for @srdCleanupConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will remove {count} duplicate SRD entries. References in encounters, the canvas, and tags are migrated automatically. Your homebrew content is not affected.'**
+  String srdCleanupConfirmMessage(int count);
+
+  /// No description provided for @srdCleanupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} duplicate SRD entries.'**
+  String srdCleanupDone(int count);
 }
 
 class _AppLocalizationsDelegate

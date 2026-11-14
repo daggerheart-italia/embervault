@@ -347,5 +347,15 @@
   "refreshSrdContentAction": "Refresh SRD content",
   "refreshSrdContentSubtitle": "Re-reads the bundled SRD files from disk — use this after editing a translation file, without waiting for an app update. Never affects your own homebrew content.",
   "srdContentRefreshed": "SRD content refreshed.",
-  "srdContentRefreshFailed": "Couldn't refresh SRD content — check the logs."
+  "srdContentRefreshFailed": "Couldn't refresh SRD content — check the logs.",
+
+  "srdCleanupTitle": "Clean up duplicate SRD entries",
+  "srdCleanupSubtitle": "Found {count} duplicate SRD entries left over from an older version of the app. Cleaning up re-points their references (encounters, canvas, tags) to the correct entry and removes the duplicates. Your homebrew content is never touched.",
+  "@srdCleanupSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "srdCleanupAction": "Clean up duplicates",
+  "srdCleanupConfirmTitle": "Clean up duplicate SRD entries?",
+  "srdCleanupConfirmMessage": "This will remove {count} duplicate SRD entries. References in encounters, the canvas, and tags are migrated automatically. Your homebrew content is not affected.",
+  "@srdCleanupConfirmMessage": {"placeholders": {"count": {"type": "int"}}},
+  "srdCleanupDone": "Removed {count} duplicate SRD entries.",
+  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}}
 }

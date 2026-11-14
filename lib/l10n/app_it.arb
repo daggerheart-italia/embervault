@@ -322,5 +322,15 @@
   "refreshSrdContentAction": "Aggiorna contenuti SRD",
   "refreshSrdContentSubtitle": "Rilegge dal disco i file SRD inclusi nell'app — usalo dopo aver modificato un file di traduzione, senza aspettare un aggiornamento dell'app. Non tocca mai i tuoi contenuti homebrew.",
   "srdContentRefreshed": "Contenuti SRD aggiornati.",
-  "srdContentRefreshFailed": "Impossibile aggiornare i contenuti SRD — controlla i log."
+  "srdContentRefreshFailed": "Impossibile aggiornare i contenuti SRD — controlla i log.",
+
+  "srdCleanupTitle": "Pulisci voci SRD duplicate",
+  "srdCleanupSubtitle": "Rilevate {count} voci SRD duplicate da una versione precedente dell'app. La pulizia sposta i riferimenti (incontri, canvas, tag) sulla voce corretta e rimuove i duplicati. I tuoi contenuti homebrew non vengono toccati.",
+  "@srdCleanupSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "srdCleanupAction": "Pulisci duplicati",
+  "srdCleanupConfirmTitle": "Pulire le voci SRD duplicate?",
+  "srdCleanupConfirmMessage": "Verranno rimosse {count} voci SRD duplicate. I riferimenti in incontri, canvas e tag vengono migrati automaticamente. I tuoi contenuti homebrew non vengono toccati.",
+  "@srdCleanupConfirmMessage": {"placeholders": {"count": {"type": "int"}}},
+  "srdCleanupDone": "Rimosse {count} voci SRD duplicate.",
+  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}}
 }
