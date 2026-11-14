@@ -10,6 +10,7 @@ class Environment {
     required this.id,
     required this.campaignId,
     required this.name,
+    this.originalName = '',
     required this.tier,
     required this.type,
     required this.description,
@@ -18,6 +19,9 @@ class Environment {
     required this.potentialAdversaries,
     required this.feats,
     required this.source,
+    this.sourceBook = 'core',
+    this.defaultLocale = 'en',
+    this.activeLocale = 'en',
     required this.isFavorite,
   });
 
@@ -27,6 +31,9 @@ class Environment {
   /// campaign.
   final String? campaignId;
   final String name;
+
+  /// The original English name from the SRD, for bilingual search and attribution.
+  final String originalName;
   final int tier;
   final String type;
   final String description;
@@ -38,5 +45,8 @@ class Environment {
   final String potentialAdversaries;
   final List<Feat> feats;
   final EnvironmentSource source;
+  final String sourceBook;
+  final String defaultLocale;
+  final String activeLocale;
   final bool isFavorite;
 }

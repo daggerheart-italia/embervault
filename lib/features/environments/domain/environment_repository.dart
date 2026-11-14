@@ -2,9 +2,12 @@ import '../../../shared/models/feat.dart';
 import 'environment.dart';
 
 abstract class EnvironmentRepository {
-  Stream<List<Environment>> watchLibraryForCampaign(String campaignId);
+  Stream<List<Environment>> watchLibraryForCampaign(
+    String campaignId, {
+    String locale = 'en',
+  });
 
-  Stream<Environment?> watchById(String id);
+  Stream<Environment?> watchById(String id, {String locale = 'en'});
 
   Future<Environment> createHomebrew({
     required String campaignId,
@@ -12,10 +15,13 @@ abstract class EnvironmentRepository {
     int tier = 1,
     String type = '',
     String description = '',
+    String locale = 'en',
+    String sourceBook = 'homebrew',
   });
 
   Future<void> update(
     String id, {
+    String? locale,
     String? name,
     int? tier,
     String? type,
@@ -30,6 +36,6 @@ abstract class EnvironmentRepository {
 
   Future<void> delete(String id);
 
-  /// Used only by the SRD importer (ADR-006).
-  Future<void> upsertBuiltin(Environment environment);
+  /// Used only by the SRD importer (ADR-006, ADR-008).
+  Future<void> upsertBuiltin(Environment environment, {String locale = 'en'});
 }
