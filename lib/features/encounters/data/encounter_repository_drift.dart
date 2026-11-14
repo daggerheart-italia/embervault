@@ -82,7 +82,12 @@ class EncounterRepositoryDrift implements EncounterRepository {
   }
 
   @override
-  Stream<List<EncounterAdversaryView>> watchAdversaries(String encounterId) {
+  Stream<List<EncounterAdversaryView>> watchAdversaries(
+    String encounterId, {
+    String locale = 'en',
+  }) {
+    final activeTr = _db.alias(_db.adversaryTranslations, 'tr_active');
+    final defaultTr = _db.alias(_db.adversaryTranslations, 'tr_default');
     final query =
         _db.select(_db.encounterAdversaries).join([
             innerJoin(
@@ -90,6 +95,16 @@ class EncounterRepositoryDrift implements EncounterRepository {
               _db.adversaries.id.equalsExp(
                 _db.encounterAdversaries.adversaryId,
               ),
+            ),
+            leftOuterJoin(
+              activeTr,
+              activeTr.adversaryId.equalsExp(_db.adversaries.id) &
+                  activeTr.locale.equals(locale),
+            ),
+            leftOuterJoin(
+              defaultTr,
+              defaultTr.adversaryId.equalsExp(_db.adversaries.id) &
+                  defaultTr.locale.equalsExp(_db.adversaries.defaultLocale),
             ),
           ])
           ..where(_db.encounterAdversaries.encounterId.equals(encounterId))
@@ -99,12 +114,24 @@ class EncounterRepositoryDrift implements EncounterRepository {
       (rows) => rows.map((row) {
         final instance = row.readTable(_db.encounterAdversaries);
         final template = row.readTable(_db.adversaries);
+        final active = row.readTableOrNull(activeTr);
+        final fallback = row.readTableOrNull(defaultTr);
+        final resolvedName = _resolveText(
+          active?.name,
+          fallback?.name,
+          template.name,
+        );
+        final resolvedRole = _resolveText(
+          active?.role,
+          fallback?.role,
+          template.role,
+        );
         return EncounterAdversaryView(
           id: instance.id,
           encounterId: instance.encounterId,
           adversaryId: instance.adversaryId,
-          displayName: instance.customName ?? template.name,
-          role: template.role,
+          displayName: instance.customName ?? resolvedName,
+          role: resolvedRole,
           hpMax: template.hpMax,
           stressMax: template.stressMax,
           currentHp: instance.currentHp,
@@ -114,6 +141,14 @@ class EncounterRepositoryDrift implements EncounterRepository {
         );
       }).toList(),
     );
+  }
+
+  /// Active-locale text first, then the entity's default locale, then the
+  /// language-independent parent column.
+  String _resolveText(String? active, String? fallback, String parent) {
+    if (active != null && active.isNotEmpty) return active;
+    if (fallback != null && fallback.isNotEmpty) return fallback;
+    return parent;
   }
 
   @override

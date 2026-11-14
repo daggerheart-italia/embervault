@@ -25,7 +25,10 @@ abstract class EncounterRepository {
 
   Future<void> delete(String id);
 
-  Stream<List<EncounterAdversaryView>> watchAdversaries(String encounterId);
+  Stream<List<EncounterAdversaryView>> watchAdversaries(
+    String encounterId, {
+    String locale = 'en',
+  });
 
   Future<void> addAdversary(String encounterId, String adversaryId);
 

@@ -1,6 +1,8 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
-import 'package:embervault/data/db/app_database.dart' hide Encounter;
+import 'package:embervault/data/db/app_database.dart' hide Encounter, Adversary;
 import 'package:embervault/features/adversaries/data/adversary_repository_drift.dart';
+import 'package:embervault/features/adversaries/domain/adversary.dart';
 import 'package:embervault/features/campaigns/data/campaign_repository_drift.dart';
 import 'package:embervault/features/encounters/data/encounter_repository_drift.dart';
 import 'package:embervault/features/encounters/domain/encounter.dart';
@@ -205,4 +207,83 @@ void main() {
 
     expect(await encounters.watchById(encounter.id).first, isNull);
   });
+
+  test('watchAdversaries resolves the active locale with fallback', () async {
+    const canonicalId = 'srd:adversary:acid-burrower';
+
+    await adversaries.upsertBuiltin(
+      _builtinAdversary(canonicalId, 'Acid Burrower', role: 'Solo'),
+      locale: 'en',
+    );
+    await adversaries.upsertBuiltin(
+      _builtinAdversary(
+        canonicalId,
+        'Sciogliterra',
+        role: 'Solitario',
+        originalName: 'Acid Burrower',
+      ),
+      locale: 'it',
+    );
+
+    final encounter = await encounters.create(
+      campaignId: campaignId,
+      name: 'Ambush',
+    );
+    await encounters.addAdversary(encounter.id, canonicalId);
+
+    final english =
+        await encounters.watchAdversaries(encounter.id, locale: 'en').first;
+    expect(english.single.displayName, 'Acid Burrower');
+    expect(english.single.role, 'Solo');
+
+    final italian =
+        await encounters.watchAdversaries(encounter.id, locale: 'it').first;
+    expect(italian.single.displayName, 'Sciogliterra');
+    expect(italian.single.role, 'Solitario');
+
+    // A custom name still wins over the translated template name.
+    final instanceId = english.single.id;
+    await _setCustomName(db, instanceId, 'Capobranco');
+    final renamed =
+        await encounters.watchAdversaries(encounter.id, locale: 'it').first;
+    expect(renamed.single.displayName, 'Capobranco');
+  });
+}
+
+Adversary _builtinAdversary(
+  String id,
+  String name, {
+  String role = 'Solo',
+  String originalName = '',
+}) => Adversary(
+  id: id,
+  campaignId: null,
+  name: name,
+  originalName: originalName,
+  tier: 1,
+  role: role,
+  description: '',
+  motivesAndTactics: '',
+  difficulty: 14,
+  thresholds: '8/15',
+  hpMax: 8,
+  stressMax: 3,
+  attackModifier: '+3',
+  attackName: 'Claws',
+  attackRange: 'Very Close',
+  damage: '1d12+2 phy',
+  experience: '',
+  feats: const [],
+  source: AdversarySource.builtin,
+  isFavorite: false,
+);
+
+Future<void> _setCustomName(
+  AppDatabase db,
+  String instanceId,
+  String name,
+) {
+  return (db.update(db.encounterAdversaries)
+        ..where((t) => t.id.equals(instanceId)))
+      .write(EncounterAdversariesCompanion(customName: Value(name)));
 }
