@@ -59,7 +59,11 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
                 final filtered = _query.isEmpty
                     ? adversaries
                     : adversaries
-                          .where((a) => a.name.toLowerCase().contains(_query))
+                          .where(
+                            (a) =>
+                                a.name.toLowerCase().contains(_query) ||
+                                a.originalName.toLowerCase().contains(_query),
+                          )
                           .toList();
                 if (filtered.isEmpty) {
                   return Center(child: Text(l10n.noAdversariesFound));
