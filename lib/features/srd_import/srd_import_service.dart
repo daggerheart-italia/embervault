@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show Variable;
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../../core/constants/entity_types.dart';
@@ -25,12 +26,17 @@ class SrdImportService {
     required this.adversaryRepository,
     required this.environmentRepository,
     required this.srdReferenceRepository,
-  });
+    Map<String, String>? slugAliases,
+  }) : slugAliases = slugAliases ?? _slugAliases;
 
   final AppDatabase database;
   final AdversaryRepository adversaryRepository;
   final EnvironmentRepository environmentRepository;
   final SrdReferenceRepository srdReferenceRepository;
+
+  /// Alias table consulted during garbage collection (ADR-008 §4, level 1).
+  /// Injectable for tests; production passes nothing and gets the static map.
+  final Map<String, String> slugAliases;
 
   /// Bump this when the bundled `assets/srd/*.json` files change, so
   /// existing installs re-import on next launch.
@@ -100,7 +106,10 @@ class SrdImportService {
     // short (no asset I/O inside it) and all rows land in a single commit
     // rather than one fsync per row.
     final data = await _loadSrdData();
-    await database.transaction(() => _writeSrdData(data));
+    await database.transaction(() async {
+      await _writeSrdData(data);
+      await _garbageCollectBuiltinAdversariesAndEnvironments(data);
+    });
   }
 
   Future<_SrdData> _loadSrdData() async {
@@ -280,6 +289,205 @@ class SrdImportService {
 
   static const _adversaryIdPrefix = 'srd:adversary:';
   static const _environmentIdPrefix = 'srd:environment:';
+
+  /// Maps an old canonical slug to the new one when the bundled JSON is
+  /// corrected (typo fixes, official renames) — ADR-008 §4, level 1. Kept
+  /// static and empty until a real rename happens; every entry here lets
+  /// saved encounters survive the slug change instead of dangling.
+  static const Map<String, String> _slugAliases = {};
+
+  /// Garbage collection for builtin adversaries/environments (ADR-008 §4),
+  /// run inside the import transaction after [ _writeSrdData]. Three levels:
+  ///
+  /// 1. **Alias** — an old canonical id listed in [_slugAliases] has every
+  ///    reference migrated to the new id, then the old row is hard-deleted.
+  /// 2. **Hard delete** — a builtin row not present in the new dataset and
+  ///    referenced by nothing (encounters, canvas, links, tags) is deleted.
+  /// 3. **Soft retirement** — a builtin row not in the new dataset but still
+  ///    referenced is flagged [Adversaries.isArchived] (hidden from the
+  ///    library, preserved for saved encounters) instead of being deleted.
+  ///
+  /// Rows in the new dataset are un-archived, so a previously retired builtin
+  /// comes back if the dataset re-adds it. Homebrew rows are never touched.
+  Future<void> _garbageCollectBuiltinAdversariesAndEnvironments(
+    _SrdData data,
+  ) async {
+    // 0. Un-retire anything still present in the dataset.
+    final currentAdversaryIds = {for (final raw in data.adversaryEn)
+      if (_string(raw, 'name').isNotEmpty) _adversaryId(_string(raw, 'name'))};
+    final currentEnvironmentIds = {
+      for (final raw in data.environmentEn)
+        if (_string(raw, 'name').isNotEmpty) _environmentId(_string(raw, 'name'))
+    };
+
+    await database.customStatement(
+      'UPDATE adversaries SET is_archived = 0 WHERE is_archived = 1 '
+      'AND id IN (${List.filled(currentAdversaryIds.length, '?').join(',')})',
+      currentAdversaryIds.toList(),
+    );
+    await database.customStatement(
+      'UPDATE environments SET is_archived = 0 WHERE is_archived = 1 '
+      'AND id IN (${List.filled(currentEnvironmentIds.length, '?').join(',')})',
+      currentEnvironmentIds.toList(),
+    );
+
+    // 1. Aliases: migrate references, then drop the old row.
+    for (final entry in slugAliases.entries) {
+      final oldId = entry.key;
+      final newId = entry.value;
+      final oldAdversary = await (database.select(database.adversaries)
+            ..where((t) => t.id.equals(oldId)))
+          .getSingleOrNull();
+      if (oldAdversary != null && oldAdversary.campaignId == null) {
+        await _migrateAdversaryReferences(oldId, newId);
+        await (database.delete(database.adversaries)
+              ..where((t) => t.id.equals(oldId)))
+            .go();
+      }
+      final oldEnvironment = await (database.select(database.environments)
+            ..where((t) => t.id.equals(oldId)))
+          .getSingleOrNull();
+      if (oldEnvironment != null && oldEnvironment.campaignId == null) {
+        await _migrateEnvironmentReferences(oldId, newId);
+        await (database.delete(database.environments)
+              ..where((t) => t.id.equals(oldId)))
+            .go();
+      }
+    }
+
+    // 2 & 3. Handle the remaining builtin rows not in the dataset.
+    await _garbageCollectAdversaries(currentAdversaryIds);
+    await _garbageCollectEnvironments(currentEnvironmentIds);
+  }
+
+  Future<void> _garbageCollectAdversaries(Set<String> currentIds) async {
+    final rows = await (database.select(database.adversaries)
+          ..where((t) => t.campaignId.isNull()))
+        .get();
+    for (final row in rows) {
+      if (row.source.name != 'builtin') continue;
+      if (currentIds.contains(row.id)) continue;
+      // A legacy random-UUID row superseded by an in-dataset canonical row is
+      // left for the explicit cleanup action (findLegacyDuplicates), which
+      // migrates references first; touching it here would risk dropping data.
+      if (!row.id.startsWith(_adversaryIdPrefix) &&
+          currentIds.contains(_adversaryId(row.name))) {
+        continue;
+      }
+      final referenced = await _isAdversaryReferenced(row.id);
+      if (referenced) {
+        await database.customStatement(
+          'UPDATE adversaries SET is_archived = 1 WHERE id = ?',
+          [row.id],
+        );
+      } else {
+        await database.customStatement(
+          'DELETE FROM adversaries WHERE id = ?',
+          [row.id],
+        );
+      }
+    }
+  }
+
+  Future<void> _garbageCollectEnvironments(Set<String> currentIds) async {
+    final rows = await (database.select(database.environments)
+          ..where((t) => t.campaignId.isNull()))
+        .get();
+    for (final row in rows) {
+      if (row.source.name != 'builtin') continue;
+      if (currentIds.contains(row.id)) continue;
+      if (!row.id.startsWith(_environmentIdPrefix) &&
+          currentIds.contains(_environmentId(row.name))) {
+        continue;
+      }
+      final referenced = await _isEnvironmentReferenced(row.id);
+      if (referenced) {
+        await database.customStatement(
+          'UPDATE environments SET is_archived = 1 WHERE id = ?',
+          [row.id],
+        );
+      } else {
+        await database.customStatement(
+          'DELETE FROM environments WHERE id = ?',
+          [row.id],
+        );
+      }
+    }
+  }
+
+  Future<bool> _isAdversaryReferenced(String id) async {
+    final instances = await database.customSelect(
+      'SELECT 1 FROM encounter_adversaries WHERE adversary_id = ? LIMIT 1',
+      variables: [Variable.withString(id)],
+    ).get();
+    if (instances.isNotEmpty) return true;
+    final links = await database.customSelect(
+      'SELECT 1 FROM entity_links WHERE (source_type = ? AND source_id = ?) '
+      'OR (target_type = ? AND target_id = ?) LIMIT 1',
+      variables: [
+        Variable.withString(EntityTypes.adversary),
+        Variable.withString(id),
+        Variable.withString(EntityTypes.adversary),
+        Variable.withString(id),
+      ],
+    ).get();
+    if (links.isNotEmpty) return true;
+    final tags = await database.customSelect(
+      'SELECT 1 FROM entity_tags WHERE entity_type = ? AND entity_id = ? '
+      'LIMIT 1',
+      variables: [
+        Variable.withString(EntityTypes.adversary),
+        Variable.withString(id),
+      ],
+    ).get();
+    if (tags.isNotEmpty) return true;
+    final canvas = await database.customSelect(
+      'SELECT 1 FROM canvas_nodes WHERE entity_type = ? AND entity_id = ? '
+      'LIMIT 1',
+      variables: [
+        Variable.withString(EntityTypes.adversary),
+        Variable.withString(id),
+      ],
+    ).get();
+    return canvas.isNotEmpty;
+  }
+
+  Future<bool> _isEnvironmentReferenced(String id) async {
+    final encounters = await database.customSelect(
+      'SELECT 1 FROM encounters WHERE environment_id = ? LIMIT 1',
+      variables: [Variable.withString(id)],
+    ).get();
+    if (encounters.isNotEmpty) return true;
+    final links = await database.customSelect(
+      'SELECT 1 FROM entity_links WHERE (source_type = ? AND source_id = ?) '
+      'OR (target_type = ? AND target_id = ?) LIMIT 1',
+      variables: [
+        Variable.withString(EntityTypes.environment),
+        Variable.withString(id),
+        Variable.withString(EntityTypes.environment),
+        Variable.withString(id),
+      ],
+    ).get();
+    if (links.isNotEmpty) return true;
+    final tags = await database.customSelect(
+      'SELECT 1 FROM entity_tags WHERE entity_type = ? AND entity_id = ? '
+      'LIMIT 1',
+      variables: [
+        Variable.withString(EntityTypes.environment),
+        Variable.withString(id),
+      ],
+    ).get();
+    if (tags.isNotEmpty) return true;
+    final canvas = await database.customSelect(
+      'SELECT 1 FROM canvas_nodes WHERE entity_type = ? AND entity_id = ? '
+      'LIMIT 1',
+      variables: [
+        Variable.withString(EntityTypes.environment),
+        Variable.withString(id),
+      ],
+    ).get();
+    return canvas.isNotEmpty;
+  }
 
   /// Legacy builtin rows (from the v1 importer, which assigned random UUIDs)
   /// that are superseded by a canonical-id row with the same name. These are

@@ -4828,6 +4828,21 @@ class $AdversariesTable extends Adversaries
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'is_archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4851,6 +4866,7 @@ class $AdversariesTable extends Adversaries
     sourceBook,
     defaultLocale,
     isFavorite,
+    isArchived,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4998,6 +5014,12 @@ class $AdversariesTable extends Adversaries
         isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta),
       );
     }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['is_archived']!, _isArchivedMeta),
+      );
+    }
     return context;
   }
 
@@ -5093,6 +5115,10 @@ class $AdversariesTable extends Adversaries
         DriftSqlType.bool,
         data['${effectivePrefix}is_favorite'],
       )!,
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_archived'],
+      )!,
     );
   }
 
@@ -5136,6 +5162,12 @@ class Adversary extends DataClass implements Insertable<Adversary> {
   final String sourceBook;
   final String defaultLocale;
   final bool isFavorite;
+
+  /// Soft-retirement flag (ADR-008 §4): a builtin row that is no longer part
+  /// of the bundled SRD but is still referenced by a saved encounter or other
+  /// entity. It is hidden from the library but preserved so existing
+  /// encounters keep resolving.
+  final bool isArchived;
   const Adversary({
     required this.id,
     this.campaignId,
@@ -5158,6 +5190,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     required this.sourceBook,
     required this.defaultLocale,
     required this.isFavorite,
+    required this.isArchived,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5189,6 +5222,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     map['source_book'] = Variable<String>(sourceBook);
     map['default_locale'] = Variable<String>(defaultLocale);
     map['is_favorite'] = Variable<bool>(isFavorite);
+    map['is_archived'] = Variable<bool>(isArchived);
     return map;
   }
 
@@ -5217,6 +5251,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
       sourceBook: Value(sourceBook),
       defaultLocale: Value(defaultLocale),
       isFavorite: Value(isFavorite),
+      isArchived: Value(isArchived),
     );
   }
 
@@ -5249,6 +5284,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
       sourceBook: serializer.fromJson<String>(json['sourceBook']),
       defaultLocale: serializer.fromJson<String>(json['defaultLocale']),
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
     );
   }
   @override
@@ -5278,6 +5314,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
       'sourceBook': serializer.toJson<String>(sourceBook),
       'defaultLocale': serializer.toJson<String>(defaultLocale),
       'isFavorite': serializer.toJson<bool>(isFavorite),
+      'isArchived': serializer.toJson<bool>(isArchived),
     };
   }
 
@@ -5303,6 +5340,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     String? sourceBook,
     String? defaultLocale,
     bool? isFavorite,
+    bool? isArchived,
   }) => Adversary(
     id: id ?? this.id,
     campaignId: campaignId.present ? campaignId.value : this.campaignId,
@@ -5325,6 +5363,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     sourceBook: sourceBook ?? this.sourceBook,
     defaultLocale: defaultLocale ?? this.defaultLocale,
     isFavorite: isFavorite ?? this.isFavorite,
+    isArchived: isArchived ?? this.isArchived,
   );
   Adversary copyWithCompanion(AdversariesCompanion data) {
     return Adversary(
@@ -5373,6 +5412,9 @@ class Adversary extends DataClass implements Insertable<Adversary> {
       isFavorite: data.isFavorite.present
           ? data.isFavorite.value
           : this.isFavorite,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
     );
   }
 
@@ -5399,7 +5441,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
           ..write('source: $source, ')
           ..write('sourceBook: $sourceBook, ')
           ..write('defaultLocale: $defaultLocale, ')
-          ..write('isFavorite: $isFavorite')
+          ..write('isFavorite: $isFavorite, ')
+          ..write('isArchived: $isArchived')
           ..write(')'))
         .toString();
   }
@@ -5427,6 +5470,7 @@ class Adversary extends DataClass implements Insertable<Adversary> {
     sourceBook,
     defaultLocale,
     isFavorite,
+    isArchived,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -5452,7 +5496,8 @@ class Adversary extends DataClass implements Insertable<Adversary> {
           other.source == this.source &&
           other.sourceBook == this.sourceBook &&
           other.defaultLocale == this.defaultLocale &&
-          other.isFavorite == this.isFavorite);
+          other.isFavorite == this.isFavorite &&
+          other.isArchived == this.isArchived);
 }
 
 class AdversariesCompanion extends UpdateCompanion<Adversary> {
@@ -5477,6 +5522,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
   final Value<String> sourceBook;
   final Value<String> defaultLocale;
   final Value<bool> isFavorite;
+  final Value<bool> isArchived;
   final Value<int> rowid;
   const AdversariesCompanion({
     this.id = const Value.absent(),
@@ -5500,6 +5546,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     this.sourceBook = const Value.absent(),
     this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
+    this.isArchived = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AdversariesCompanion.insert({
@@ -5524,6 +5571,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     this.sourceBook = const Value.absent(),
     this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
+    this.isArchived = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : name = Value(name);
   static Insertable<Adversary> custom({
@@ -5548,6 +5596,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     Expression<String>? sourceBook,
     Expression<String>? defaultLocale,
     Expression<bool>? isFavorite,
+    Expression<bool>? isArchived,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5572,6 +5621,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
       if (sourceBook != null) 'source_book': sourceBook,
       if (defaultLocale != null) 'default_locale': defaultLocale,
       if (isFavorite != null) 'is_favorite': isFavorite,
+      if (isArchived != null) 'is_archived': isArchived,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5598,6 +5648,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     Value<String>? sourceBook,
     Value<String>? defaultLocale,
     Value<bool>? isFavorite,
+    Value<bool>? isArchived,
     Value<int>? rowid,
   }) {
     return AdversariesCompanion(
@@ -5622,6 +5673,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
       sourceBook: sourceBook ?? this.sourceBook,
       defaultLocale: defaultLocale ?? this.defaultLocale,
       isFavorite: isFavorite ?? this.isFavorite,
+      isArchived: isArchived ?? this.isArchived,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5694,6 +5746,9 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
     if (isFavorite.present) {
       map['is_favorite'] = Variable<bool>(isFavorite.value);
     }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5724,6 +5779,7 @@ class AdversariesCompanion extends UpdateCompanion<Adversary> {
           ..write('sourceBook: $sourceBook, ')
           ..write('defaultLocale: $defaultLocale, ')
           ..write('isFavorite: $isFavorite, ')
+          ..write('isArchived: $isArchived, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6580,6 +6636,21 @@ class $EnvironmentsTable extends Environments
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'is_archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -6596,6 +6667,7 @@ class $EnvironmentsTable extends Environments
     sourceBook,
     defaultLocale,
     isFavorite,
+    isArchived,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -6695,6 +6767,12 @@ class $EnvironmentsTable extends Environments
         isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta),
       );
     }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['is_archived']!, _isArchivedMeta),
+      );
+    }
     return context;
   }
 
@@ -6762,6 +6840,10 @@ class $EnvironmentsTable extends Environments
         DriftSqlType.bool,
         data['${effectivePrefix}is_favorite'],
       )!,
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_archived'],
+      )!,
     );
   }
 
@@ -6795,6 +6877,9 @@ class Environment extends DataClass implements Insertable<Environment> {
   final String sourceBook;
   final String defaultLocale;
   final bool isFavorite;
+
+  /// Soft-retirement flag (ADR-008 §4) — see Adversaries.isArchived.
+  final bool isArchived;
   const Environment({
     required this.id,
     this.campaignId,
@@ -6810,6 +6895,7 @@ class Environment extends DataClass implements Insertable<Environment> {
     required this.sourceBook,
     required this.defaultLocale,
     required this.isFavorite,
+    required this.isArchived,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -6834,6 +6920,7 @@ class Environment extends DataClass implements Insertable<Environment> {
     map['source_book'] = Variable<String>(sourceBook);
     map['default_locale'] = Variable<String>(defaultLocale);
     map['is_favorite'] = Variable<bool>(isFavorite);
+    map['is_archived'] = Variable<bool>(isArchived);
     return map;
   }
 
@@ -6855,6 +6942,7 @@ class Environment extends DataClass implements Insertable<Environment> {
       sourceBook: Value(sourceBook),
       defaultLocale: Value(defaultLocale),
       isFavorite: Value(isFavorite),
+      isArchived: Value(isArchived),
     );
   }
 
@@ -6882,6 +6970,7 @@ class Environment extends DataClass implements Insertable<Environment> {
       sourceBook: serializer.fromJson<String>(json['sourceBook']),
       defaultLocale: serializer.fromJson<String>(json['defaultLocale']),
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
     );
   }
   @override
@@ -6904,6 +6993,7 @@ class Environment extends DataClass implements Insertable<Environment> {
       'sourceBook': serializer.toJson<String>(sourceBook),
       'defaultLocale': serializer.toJson<String>(defaultLocale),
       'isFavorite': serializer.toJson<bool>(isFavorite),
+      'isArchived': serializer.toJson<bool>(isArchived),
     };
   }
 
@@ -6922,6 +7012,7 @@ class Environment extends DataClass implements Insertable<Environment> {
     String? sourceBook,
     String? defaultLocale,
     bool? isFavorite,
+    bool? isArchived,
   }) => Environment(
     id: id ?? this.id,
     campaignId: campaignId.present ? campaignId.value : this.campaignId,
@@ -6937,6 +7028,7 @@ class Environment extends DataClass implements Insertable<Environment> {
     sourceBook: sourceBook ?? this.sourceBook,
     defaultLocale: defaultLocale ?? this.defaultLocale,
     isFavorite: isFavorite ?? this.isFavorite,
+    isArchived: isArchived ?? this.isArchived,
   );
   Environment copyWithCompanion(EnvironmentsCompanion data) {
     return Environment(
@@ -6968,6 +7060,9 @@ class Environment extends DataClass implements Insertable<Environment> {
       isFavorite: data.isFavorite.present
           ? data.isFavorite.value
           : this.isFavorite,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
     );
   }
 
@@ -6987,7 +7082,8 @@ class Environment extends DataClass implements Insertable<Environment> {
           ..write('source: $source, ')
           ..write('sourceBook: $sourceBook, ')
           ..write('defaultLocale: $defaultLocale, ')
-          ..write('isFavorite: $isFavorite')
+          ..write('isFavorite: $isFavorite, ')
+          ..write('isArchived: $isArchived')
           ..write(')'))
         .toString();
   }
@@ -7008,6 +7104,7 @@ class Environment extends DataClass implements Insertable<Environment> {
     sourceBook,
     defaultLocale,
     isFavorite,
+    isArchived,
   );
   @override
   bool operator ==(Object other) =>
@@ -7026,7 +7123,8 @@ class Environment extends DataClass implements Insertable<Environment> {
           other.source == this.source &&
           other.sourceBook == this.sourceBook &&
           other.defaultLocale == this.defaultLocale &&
-          other.isFavorite == this.isFavorite);
+          other.isFavorite == this.isFavorite &&
+          other.isArchived == this.isArchived);
 }
 
 class EnvironmentsCompanion extends UpdateCompanion<Environment> {
@@ -7044,6 +7142,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
   final Value<String> sourceBook;
   final Value<String> defaultLocale;
   final Value<bool> isFavorite;
+  final Value<bool> isArchived;
   final Value<int> rowid;
   const EnvironmentsCompanion({
     this.id = const Value.absent(),
@@ -7060,6 +7159,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     this.sourceBook = const Value.absent(),
     this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
+    this.isArchived = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   EnvironmentsCompanion.insert({
@@ -7077,6 +7177,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     this.sourceBook = const Value.absent(),
     this.defaultLocale = const Value.absent(),
     this.isFavorite = const Value.absent(),
+    this.isArchived = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : name = Value(name);
   static Insertable<Environment> custom({
@@ -7094,6 +7195,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     Expression<String>? sourceBook,
     Expression<String>? defaultLocale,
     Expression<bool>? isFavorite,
+    Expression<bool>? isArchived,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -7112,6 +7214,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
       if (sourceBook != null) 'source_book': sourceBook,
       if (defaultLocale != null) 'default_locale': defaultLocale,
       if (isFavorite != null) 'is_favorite': isFavorite,
+      if (isArchived != null) 'is_archived': isArchived,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -7131,6 +7234,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     Value<String>? sourceBook,
     Value<String>? defaultLocale,
     Value<bool>? isFavorite,
+    Value<bool>? isArchived,
     Value<int>? rowid,
   }) {
     return EnvironmentsCompanion(
@@ -7148,6 +7252,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
       sourceBook: sourceBook ?? this.sourceBook,
       defaultLocale: defaultLocale ?? this.defaultLocale,
       isFavorite: isFavorite ?? this.isFavorite,
+      isArchived: isArchived ?? this.isArchived,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -7201,6 +7306,9 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
     if (isFavorite.present) {
       map['is_favorite'] = Variable<bool>(isFavorite.value);
     }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -7224,6 +7332,7 @@ class EnvironmentsCompanion extends UpdateCompanion<Environment> {
           ..write('sourceBook: $sourceBook, ')
           ..write('defaultLocale: $defaultLocale, ')
           ..write('isFavorite: $isFavorite, ')
+          ..write('isArchived: $isArchived, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -15166,6 +15275,7 @@ typedef $$AdversariesTableCreateCompanionBuilder =
       Value<String> sourceBook,
       Value<String> defaultLocale,
       Value<bool> isFavorite,
+      Value<bool> isArchived,
       Value<int> rowid,
     });
 typedef $$AdversariesTableUpdateCompanionBuilder =
@@ -15191,6 +15301,7 @@ typedef $$AdversariesTableUpdateCompanionBuilder =
       Value<String> sourceBook,
       Value<String> defaultLocale,
       Value<bool> isFavorite,
+      Value<bool> isArchived,
       Value<int> rowid,
     });
 
@@ -15373,6 +15484,11 @@ class $$AdversariesTableFilterComposer
 
   ColumnFilters<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15560,6 +15676,11 @@ class $$AdversariesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CampaignsTableOrderingComposer get campaignId {
     final $$CampaignsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -15672,6 +15793,11 @@ class $$AdversariesTableAnnotationComposer
 
   GeneratedColumn<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => column,
   );
 
@@ -15804,6 +15930,7 @@ class $$AdversariesTableTableManager
                 Value<String> sourceBook = const Value.absent(),
                 Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AdversariesCompanion(
                 id: id,
@@ -15827,6 +15954,7 @@ class $$AdversariesTableTableManager
                 sourceBook: sourceBook,
                 defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
+                isArchived: isArchived,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -15852,6 +15980,7 @@ class $$AdversariesTableTableManager
                 Value<String> sourceBook = const Value.absent(),
                 Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AdversariesCompanion.insert(
                 id: id,
@@ -15875,6 +16004,7 @@ class $$AdversariesTableTableManager
                 sourceBook: sourceBook,
                 defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
+                isArchived: isArchived,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -16485,6 +16615,7 @@ typedef $$EnvironmentsTableCreateCompanionBuilder =
       Value<String> sourceBook,
       Value<String> defaultLocale,
       Value<bool> isFavorite,
+      Value<bool> isArchived,
       Value<int> rowid,
     });
 typedef $$EnvironmentsTableUpdateCompanionBuilder =
@@ -16503,6 +16634,7 @@ typedef $$EnvironmentsTableUpdateCompanionBuilder =
       Value<String> sourceBook,
       Value<String> defaultLocale,
       Value<bool> isFavorite,
+      Value<bool> isArchived,
       Value<int> rowid,
     });
 
@@ -16643,6 +16775,11 @@ class $$EnvironmentsTableFilterComposer
 
   ColumnFilters<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -16795,6 +16932,11 @@ class $$EnvironmentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CampaignsTableOrderingComposer get campaignId {
     final $$CampaignsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -16876,6 +17018,11 @@ class $$EnvironmentsTableAnnotationComposer
 
   GeneratedColumn<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
     builder: (column) => column,
   );
 
@@ -17001,6 +17148,7 @@ class $$EnvironmentsTableTableManager
                 Value<String> sourceBook = const Value.absent(),
                 Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EnvironmentsCompanion(
                 id: id,
@@ -17017,6 +17165,7 @@ class $$EnvironmentsTableTableManager
                 sourceBook: sourceBook,
                 defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
+                isArchived: isArchived,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -17035,6 +17184,7 @@ class $$EnvironmentsTableTableManager
                 Value<String> sourceBook = const Value.absent(),
                 Value<String> defaultLocale = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EnvironmentsCompanion.insert(
                 id: id,
@@ -17051,6 +17201,7 @@ class $$EnvironmentsTableTableManager
                 sourceBook: sourceBook,
                 defaultLocale: defaultLocale,
                 isFavorite: isFavorite,
+                isArchived: isArchived,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

@@ -23,6 +23,7 @@ class Environment {
     this.defaultLocale = 'en',
     this.activeLocale = 'en',
     required this.isFavorite,
+    this.isArchived = false,
   });
 
   final String id;
@@ -49,4 +50,9 @@ class Environment {
   final String defaultLocale;
   final String activeLocale;
   final bool isFavorite;
+
+  /// True when this builtin row was retired from the SRD dataset but is
+  /// still referenced by saved content (ADR-008 §4). Hidden from the
+  /// library; preserved so existing encounters keep resolving.
+  final bool isArchived;
 }

@@ -28,6 +28,7 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
         _db.adversaries.campaignId.isNull() |
             _db.adversaries.campaignId.equals(campaignId),
       );
+    query.where(_db.adversaries.isArchived.equals(false));
 
     return query.watch().map((rows) {
       final list = rows.map((row) {
@@ -350,5 +351,6 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
     defaultLocale: row.defaultLocale,
     activeLocale: activeLocale,
     isFavorite: row.isFavorite,
+    isArchived: row.isArchived,
   );
 }

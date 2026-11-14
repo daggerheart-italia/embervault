@@ -201,4 +201,87 @@ void main() {
       expect(envTranslation.potentialAdversaries, 'Bears, Wolves');
     },
   );
+
+  test(
+    'migrates from schema v6 to v7, adding is_archived defaulting to 0 and preserving data',
+    () async {
+      final dir = await Directory.systemTemp.createTemp(
+        'embervault_migration_v6_v7_test',
+      );
+      addTearDown(() => dir.delete(recursive: true));
+      final file = File(p.join(dir.path, 'v6.sqlite'));
+
+      final legacyDb = sqlite3.sqlite3.open(file.path);
+      legacyDb.execute('''
+        CREATE TABLE adversaries (
+          id TEXT NOT NULL PRIMARY KEY,
+          campaign_id TEXT,
+          name TEXT NOT NULL,
+          tier INTEGER NOT NULL DEFAULT 1,
+          role TEXT NOT NULL DEFAULT '',
+          description TEXT NOT NULL DEFAULT '',
+          motives_and_tactics TEXT NOT NULL DEFAULT '',
+          difficulty INTEGER NOT NULL DEFAULT 0,
+          thresholds TEXT NOT NULL DEFAULT '',
+          hp_max INTEGER NOT NULL DEFAULT 0,
+          stress_max INTEGER NOT NULL DEFAULT 0,
+          attack_modifier TEXT NOT NULL DEFAULT '',
+          attack_name TEXT NOT NULL DEFAULT '',
+          attack_range TEXT NOT NULL DEFAULT '',
+          damage TEXT NOT NULL DEFAULT '',
+          experience TEXT NOT NULL DEFAULT '',
+          feats_json TEXT NOT NULL DEFAULT '[]',
+          source TEXT NOT NULL DEFAULT 'homebrew',
+          source_book TEXT NOT NULL DEFAULT 'core',
+          default_locale TEXT NOT NULL DEFAULT 'en',
+          is_favorite INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+      legacyDb.execute('''
+        CREATE TABLE environments (
+          id TEXT NOT NULL PRIMARY KEY,
+          campaign_id TEXT,
+          name TEXT NOT NULL,
+          tier INTEGER NOT NULL DEFAULT 1,
+          type TEXT NOT NULL DEFAULT '',
+          description TEXT NOT NULL DEFAULT '',
+          impulses TEXT NOT NULL DEFAULT '',
+          difficulty TEXT NOT NULL DEFAULT '',
+          potential_adversaries TEXT NOT NULL DEFAULT '',
+          feats_json TEXT NOT NULL DEFAULT '[]',
+          source TEXT NOT NULL DEFAULT 'homebrew',
+          source_book TEXT NOT NULL DEFAULT 'core',
+          default_locale TEXT NOT NULL DEFAULT 'en',
+          is_favorite INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+
+      legacyDb.execute('''
+        INSERT INTO adversaries (id, name, role, hp_max, stress_max, source)
+        VALUES ('srd:adversary:acid-burrower', 'Acid Burrower', 'Solo', 8, 3, 'builtin');
+      ''');
+      legacyDb.execute('''
+        INSERT INTO environments (id, name, type, source)
+        VALUES ('srd:environment:abandoned-grove', 'Abandoned Grove', 'Exploration', 'builtin');
+      ''');
+      legacyDb.execute('PRAGMA user_version = 6;');
+      legacyDb.close();
+
+      final db = AppDatabase(NativeDatabase(file));
+      addTearDown(db.close);
+
+      final adv = await (db.select(
+        db.adversaries,
+      )..where((t) => t.id.equals('srd:adversary:acid-burrower'))).getSingle();
+      expect(adv.isArchived, isFalse, reason: 'new column defaults to 0');
+      expect(adv.name, 'Acid Burrower');
+
+      final env = await (db.select(
+        db.environments,
+      )..where((t) => t.id.equals('srd:environment:abandoned-grove')))
+          .getSingle();
+      expect(env.isArchived, isFalse);
+      expect(env.name, 'Abandoned Grove');
+    },
+  );
 }

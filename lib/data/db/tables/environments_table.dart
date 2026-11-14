@@ -34,6 +34,9 @@ class Environments extends Table {
   TextColumn get defaultLocale => text().withDefault(const Constant('en'))();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
 
+  /// Soft-retirement flag (ADR-008 §4) — see Adversaries.isArchived.
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column> get primaryKey => {id};
 }

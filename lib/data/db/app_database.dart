@@ -49,7 +49,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -113,6 +113,16 @@ class AppDatabase extends _$AppDatabase {
                  impulses, potential_adversaries, feats_json
           FROM environments;
         ''');
+      }
+      if (from < 7) {
+        // ADR-008 §4: soft-retirement flag for builtin rows no longer in the
+        // bundled SRD but still referenced by saved content.
+        // If from < 3, createTable(adversaries/environments) above already
+        // created them with the is_archived column.
+        if (from >= 3) {
+          await m.addColumn(adversaries, adversaries.isArchived);
+          await m.addColumn(environments, environments.isArchived);
+        }
       }
     },
     beforeOpen: (details) async {

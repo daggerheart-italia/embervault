@@ -47,6 +47,12 @@ class Adversaries extends Table {
   TextColumn get defaultLocale => text().withDefault(const Constant('en'))();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
 
+  /// Soft-retirement flag (ADR-008 §4): a builtin row that is no longer part
+  /// of the bundled SRD but is still referenced by a saved encounter or other
+  /// entity. It is hidden from the library but preserved so existing
+  /// encounters keep resolving.
+  BoolColumn get isArchived => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column> get primaryKey => {id};
 }

@@ -1,5 +1,11 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
-import 'package:embervault/data/db/app_database.dart' hide Adversary, Environment;
+import 'package:embervault/data/db/app_database.dart'
+    as app
+    hide Adversary, Environment;
+import 'package:embervault/data/db/app_database.dart'
+    hide Adversary, Environment;
+import 'package:embervault/data/db/tables/adversaries_table.dart' as tbl;
 import 'package:embervault/features/adversaries/data/adversary_repository_drift.dart';
 import 'package:embervault/features/adversaries/domain/adversary.dart';
 import 'package:embervault/features/campaigns/data/campaign_repository_drift.dart';
@@ -327,6 +333,138 @@ void main() {
 
     final reloaded = (await encounters.watchById(encounter.id).first)!;
     expect(reloaded.environmentId, 'srd:environment:abandoned-grove');
+  });
+
+  test('import hard-deletes an unreferenced builtin no longer in the dataset',
+      () async {
+    // A retired canonical adversary, referenced by nothing.
+    await db.into(db.adversaries).insert(
+          app.AdversariesCompanion.insert(
+            id: const Value('srd:adversary:removed-bugbear'),
+            campaignId: const Value(null),
+            name: 'Removed Bugbear',
+            source: const Value(tbl.AdversarySource.builtin),
+          ),
+        );
+
+    await service.importAll();
+
+    final library =
+        await adversaries.watchLibraryForCampaign(campaignId, locale: 'en').first;
+    expect(
+      library.any((a) => a.id == 'srd:adversary:removed-bugbear'),
+      isFalse,
+      reason: 'unreferenced retired builtin should be hard-deleted',
+    );
+    // And it must actually be gone from the table, not merely hidden.
+    final row = await (db.select(db.adversaries)
+          ..where((t) => t.id.equals('srd:adversary:removed-bugbear')))
+        .getSingleOrNull();
+    expect(row, isNull);
+  });
+
+  test('import soft-retires a referenced builtin no longer in the dataset',
+      () async {
+    await db.into(db.adversaries).insert(
+          app.AdversariesCompanion.insert(
+            id: const Value('srd:adversary:removed-hexer'),
+            campaignId: const Value(null),
+            name: 'Removed Hexer',
+            source: const Value(tbl.AdversarySource.builtin),
+          ),
+        );
+    final encounters = EncounterRepositoryDrift(db);
+    final encounter = await encounters.create(
+      campaignId: campaignId,
+      name: 'Old fight',
+    );
+    await encounters.addAdversary(encounter.id, 'srd:adversary:removed-hexer');
+
+    await service.importAll();
+
+    // Still present (not deleted), but archived.
+    final row = await (db.select(db.adversaries)
+          ..where((t) => t.id.equals('srd:adversary:removed-hexer')))
+        .getSingle();
+    expect(row.isArchived, isTrue);
+
+    // Hidden from the library ...
+    final library =
+        await adversaries.watchLibraryForCampaign(campaignId, locale: 'en').first;
+    expect(library.any((a) => a.id == 'srd:adversary:removed-hexer'), isFalse);
+
+    // ... but still resolvable by id, so the saved encounter keeps working.
+    final resolved =
+        await adversaries.watchById('srd:adversary:removed-hexer').first;
+    expect(resolved, isNotNull);
+  });
+
+  test('import un-retires a builtin that returns to the dataset', () async {
+    // A canonical adversary flagged archived, whose name is back in the SRD.
+    await db.into(db.adversaries).insert(
+          app.AdversariesCompanion.insert(
+            id: const Value('srd:adversary:acid-burrower'),
+            campaignId: const Value(null),
+            name: 'Acid Burrower',
+            source: const Value(tbl.AdversarySource.builtin),
+            isArchived: const Value(true),
+          ),
+        );
+
+    await service.importAll();
+
+    final row = await (db.select(db.adversaries)
+          ..where((t) => t.id.equals('srd:adversary:acid-burrower')))
+        .getSingle();
+    expect(row.isArchived, isFalse, reason: 'back in dataset => un-retired');
+
+    final library =
+        await adversaries.watchLibraryForCampaign(campaignId, locale: 'en').first;
+    expect(library.any((a) => a.id == 'srd:adversary:acid-burrower'), isTrue);
+  });
+
+  test('import migrates an aliased slug reference to the new canonical id',
+      () async {
+    final aliased = SrdImportService(
+      database: db,
+      adversaryRepository: adversaries,
+      environmentRepository: environments,
+      srdReferenceRepository: reference,
+      slugAliases: const {
+        'srd:adversary:acid-burrower-errata': 'srd:adversary:acid-burrower',
+      },
+    );
+
+    // An old-slug adversary referenced by a saved encounter.
+    await db.into(db.adversaries).insert(
+          app.AdversariesCompanion.insert(
+            id: const Value('srd:adversary:acid-burrower-errata'),
+            campaignId: const Value(null),
+            name: 'Acid Burrower',
+            source: const Value(tbl.AdversarySource.builtin),
+          ),
+        );
+    final encounters = EncounterRepositoryDrift(db);
+    final encounter = await encounters.create(
+      campaignId: campaignId,
+      name: 'Ambush',
+    );
+    await encounters.addAdversary(
+      encounter.id,
+      'srd:adversary:acid-burrower-errata',
+    );
+
+    await aliased.importAll();
+
+    // Old slug row gone.
+    final oldRow = await (db.select(db.adversaries)
+          ..where((t) => t.id.equals('srd:adversary:acid-burrower-errata')))
+        .getSingleOrNull();
+    expect(oldRow, isNull);
+
+    // Encounter now points at the new canonical slug.
+    final view = (await encounters.watchAdversaries(encounter.id).first).single;
+    expect(view.adversaryId, 'srd:adversary:acid-burrower');
   });
 }
 

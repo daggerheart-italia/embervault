@@ -28,6 +28,7 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
         _db.environments.campaignId.isNull() |
             _db.environments.campaignId.equals(campaignId),
       );
+    query.where(_db.environments.isArchived.equals(false));
 
     return query.watch().map((rows) {
       final list = rows.map((row) {
@@ -291,5 +292,6 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
     defaultLocale: row.defaultLocale,
     activeLocale: activeLocale,
     isFavorite: row.isFavorite,
+    isArchived: row.isArchived,
   );
 }
