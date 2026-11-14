@@ -5,7 +5,6 @@ import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/numeric_stepper.dart';
 import '../../notes/presentation/entity_tags_editor.dart';
-import '../../settings/presentation/locale_controller.dart';
 import '../data/encounter_providers.dart';
 import '../domain/encounter.dart';
 
@@ -27,7 +26,6 @@ class EncounterAdversaryCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final repository = ref.read(encounterRepositoryProvider);
-    final locale = ref.watch(activeLocaleCodeProvider);
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -39,20 +37,30 @@ class EncounterAdversaryCard extends ConsumerWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    adversary.displayName,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      decoration: adversary.isDefeated
-                          ? TextDecoration.lineThrough
-                          : null,
-                    ),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          adversary.displayName,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                decoration: adversary.isDefeated
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
+                        ),
+                      ),
+                      if (adversary.copyCount > 1) ...[
+                        const SizedBox(width: 8),
+                        _CopyBadge(index: adversary.copyIndex),
+                      ],
+                    ],
                   ),
                 ),
                 IconButton(
                   icon: const Icon(Icons.copy_outlined),
                   tooltip: l10n.duplicateAction,
-                  onPressed: () =>
-                      repository.duplicateAdversary(adversary.id, locale: locale),
+                  onPressed: () => repository.duplicateAdversary(adversary.id),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
@@ -109,6 +117,34 @@ class EncounterAdversaryCard extends ConsumerWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Small numeric badge shown next to a duplicated adversary's name (e.g. "2"
+/// for the second copy of the same template). Only rendered when more than
+/// one instance of the template exists in the encounter.
+class _CopyBadge extends StatelessWidget {
+  const _CopyBadge({required this.index});
+
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        '$index',
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onSecondaryContainer,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );

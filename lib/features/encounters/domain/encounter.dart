@@ -48,6 +48,8 @@ class EncounterAdversaryView {
     required this.currentStress,
     required this.isDefeated,
     required this.sortOrder,
+    this.copyIndex = 1,
+    this.copyCount = 1,
   });
 
   final String id;
@@ -61,6 +63,13 @@ class EncounterAdversaryView {
   final int currentStress;
   final bool isDefeated;
   final int sortOrder;
+
+  /// 1-based position of this instance among all instances sharing the same
+  /// [adversaryId], in sort order, and the total number of such instances.
+  /// A single instance has `copyIndex == copyCount == 1`; the UI uses
+  /// `copyCount > 1` to decide whether to show a copy badge.
+  final int copyIndex;
+  final int copyCount;
 }
 
 enum EncounterAdversaryStat { hp, stress }

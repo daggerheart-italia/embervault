@@ -99,7 +99,13 @@ void main() {
     final list = await encounters.watchAdversaries(encounter.id).first;
     expect(list, hasLength(2));
     final clone = list.firstWhere((a) => a.id != original.id);
-    expect(clone.displayName, 'Raider #2');
+    expect(
+      clone.displayName,
+      'Raider',
+      reason: 'the clone keeps the template name (no frozen customName)',
+    );
+    expect(clone.copyIndex, 2, reason: 'second copy, 1-based in sort order');
+    expect(clone.copyCount, 2);
     expect(
       clone.currentHp,
       6,
@@ -107,9 +113,10 @@ void main() {
     );
   });
 
-  test('duplicateAdversary names the clone in the active locale', () async {
+  test('a duplicated builtin keeps switching language with the active locale',
+      () async {
     // A builtin SRD adversary with an English parent row and an Italian
-    // translation: the clone's custom name must use the Italian name.
+    // translation: both the original and its clone must follow the locale.
     const flickerfly = Adversary(
       id: 'srd:adversary:adult-flickerfly',
       campaignId: null,
@@ -166,17 +173,23 @@ void main() {
         (await encounters.watchAdversaries(encounter.id, locale: 'it').first)
             .single;
     expect(original.displayName, 'Fiammalucciola Adulta');
+    expect(original.copyCount, 1);
 
-    await encounters.duplicateAdversary(original.id, locale: 'it');
+    await encounters.duplicateAdversary(original.id);
 
-    final clone =
-        (await encounters.watchAdversaries(encounter.id, locale: 'it').first)
-            .firstWhere((a) => a.id != original.id);
-    expect(
-      clone.displayName,
-      'Fiammalucciola Adulta #2',
-      reason: 'clone uses the active-locale name, not the English parent',
-    );
+    // Both copies resolve to the Italian name while the app is in Italian.
+    final italian =
+        await encounters.watchAdversaries(encounter.id, locale: 'it').first;
+    expect(italian, hasLength(2));
+    expect(italian.every((a) => a.displayName == 'Fiammalucciola Adulta'), isTrue);
+    expect(italian.map((a) => a.copyIndex).toSet(), {1, 2});
+    expect(italian.every((a) => a.copyCount == 2), isTrue);
+
+    // Switching to English flips both to the parent English name — the clone
+    // is not frozen to the language active at duplication time.
+    final english =
+        await encounters.watchAdversaries(encounter.id, locale: 'en').first;
+    expect(english.every((a) => a.displayName == 'Adult Flickerfly'), isTrue);
   });
 
   test('setDefeated marks the instance without removing it', () async {
