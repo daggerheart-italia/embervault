@@ -40,7 +40,7 @@ class SrdImportService {
 
   /// Bump this when the bundled `assets/srd/*.json` files change, so
   /// existing installs re-import on next launch.
-  static const int bundledDataVersion = 2;
+  static const int bundledDataVersion = 3;
 
   static const _versionSettingKey = 'srd.importedVersion';
 
