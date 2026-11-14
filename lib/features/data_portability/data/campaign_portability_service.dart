@@ -8,7 +8,7 @@ import '../../../data/db/tables/adversaries_table.dart' as db;
 import '../domain/campaign_import_result.dart';
 import '../domain/campaign_portability_exceptions.dart';
 
-const _formatVersion = 1;
+const _formatVersion = 2;
 const _dataFileName = 'data.json';
 
 /// Exports/imports a single campaign as a `.dhcampaign` file — a zip
@@ -252,15 +252,8 @@ class CampaignPortabilityService {
         var companion = db.Encounter.fromJson(row).toCompanion(false);
         final builtinName = row['builtinEnvironmentName'] as String?;
         if (builtinName != null) {
-          final template =
-              await (_db.select(_db.environments)..where(
-                    (t) =>
-                        t.campaignId.isNull() &
-                        t.source.equalsValue(db.AdversarySource.builtin) &
-                        t.name.equals(builtinName),
-                  ))
-                  .getSingleOrNull();
-          companion = companion.copyWith(environmentId: Value(template?.id));
+          final template = await _resolveBuiltinEnvironmentId(builtinName);
+          companion = companion.copyWith(environmentId: Value(template));
         }
         await _db.into(_db.encounters).insert(companion);
       }
@@ -288,21 +281,14 @@ class CampaignPortabilityService {
         var companion = db.EncounterAdversary.fromJson(row).toCompanion(false);
         final builtinName = row['builtinAdversaryName'] as String?;
         if (builtinName != null) {
-          final template =
-              await (_db.select(_db.adversaries)..where(
-                    (t) =>
-                        t.campaignId.isNull() &
-                        t.source.equalsValue(db.AdversarySource.builtin) &
-                        t.name.equals(builtinName),
-                  ))
-                  .getSingleOrNull();
-          if (template == null) {
+          final templateId = await _resolveBuiltinAdversaryId(builtinName);
+          if (templateId == null) {
             // The SRD adversary this instance used no longer exists (or was
             // renamed) on this install — skip it rather than insert a
             // dangling reference.
             continue;
           }
-          companion = companion.copyWith(adversaryId: Value(template.id));
+          companion = companion.copyWith(adversaryId: Value(templateId));
         }
         await _db.into(_db.encounterAdversaries).insert(companion);
       }
@@ -319,4 +305,43 @@ class CampaignPortabilityService {
     if (list == null) return const [];
     return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
   }
+
+  /// Resolves a builtin adversary's id by name on this install. Builtin rows
+  /// can be duplicated (a legacy UUID row plus the canonical `srd:adversary:`
+  /// row for the same name) before the in-app cleanup runs, so rather than
+  /// relying on `getSingleOrNull` (which throws on multiple matches) we
+  /// prefer the canonical id when present and fall back to the first row.
+  Future<String?> _resolveBuiltinAdversaryId(String name) async {
+    final rows = await (_db.select(_db.adversaries)..where(
+          (t) =>
+              t.campaignId.isNull() &
+              t.source.equalsValue(db.AdversarySource.builtin) &
+              t.name.equals(name),
+        ))
+        .get();
+    return _preferCanonicalId(rows.map((r) => r.id), _adversaryIdPrefix);
+  }
+
+  Future<String?> _resolveBuiltinEnvironmentId(String name) async {
+    final rows = await (_db.select(_db.environments)..where(
+          (t) =>
+              t.campaignId.isNull() &
+              t.source.equalsValue(db.AdversarySource.builtin) &
+              t.name.equals(name),
+        ))
+        .get();
+    return _preferCanonicalId(rows.map((r) => r.id), _environmentIdPrefix);
+  }
+
+  static String? _preferCanonicalId(Iterable<String> ids, String prefix) {
+    final list = ids.toList();
+    if (list.isEmpty) return null;
+    for (final id in list) {
+      if (id.startsWith(prefix)) return id;
+    }
+    return list.first;
+  }
+
+  static const _adversaryIdPrefix = 'srd:adversary:';
+  static const _environmentIdPrefix = 'srd:environment:';
 }
