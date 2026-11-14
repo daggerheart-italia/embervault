@@ -1,7 +1,7 @@
 # ADR-008: Architettura di Internazionalizzazione per Dati SRD, Avversari, Ambienti e Homebrew
 
 ## Stato
-Proposto (Analisi approfondita e piano di revisione architetturale)
+Implementato (schema v6 + v7, import a due passaggi, GC, portabilità v2).
 
 ---
 
@@ -165,7 +165,7 @@ flowchart TD
     MigrateRefs --> SafeDeleteOld["Elimina il vecchio record orfano"]
     CheckAlias -- No --> CheckUsage{"L'entità è referenziata<br/>in Incontri, Note o Canvas?"}
     CheckUsage -- No --> HardDelete["Hard Delete Immediato<br/>(Pulizia sicura del DB)"]
-    CheckUsage -- Sì --> Freeze["Congelamento / Soft Retirement:<br/>- source = homebrew (o isArchived = true)<br/>- Nascosto dalla Library per nuovi incontri<br/>- Preservato negli incontri esistenti con badge 'Legacy'"]
+    CheckUsage -- Sì --> Freeze["Congelamento / Soft Retirement:<br/>- isArchived = true<br/>- Nascosto dalla Library per nuovi incontri<br/>- Preservato negli incontri esistenti"]
 ```
 
 1. **Livello 1: Rinomina di Slug gestita tramite Mappa di Alias (`_slugAliases`)**:
@@ -182,14 +182,14 @@ flowchart TD
    - Se un'entità obsoleta non è presente nella mappa degli alias, il GC verifica se il suo ID compare in `encounter_adversaries`, `encounters.environment_id`, `canvas_nodes` o `entity_links`.
    - Se l'entità **non è mai stata utilizzata** in nessuna campagna o incontro, viene eliminata definitivamente dal DB (con cascata sulle relative traduzioni). Questo evita l'accumulo di record "zombie".
 
-3. **Livello 3: Protezione degli Incontri Esistenti ("Soft Retirement" / Congelamento a Homebrew)**:
+3. **Livello 3: Protezione degli Incontri Esistenti ("Soft Retirement")**:
    - Se un'entità rimossa dall'SRD **è attualmente impiegata** in un incontro o in una nota:
      - **Non viene eliminata fisicamente**, impedendo la distruzione a cascata dello stato di gioco.
-     - Viene invece contrassegnata come `source = AdversarySource.homebrew` (o marcata `isArchived = true`), assegnandola alla campagna che la sta utilizzando.
+     - Viene marcata `is_archived = true` (colonna aggiunta in schema v7), senza cambiare `source` né `campaignId`.
      - **Impatto UX**:
-       - L'entità cessa di apparire nella Library pubblica SRD e nei selettori per *nuovi* incontri.
-       - Negli incontri esistenti, la scheda continua a funzionare perfettamente (PF, stress, attacchi e descrizioni rimangono consultabili).
-       - Nell'interfaccia dell'incontro viene mostrato un chip discreto (es. *"SRD deprecato / Archiviato"*), informando il GM dell'avvenuta rimozione senza compromettere la sessione.
+       - L'entità cessa di apparire nella Library pubblica SRD e nei selettori per *nuovi* incontri (le query di libreria filtrano `is_archived = 0`).
+       - Negli incontri esistenti, la scheda continua a funzionare perfettamente (PF, stress, attacchi e descrizioni rimangono consultabili) perché `watchById` non filtra gli archiviati.
+       - Nota: il chip "SRD deprecato / Archiviato" in UI non è ancora implementato; l'entità resta semplicemente nascosta dalla libreria e operativa negli incontri.
 
 ### 5. Query e Risoluzione a Livello Repository
 A livello di codice Dart/Drift, i repository (`AdversaryRepositoryDrift`, `EnvironmentRepositoryDrift`) offrono un modello unificato di dominio `Adversary` arricchito con la lingua attiva:
@@ -240,9 +240,10 @@ LEFT JOIN adversary_translations t_def
 ## Piano di Migrazione e Dettagli di Implementazione
 
 1. **Migrazione Schema SQLite (Drift)**:
-   - Bump di `schemaVersion` in `AppDatabase` (da 5 a 6).
+   - Bump di `schemaVersion` in `AppDatabase` (da 5 a 6, poi a 7 per la GC).
    - Creazione tabelle `adversary_translations` e `environment_translations`.
-   - Aggiunta colonna `source_book` (`default 'core'`) e `default_locale` (`default 'en'`) su `adversaries` ed `environments`.
+   - Aggiunta colonna `source_book` (`default 'core'`) e `default_locale` (`default 'en'`) su `adversaries` ed `environments` (v6).
+   - Aggiunta colonna `is_archived` (`default 0`) su `adversaries` ed `environments` per il soft-retirement (v7).
    - Script di migrazione dati: per ogni avversario/ambiente esistente nel DB locale, migra i testi correnti nella rispettiva riga di traduzione (con `locale = 'en'`).
 2. **Aggiornamento Ingestion (`SrdImportService`)**:
    - Riscrivere `_importAdversaries()` ed `_importEnvironments()` per eseguire la pipeline a due passaggi (caricamento `en` con ID canonico deterministico, seguito dal merge di `it` tramite matching del campo `"original"`).
@@ -250,8 +251,13 @@ LEFT JOIN adversary_translations t_def
 3. **Estensione della Ricerca Globale e Picker**:
    - Adattare la ricerca in `global_search` e nei dialog degli incontri per effettuare la ricerca matchando sia `name` che `original_name`.
 4. **Retrocompatibilità Campagne (`CampaignPortabilityService`)**:
-   - Gli export useranno direttamente l'ID canonico (`srd:adversary:...`).
-   - Per gli import di campagne create con le vecchie versioni (che salvavano `builtinAdversaryName`), il deserializzatore manterrà una mappa di retrocompatibilità che risolve il vecchio nome nel nuovo ID canonico.
+   - Gli export usano il campo `manifest.formatVersion` (attuale: 2) per versionare il file dati; i file più vecchi sono accettati, quelli più recenti rifiutati con `UnsupportedCampaignFormatException`.
+   - I builtin references vengono esportati anche come nome in chiaro (`builtinAdversaryName`/`builtinEnvironmentName`) e risolti per nome all'import, così i file v1 (UUID casuali) restano importabili su install con ID canonici.
+   - Quando più righe condividono lo stesso nome (duplicato UUID legacy + canonico `srd:...`), il resolver preferisce l'ID canonico invece di fallire sulla corrispondenza ambigua.
+5. **Garbage Collection (`SrdImportService._garbageCollectBuiltinAdversariesAndEnvironments`)**:
+   - Eseguita dentro la transazione di import, dopo la scrittura del dataset, con strategia a 3 livelli (vedi §4): alias slug con migrazione dei riferimenti + hard delete; hard delete degli orfani non referenziati; soft retirement (`is_archived = 1`) degli orfani ancora referenziati.
+   - Le righe di nuovo presenti nel dataset vengono "un-retired" (`is_archived = 0`).
+   - Le query di libreria, i picker e la ricerca globale filtrano `is_archived = 0`; `watchById` resta non filtrato così gli incontri salvati continuano a risolvere un avversario ritirato. Il pulsante "SRD cleanup" nelle impostazioni mantiene la migrazione dei duplicati UUID legacy.
 
 ---
 
@@ -264,8 +270,9 @@ LEFT JOIN adversary_translations t_def
 - **Pronto per espansioni future**: Il campo `sourceBook` permette di aggiungere agevolmente manuali futuri (*Hope and Fear*, espansioni terze parti) e filtrarli nella Library.
 
 ### Da Considerare
-- Una migrazione Drift (v6) che ristruttura le tabelle `adversaries` ed `environments`.
-- I test unitari e di integrazione esistenti per `AdversaryRepositoryDrift`, `EnvironmentRepositoryDrift` ed `EncounterRepositoryDrift` andranno aggiornati per verificare il corretto funzionamento con il parametro di lingua attiva.
+- Migrazioni Drift v6 (traduzioni + `source_book`/`default_locale`) e v7 (`is_archived`), con snapshot in `drift_schemas/`.
+- I test unitari e di integrazione esistenti per `AdversaryRepositoryDrift`, `EnvironmentRepositoryDrift` ed `EncounterRepositoryDrift` verificano il funzionamento con il parametro di lingua attiva.
+- La GC non renderizza ancora un badge "Legacy" in UI: la riga ritirata resta nascosta dalla libreria e continua a funzionare negli incontri salvati.
 
 ---
 
