@@ -5,6 +5,7 @@ import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/numeric_stepper.dart';
 import '../../notes/presentation/entity_tags_editor.dart';
+import '../../settings/presentation/locale_controller.dart';
 import '../data/encounter_providers.dart';
 import '../domain/encounter.dart';
 
@@ -26,6 +27,7 @@ class EncounterAdversaryCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final repository = ref.read(encounterRepositoryProvider);
+    final locale = ref.watch(activeLocaleCodeProvider);
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -49,7 +51,8 @@ class EncounterAdversaryCard extends ConsumerWidget {
                 IconButton(
                   icon: const Icon(Icons.copy_outlined),
                   tooltip: l10n.duplicateAction,
-                  onPressed: () => repository.duplicateAdversary(adversary.id),
+                  onPressed: () =>
+                      repository.duplicateAdversary(adversary.id, locale: locale),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),

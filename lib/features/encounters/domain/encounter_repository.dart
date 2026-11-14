@@ -33,8 +33,12 @@ abstract class EncounterRepository {
   Future<void> addAdversary(String encounterId, String adversaryId);
 
   /// Clones an existing instance (e.g. "Raider" → "Raider #2"), fresh at
-  /// its template's max HP/Stress.
-  Future<void> duplicateAdversary(String encounterAdversaryId);
+  /// its template's max HP/Stress. [locale] selects the language used to
+  /// resolve the template's display name for the clone's custom name.
+  Future<void> duplicateAdversary(
+    String encounterAdversaryId, {
+    String locale = 'en',
+  });
 
   Future<void> removeAdversary(String encounterAdversaryId);
 

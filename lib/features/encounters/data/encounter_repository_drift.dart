@@ -172,7 +172,10 @@ class EncounterRepositoryDrift implements EncounterRepository {
   }
 
   @override
-  Future<void> duplicateAdversary(String encounterAdversaryId) async {
+  Future<void> duplicateAdversary(
+    String encounterAdversaryId, {
+    String locale = 'en',
+  }) async {
     final source = await (_db.select(
       _db.encounterAdversaries,
     )..where((t) => t.id.equals(encounterAdversaryId))).getSingle();
@@ -185,6 +188,30 @@ class EncounterRepositoryDrift implements EncounterRepository {
     );
     final nextOrder = await _nextSortOrder(source.encounterId);
 
+    // Resolve the template's display name in the active locale (then the
+    // default locale, then the parent English column), the same way
+    // watchAdversaries does — otherwise a duplicate would fall back to the
+    // English parent name even while the app is in Italian.
+    final activeTr = await (_db.select(_db.adversaryTranslations)
+          ..where(
+            (t) =>
+                t.adversaryId.equals(source.adversaryId) &
+                t.locale.equals(locale),
+          ))
+        .getSingleOrNull();
+    final fallbackTr = await (_db.select(_db.adversaryTranslations)
+          ..where(
+            (t) =>
+                t.adversaryId.equals(source.adversaryId) &
+                t.locale.equals(template.defaultLocale),
+          ))
+        .getSingleOrNull();
+    final resolvedName = _resolveText(
+      activeTr?.name,
+      fallbackTr?.name,
+      template.name,
+    );
+
     await _db
         .into(_db.encounterAdversaries)
         .insert(
@@ -192,7 +219,7 @@ class EncounterRepositoryDrift implements EncounterRepository {
             encounterId: source.encounterId,
             adversaryId: source.adversaryId,
             customName: Value(
-              '${source.customName ?? template.name} #${siblingCount + 1}',
+              '${source.customName ?? resolvedName} #${siblingCount + 1}',
             ),
             currentHp: Value(template.hpMax),
             currentStress: const Value(0),

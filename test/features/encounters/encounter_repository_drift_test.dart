@@ -107,6 +107,78 @@ void main() {
     );
   });
 
+  test('duplicateAdversary names the clone in the active locale', () async {
+    // A builtin SRD adversary with an English parent row and an Italian
+    // translation: the clone's custom name must use the Italian name.
+    const flickerfly = Adversary(
+      id: 'srd:adversary:adult-flickerfly',
+      campaignId: null,
+      name: 'Adult Flickerfly',
+      tier: 1,
+      role: 'Skulk',
+      description: '',
+      motivesAndTactics: '',
+      difficulty: 10,
+      thresholds: '',
+      hpMax: 5,
+      stressMax: 3,
+      attackModifier: '',
+      attackName: '',
+      attackRange: '',
+      damage: '',
+      experience: '',
+      feats: [],
+      source: AdversarySource.builtin,
+      isFavorite: false,
+    );
+    await adversaries.upsertBuiltin(flickerfly, locale: 'en');
+    await adversaries.upsertBuiltin(
+      const Adversary(
+        id: 'srd:adversary:adult-flickerfly',
+        campaignId: null,
+        name: 'Fiammalucciola Adulta',
+        tier: 1,
+        role: 'Skulk',
+        description: '',
+        motivesAndTactics: '',
+        difficulty: 10,
+        thresholds: '',
+        hpMax: 5,
+        stressMax: 3,
+        attackModifier: '',
+        attackName: '',
+        attackRange: '',
+        damage: '',
+        experience: '',
+        feats: [],
+        source: AdversarySource.builtin,
+        isFavorite: false,
+      ),
+      locale: 'it',
+    );
+
+    final encounter = await encounters.create(
+      campaignId: campaignId,
+      name: 'Ambush',
+    );
+    await encounters.addAdversary(encounter.id, flickerfly.id);
+    final original =
+        (await encounters.watchAdversaries(encounter.id, locale: 'it').first)
+            .single;
+    expect(original.displayName, 'Fiammalucciola Adulta');
+
+    await encounters.duplicateAdversary(original.id, locale: 'it');
+
+    final clone =
+        (await encounters.watchAdversaries(encounter.id, locale: 'it').first)
+            .firstWhere((a) => a.id != original.id);
+    expect(
+      clone.displayName,
+      'Fiammalucciola Adulta #2',
+      reason: 'clone uses the active-locale name, not the English parent',
+    );
+  });
+
   test('setDefeated marks the instance without removing it', () async {
     final encounter = await encounters.create(
       campaignId: campaignId,
