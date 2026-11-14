@@ -10,7 +10,7 @@
             },
             {
                 "name": "Efficiente",
-                "text": "Quando effettuate un riposo breve, potete scegliere una mossa di riposo lungo invece che una mossa di riposo breve.\n"
+                "text": "Quando effettuate un riposo breve, potete scegliere una mossa di riposo lungo invece di una mossa di riposo breve.\n"
             }
         ]
     },
@@ -73,7 +73,7 @@
             },
             {
                 "name": "Ali",
-                "text": "Potete volare. Mentre siete in volo, potete **marcare uno Stress** dopo che un avversario ha effettuato un attacco nei vostri confronti per ottenere bonus +2 alla vostra Evasione contro l'attacco.\n"
+                "text": "Potete volare. Mentre siete in volo, potete **marcare uno Stress** dopo che un avversario ha effettuato un attacco nei vostri confronti per ottenere bonus +2 alla vostra Evasione contro quell’attacco.\n"
             }
         ]
     },
@@ -88,7 +88,7 @@
             },
             {
                 "name": "Calcio",
-                "text": "Quando riuscite a sferrarne un attacco contro un bersaglio in Mischia, potete **marcare uno Stress** per scalciare via il bersaglio o voi stessi, infliggendo **2d6** danni aggiuntivi e spostando voi o il bersaglio in qualsiasi punto entro una distanza Prossima.\n"
+                "text": "Quando riuscite a sferrare un attacco contro un bersaglio in Mischia, potete **marcare uno Stress** per scalciare via il bersaglio o voi stessi, infliggendo **2d6** danni aggiuntivi e spostando voi o il bersaglio in qualsiasi punto entro una distanza Prossima.\n"
             }
         ]
     },
@@ -99,7 +99,7 @@
         "feats": [
             {
                 "name": "Carica",
-                "text": "Quando riuscite in un Tiro Agilità per spostarvi da distanza Lontana o Remota a distanza di Mischia con uno o più bersagli, potete **marcare uno Stress** per infliggere **1d12** danni fisici a tutti i bersagli entro distanza di Mischia.\n"
+                "text": "Quando riuscite in un tiro di Agilità per spostarvi da distanza Lontana o Remota a distanza di Mischia con uno o più bersagli, potete **marcare uno Stress** per infliggere **1d12** danni fisici a tutti i bersagli entro distanza di Mischia.\n"
             },
             {
                 "name": "Irremovibile",
@@ -154,7 +154,7 @@
             },
             {
                 "name": "Raggiungere",
-                "text": "Potete considerare qualsiasi arma, abilità, incantesimo o altra caratteristica che abbia una portata di Mischia come se avesse invece una portata Prossima.\n"
+                "text": "Potete considerare qualsiasi arma, abilità, incantesimo o altra caratteristica che abbia una portata in Mischia come se avesse invece una portata Prossima.\n"
             }
         ]
     },
@@ -242,7 +242,7 @@
     {
         "name": "Orchi",
         "original": "Orc",
-        "description": "Gli orchi sono umanoidi facilmente riconoscibili per i loro tratti spigolosi e per le zanne simili a quelle di un cinghiale che sporgono dalla mascella inferiore. Le zanne sono di varie dimensioni e, sebbene si estendano dalla bocca, non vengono utilizzate per consumare il cibo. Molti orchi scelgono invece di decorare le loro Zanne con vistosi ornamenti. Gli orchi vivono in genere 125 anni e, a meno che non subiscano traumi o fratture, le loro zanne continuano a crescere per tutto il corso della loro vita. Le orecchie sono appuntite; capelli e pelle hanno tipicamente toni verdi, blu, rosa o grigi. Gli orchi tendono ad avere una corporatura muscolosa e la loro altezza media varia da un metro e mezzo a un metro e ottanta.",
+        "description": "Gli orchi sono umanoidi facilmente riconoscibili per i loro tratti spigolosi e per le zanne simili a quelle di un cinghiale che sporgono dalla mascella inferiore. Le zanne sono di varie dimensioni e, sebbene si estendano dalla bocca, non vengono utilizzate per consumare il cibo. Molti orchi scelgono invece di decorare le loro zanne con vistosi ornamenti. Gli orchi vivono in genere 125 anni e, a meno che non subiscano traumi o fratture, le loro zanne continuano a crescere per tutto il corso della loro vita. Le orecchie sono appuntite; capelli e pelle hanno tipicamente toni verdi, blu, rosa o grigi. Gli orchi tendono ad avere una corporatura muscolosa e la loro altezza media varia da un metro e mezzo a un metro e ottanta.",
         "feats": [
             {
                 "name": "Robusto",
@@ -250,7 +250,7 @@
             },
             {
                 "name": "Zanne",
-                "text": "Quando riuscite in un attacco contro un bersaglio in Mischia, potete **spendere una Speranza** per sventrare il bersaglio con le zanne, infliggendo ***1d6*** danni extra.\n"
+                "text": "Quando riuscite in un attacco contro un bersaglio in Mischia, potete **spendere una Speranza** per sventrare il bersaglio con le zanne, infliggendo **1d6** danni extra.\n"
             }
         ]
     },
@@ -265,7 +265,7 @@
             },
             {
                 "name": "Lingualunga",
-                "text": "Potete usare la lingua lunga per afferrare oggetti entro una distanza Ravvicinata. **Marcate uno Stress** per usare la lingua come un'arma Ravvicinata basata su Astuzia che infligge **d12** danni fisici applicando la vostra Competenza.\n"
+                "text": "Potete usare la vostra lunga lingua per afferrare oggetti entro una distanza Ravvicinata. **Marcate uno Stress** per usare la lingua come un'arma Ravvicinata basata su Astuzia che infligge **d12** danni fisici applicando la vostra Competenza.\n"
             }
         ]
     },
@@ -288,16 +288,16 @@
         ]
     },
     {
-        "name": "Earthkin",
+        "name": "Stirpe della Terra",
         "original": "Earthkin",
-        "description": "Gli Earthkin (Stirpe della Terra) sono umanoidi i cui corpi sono composti da carne e terra. Discendenti dagli elementali, i membri di questa stirpe sono composti di carne, roccia, cristallo, argilla, fango o una combinazione di questi materiali. Alcuni sono composti principalmente di carne e di sangue con appena una caratteristica terrosa, come il colore della pelle o o formazioni di cristalli che decorano la loro testa come capelli. Altri sono una combinazione, spesso un'unione asimmetrica di muscoli e minerali naturali. Altri ancora sono completamente di terra e roccia. Gli appartenenti a questa stirpe possono scegliere di plasmare e decorare le porzioni minerali del loro corpo incidendo disegni, incastonando gemme e metalli o anche piantando semi che sbocciano in fronde decorative. Il loro colore dipende dalla loro discendenza elementale, tanto che persino quelli che sono fatti principalmente di carne possono avere tonalità che ricordano il marmo, le gemme, la sabbia, il terreno o altro ancora.\n\nGli Earthkin iniziano la loro vita come protuberanze del terreno, come un masso, una palla d'argilla o una formazione di cristalli. Anche se svilupperanno abbastanza in fretta dei tratti umanoidi, gli Earthkin invecchiano lentamente per la maggior parte della loro vita, di circa 300 anni. La loro altezza media varia da 1,5 a 2 metri e la forma del loro corpo è profondamente influenzata dal materiale di cui sono composti. Molte delle loro ferite appaiono come fessure nella nella roccia; anche molto tempo dopo che il danno iniziale è guarito, queste crepe continuano a ripararsi lentamente. Alla loro morte, gli Earthkin si dissolvono lentamente in mucchietti di polvere.",
+        "description": "Gli eredi della terra sono umanoidi i cui corpi sono fatti di carne e terra. Discendenti dagli elementali della terra, gli appartenenti a questa origine sono costituiti da carne e roccia, cristallo, argilla, sabbia o una miscela di questi materiali. Alcuni sono principalmente carne e sangue con una sola caratteristica terrosa, come la pelle del colore o della consistenza della pietra o formazioni cristalline che adornano la loro testa a guisa di capelli. Altri sono una combinazione, spesso asimmetrica, di muscoli e minerali naturali. Altri ancora sono quasi interamente costituiti da terra e pietra. La stirpe della terra può scegliere di modellare e decorare le parti minerali del proprio corpo incidendo disegni, incastonando gemme o metalli, o persino piantando semi che sbocciano in fogliame ornamentale. La loro colorazione deriva dal loro lignaggio elementale, poiché anche coloro che sono più carne che terra presentano tonalità che ricordano il marmo, le pietre preziose, la sabbia, il terriccio e altro ancora.\n\nQuesti esseri iniziano la loro vita come piccoli grumi di terra: un masso, una palla di argilla o un gruppo di cristalli. Sebbene sviluppino le loro caratteristiche umanoidi abbastanza rapidamente, invecchiano poi lentamente nel corso della loro vita, che può arrivare fino a 300 anni. L’altezza media in età adulta varia da 1,50 a 1,90 metri, e la forma del corpo è fortemente influenzata dal materiale principale da cui è composto. Le ferite subite dai membri di questa stirpe appaiono come fessure nella pietra; anche molto tempo dopo che il danno iniziale è guarito, queste crepe continuano a rimarginarsi lentamente. Quando muoiono, gli eredi della terra finiscono per sbriciolarsi in cumuli di terreno.",
         "source": "Hope & Fear",
         "credits": "The Void",
         "void": false,
         "feats": [
             {
                 "name": "Pelle di Pietra",
-                "text": "Ottenete un bonus permanente +1 al vostro Punteggio di Armatura e alle vostre soglie di danno alla creazione del personaggio.\n",
+                "text": "Ottenete un bonus permanente di +1 al Punteggio di Armatura e alle soglie di danno alla creazione del personaggio.\n",
                 "bonus": {
                     "armor_score": "+1",
                     "thresholds": "+1"
@@ -305,43 +305,43 @@
             },
             {
                 "name": "Inamovibile",
-                "text": "Finché toccate il suolo, non potete essere sollevati o spostati contro la vostra volontà.\n"
+                "text": "Finché siete a contatto con il suolo, non potete essere sollevati o spostati contro la vostra volontà.\n"
             }
         ]
     },
     {
-        "name": "Skykin",
+        "name": "Stirpe del Cielo",
         "original": "Skykin",
-        "description": "Gli Skykin (Stirpe del Cielo) sono umanoidi i cui corpi sono fatti di carne e aria. Discendenti degli elementali dell'aria, gli skykin hanno una pelle mutevole che riflette i grigi pallidi e gli azzurri di un cielo mattutino limpido, gli aranci ardenti e i fucsia del sole al tramonto, o i profondi neri e viola di una notte punteggiata di stelle. Questa stirpe spesso ha una pelle semitrasparente, capelli fluttuanti simili a fumo sottile o nuvole, o piccole brezze che agitano costantemente i loro vestiti. L'intensità di queste caratteristiche aumenta o diminuisce in base alla forza delle loro emozioni. Gli skykin raggiungono in media 1,65-2,10 metri, e alcuni hanno tratti allungati, incluse le orecchie a punta, il collo, le mani, i piedi o gli arti.\n\nGli skykin nascono come sbuffi d'aria o piccole nuvole, spesso difficili da vedere e afferrare. Finché non maturano e diventano più solidi, vengono custoditi in vasi o altri contenitori simili. Anche se gli skykin diventano più umanoidi durante l'adolescenza, i loro corpi restano flessibili, e alcuni adulti possono modificare la propria forma per tutta la vita, anche se ciò richiede tempo e impegno. Gli skykin vivono circa 300 anni e, quando esalano l'ultimo respiro, si dissolvono nell'aria.",
+        "description": "Il corpo dei membri della stirpe del cielo è composto da carne e aria. Discendenti dagli elementali dell’aria, gli eredi del cielo hanno una pelle cangiante che riflette i pallidi grigi e i blu di un cielo mattutino limpido, gli arancioni fumosi e i fucsia del tramonto, oppure i neri profondi e i viola di una notte stellata. Spesso, questi esseri hanno la pelle semitraslucida, i capelli fluttuanti simili a volute di fumo o nuvole, oppure sono circondati da una leggera brezza che fa svolazzare i loro abiti. L’intensità di queste caratteristiche aumenta o diminuisce a seconda della forza delle emozioni. La stirpe del cielo raggiunge in media un’altezza compresa tra poco meno di 1,70 e 2,10 metri, e alcuni eredi presentano tratti allungati, tra cui orecchie appuntite, colli, mani, piedi o arti.\n\nLa stirpe del cielo nasce come folate d’aria o piccole nuvole, spesso difficili da vedere e da trattenere. Finché non maturano e diventano più solidi, vengono contenuti in vasi e altri recipienti. Sebbene gli eredi del cielo assumano un aspetto sempre più umano durante l’adolescenza, i corpi rimangono flessibili e alcuni adulti possono modificare la propria forma per tutto l’arco della vita, anche se ciò richiede tempo e sforzo. La stirpe del cielo vive per circa 300 anni e, alla morte, svanisce nell’aria.",
         "source": "Hope & Fear",
         "credits": "The Void",
         "void": false,
         "feats": [
             {
-                "name": "Forza di Burrasca",
-                "text": "**Marcate uno Stress** per evocare una raffica di vento che trasporta voi o un alleato a distanza Prossima fino a distanza Remota. Inoltre, potete sempre controllare la velocità con cui cadete.\n"
+                "name": "Forza della Burrasca",
+                "text": "**Marcate uno Stress** per evocare una raffica di vento che trasporta voi o un alleato fino a distanza Remota. Inoltre, potete sempre controllare la velocità con cui cadete.\n"
             },
             {
                 "name": "Occhio del Ciclone",
-                "text": "**Spendete 2 Speranze** per concedere a voi o a un alleato entro distanza di Mischia un bonus +1 all'Evasione finché non subite danno Grave o non usate di nuovo questo privilegio.\n"
+                "text": "**Spendete 2 Speranze** per concedere a voi o a un alleato entro distanza di Mischia un bonus di +1 all’Evasione finché non subite un danno Grave o non utilizzate nuovamente questo privilegio.\n"
             }
         ]
     },
     {
-        "name": "Tidekin",
+        "name": "Stirpe della Marea",
         "original": "Tidekin",
-        "description": "I Tidekin (Stirpe delle Maree) sono umanoidi i cui corpi sono fatti di carne e acqua. Discendenti degli elementali dell'acqua, i tidekin possiedono orecchie simili a pinne e membrane tra le dita. Il colore della loro pelle, dei capelli e degli occhi riflette le molte forme dell'acqua, mostrando in alcuni casi tonalità brillanti di acquamarina, verde e verde mare come fiumi poco profondi od oceani tropicali, mentre altre mostrano sfumature blu scuro e viola tipiche degli oceani più profondi. Talvolta, questi colori fluttuano, sotto la pelle semitrasparente, come onde. I tidekin potrebbero avere formazioni d'acqua che adornano la testa come capelli o onde che si muovono e fluiscono sul corpo. Invece di esprimere le emozioni tramite le lacrime, le loro formazioni d'acqua cambiano con lo stato emotivo, e possono usare, volontariamente o accidentalmente, i colori mutevoli o le formazioni d'acqua come metodo di comunicazione non verbale.\n\nI tidekin nascono come una piccola quantità d'acqua, come una pozzanghera o una sfera liquida. Da bambini, vengono spesso tenuti in contenitori a tenuta stagna come ciotole e bottiglie, e tendono ad avere un aspetto fluido per tutta l'infanzia finché non acquisiscono una forma umanoide più solida verso l'adolescenza. I tidekin adulti sono alti da 1,50 a 2 metri, anche se la forma generale del loro corpo è influenzata dalla fluidità dell'acqua e potrebbe cambiare, con un certo sforzo, nel corso della loro vita di circa 300 anni. Quando i membri di questa stirpe muoiono, si dissolvono in acqua e scorrono via.",
+        "description": "Gli eredi della marea sono umanoidi i cui corpi sono fatti di carne e acqua. Discendenti dagli elementali dell’acqua, gli eredi della marea possiedono orecchie simili a pinne e membrane tra le dita. Pelle, capelli e occhi riflettono le molteplici colorazioni dell’acqua: alcuni presentano tonalità vivaci di acquamarina, verde smeraldo e verde acqua, simili a quelle di un fiume poco profondo o dell’oceano tropicale, mentre altri sfoggiano blu scuri e viola tipici del mare aperto. A volte, queste sfumature si muovono sotto la pelle semitraslucida come onde. Gli eredi della marea possono avere ghirlande d’acqua che circondano la testa come capelli o piccole onde che si spostano e si muovono lungo il corpo. Anziché esprimere le emozioni attraverso le lacrime, le parti liquide cambiano per riflettere le emozioni e possono usare, intenzionalmente o accidentalmente, tanto le sfumature cangianti della cute che le formazioni d’acqua che li adornano come metodi di comunicazione non verbale.\n\nGli eredi della marea nascono come una piccola quantità d’acqua, come una pozzanghera o una sfera liquida. Da bambini, vengono spesso tenuti in contenitori a tenuta stagna come ciotole e bottiglie, e tendono ad avere un aspetto fluido per tutta l’infanzia, fino a quando non assumono un profilo umanoide e una consistenza più solida intorno all’adolescenza. Gli eredi della marea adulti hanno una statura compresa tra 1,50 e 2 metri, sebbene la loro fisionomia sia influenzata dalla fluidità dell’acqua e possa cambiare, con un certo sforzo, nel corso della loro vita di circa 300 anni. Quando un appartenente alla stirpe della marea muore, si dissolve nell’acqua e scorre via.",
         "source": "Hope & Fear",
         "credits": "The Void",
         "void": false,
         "feats": [
             {
                 "name": "Anfibio",
-                "text": "Potete respirare e muovervi naturalmente sott'acqua.\n"
+                "text": "Potete respirare e muovervi naturalmente sott’acqua.\n"
             },
             {
-                "name": "Sorgente di Vita",
-                "text": "Una volta per riposo, quando avete accesso a una piccola quantità d'acqua, potete **marcare uno Stress** per recuperare un Punto Ferita su voi stessi o su un alleato entro distanza Prossima.\n",
+                "name": "Sorgente Vitale",
+                "text": "Una volta per riposo, quando avete accesso a una piccola quantità d’acqua, potete **marcare uno Stress** per curare un Punto Ferita a voi o a un alleato entro distanza Prossima.\n",
                 "tracked": true,
                 "use_amount": "1",
                 "condition": "perRest"
@@ -349,59 +349,59 @@
         ]
     },
     {
-        "name": "Emberkin",
+        "name": "Stirpe della Brace",
         "original": "Emberkin",
-        "description": "Gli Emberkin sono umanoidi i cui corpi sono fatti di carne e fuoco. Discendenti degli elementali del fuoco, gli emberkin possono manifestare la loro eredità infuocata attraverso capelli fiammeggianti, occhi di brace, rivoli luminosi che danzano sulla pelle, un aspetto fumante o un bagliore che pulsa attraverso muscoli, vene, organi o punte delle dita. Tutte queste caratteristiche sono note per mutare o intensificarsi a seconda delle loro emozioni e in alcuni individui questi tratti possono essere più mutevoli che in altri. Il colore della loro pelle e dei capelli ricorda le tonalità del fuoco: rosso acceso, arancione, giallo, carbone o persino sfumature di blu. Le loro orecchie si incurvano e si assottigliano come lingue di fuoco, e tendono ad avere una temperatura più calda, sia volontariamente che per natura, in alcuni casi risultando addirittura roventi.\n\nI neonati di questa stirpe assomigliano a piccole palle di fuoco o mucchietti di braci e, poiché non hanno ancora la capacità di controllare la propria temperatura, spesso devono essere posti in contenitori a prova di fuoco come uova di drago, focolari o pentole. Le loro caratteristiche umanoidi si sviluppano durante l'adolescenza finché non si consolidano nella forma adulta. Gli appartenenti a questa stirpe sono alti da 1,50 a 2,10 metri e vivono circa 250 anni, con la loro luce e il loro calore che si affievoliscono con l'età. Quando muoiono, brillano intensamente per un istante, poi si consumano in cenere.",
+        "description": "La stirpe della brace è caratterizzata da corpi fatti di carne e fuoco. Discendenti dagli elementali del fuoco, gli eredi della brace possono manifestare il loro retaggio infuocato attraverso capelli fiammeggianti, occhi simili a braci, flussi luminosi che danzano sulla pelle, occasionali volute di fumo o un bagliore che tremola tra i muscoli, le vene, gli organi e la punta delle dita. È noto che tutte queste caratteristiche cambiano o si intensificano a seconda delle emozioni, e le caratteristiche di alcuni individui potrebbero essere più mutevoli rispetto ad altri. Il colore della pelle e dei capelli ricorda le tonalità del fuoco: rosso vivo, arancione, giallo, antracite o persino sfumature di blu. Le orecchie sono ricurve e appuntite come una lingua di fuoco, e tendono ad avere una temperatura più calda, sia intenzionalmente sia per natura, tanto che in alcuni casi scottano al tatto.\n\nGli eredi della brace neonati assomigliano a piccole sfere di fuoco o carboni ardenti e, poiché non sono in grado di controllare la propria temperatura, spesso devono essere collocati in contenitori ignifughi quali uova di drago, focolari e pentole. Le loro caratteristiche umanoidi si sviluppano durante l’adolescenza fino a quando non assumono la forma adulta. L’altezza va da 1,50 a 2,10 metri e l’aspettativa di vita si aggira sui 250 anni; la luce e il calore che emettono si affievolisce con l’avanzare dell’età. Quando muoiono, i membri di questa stirpe brillano intensamente per un istante, per poi ridursi in cenere.",
         "source": "Hope & Fear",
         "credits": "The Void",
         "void": false,
         "feats": [
             {
                 "name": "Ignifugo",
-                "text": "Siete immuni ai danni da fiamme magiche o mondane.\n"
+                "text": "Immunità ai danni causati da fiamme naturali o magiche.\n"
             },
             {
-                "name": "Innesco",
-                "text": "**Marcate uno Stress** per avvolgere la vostra arma primaria nelle fiamme fino alla fine della scena. Mentre l'arma è in fiamme, emette una luce intensa e ottenete un bonus di **1d6** ai tiri di danno con quell'arma."
+                "name": "Avvampare",
+                "text": "**Marcate uno Stress** per avvolgere l’arma primaria nelle fiamme fino alla fine della scena. Mentre l’arma è in fiamme, emette una luce brillante e ottenete un bonus di **1d6** ai tiri di danno con quell’arma."
             }
         ]
     },
     {
         "name": "Aetheris",
         "original": "Aetheris",
-        "description": "Gli Aetheris sono umanoidi riconoscibili tipicamente per le loro ali e i loro segni sacri. Sono i discendenti degli angeli provenienti dalle Lande Sacre Superiori. Gli aetheris sono generalmente alti tra 1,50 e 2,10 metri, e alcuni possono avere arti allungati. Spesso hanno occhi, capelli e pelle dai colori vivaci, anche se la loro colorazione può includere toni terrosi e pastello. Molti membri di questa stirpe nascono con segni sacri, come sigilli luminosi o intricati motivi di linee e simboli, ma tutti gli aetheris li sviluppano man mano che maturano. Questi simboli cambiano con l'età, spesso a causa di profezie, rivelazioni e guida divina proveniente dalle Lande Sacre Superiori.\n\nTutti gli aetheris possiedono un'\"aura sacra\" che può manifestarsi volontariamente, ad esempio quando invocano il proprio potere, oppure involontariamente, ad esempio quando provano gioia o altre forti emozioni. Quando evocano questo splendore, i loro occhi e i loro corpi possono risplendere, i loro segni possono diventare più evidenti o spostarsi sulla pelle, oppure può comparire un'aureola sopra o intorno alla loro testa. Queste aureole sono uniche come un'impronta digitale e possono presentare somiglianze con altri membri della famiglia. Forse a causa della loro discendenza angelica, gli aetheris vivono generalmente 350 anni, e mantengono un bagliore giovanile anche mentre invecchiano.",
+        "description": "Gli aetheris sono umanoidi facilmente riconoscibili grazie alle loro ali e ai tratti distintivi che indicano il loro retaggio benedetto. Sono i discendenti degli angeli dei Cieli Superni. Gli aetheris sono in genere alti da 1,50 a oltre 2 metri e alcuni possono avere arti allungati. Spesso hanno occhi, capelli e pelle dai colori vivaci, anche se la loro carnagione può includere tonalità terrose e colori pastello. Molti membri di questa stirpe presentano già alla nascita marchi di sacralità — quali sigilli luminosi o intricati motivi di linee e simboli — ma tutti gli aetheris li sviluppano man mano che maturano. Questi simboli cambiano con l’avanzare dell’età, spesso a seguito di profezie, rivelazioni e alla guida divina dei Cieli Superni.\n\nTutti gli aetheris possiedono un’“aura benedetta” che può manifestarsi volontariamente, ad esempio quando invocano il proprio potere, oppure involontariamente, come quando provano euforia o altre emozioni intense. Quando ciò avviene, i loro occhi e i loro corpi brillano, i marchi diventano più evidenti o si spostano sulla pelle, oppure un’aureola appare sopra o attorno alla testa. Queste aureole sono uniche, come un’impronta digitale, e possono presentare somiglianze con quelle di altri membri della loro famiglia. Forse a causa del lignaggio angelico, gli aetheris vivono solitamente fino a 350 anni e mantengono un aspetto giovanile anche con l’avanzare dell’età. Le loro ali assumono una varietà di forme e dimensioni, e sono generalmente dotate di piume.",
         "source": "Hope & Fear",
         "credits": "The Void",
         "void": false,
         "feats": [
             {
-                "name": "Aura Consacrata",
-                "text": "Una volta per riposo lungo, quando un alleato entro distanza Ravvicinata tira con Paura, potete invece trasformarlo in un tiro con Speranza.\n",
+                "name": "Aura Benedetta",
+                "text": "Una volta per riposo lungo, quando un alleato a distanza Ravvicinata effettua un tiro con Paura, potete trasformarlo in un tiro con Speranza.\n",
                 "tracked": true,
                 "use_amount": "1",
                 "condition": "longRest"
             },
             {
                 "name": "Ali Celestiali",
-                "text": "Possedete ali che vi permettono di volare. Una volta per scena mentre volate, potete **spendere una Speranza** invece di marcare una Casella Armatura.\n"
+                "text": "Avete ali che vi permettono di volare. Una volta per scena mentre siete in volo, potete **spendere una Speranza** invece di marcare una Casella Armatura.\n"
             }
         ]
     },
     {
-        "name": "Gnomo",
+        "name": "Gnomi",
         "original": "Gnome",
-        "description": "Gli gnomi sono tipicamente umanoidi di piccola statura con teste coniche e la capacità di teletrasportarsi su brevi distanze. Mentre lo gnomo medio è alto circa 1 metro, le loro braccia proporzionalmente lunghe e le mani grandi conferiscono loro una portata estesa rispetto alla statura. Al contrario, i loro corpi squadrati hanno torso e gambe più corti. Oltre a queste caratteristiche, gli gnomi si riconoscono facilmente per le orecchie leggermente appuntite e gli occhi grandi. Le loro teste sono grandi, e la forma conica varia da famiglia a famiglia. Gli gnomi ereditano anche la loro minore capacità di teletrasporto dai genitori, con ogni famiglia che mostra manifestazioni proprie nel momento in cui scompaiono e riappaiono. Questi effetti possono includere piccole nubi di fumo, scintille di luce, o semplicemente l'apparenza di svanire nel nulla. Gli gnomi sono noti per iniziare ad afferrare e tenere in mano oggetti fin da piccolissimi, e le loro mani restano agili e scattanti per tutta la loro vita di circa 200 anni, anche quando i loro corpi rallentano a causa dell'età.",
+        "description": "Gli gnomi sono in genere piccoli umanoidi con teste coniche e l’abilità di teletrasportarsi per brevi distanze. Sebbene lo gnomo medio sia alto circa un metro, le loro braccia in proporzione lunghe e le mani grandi conferiscono loro una portata maggiore rispetto a quanto suggerirebbe la loro statura. Al contrario, la corporatura squadrata presenta busto e gambe più corti. Oltre a queste caratteristiche, gli gnomi sono facilmente identificabili grazie alle orecchie leggermente appuntite e agli occhi grandi. Hanno teste grosse, e la forma conica varia a seconda della famiglia. Gli gnomi ereditano dai genitori anche la loro ridotta abilità di teletrasporto, con ogni famiglia che mostra le proprie manifestazioni particolari quando scompare e riappare, come la comparsa di piccoli sbuffi di fumo, granelli di luce sospesi nell’aria o l’apparente dissolversi nel nulla. Gli gnomi sono noti per iniziare a manipolare oggetti fin dalla più tenera età, e la destrezza delle loro mani si mantiene per tutta la loro vita, che può arrivare a 200 anni, anche quando riflessi e coordinazione degli arti subiscono il rallentamento dell’età.",
         "source": "Hope & Fear",
         "credits": "The Void",
         "void": false,
         "feats": [
             {
                 "name": "Dita Agili",
-                "text": "Quando effettuate un Tiro Astuzia, potete **spendere 2 Speranze** per ritirare il vostro Dado Speranza."
+                "text": "Quando effettuate un Tiro Astuzia, potete **spendere 2 Speranze** per ripetere il tiro del dado Speranza."
             },
             {
-                "name": "Passo Scintillante",
-                "text": "Una volta per scena, potete teletrasportarvi in un altro punto visibile entro distanza Lontana.",
+                "name": "Passo Sfuggente",
+                "text": "Una volta per scena, potete teletrasportarvi in un altro punto che possiate vedere entro distanza Lontana.",
                 "tracked": true,
                 "use_amount": "1",
                 "condition": "scene"
