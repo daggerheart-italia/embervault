@@ -1,0 +1,251 @@
+{
+  "augments": [
+    {
+      "name": "Forza",
+      "original": "Force",
+      "icon": "force",
+      "tier": 1,
+      "effect": "+1 danno",
+      "materials": {
+        "gears": 3,
+        "lenses": 2,
+        "aluminum": 4,
+        "capacitor": 1
+      }
+    },
+    {
+      "name": "Guardia",
+      "original": "Guard",
+      "icon": "guard",
+      "tier": 1,
+      "effect": "+1 Punteggio di Armatura",
+      "materials": {
+        "wires": 3,
+        "silver": 2,
+        "platinum": 2,
+        "fuses": 3
+      }
+    },
+    {
+      "name": "Collimatore",
+      "original": "Converge",
+      "icon": "converge",
+      "tier": 1,
+      "effect": "+1 tiri attacco",
+      "materials": {
+        "coils": 4,
+        "crystals": 2,
+        "gold": 5,
+        "discs": 3
+      }
+    },
+    {
+      "name": "Amplificatore",
+      "original": "Amplify",
+      "icon": "amplify",
+      "tier": 1,
+      "effect": "Con un attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso",
+      "materials": {
+        "crystals": 4,
+        "cobalt": 4,
+        "copper": 4,
+        "capacitors": 4
+      }
+    },
+    {
+      "name": "Portata",
+      "original": "Scope",
+      "icon": "scope",
+      "tier": 1,
+      "effect": "Aumentate la Portata di un livello (da Mischia a Prossima, da Ravvicinata a Lontana, ecc.)",
+      "materials": {
+        "lenses": 5,
+        "silver": 3,
+        "circuits": 2,
+        "relays": 2
+      }
+    },
+    {
+      "name": "Deflettore",
+      "original": "Deny",
+      "icon": "deny",
+      "tier": 1,
+      "effect": "+2 Punteggio di Armatura",
+      "materials": {
+        "coils": 6,
+        "wire": 3,
+        "copper": 2,
+        "batteries": 4
+      }
+    },
+    {
+      "name": "Mirino",
+      "original": "Target",
+      "icon": "target",
+      "tier": 1,
+      "effect": "+2 tiri attacco",
+      "materials": {
+        "wires": 10,
+        "gold": 7,
+        "fuses": 5,
+        "circuits": 5,
+        "batteries": 2
+      }
+    },
+    {
+      "name": "Raffica",
+      "original": "Split",
+      "icon": "split",
+      "tier": 1,
+      "effect": "Quando effettuate un attacco, marcate uno Stress per scegliere come bersaglio un’altra creatura entro la portata",
+      "materials": {
+        "gears": 12,
+        "lenses": 5,
+        "aluminum": 15,
+        "relays": 9
+      }
+    },
+    {
+      "name": "Riparazione",
+      "original": "Fix",
+      "icon": "fix",
+      "tier": 1,
+      "effect": "Quando infliggete danno Grave, recuperate un Punto Ferita",
+      "materials": {
+        "coils": 6,
+        "wires": 4,
+        "crystal": 1,
+        "cobalt": 5,
+        "silver": 5,
+        "relays": 7,
+        "batteries": 2
+      }
+    },
+    {
+      "name": "Intimidazione",
+      "original": "Scare",
+      "icon": "scare",
+      "tier": 1,
+      "effect": "Quando ottenete successo critico in attacco, il bersaglio deve marcare uno Stress",
+      "materials": {
+        "triggers": 6,
+        "copper": 8,
+        "aluminum": 9,
+        "discs": 10
+      }
+    },
+    {
+      "name": "Bruciatura",
+      "original": "Sear",
+      "icon": "sear",
+      "tier": 2,
+      "effect": "+2 danni",
+      "precompile": true,
+      "materials": {
+        "triggers": 11,
+        "platinum": 11,
+        "circuits": 11,
+        "discs": 7
+      }
+    },
+    {
+      "name": "Assorbimento",
+      "original": "Absorb",
+      "icon": "absorb",
+      "tier": 2,
+      "effect": "Potete marcare una Casella Armatura aggiuntiva contro i danni in arrivo",
+      "precompile": true,
+      "materials": {
+        "gears": 26,
+        "gold": 13,
+        "relays": 15,
+        "batteries": 8
+      }
+    },
+    {
+      "name": "Calcio",
+      "original": "Kick",
+      "icon": "kick",
+      "tier": 2,
+      "effect": "Se l’attacco ha successo, marcate 2 Punti Stress per costringere il bersaglio a subire un Punto Ferita aggiuntivo",
+      "precompile": true,
+      "materials": {
+        "triggers": 33,
+        "crystals": 13,
+        "cobalt": 23,
+        "discs": 16
+      }
+    },
+    {
+      "name": "Blocco",
+      "original": "Block",
+      "icon": "block",
+      "tier": 2,
+      "effect": "+3 Punteggio di Armatura; −1 Evasione",
+      "precompile": true,
+      "materials": {
+        "crystals": 27,
+        "aluminum": 67,
+        "relays": 33,
+        "capacitors": 4,
+        "batteries": 5
+      }
+    },
+    {
+      "name": "Fulmineo",
+      "original": "Zip",
+      "icon": "zip",
+      "tier": 3,
+      "effect": "Potete muovervi fino a distanza Lontana come parte di un attacco",
+      "precompile": true,
+      "materials": {
+        "coils": 37,
+        "silver": 43,
+        "fuses": 67,
+        "capacitors": 12
+      }
+    },
+    {
+      "name": "Seppellitore",
+      "original": "Bury",
+      "icon": "bury",
+      "tier": 3,
+      "effect": "+3 danni",
+      "precompile": true,
+      "materials": {
+        "triggers": 28,
+        "circuits": 28,
+        "relays": 28,
+        "relic": 1
+      }
+    },
+    {
+      "name": "A Ricerca",
+      "original": "Follow",
+      "icon": "follow",
+      "tier": 3,
+      "effect": "Potete marcare 2 Stress per ripetere il tiro attacco",
+      "precompile": true,
+      "materials": {
+        "gears": 75,
+        "lenses": 67,
+        "copper": 30,
+        "circuits": 33
+      }
+    },
+    {
+      "name": "Sovraccarico",
+      "original": "Override",
+      "icon": "override",
+      "tier": 4,
+      "effect": "I tiri attacco hanno vantaggio",
+      "precompile": true,
+      "materials": {
+        "wires": 63,
+        "gold": 71,
+        "discs": 58,
+        "relics": 5
+      }
+    }
+  ]
+}

@@ -168,6 +168,30 @@ void main() {
     expect(augments, isNotEmpty);
   });
 
+  test('imports the remaining Italian reference translations', () async {
+    await service.importAll();
+
+    final subclasses = await reference.watchByCategory('subclass', 'it').first;
+    final beastbound = subclasses.firstWhere((c) => c.name == 'Ferale');
+    expect(beastbound.data['original'], 'Beastbound');
+
+    final items = await reference.watchByCategory('item', 'it').first;
+    expect(items.any((i) => i.name == 'Sacco a pelo di qualità'), isTrue);
+
+    final consumables =
+        await reference.watchByCategory('consumable', 'it').first;
+    expect(consumables.any((c) => c.name == 'Pozione del Viaggiatore'), isTrue);
+
+    final transformations =
+        await reference.watchByCategory('transformation', 'it').first;
+    expect(transformations.any((t) => t.name == 'Semidio'), isTrue);
+
+    final augments =
+        await reference.watchByCategory('motherboardAugment', 'it').first;
+    final force = augments.firstWhere((a) => a.name == 'Forza');
+    expect(force.data['original'], 'Force');
+  });
+
   test('re-running importAll does not duplicate rows', () async {
     await service.importAll();
     final firstCount =

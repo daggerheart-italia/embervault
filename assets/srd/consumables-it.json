@@ -1,0 +1,1061 @@
+﻿[
+  {
+    "roll": "1",
+    "name": "Pozione del Viaggiatore",
+    "original": "Stride Potion",
+    "description": "Ottenete bonus +1 al prossimo Tiro Agilità.",
+    "type": "consumable",
+    "icon": "stride"
+  },
+  {
+    "roll": "2",
+    "name": "Pozione della Possanza",
+    "original": "Bolster Potion",
+    "description": "Ottenete bonus +1 al prossimo Tiro Forza.",
+    "type": "consumable",
+    "icon": "bolster"
+  },
+  {
+    "roll": "3",
+    "name": "Pozione del Sangue Freddo",
+    "original": "Control Potion",
+    "description": "Ottenete bonus +1 al prossimo Tiro Astuzia.",
+    "type": "consumable",
+    "icon": "control"
+  },
+  {
+    "roll": "4",
+    "name": "Pozione di Armonia",
+    "original": "Attune Potion",
+    "description": "Ottenete bonus +1 al prossimo Tiro Istinto.",
+    "type": "consumable",
+    "icon": "attune"
+  },
+  {
+    "roll": "5",
+    "name": "Pozione di Fascino",
+    "original": "Charm Potion",
+    "description": "Ottenete bonus +1 al prossimo Tiro Presenza.",
+    "type": "consumable",
+    "icon": "charm"
+  },
+  {
+    "roll": "6",
+    "name": "Pozione della Chiarezza",
+    "original": "Enlighten Potion",
+    "description": "Ottenete bonus +1 al prossimo Tiro Conoscenza.",
+    "type": "consumable",
+    "icon": "enlighten"
+  },
+  {
+    "roll": "7",
+    "name": "Pozione di Guarigione Minore",
+    "original": "Minor Health Potion",
+    "description": "Recuperate 1d4 PF.",
+    "type": "consumable",
+    "effect": { "type": "hp", "dice": "1d4", "modifier": 0 },
+    "icon": "minorhealth"
+  },
+  {
+    "roll": "8",
+    "name": "Pozione di Recupero Minore",
+    "original": "Minor Stamina Potion",
+    "description": "Rimuovete 1d4 Stress.",
+    "type": "consumable",
+    "effect": { "type": "stress", "dice": "1d4", "modifier": 0 },
+    "icon": "minorstamina"
+  },
+  {
+    "roll": "9",
+    "name": "Veleno di Macinadenti",
+    "original": "Grindeltooth Venom",
+    "description": "Potete applicare questo veleno a un’arma che infligge danni fisici per aggiungere un d6 al prossimo tiro di danno con essa.",
+    "type": "consumable",
+    "icon": "grindeltoothvenom"
+  },
+  {
+    "roll": "10",
+    "name": "Foglie di Varik",
+    "original": "Varik Leaves",
+    "description": "Potete mangiare queste foglie per ottenere immediatamente 2 Speranze.",
+    "type": "consumable",
+    "effect": { "type": "hope", "dice": null, "modifier": 2 },
+    "icon": "varikleaves"
+  },
+  {
+    "roll": "11",
+    "name": "Fiala di Goccia Lunare",
+    "original": "Vial of Moondrip",
+    "description": "Quando bevete il contenuto di questa fiala, potete vedere nell’oscurità totale fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "vialofmoondrip"
+  },
+  {
+    "roll": "12",
+    "name": "Frammento Arcano Instabile",
+    "original": "Unstable Arcane Shard",
+    "description": "Potete effettuare un Tiro Astuzia per lanciare questo frammento contro un gruppo di avversari entro distanza Lontana. I bersagli colpiti subiscono 1d20 danni magici.",
+    "type": "consumable",
+    "icon": "unstablearcaneshard"
+  },
+  {
+    "roll": "13",
+    "name": "Pozione di Costanza",
+    "original": "Potion of Stability",
+    "description": "Potete bere questa pozione per scegliere una mossa di interludio aggiuntiva.",
+    "type": "consumable",
+    "icon": "potionofstability"
+  },
+  {
+    "roll": "14",
+    "name": "Veleno di Macinadenti Potenziato",
+    "original": "Improved Grindeltooth Venom",
+    "description": "Potete applicare questo veleno a un’arma che infligge danni fisici per aggiungere un d8 al prossimo tiro di danno con essa.",
+    "type": "consumable",
+    "icon": "grindeltoothvenom"
+  },
+  {
+    "roll": "15",
+    "name": "Maschera d’Argilla",
+    "original": "Morphing Clay",
+    "description": "Potete spendere una Speranza per usare l’argilla, alterando il vostro volto per rendervi irriconoscibili fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "morphingclay"
+  },
+  {
+    "roll": "16",
+    "name": "Fiala di Nerofumo",
+    "original": "Vial of Darksmoke",
+    "description": "Quando un avversario vi attacca, usate questa fiala e tirate un numero di d6 pari al valore di Agilità. Aggiungete il risultato più alto alla vostra Evasione contro l’attacco.",
+    "type": "consumable",
+    "icon": "darksmoke"
+  },
+  {
+    "roll": "17",
+    "name": "Radice Balzante",
+    "original": "Jumping Root",
+    "description": "Mangiate questa radice per saltare entro distanza Lontana una volta senza tirare.",
+    "type": "consumable",
+    "icon": "jumpingroot"
+  },
+  {
+    "roll": "18",
+    "name": "Polvere Cauterizzante",
+    "original": "Snap Powder",
+    "description": "Marcate uno Stress e recuperate un PF.",
+    "type": "consumable",
+    "effect": { "type": "hp", "dice": null, "modifier": 1 },
+    "icon": "snappowder"
+  },
+  {
+    "roll": "19",
+    "name": "Pozione di Guarigione",
+    "original": "Health Potion",
+    "description": "Recuperate 1d4+1 PF.",
+    "type": "consumable",
+    "effect": { "type": "hp", "dice": "1d4", "modifier": 1 },
+    "icon": "health"
+  },
+  {
+    "roll": "20",
+    "name": "Pozione di Recupero",
+    "original": "Stamina Potion",
+    "description": "Rimuovete 1d4+1 Stress.",
+    "type": "consumable",
+    "effect": { "type": "stress", "dice": "1d4", "modifier": 1 },
+    "icon": "stamina"
+  },
+  {
+    "roll": "21",
+    "name": "Ricambi per Armature",
+    "original": "Armor Stitcher",
+    "description": "Potete usare questi ricambi per spendere un qualsiasi numero di Speranze e riparare altrettante Caselle Armatura.",
+    "type": "consumable",
+    "icon": "armorstitcher"
+  },
+  {
+    "roll": "22",
+    "name": "Balsamo delle Branchie",
+    "original": "Gill Salve",
+    "description": "Potete applicare questo unguento sul collo per respirare sott’acqua per un numero di minuti pari al vostro livello.",
+    "type": "consumable",
+    "icon": "gillsalve"
+  },
+  {
+    "roll": "23",
+    "name": "Pergamena di Copiatura",
+    "original": "Replication Parchment",
+    "description": "Facendo aderire questo pezzo di pergamena a un testo scritto, è possibile copiare perfettamente il contenuto del secondo. Una volta utilizzata, la pergamena perde questa proprietà.",
+    "type": "consumable",
+    "icon": "replicationparchment"
+  },
+  {
+    "roll": "24",
+    "name": "Frammento Arcano Stabile",
+    "original": "Improved Arcane Shard",
+    "description": "Potete effettuare un Tiro Astuzia per lanciare questo frammento contro un gruppo di avversari entro distanza Lontana. I bersagli colpiti subiscono 2d20 danni magici.",
+    "type": "consumable",
+    "icon": "improvedarcaneshard"
+  },
+  {
+    "roll": "25",
+    "name": "Pozione del Viaggiatore Maggiore",
+    "original": "Major Stride Potion",
+    "description": "Ottenete bonus +1 all’Agilità fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "majorstride"
+  },
+  {
+    "roll": "26",
+    "name": "Pozione della Possanza Maggiore",
+    "original": "Major Bolster Potion",
+    "description": "Ottenete bonus +1 alla Forza fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "majorbolster"
+  },
+  {
+    "roll": "27",
+    "name": "Pozione del Sangue Freddo Maggiore",
+    "original": "Major Control Potion",
+    "description": "Ottenete bonus +1 all’Astuzia fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "majorcontrol"
+  },
+  {
+    "roll": "28",
+    "name": "Pozione di Armonia Maggiore",
+    "original": "Major Attune Potion",
+    "description": "Ottenete bonus +1 all’Istinto fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "majorattune"
+  },
+  {
+    "roll": "29",
+    "name": "Pozione di Fascino Maggiore",
+    "original": "Major Charm Potion",
+    "description": "Ottenete bonus +1 alla Presenza fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "majorcharm"
+  },
+  {
+    "roll": "30",
+    "name": "Pozione della Chiarezza Maggiore",
+    "original": "Major Enlighten Potion",
+    "description": "Ottenete bonus +1 alla Conoscenza fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "majorenlighten"
+  },
+  {
+    "roll": "31",
+    "name": "Sangue di Yorgi",
+    "original": "Blood of the Yorgi",
+    "description": "Potete bere questo sangue per scomparire dal luogo in cui vi trovate e riapparire immediatamente in un punto visibile entro distanza Remota.",
+    "type": "consumable",
+    "icon": "bloodoftheyorgi"
+  },
+  {
+    "roll": "32",
+    "name": "Filtro Segreto di Homet",
+    "original": "Hornet’s Secret Potion",
+    "description": "Dopo aver bevuto questa pozione, il prossimo attacco che effettuerete con successo avrà invece successo critico.",
+    "type": "consumable",
+    "icon": "hornetssecret"
+  },
+  {
+    "roll": "33",
+    "name": "Saliva di Spinarossa",
+    "original": "Redthorn Saliva",
+    "description": "Potete applicare questa saliva su un’arma che infligge danni fisici per aggiungere un d12 al prossimo tiro di danno con quell’arma.",
+    "type": "consumable",
+    "icon": "redthornsaliva"
+  },
+  {
+    "roll": "34",
+    "name": "Pietra Incanalatrice",
+    "original": "Channelstone",
+    "description": "Potete usare questa pietra per prendere una carta incantesimo o grimorio dalla riserva, usarla una volta e rimetterla nella riserva.",
+    "type": "consumable",
+    "icon": "channelstone"
+  },
+  {
+    "roll": "35",
+    "name": "Polvere Mistica",
+    "original": "Mythic Dust",
+    "description": "Potete applicare questa polvere a un’arma che infligge danni magici per aggiungere un d12 al prossimo tiro di danno con quell’arma.",
+    "type": "consumable",
+    "icon": "mythicdust"
+  },
+  {
+    "roll": "36",
+    "name": "Pasta Acida",
+    "original": "Acidpaste",
+    "description": "Questa sorta di mastice corrode le pareti e altre superfici emettendo lampi luminosi.",
+    "type": "consumable",
+    "icon": "acidpaste"
+  },
+  {
+    "roll": "37",
+    "name": "Fiaccola di Speranza",
+    "original": "Hopehold Flare",
+    "description": "Quando accendete questa fiaccola, gli alleati entro distanza Ravvicinata tirano un d6 quando spendono una Speranza. Con un risultato di 6, ottengono l’effetto di quella Speranza senza spenderla. La Fiaccola brucia fino alla fine della scena.",
+    "type": "consumable",
+    "icon": "hopeholdflare"
+  },
+  {
+    "roll": "38",
+    "name": "Frammento Arcano Maggiore",
+    "original": "Major Arcane Shard",
+    "description": "Potete effettuare un Tiro Astuzia per lanciare questo frammento contro un gruppo di avversari entro distanza Lontana. I bersagli colpiti subiscono 4d20 danni magici.",
+    "type": "consumable",
+    "icon": "majorarcaneshard"
+  },
+  {
+    "roll": "39",
+    "name": "Ossocavo",
+    "original": "Featherbone",
+    "description": "È possibile utilizzare questo osso per controllare la velocità di caduta per un numero di minuti pari al vostro livello.",
+    "type": "consumable",
+    "icon": "featherbone"
+  },
+  {
+    "roll": "40",
+    "name": "Cerchio del Vuoto",
+    "original": "Circle of the Void",
+    "description": "Marcate uno Stress per creare uno spazio impervio alla magia che si estende fino a distanza Lontana. Non si può lanciare alcuna magia all’interno di tale spazio e le creature che vi si trovano sono immuni a danni ed effetti magici.",
+    "type": "consumable",
+    "icon": "circleofthevoid"
+  },
+  {
+    "roll": "41",
+    "name": "Linfa dell’Albero del Sole",
+    "original": "Sun Tree Sap",
+    "description": "Consumate questa linfa e tirate un d6. Con un risultato di 5-6, recuperate 2 PF. Con 2-4, rimuovete 3 Stress. Con 1, vedete attraverso il velo tra i mondi e ne venite cambiati, ottenendo una cicatrice.",
+    "type": "consumable",
+    "icon": "suntreesap",
+    "effect": {
+      "type": "table",
+      "dice": "1d6",
+      "modifier": 0,
+      "outcomes": [
+        { "range": "5-6", "effect": { "type": "hp", "dice": null, "modifier": 2 } },
+        { "range": "2-4", "effect": { "type": "stress", "dice": null, "modifier": 3 } },
+        { "range": "1", "effect": { "type": "special", "dice": null, "modifier": 0, "note": "Vedete attraverso il velo tra i mondi e ne venite cambiati, ottenendo una cicatrice." } }
+      ]
+    }
+  },
+  {
+    "roll": "42",
+    "name": "Veleno di Zanna Sgocciolante",
+    "original": "Dripfang Poison",
+    "description": "Una creatura che ingerisce questo veleno subisce 8d10 danni magici diretti.",
+    "type": "consumable",
+    "icon": "dripfangpoison"
+
+  },
+  {
+    "roll": "43",
+    "name": "Pozione di Guarigione Maggiore",
+    "original": "Major Health Potion",
+    "description": "Recuperate 1d4+2 PF.",
+    "type": "consumable",
+    "effect": { "type": "hp", "dice": "1d4", "modifier": 2 },
+    "icon": "majorhealth"
+  },
+  {
+    "roll": "44",
+    "name": "Pozione di Recupero Maggiore",
+    "original": "Major Stamina Potion",
+    "description": "Rimuovete 1d4+2 Stress.",
+    "type": "consumable",
+    "effect": { "type": "stress", "dice": "1d4", "modifier": 2 },
+    "icon": "majorstamina"
+  },
+  {
+    "roll": "45",
+    "name": "Fragranza d’Ogre",
+    "original": "Ogre Musk",
+    "description": "Potete usare questo profumo muschiato per impedire a chiunque di rintracciarvi con mezzi normali o magici fino al vostro prossimo riposo.",
+    "type": "consumable",
+    "icon": "ogremusk"
+  },
+  {
+    "roll": "46",
+    "name": "Germoglio d’Ali",
+    "original": "Wingsprout",
+    "description": "Ottenete una coppia di ali magiche che vi consentono di volare per un numero di minuti pari al vostro livello.",
+    "type": "consumable",
+    "icon": "wingsprout"
+  },
+  {
+    "roll": "47",
+    "name": "Giara delle Voci Perdute",
+    "original": "Jar of Lost Voices",
+    "description": "Potete aprire questo vaso per liberare un’eco assordante di voci per un numero di minuti pari al vostro Istinto. Le creature entro distanza Lontana colte di sorpresa dal suono subiscono 6d8 danni magici.",
+    "type": "consumable",
+    "icon": "jaroflostvoices"
+  },
+  {
+    "roll": "48",
+    "name": "Infusione di Fior di Drago",
+    "original": "Dragonbloom Tea",
+    "description": "Potete bere questo tè per scatenare un respiro infuocato. Effettuate un Tiro Istinto contro tutti gli avversari davanti a voi entro distanza Ravvicinata. I bersagli colpiti subiscono un d20 danni fisici applicando la vostra Competenza.",
+    "type": "consumable",
+    "icon": "dragonbloom"
+  },
+  {
+    "roll": "49",
+    "name": "Noce di Pontile",
+    "original": "Bridge Seed",
+    "description": "Da questa ghianda crescono fitti rampicanti che si estendono fino a un punto a vostra scelta entro distanza Lontana, permettendovi di arrampicarvi o percorrerli. I rampicanti si dissolvono al vostro prossimo riposo Breve.",
+    "type": "consumable",
+    "icon": "bridgeseed"
+  },
+  {
+    "roll": "50",
+    "name": "Linfa del Sonno",
+    "original": "Sleeping Sap",
+    "description": "Potete bere questa pozione per addormentarvi per un’intera notte di riposo. Al risveglio, rimuovete tutto lo Stress.",
+    "type": "consumable",
+    "effect": { "type": "stress", "dice": "all", "modifier": 0 },
+    "icon": "sleepingsap"
+  },
+  {
+    "roll": "51",
+    "name": "Banchetto di Xuria",
+    "original": "Feast of Xurla",
+    "description": "Potete consumare questo pasto per recuperare tutti i PF, rimuovere tutto lo Stress e ottenere 1d4 Speranze.",
+    "type": "consumable",
+    "icon": "feastofxurla",
+    "effect": {
+      "type": "multiple",
+      "dice": null,
+      "modifier": 0,
+      "effects": [
+        { "type": "hp", "dice": "all", "modifier": 0 },
+        { "type": "stress", "dice": "all", "modifier": 0 },
+        { "type": "hope", "dice": "1d4", "modifier": 0 }
+      ]
+    }
+  },
+  {
+    "roll": "52",
+    "name": "Miele Incollante",
+    "original": "Bonding Honey",
+    "description": "Questo miele può essere utilizzato per incollare due oggetti in modo permanente.",
+    "type": "consumable",
+    "icon": "bondinghoney"
+  },
+  {
+    "roll": "53",
+    "name": "Pozione di Rimpicciolimento",
+    "original": "Shrinking Potion",
+    "description": "Potete bere questa pozione per dimezzare le vostre dimensioni fino a quando non decidete di abbandonare questa forma o al vostro prossimo riposo. Mentre siete in questa forma avete bonus +2 all’Agilità e penalità −1 alla Competenza.",
+    "type": "consumable",
+    "icon": "shrinkingpotion"
+  },
+  {
+    "roll": "54",
+    "name": "Pozione della Crescita",
+    "original": "Growing Potion",
+    "description": "Potete bere questa pozione per raddoppiare le vostre dimensioni fino a quando non decidete di abbandonare questa forma o al prossimo riposo. Mentre siete in questa forma, ottenete bonus +2 alla Forza e bonus +1 alla Competenza.",
+    "type": "consumable",
+    "icon": "growingpotion"
+  },
+  {
+    "roll": "55",
+    "name": "Pietra della Conoscenza",
+    "original": "Knowledge Stone",
+    "description": "Se morite stringendo tra le mani questa pietra, un alleato può prendere una carta dalla vostra dotazione per metterla nella sua dotazione o nella sua riserva. Dopo aver appreso questa conoscenza, la pietra si sbriciola.",
+    "type": "consumable",
+    "icon": "knowledgestone"
+  },
+  {
+    "roll": "56",
+    "name": "Muschio Dolce",
+    "original": "Sweet Moss",
+    "description": "Potete consumare questo muschio durante un riposo per recuperare 1d10 PF o rimuovere 1d10 Stress.",
+    "type": "consumable",
+    "icon": "sweetmoss",
+    "effect": {
+      "type": "choice",
+      "dice": null,
+      "modifier": 0,
+      "choices": [
+        { "type": "hp", "dice": "1d10", "modifier": 0 },
+        { "type": "stress", "dice": "1d10", "modifier": 0 }
+      ]
+    }
+  },
+  {
+    "roll": "57",
+    "name": "Globo Accecante",
+    "original": "Blinding Orb",
+    "description": "Potete attivare questa sfera per creare un lampo di luce intensa. Tutti i bersagli entro distanza Ravvicinata diventano Vulnerabili finché non subiscono PF.",
+    "type": "consumable",
+    "icon": "blindingorb"
+  },
+  {
+    "roll": "58",
+    "name": "Infuso Mortale",
+    "original": "Death Tea",
+    "description": "Dopo aver bevuto questo tè, uccidete istantaneamente il vostro bersaglio quando ottenete un successo critico con un attacco. Se non ottenete un successo critico in un attacco entro il vostro prossimo riposo lungo, perdete la vita.",
+    "type": "consumable",
+    "icon": "deathtea"
+  },
+  {
+    "roll": "59",
+    "name": "Specchio di Calendula",
+    "original": "Mirror of Marigold",
+    "description": "Quando subite danni, potete spendere una Speranza per annullare il danno, dopodiché lo specchio si frantuma.",
+    "type": "consumable",
+    "icon": "mirrorofmarigold"  
+  },
+  {
+    "roll": "60",
+    "name": "Lacrima di Stelle",
+    "original": "Stardrop",
+    "description": "Potete consumare questa Lacrima di Stelle per evocare una grandinata di comete che infligge 8d20 danni fisici a tutti i bersagli entro distanza Remota.",
+    "type": "consumable",
+    "icon": "stardrop"
+  },
+  {
+    "roll": "1",
+    "name": "Candela di Protezione",
+    "original": "Warding Candle",
+    "description": "Potete accendere questa candela per illuminare un’area entro distanza Ravvicinata. Creature mosse da cattive intenzioni verso chi si trova nell’area non possono oltrepassare il perimetro della luce. La candela brucia per un’ora.",
+    "type": "consumable",
+    "icon": "wardingcandle",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "2",
+    "name": "Polvere Iridescente",
+    "original": "Iridian Dust",
+    "description": "Questa polvere multicolore si appiccica a qualsiasi cosa e impedisce alle creature ricoperte da essa di rendersi Nascoste.",
+    "type": "consumable",
+    "icon": "iridiandust",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "3",
+    "name": "Seme Glaciale",
+    "original": "Verglasian Seed",
+    "description": "Potete usare questa scheggia di ghiaccio per congelare istantaneamente una massa d’acqua fino a distanza Prossima.",
+    "type": "consumable",
+    "icon": "verglasianseed",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "4",
+    "name": "Bezoar del Coppiere",
+    "original": "Cupbearer’s Bezoar",
+    "description": "Inghiottite questo bezoar per diventare immuni ai veleni fino al prossimo riposo lungo.",
+    "type": "consumable",
+    "icon": "cupbearersbezoar",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "5",
+    "name": "Pozione del Mantello di Muschio",
+    "original": "Mossmantle Potion",
+    "description": "Chi beve questa infusione può mimetizzarsi perfettamente negli ambienti naturali fino al suo prossimo riposo.",
+    "type": "consumable",
+    "icon": "mossmantlepotion",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "6",
+    "name": "Pastiglia dell’Uccello Lira",
+    "original": "Lyrebird Lozenge",
+    "description": "Chi consuma questa pastiglia può imitare perfettamente qualsiasi voce abbia udito fino alla fine della scena.",
+    "type": "consumable",
+    "icon": "lyrebirdlozenge",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "7",
+    "name": "Fiala di Caduta Morbida",
+    "original": "Vial of Featherfall",
+    "description": "Bere questa pozione rende immuni ai danni da caduta per i successivi 10 minuti.",
+    "type": "consumable",
+    "icon": "vialoffeatherfall",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "8",
+    "name": "Saliva di Chimera",
+    "original": "Chimeric Saliva",
+    "description": "Applicare questa saliva a un’arma che infligge danno fisico muta il tipo di danno in magico fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "chimericsaliva",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "9",
+    "name": "Pacchetto di Polvere Spaziale",
+    "original": "Packet of Space Dust",
+    "description": "Qualsiasi cosa ricoperta da questa polvere diventa più leggera dell’aria. Una dose è sufficiente a influenzare una massa analoga al contenuto di un cestino da picnic, e l’effetto dura un’ora.",
+    "type": "consumable",
+    "icon": "packetofspacedust",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "10",
+    "name": "Erba Pipa",
+    "original": "Pipeweed",
+    "description": "Quando scegliete di Rimuovere Stress come mossa di interludio durante un riposo breve, potete fumare questa foglia non intossicante per rimuovere uno Stress aggiuntivo. Ogni altro PG scelga la stessa mossa guadagna il medesimo beneficio.",
+    "type": "consumable",
+    "icon": "pipeweed",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "11",
+    "name": "Polvere del Veggente della Morte",
+    "original": "Deathseer’s Powder",
+    "description": "Potete cospargere i resti di un corpo deceduto di recente per evocare una visione spettrale dell’ultimo minuto della sua vita.",
+    "type": "consumable",
+    "icon": "deathseerspowder",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "12",
+    "name": "Sali dell’Assassino",
+    "original": "Slayer’s Salt",
+    "description": "Disegnando una linea con questi sali sul davanzale di una finestra o sulla soglia di una porta viene eretta una barriera invalicabile ai non morti finché la linea non viene spezzata.",
+    "type": "consumable",
+    "icon": "slayerssalt",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "13",
+    "name": "Latte di Yakamel",
+    "original": "Yakamel Milk",
+    "description": "Dopo aver bevuto questo latte, se curate uno o più Punti Ferita ne curerete uno addizionale.",
+    "type": "consumable",
+    "icon": "yakamelmilk",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "14",
+    "name": "Fungo di Fosfomuschio",
+    "original": "Glowmoss Mushroom",
+    "description": "I pezzetti di questo muschio brillano di luce blu soffusa fino al vostro prossimo riposo.",
+    "type": "consumable",
+    "icon": "glowmossmushroom",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "15",
+    "name": "Olio di Melma Rossa",
+    "original": "Red Ooze Oil",
+    "description": "Potete bagnare la vostra arma con quest’olio. Il prossimo attacco riuscito con essa causa 1d8 danni magici addizionali e Infiamma temporaneamente il bersaglio. Mentre è Infiammato, il bersaglio subisce 1d4 danni magici ogni volta che diventa protagonista.",
+    "type": "consumable",
+    "icon": "redoozeoil",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "16",
+    "name": "Tenda Istantanea",
+    "original": "Instant Camp",
+    "description": "Potete trasformare questa piccola scatola meccanica in una tenda da campo capace di ospitare fino a 6 persone. La tenda diventa inservibile alla fine del vostro prossimo riposo lungo.",
+    "type": "consumable",
+    "icon": "instantcamp",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "17",
+    "name": "Manciata di Zampe di Ragno",
+    "original": "Bundle of Spiderlegs",
+    "description": "Mangiando le zampe è possibile camminare sui muri fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "bundleofspiderlegs",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "18",
+    "name": "Bottiglia di Nebbia Ciscana",
+    "original": "Ciscan Fog Bottle",
+    "description": "Potete spaccare questa bottiglia per saturare di nebbia magica un’area fino a distanza Ravvicinata. Una creatura che entra nella nebbia rimuove uno Stress e diventa Nascosta.",
+    "type": "consumable",
+    "icon": "ciscanfogbottle",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "19",
+    "name": "Seme di Scattaspino",
+    "original": "Snapthorn Seed",
+    "description": "Lanciate questo seme in un punto che possiate vedere; da esso si sviluppa istantaneamente un groviglio di rampicanti che Trattiene temporaneamente le creature entro distanza Ravvicinata.",
+    "type": "consumable",
+    "icon": "snapthornseed",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "20",
+    "name": "Bottiglia dello Spiritello",
+    "original": "Sprite Bottle",
+    "description": "Quando subite l’ultimo Punto Ferita, la bottiglia va in frantumi liberando lo spiritello in essa contenuto, il quale ripristina tutti i vostri Punti Ferita prima di lasciare il Regno dei Mortali.",
+    "type": "consumable",
+    "icon": "spritebottle",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "21",
+    "name": "Bomba Gravitazionale",
+    "original": "Gravity Bomb",
+    "description": "Potete scagliare questo globo meccanico delle dimensioni di una pesca in un punto entro distanza Lontana. Tutte le creature entro distanza Ravvicinata dal punto in cui il globo implode vengono trascinate a distanza di Mischia da esso.",
+    "type": "consumable",
+    "icon": "gravitybomb",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "22",
+    "name": "Fiore del Pettegolezzo",
+    "original": "Gossip Flower",
+    "description": "Piantando questo seme nel suolo si sviluppa istantaneamente un fiore che registra qualsiasi cosa ascolti per una settimana. Quando viene colto, il fiore recita tutto ciò che ha udito prima di avvizzire.",
+    "type": "consumable",
+    "icon": "gossipflower",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "23",
+    "name": "Pedina della Dislocazione",
+    "original": "Displacement Token",
+    "description": "Ingerendo questa pedina potete creare due illusioni identiche a voi sotto il vostro controllo. Le illusioni perdurano finché non subiscono danno o fino al vostro prossimo riposo.",
+    "type": "consumable",
+    "icon": "displacementtoken",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "24",
+    "name": "Polvere della Megera Notturna",
+    "original": "Night Hag’s Dust",
+    "description": "Potete soffiare questa polvere sul viso di un avversario per impedirgli di rimuovere Stress fino al vostro prossimo riposo lungo.",
+    "type": "consumable",
+    "icon": "nighthagsdust",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "25",
+    "name": "Filo di Autocucitura",
+    "original": "Self-Sewing Thread",
+    "description": "Usando questo filo potete guarire un Punto Ferita o riparare 2 Caselle Armatura.",
+    "type": "consumable",
+    "icon": "selfsewingthread",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "26",
+    "name": "Fortuna del Tagliapietre",
+    "original": "Stonemason’s Fortune",
+    "description": "Quando questo mattone grigio viene lanciato a terra si sviluppa in un muro di solida pietra alto 1,80 metri, largo 3 metri e spesso 60 cm.",
+    "type": "consumable",
+    "icon": "stonemasonsfortune",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "27",
+    "name": "Pozione Mnemonica",
+    "original": "Mnemonic Potion",
+    "description": "Bevendo questa pozione potete servirvi di un’Esperienza senza spendere Speranza.",
+    "type": "consumable",
+    "icon": "mnemonicpotion",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "28",
+    "name": "Balsamo della Salamandra",
+    "original": "Salamander Salve",
+    "description": "Ungendovi con questo balsamo diventate immuni al calore fino al vostro prossimo riposo.",
+    "type": "consumable",
+    "icon": "salamandersalve",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "29",
+    "name": "Olio di Melma Verde",
+    "original": "Green Ooze Oil",
+    "description": "Potete bagnare la vostra arma con quest’olio. Il prossimo attacco riuscito con essa causa 1d8 danni magici addizionali e Corrode temporaneamente il bersaglio. Mentre viene Corroso, il bersaglio riceve una penalità di −2 alle soglie di danno.",
+    "type": "consumable",
+    "icon": "greenoozeoil",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "30",
+    "name": "Globo di Luce Solare",
+    "original": "Sunlight Orb",
+    "description": "Frantumando il globo, un’area entro distanza Remota diventa illuminata dalla luce solare per le 24 ore successive.",
+    "type": "consumable",
+    "icon": "sunlightorb",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "31",
+    "name": "Globo di Luce Lunare",
+    "original": "Moonlight Orb",
+    "description": "Frantumando il globo, un’area entro distanza Remota diventa illuminata dalla luce della luna piena per le 24 ore successive.",
+    "type": "consumable",
+    "icon": "moonlightorb",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "32",
+    "name": "Fiasca di Mida",
+    "original": "Midas Flask",
+    "description": "Potete versare la mistura alchemica in questa fiasca su un oggetto mondano per tramutarlo in una manciata d’oro.",
+    "type": "consumable",
+    "icon": "midasflask",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "33",
+    "name": "Bastone del Rovesciamento",
+    "original": "Staff of Reversal",
+    "description": "Spezzando questo bastone contro il terreno potete annullare un effetto o una trasformazione magica entro distanza Lontana.",
+    "type": "consumable",
+    "icon": "staffofreversal",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "34",
+    "name": "Intruglio del Berserker",
+    "original": "Berserker’s Brew",
+    "description": "Quando bevete questa mistura ottenete un bonus alla Forza e una penalità all’Astuzia e alla Conoscenza pari al vostro Istinto (minimo 1). L’effetto dura finché non scegliete una mossa finale o al prossimo riposo.",
+    "type": "consumable",
+    "icon": "berserkersbrew",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "35",
+    "name": "Frammento di Incenerite",
+    "original": "Emberite Shard",
+    "description": "Scegliete un punto entro distanza Lontana. Tutti i bersagli entro distanza Ravvicinata da quel punto devono tentare un Tiro Reazione (16) o subire 3d6 danni magici e diventare temporaneamente Ardenti. Una creatura Ardente deve lanciare 1d4 ogni volta che effettua un tiro azione: con 1, subisce 1 Punto Ferita, mentre con 4 non è più Ardente.",
+    "type": "consumable",
+    "icon": "emberiteshard",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "36",
+    "name": "Frammento Articlastico",
+    "original": "Arcticite Shard",
+    "description": "Scegliete un punto entro distanza Lontana. Tutti i bersagli entro distanza Ravvicinata da quel punto devono tentare un Tiro Reazione (16) o subire 3d6 danni magici e diventare temporaneamente Trattenuti dal gelo.",
+    "type": "consumable",
+    "icon": "arcticiteshard",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "37",
+    "name": "Frammento di Folgorite",
+    "original": "Fulgurite Shard",
+    "description": "Scegliete un punto entro distanza Lontana. Tutti i bersagli entro distanza Ravvicinata da quel punto devono tentare un Tiro Reazione (16) o subire 3d6 danni magici e marcare 1d4 Stress a causa delle scariche elettrostatiche.",
+    "type": "consumable",
+    "icon": "fulguriteshard",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "38",
+    "name": "Bevanda del Demiurgo",
+    "original": "Demiurge’s Draught",
+    "description": "Bevete questa pozione per ottenere +1 alla Competenza fino al prossimo attacco riuscito.",
+    "type": "consumable",
+    "icon": "demiurgesdraught",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "39",
+    "name": "Tè all’Artiglio di Galletto",
+    "original": "Cockerel Claw Tea",
+    "description": "Bevete questa pozione per recuperare l’uso dei vostri privilegi come se aveste completato un riposo lungo.",
+    "type": "consumable",
+    "icon": "cockerelclawtea",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "40",
+    "name": "Pozione di Circospezione",
+    "original": "Potion of Vigilance",
+    "description": "Bevendo questa pozione ottenete un bonus di +1 all’Evasione finché non perdete uno o più Punti Ferita.",
+    "type": "consumable",
+    "icon": "potionofvigilance",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "41",
+    "name": "Filtro della Cacofonia",
+    "original": "Cacophonous Concoction",
+    "description": "Ciò che dite o ciò che fate dopo aver bevuto questa pozione non può essere riportato o narrato coerentemente da un testimone. Ogni tentativo di comunicare ciò che ha visto, sentito o percepito in qualsiasi modo risulta del tutto incomprensibile.",
+    "type": "consumable",
+    "icon": "cacophonousconcoction",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "42",
+    "name": "Idromele degli Incubi",
+    "original": "Nightmare Mead",
+    "description": "Bevete questa pozione per scoprire la più intima paura della prossima creatura che guarderete negli occhi. Quando ciò accade, il GM guadagna una Paura.",
+    "type": "consumable",
+    "icon": "nightmaremead",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "43",
+    "name": "Paletto dell’Abiura",
+    "original": "Stake of Abjuration",
+    "description": "Potete piantare nel terreno questo paletto e pronunciare un proclama. Qualsiasi creatura entro distanza Lontana che lo trasgredisca deve marcare uno Stress. Il paletto si frantuma al vostro prossimo riposo, concludendo gli effetti.",
+    "type": "consumable",
+    "icon": "stakeofabjuration",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "44",
+    "name": "Sudario dello Psicopompo",
+    "original": "Psychopomp’s Shroud",
+    "description": "Stendete il sudario sui resti di una creatura deceduta da poco tempo. Lo spirito entrerà nel sudario e diventerà il vostro aiutante spettrale fino all’alba seguente, quando oltrepasserà il velo della morte portando con sé il sudario.",
+    "type": "consumable",
+    "icon": "psychopompsshroud",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "45",
+    "name": "Fiala di Inchiostro degli Abissi",
+    "original": "Phial of Deep Ink",
+    "description": "Bere questo inchiostro vi trasforma in un cefalopode delle vostre dimensioni per la prossima ora: la pelle diventa gommosa, le ossa si ammorbidiscono, potete respirare sott’acqua e nuovi arti crescono fino a un massimo di 8.",
+    "type": "consumable",
+    "icon": "phialofdeepink",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "46",
+    "name": "Tonico di Mesmer",
+    "original": "Mesmer’s Tonic",
+    "description": "Una volta bevuto questo tonico l’unica cosa che potete sentire fino al prossimo riposo sono i pensieri superficiali delle creature entro distanza Prossima.",
+    "type": "consumable",
+    "icon": "mesmerstonic",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "47",
+    "name": "Pozione di Invisibilità",
+    "original": "Invisibility Potion",
+    "description": "Siete Nascosto finché non causate danni a una creatura o fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "invisibilitypotion",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "48",
+    "name": "Siero del Formicaio",
+    "original": "Formoid Serum",
+    "description": "Bere il siero vi trasforma in una comunità di 16 milioni di formiche fino al termine della scena. Mantenete completo accesso al vostro equipaggiamento e a ogni privilegio.",
+    "type": "consumable",
+    "icon": "formoidserum",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "49",
+    "name": "Balsamo di Pelle d’Acciaio",
+    "original": "Steelskin Salve",
+    "description": "Spalmando il balsamo sulla vostra pelle ricevete un bonus alle soglie di danno pari al vostro rango fino al termine della scena.",
+    "type": "consumable",
+    "icon": "steelskinsalve",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "50",
+    "name": "Pomelo Divino",
+    "original": "Godling’s Pomelo",
+    "description": "Mangiando questo agrume curate tutti i Punti Ferita e rimuovete tutto lo Stress.",
+    "type": "consumable",
+    "icon": "godlingspomelo",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "51",
+    "name": "Liquore alla Pelle di Serpente",
+    "original": "Snakeskin Spirit",
+    "description": "Bevete il liquore per cambiare pelle come un rettile e rimuovere una cicatrice.",
+    "type": "consumable",
+    "icon": "snakeskinspirit",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "52",
+    "name": "Malia del Fruitore di Magia",
+    "original": "Magic-User’s Malison",
+    "description": "Liberando l’anima intrappolata di un incantatore potete lanciare un incantesimo di una carta nella riserva come se fosse nella vostra dotazione, a meno che la carta non sia stata posta definitivamente nella riserva.",
+    "type": "consumable",
+    "icon": "magicusersmalison",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "53",
+    "name": "Tranciatrice Quintessenziale",
+    "original": "Quintessential Severant",
+    "description": "Potete usare questa lama magica per tranciare un legame magico o metafisico come un incantesimo, un contratto, un legame magico o un giuramento divino. L’utilizzo frantuma la lama.",
+    "type": "consumable",
+    "icon": "quintessentialseverant",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "54",
+    "name": "Maschera dell’Eco dell’Ego",
+    "original": "Mask of the Echoed Self",
+    "description": "Indossando la maschera al prossimo passaggio di livello è possibile scambiare i valori dei vostri tratti come preferite. Se lo fate, la maschera diventa il vostro nuovo volto.",
+    "type": "consumable",
+    "icon": "maskoftheechoedself",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "55",
+    "name": "Campana del Destriero Scheletrico",
+    "original": "Necroprancer’s Bell",
+    "description": "Spaccando contro il terreno questa campanella arrugginita priva di batacchio richiamate un destriero scheletrico che fuoriesce dalla terra e rimane al vostro servizio fino alla prossima alba.",
+    "type": "consumable",
+    "icon": "necroprancersbell",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "56",
+    "name": "Dracomanto",
+    "original": "Drakemantle",
+    "description": "Indossando questa antica pelle di drago incantata potete ottenerne parte della forza fino al termine della scena, quando cade a brandelli. Fino ad allora potete volare, ottenete un bonus di +5 alle soglie di danno e di +1 alla competenza.",
+    "type": "consumable",
+    "icon": "drakemantle",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "57",
+    "name": "Fallacia del Giocatore d’Azzardo",
+    "original": "Gambler’s Fallacy",
+    "description": "Potete spendere un qualsiasi numero di manciate d’oro e inserirle in questo salvadanaio di ceramica a forma di maiale. Se lanciate il salvadanaio in qualsiasi punto entro distanza Lontana, esploderà causando 1d20 danni magici per ogni manciata d’oro spesa a tutte le creature entro distanza Ravvicinata da quel punto. Tutto l’oro nel salvadanaio viene distrutto.",
+    "type": "consumable",
+    "icon": "gamblersfallacy",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "58",
+    "name": "Tonico del Cuor di Leone",
+    "original": "Lionheart Tonic",
+    "description": "Bevete il tonico per ottenere +1 alla competenza finché non tirate con Paura.",
+    "type": "consumable",
+    "icon": "lionhearttonic",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "59",
+    "name": "Lacrime dell’Eroe Immortale",
+    "original": "Tears of the Undying Hero",
+    "description": "Dopo che avete bevuto questa pozione, la morte non può cogliervi fino al vostro prossimo riposo lungo. Quando perdereste l’ultimo Punto Ferita, invece di scegliere una mossa finale, potete compiere un ultimo tiro azione prima di scivolare in un sonno senza sogni finché un alleato non sceglie la mossa di interludio Curare Ferite su di voi.",
+    "type": "consumable",
+    "icon": "tearsoftheundyinghero",
+    "source": "Hope & Fear"
+  },
+  {
+    "roll": "60",
+    "name": "Pozione del Passo Alato",
+    "original": "Featherstep Potion",
+    "description": "Dopo aver bevuto questa pozione piccole ali vi spuntano dalle caviglie, assegnandovi un bonus all’Evasione pari al vostro rango fino al prossimo riposo.",
+    "type": "consumable",
+    "icon": "feathersteppotion",
+    "source": "Hope & Fear"
+  }
+]

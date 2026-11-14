@@ -40,7 +40,7 @@ class SrdImportService {
 
   /// Bump this when the bundled `assets/srd/*.json` files change, so
   /// existing installs re-import on next launch.
-  static const int bundledDataVersion = 4;
+  static const int bundledDataVersion = 5;
 
   static const _versionSettingKey = 'srd.importedVersion';
 
@@ -52,11 +52,11 @@ class SrdImportService {
     'armor': (en: 'armor.json', it: 'armor-it.json'),
     'class': (en: 'classes.json', it: 'classes-it.json'),
     'community': (en: 'communities.json', it: 'communities-it.json'),
-    'consumable': (en: 'consumables.json', it: null),
+    'consumable': (en: 'consumables.json', it: 'consumables-it.json'),
     'domain': (en: 'domains.json', it: 'domains-it.json'),
-    'item': (en: 'items.json', it: null),
-    'subclass': (en: 'subclasses.json', it: null),
-    'transformation': (en: 'transformations.json', it: null),
+    'item': (en: 'items.json', it: 'items-it.json'),
+    'subclass': (en: 'subclasses.json', it: 'subclasses-it.json'),
+    'transformation': (en: 'transformations.json', it: 'transformations-it.json'),
     'weapon': (en: 'weapons.json', it: 'weapons-it.json'),
   };
 
@@ -127,7 +127,10 @@ class SrdImportService {
     }
 
     final motherboard = await _loadJsonObject('motherboard.json');
+    final motherboardIt = await _loadJsonObject('motherboard-it.json');
     final augments = (motherboard['augments'] as List<dynamic>? ?? [])
+        .cast<Map<String, dynamic>>();
+    final augmentsIt = (motherboardIt['augments'] as List<dynamic>? ?? [])
         .cast<Map<String, dynamic>>();
 
     return _SrdData(
@@ -137,6 +140,7 @@ class SrdImportService {
       environmentIt: await _loadJsonList('environments-it.json'),
       references: references,
       motherboardAugments: augments,
+      motherboardAugmentsIt: augmentsIt,
     );
   }
 
@@ -221,6 +225,28 @@ class SrdImportService {
       'motherboardAugment',
       'en',
       augmentNames,
+    );
+
+    final augmentItNames = <String>[];
+    for (final augment in data.motherboardAugmentsIt) {
+      final name = _string(augment, 'name');
+      if (name.isEmpty) continue;
+      augmentItNames.add(name);
+      await srdReferenceRepository.upsert(
+        SrdReferenceEntry(
+          id: '',
+          category: 'motherboardAugment',
+          locale: 'it',
+          name: name,
+          tier: augment['tier'] == null ? null : _int(augment, 'tier'),
+          data: augment,
+        ),
+      );
+    }
+    await srdReferenceRepository.deleteMissing(
+      'motherboardAugment',
+      'it',
+      augmentItNames,
     );
   }
 
@@ -733,6 +759,7 @@ class _SrdData {
     required this.environmentIt,
     required this.references,
     required this.motherboardAugments,
+    required this.motherboardAugmentsIt,
   });
 
   final List<Map<String, dynamic>> adversaryEn;
@@ -741,6 +768,7 @@ class _SrdData {
   final List<Map<String, dynamic>> environmentIt;
   final List<_ReferenceData> references;
   final List<Map<String, dynamic>> motherboardAugments;
+  final List<Map<String, dynamic>> motherboardAugmentsIt;
 }
 
 class _ReferenceData {
