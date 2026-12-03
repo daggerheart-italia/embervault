@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.2
+
+- NPCs, Places and Factions per campaign (schema v8).
+- Encounters show every ability of adversaries and environment.
+- Italian "Ascendenze" renamed "Origini".
+- Fix: deleting a backup threw a `setState()` async error.
+- CI actions moved to Node 24-ready versions (checkout/upload-artifact v5,
+  setup-java v5); all dependencies upgraded.
+
+## 1.0.1
+
+- Italian localization merged (l10n-experiments), SRD data fixes.
+- Rebrand to `com.daggerheartitalia.it.embervault`, platform-aware shortcuts,
+  refreshed theme.
+
 ## Milestone 0 — Foundation
 
 - Flutter project scaffolded for Windows/macOS/Linux/Android/iOS.

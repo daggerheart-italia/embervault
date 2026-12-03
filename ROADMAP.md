@@ -24,6 +24,12 @@ before the next one starts.
   zip), automatic local backups. *Done.*
 - **Milestone 8 — Sync architecture**: groundwork for a future cloud sync /
   Player View (no cloud backend shipped here). *Done.*
+- **To do — Card images**: import the Italian and English card PDFs (domain
+  cards, subclasses, origins, communities, transformations) as images
+  attached to each SRD entry. Open questions: bundle vs. download, and
+  Darrington Press redistribution licence.
+- **To do — World entries**: links/tags/graph, global search and campaign
+  export for NPCs, Places and Factions (basic CRUD shipped in 1.0.2).
 
 The repository/domain separation, the `EntityLink` graph and the
 `campaignId`-partitioned schema exist from Milestone 0 specifically so that
