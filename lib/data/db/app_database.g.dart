@@ -10035,6 +10035,472 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
   }
 }
 
+class $WorldEntriesTable extends WorldEntries
+    with TableInfo<$WorldEntriesTable, WorldEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WorldEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES campaigns (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 200,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    campaignId,
+    kind,
+    name,
+    description,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'world_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WorldEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WorldEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorldEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WorldEntriesTable createAlias(String alias) {
+    return $WorldEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
+  final String id;
+  final String campaignId;
+  final String kind;
+  final String name;
+  final String description;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const WorldEntryRow({
+    required this.id,
+    required this.campaignId,
+    required this.kind,
+    required this.name,
+    required this.description,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['campaign_id'] = Variable<String>(campaignId);
+    map['kind'] = Variable<String>(kind);
+    map['name'] = Variable<String>(name);
+    map['description'] = Variable<String>(description);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  WorldEntriesCompanion toCompanion(bool nullToAbsent) {
+    return WorldEntriesCompanion(
+      id: Value(id),
+      campaignId: Value(campaignId),
+      kind: Value(kind),
+      name: Value(name),
+      description: Value(description),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory WorldEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorldEntryRow(
+      id: serializer.fromJson<String>(json['id']),
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      name: serializer.fromJson<String>(json['name']),
+      description: serializer.fromJson<String>(json['description']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'campaignId': serializer.toJson<String>(campaignId),
+      'kind': serializer.toJson<String>(kind),
+      'name': serializer.toJson<String>(name),
+      'description': serializer.toJson<String>(description),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  WorldEntryRow copyWith({
+    String? id,
+    String? campaignId,
+    String? kind,
+    String? name,
+    String? description,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => WorldEntryRow(
+    id: id ?? this.id,
+    campaignId: campaignId ?? this.campaignId,
+    kind: kind ?? this.kind,
+    name: name ?? this.name,
+    description: description ?? this.description,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  WorldEntryRow copyWithCompanion(WorldEntriesCompanion data) {
+    return WorldEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      name: data.name.present ? data.name.value : this.name,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorldEntryRow(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    campaignId,
+    kind,
+    name,
+    description,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorldEntryRow &&
+          other.id == this.id &&
+          other.campaignId == this.campaignId &&
+          other.kind == this.kind &&
+          other.name == this.name &&
+          other.description == this.description &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
+  final Value<String> id;
+  final Value<String> campaignId;
+  final Value<String> kind;
+  final Value<String> name;
+  final Value<String> description;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const WorldEntriesCompanion({
+    this.id = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.name = const Value.absent(),
+    this.description = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorldEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String campaignId,
+    required String kind,
+    required String name,
+    this.description = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : campaignId = Value(campaignId),
+       kind = Value(kind),
+       name = Value(name);
+  static Insertable<WorldEntryRow> custom({
+    Expression<String>? id,
+    Expression<String>? campaignId,
+    Expression<String>? kind,
+    Expression<String>? name,
+    Expression<String>? description,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (description != null) 'description': description,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorldEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? campaignId,
+    Value<String>? kind,
+    Value<String>? name,
+    Value<String>? description,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return WorldEntriesCompanion(
+      id: id ?? this.id,
+      campaignId: campaignId ?? this.campaignId,
+      kind: kind ?? this.kind,
+      name: name ?? this.name,
+      description: description ?? this.description,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorldEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('description: $description, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10059,6 +10525,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $EncounterAdversariesTable encounterAdversaries =
       $EncounterAdversariesTable(this);
   late final $CanvasNodesTable canvasNodes = $CanvasNodesTable(this);
+  late final $WorldEntriesTable worldEntries = $WorldEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -10081,6 +10548,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     encounters,
     encounterAdversaries,
     canvasNodes,
+    worldEntries,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -10232,6 +10700,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('canvas_nodes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'campaigns',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('world_entries', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -10459,6 +10934,24 @@ final class $$CampaignsTableReferences
     ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_canvasNodesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$WorldEntriesTable, List<WorldEntryRow>>
+  _worldEntriesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.worldEntries,
+    aliasName: 'campaigns__id__world_entries__campaign_id',
+  );
+
+  $$WorldEntriesTableProcessedTableManager get worldEntriesRefs {
+    final manager = $$WorldEntriesTableTableManager(
+      $_db,
+      $_db.worldEntries,
+    ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_worldEntriesRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -10775,6 +11268,31 @@ class $$CampaignsTableFilterComposer
           }) => $$CanvasNodesTableFilterComposer(
             $db: $db,
             $table: $db.canvasNodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> worldEntriesRefs(
+    Expression<bool> Function($$WorldEntriesTableFilterComposer f) f,
+  ) {
+    final $$WorldEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.worldEntries,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorldEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.worldEntries,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -11138,6 +11656,31 @@ class $$CampaignsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> worldEntriesRefs<T extends Object>(
+    Expression<T> Function($$WorldEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$WorldEntriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.worldEntries,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$WorldEntriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.worldEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CampaignsTableTableManager
@@ -11165,6 +11708,7 @@ class $$CampaignsTableTableManager
             bool environmentsRefs,
             bool encountersRefs,
             bool canvasNodesRefs,
+            bool worldEntriesRefs,
           })
         > {
   $$CampaignsTableTableManager(_$AppDatabase db, $CampaignsTable table)
@@ -11239,6 +11783,7 @@ class $$CampaignsTableTableManager
                 environmentsRefs = false,
                 encountersRefs = false,
                 canvasNodesRefs = false,
+                worldEntriesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -11254,15 +11799,17 @@ class $$CampaignsTableTableManager
                     if (environmentsRefs) db.environments,
                     if (encountersRefs) db.encounters,
                     if (canvasNodesRefs) db.canvasNodes,
+                    if (worldEntriesRefs) db.worldEntries,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (notesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Note
+                          Note,
+                          $NotesTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11273,17 +11820,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).notesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (sessionsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Session
+                          Session,
+                          $SessionsTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11294,17 +11840,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).sessionsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (tagsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Tag
+                          Tag,
+                          $TagsTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11315,17 +11860,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).tagsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (entityLinksRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          EntityLink
+                          EntityLink,
+                          $EntityLinksTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11336,17 +11880,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).entityLinksRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (charactersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Character
+                          Character,
+                          $CharactersTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11357,17 +11900,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).charactersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (countdownsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Countdown
+                          Countdown,
+                          $CountdownsTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11378,17 +11920,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).countdownsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (fearHistoryRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          FearHistoryEntry
+                          FearHistoryEntry,
+                          $FearHistoryTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11399,17 +11940,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).fearHistoryRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (adversariesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Adversary
+                          Adversary,
+                          $AdversariesTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11420,17 +11960,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).adversariesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (environmentsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Environment
+                          Environment,
+                          $EnvironmentsTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11441,17 +11980,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).environmentsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (encountersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          Encounter
+                          Encounter,
+                          $EncountersTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11462,17 +12000,16 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).encountersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                       if (canvasNodesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Campaign,
                           $CampaignsTable,
-                          CanvasNode
+                          CanvasNode,
+                          $CanvasNodesTable
                         >(
                           currentTable: table,
                           referencedTable: $$CampaignsTableReferences
@@ -11483,10 +12020,28 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).canvasNodesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.campaignId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
+                          typedResults: items,
+                        ),
+                      if (worldEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Campaign,
+                          $CampaignsTable,
+                          WorldEntryRow,
+                          $WorldEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CampaignsTableReferences
+                              ._worldEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CampaignsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).worldEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
                     ];
@@ -11521,6 +12076,7 @@ typedef $$CampaignsTableProcessedTableManager =
         bool environmentsRefs,
         bool encountersRefs,
         bool canvasNodesRefs,
+        bool worldEntriesRefs,
       })
     >;
 typedef $$NotesTableCreateCompanionBuilder =
@@ -11949,16 +12505,19 @@ class $$NotesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (sessionsRefs)
-                    await $_getPrefetchedData<Note, $NotesTable, Session>(
+                    await $_getPrefetchedDataByColumns<
+                      Note,
+                      $NotesTable,
+                      Session,
+                      $SessionsTable
+                    >(
                       currentTable: table,
                       referencedTable: $$NotesTableReferences
                           ._sessionsRefsTable(db),
                       managerFromTypedResult: (p0) =>
                           $$NotesTableReferences(db, table, p0).sessionsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where(
-                            (e) => e.recapNoteId == item.id,
-                          ),
+                      currentColumn: 'id',
+                      referencedColumn: 'recap_note_id',
                       typedResults: items,
                     ),
                 ];
@@ -12666,10 +13225,11 @@ class $$SessionsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (countdownsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Session,
                           $SessionsTable,
-                          Countdown
+                          Countdown,
+                          $CountdownsTable
                         >(
                           currentTable: table,
                           referencedTable: $$SessionsTableReferences
@@ -12680,17 +13240,16 @@ class $$SessionsTableTableManager
                                 table,
                                 p0,
                               ).countdownsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.sessionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'session_id',
                           typedResults: items,
                         ),
                       if (fearHistoryRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Session,
                           $SessionsTable,
-                          FearHistoryEntry
+                          FearHistoryEntry,
+                          $FearHistoryTable
                         >(
                           currentTable: table,
                           referencedTable: $$SessionsTableReferences
@@ -12701,17 +13260,16 @@ class $$SessionsTableTableManager
                                 table,
                                 p0,
                               ).fearHistoryRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.sessionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'session_id',
                           typedResults: items,
                         ),
                       if (encountersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Session,
                           $SessionsTable,
-                          Encounter
+                          Encounter,
+                          $EncountersTable
                         >(
                           currentTable: table,
                           referencedTable: $$SessionsTableReferences
@@ -12722,10 +13280,8 @@ class $$SessionsTableTableManager
                                 table,
                                 p0,
                               ).encountersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.sessionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'session_id',
                           typedResults: items,
                         ),
                     ];
@@ -13082,7 +13638,12 @@ class $$TagsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (entityTagsRefs)
-                        await $_getPrefetchedData<Tag, $TagsTable, EntityTag>(
+                        await $_getPrefetchedDataByColumns<
+                          Tag,
+                          $TagsTable,
+                          EntityTag,
+                          $EntityTagsTable
+                        >(
                           currentTable: table,
                           referencedTable: $$TagsTableReferences
                               ._entityTagsRefsTable(db),
@@ -13091,10 +13652,8 @@ class $$TagsTableTableManager
                             table,
                             p0,
                           ).entityTagsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.tagId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'tag_id',
                           typedResults: items,
                         ),
                     ];
@@ -16064,10 +16623,11 @@ class $$AdversariesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (adversaryTranslationsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Adversary,
                           $AdversariesTable,
-                          AdversaryTranslation
+                          AdversaryTranslation,
+                          $AdversaryTranslationsTable
                         >(
                           currentTable: table,
                           referencedTable: $$AdversariesTableReferences
@@ -16078,17 +16638,16 @@ class $$AdversariesTableTableManager
                                 table,
                                 p0,
                               ).adversaryTranslationsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.adversaryId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'adversary_id',
                           typedResults: items,
                         ),
                       if (encounterAdversariesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Adversary,
                           $AdversariesTable,
-                          EncounterAdversary
+                          EncounterAdversary,
+                          $EncounterAdversariesTable
                         >(
                           currentTable: table,
                           referencedTable: $$AdversariesTableReferences
@@ -16099,10 +16658,8 @@ class $$AdversariesTableTableManager
                                 table,
                                 p0,
                               ).encounterAdversariesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.adversaryId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'adversary_id',
                           typedResults: items,
                         ),
                     ];
@@ -17261,10 +17818,11 @@ class $$EnvironmentsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (environmentTranslationsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Environment,
                           $EnvironmentsTable,
-                          EnvironmentTranslation
+                          EnvironmentTranslation,
+                          $EnvironmentTranslationsTable
                         >(
                           currentTable: table,
                           referencedTable: $$EnvironmentsTableReferences
@@ -17275,17 +17833,16 @@ class $$EnvironmentsTableTableManager
                                 table,
                                 p0,
                               ).environmentTranslationsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.environmentId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'environment_id',
                           typedResults: items,
                         ),
                       if (encountersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Environment,
                           $EnvironmentsTable,
-                          Encounter
+                          Encounter,
+                          $EncountersTable
                         >(
                           currentTable: table,
                           referencedTable: $$EnvironmentsTableReferences
@@ -17296,10 +17853,8 @@ class $$EnvironmentsTableTableManager
                                 table,
                                 p0,
                               ).encountersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.environmentId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'environment_id',
                           typedResults: items,
                         ),
                     ];
@@ -18700,10 +19255,11 @@ class $$EncountersTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (encounterAdversariesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Encounter,
                           $EncountersTable,
-                          EncounterAdversary
+                          EncounterAdversary,
+                          $EncounterAdversariesTable
                         >(
                           currentTable: table,
                           referencedTable: $$EncountersTableReferences
@@ -18714,10 +19270,8 @@ class $$EncountersTableTableManager
                                 table,
                                 p0,
                               ).encounterAdversariesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.encounterId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'encounter_id',
                           typedResults: items,
                         ),
                     ];
@@ -19595,6 +20149,363 @@ typedef $$CanvasNodesTableProcessedTableManager =
       CanvasNode,
       PrefetchHooks Function({bool campaignId})
     >;
+typedef $$WorldEntriesTableCreateCompanionBuilder =
+    WorldEntriesCompanion Function({
+      Value<String> id,
+      required String campaignId,
+      required String kind,
+      required String name,
+      Value<String> description,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$WorldEntriesTableUpdateCompanionBuilder =
+    WorldEntriesCompanion Function({
+      Value<String> id,
+      Value<String> campaignId,
+      Value<String> kind,
+      Value<String> name,
+      Value<String> description,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$WorldEntriesTableReferences
+    extends BaseReferences<_$AppDatabase, $WorldEntriesTable, WorldEntryRow> {
+  $$WorldEntriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CampaignsTable _campaignIdTable(_$AppDatabase db) =>
+      db.campaigns.createAlias('world_entries__campaign_id__campaigns__id');
+
+  $$CampaignsTableProcessedTableManager get campaignId {
+    final $_column = $_itemColumn<String>('campaign_id')!;
+
+    final manager = $$CampaignsTableTableManager(
+      $_db,
+      $_db.campaigns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_campaignIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$WorldEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $WorldEntriesTable> {
+  $$WorldEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CampaignsTableFilterComposer get campaignId {
+    final $$CampaignsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableFilterComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WorldEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WorldEntriesTable> {
+  $$WorldEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CampaignsTableOrderingComposer get campaignId {
+    final $$CampaignsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableOrderingComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WorldEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WorldEntriesTable> {
+  $$WorldEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$CampaignsTableAnnotationComposer get campaignId {
+    final $$CampaignsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$WorldEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WorldEntriesTable,
+          WorldEntryRow,
+          $$WorldEntriesTableFilterComposer,
+          $$WorldEntriesTableOrderingComposer,
+          $$WorldEntriesTableAnnotationComposer,
+          $$WorldEntriesTableCreateCompanionBuilder,
+          $$WorldEntriesTableUpdateCompanionBuilder,
+          (WorldEntryRow, $$WorldEntriesTableReferences),
+          WorldEntryRow,
+          PrefetchHooks Function({bool campaignId})
+        > {
+  $$WorldEntriesTableTableManager(_$AppDatabase db, $WorldEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WorldEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WorldEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WorldEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> campaignId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> description = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WorldEntriesCompanion(
+                id: id,
+                campaignId: campaignId,
+                kind: kind,
+                name: name,
+                description: description,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String campaignId,
+                required String kind,
+                required String name,
+                Value<String> description = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WorldEntriesCompanion.insert(
+                id: id,
+                campaignId: campaignId,
+                kind: kind,
+                name: name,
+                description: description,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WorldEntriesTable, WorldEntryRow>(table),
+                  $$WorldEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({campaignId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (campaignId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.campaignId,
+                                referencedTable: $$WorldEntriesTableReferences
+                                    ._campaignIdTable(db),
+                                referencedColumn: $$WorldEntriesTableReferences
+                                    ._campaignIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$WorldEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WorldEntriesTable,
+      WorldEntryRow,
+      $$WorldEntriesTableFilterComposer,
+      $$WorldEntriesTableOrderingComposer,
+      $$WorldEntriesTableAnnotationComposer,
+      $$WorldEntriesTableCreateCompanionBuilder,
+      $$WorldEntriesTableUpdateCompanionBuilder,
+      (WorldEntryRow, $$WorldEntriesTableReferences),
+      WorldEntryRow,
+      PrefetchHooks Function({bool campaignId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -19635,4 +20546,6 @@ class $AppDatabaseManager {
       $$EncounterAdversariesTableTableManager(_db, _db.encounterAdversaries);
   $$CanvasNodesTableTableManager get canvasNodes =>
       $$CanvasNodesTableTableManager(_db, _db.canvasNodes);
+  $$WorldEntriesTableTableManager get worldEntries =>
+      $$WorldEntriesTableTableManager(_db, _db.worldEntries);
 }

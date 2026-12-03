@@ -118,17 +118,17 @@ void main() {
       locale: 'it',
     );
 
-    final before = await (db.select(db.adversaryTranslations)
-          ..where((t) => t.adversaryId.equals(created.id)))
-        .get();
+    final before = await (db.select(
+      db.adversaryTranslations,
+    )..where((t) => t.adversaryId.equals(created.id))).get();
     expect(before, hasLength(1));
 
     await adversaries.delete(created.id);
 
     expect(await adversaries.watchById(created.id).first, isNull);
-    final after = await (db.select(db.adversaryTranslations)
-          ..where((t) => t.adversaryId.equals(created.id)))
-        .get();
+    final after = await (db.select(
+      db.adversaryTranslations,
+    )..where((t) => t.adversaryId.equals(created.id))).get();
     expect(after, isEmpty);
   });
 

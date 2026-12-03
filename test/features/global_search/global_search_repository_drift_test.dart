@@ -111,8 +111,7 @@ void main() {
     expect(
       results.any(
         (r) =>
-            r.type == SearchResultType.adversary &&
-            r.title == 'Acid Burrower',
+            r.type == SearchResultType.adversary && r.title == 'Acid Burrower',
       ),
       isTrue,
     );

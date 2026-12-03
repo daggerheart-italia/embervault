@@ -70,21 +70,24 @@ void main() {
     expect(acidBurrower.id, 'srd:adversary:acid-burrower');
   });
 
-  test('imports Italian adversary translations resolved by active locale',
-      () async {
-    await service.importAll();
+  test(
+    'imports Italian adversary translations resolved by active locale',
+    () async {
+      await service.importAll();
 
-    final italian =
-        await adversaries.watchLibraryForCampaign(campaignId, locale: 'it').first;
-    final acidBurrower = italian.firstWhere(
-      (a) => a.originalName == 'Acid Burrower',
-    );
+      final italian = await adversaries
+          .watchLibraryForCampaign(campaignId, locale: 'it')
+          .first;
+      final acidBurrower = italian.firstWhere(
+        (a) => a.originalName == 'Acid Burrower',
+      );
 
-    expect(acidBurrower.id, 'srd:adversary:acid-burrower');
-    expect(acidBurrower.name, 'Sciogliterra');
-    expect(acidBurrower.role, 'Solitario');
-    expect(acidBurrower.attackName, 'Artigli');
-  });
+      expect(acidBurrower.id, 'srd:adversary:acid-burrower');
+      expect(acidBurrower.name, 'Sciogliterra');
+      expect(acidBurrower.role, 'Solitario');
+      expect(acidBurrower.attackName, 'Artigli');
+    },
+  );
 
   test('imports a known environment', () async {
     await service.importAll();
@@ -98,28 +101,31 @@ void main() {
   test('assigns deterministic canonical ids to SRD environments', () async {
     await service.importAll();
 
-    final library =
-        await environments.watchLibraryForCampaign(campaignId).first;
+    final library = await environments
+        .watchLibraryForCampaign(campaignId)
+        .first;
     final grove = library.firstWhere((e) => e.name == 'Abandoned Grove');
 
     expect(grove.id, 'srd:environment:abandoned-grove');
   });
 
-  test('imports Italian environment translations resolved by active locale',
-      () async {
-    await service.importAll();
+  test(
+    'imports Italian environment translations resolved by active locale',
+    () async {
+      await service.importAll();
 
-    final italian = await environments
-        .watchLibraryForCampaign(campaignId, locale: 'it')
-        .first;
-    final grove = italian.firstWhere(
-      (e) => e.originalName == 'Abandoned Grove',
-    );
+      final italian = await environments
+          .watchLibraryForCampaign(campaignId, locale: 'it')
+          .first;
+      final grove = italian.firstWhere(
+        (e) => e.originalName == 'Abandoned Grove',
+      );
 
-    expect(grove.id, 'srd:environment:abandoned-grove');
-    expect(grove.name, 'Bosco Abbandonato');
-    expect(grove.type, 'Esplorazione');
-  });
+      expect(grove.id, 'srd:environment:abandoned-grove');
+      expect(grove.name, 'Bosco Abbandonato');
+      expect(grove.type, 'Esplorazione');
+    },
+  );
 
   test(
     'imports generic reference categories (class, weapon, domain)',
@@ -137,27 +143,31 @@ void main() {
     },
   );
 
-  test('re-import removes reference rows renamed or removed from the dataset',
-      () async {
-    await service.importAll();
+  test(
+    're-import removes reference rows renamed or removed from the dataset',
+    () async {
+      await service.importAll();
 
-    // Simulate the stale Italian rows left behind before translations were
-    // renamed (e.g. Assassin -> Assassino).
-    await reference.upsert(const SrdReferenceEntry(
-      id: '',
-      category: 'class',
-      locale: 'it',
-      name: 'Assassin',
-      tier: null,
-      data: <String, dynamic>{},
-    ));
+      // Simulate the stale Italian rows left behind before translations were
+      // renamed (e.g. Assassin -> Assassino).
+      await reference.upsert(
+        const SrdReferenceEntry(
+          id: '',
+          category: 'class',
+          locale: 'it',
+          name: 'Assassin',
+          tier: null,
+          data: <String, dynamic>{},
+        ),
+      );
 
-    await service.importAll();
+      await service.importAll();
 
-    final classes = await reference.watchByCategory('class', 'it').first;
-    expect(classes.any((c) => c.name == 'Assassin'), isFalse);
-    expect(classes.any((c) => c.name == 'Assassino'), isTrue);
-  });
+      final classes = await reference.watchByCategory('class', 'it').first;
+      expect(classes.any((c) => c.name == 'Assassin'), isFalse);
+      expect(classes.any((c) => c.name == 'Assassino'), isTrue);
+    },
+  );
 
   test('imports the motherboard augments under their own category', () async {
     await service.importAll();
@@ -178,16 +188,19 @@ void main() {
     final items = await reference.watchByCategory('item', 'it').first;
     expect(items.any((i) => i.name == 'Sacco a pelo di qualità'), isTrue);
 
-    final consumables =
-        await reference.watchByCategory('consumable', 'it').first;
+    final consumables = await reference
+        .watchByCategory('consumable', 'it')
+        .first;
     expect(consumables.any((c) => c.name == 'Pozione del Viaggiatore'), isTrue);
 
-    final transformations =
-        await reference.watchByCategory('transformation', 'it').first;
+    final transformations = await reference
+        .watchByCategory('transformation', 'it')
+        .first;
     expect(transformations.any((t) => t.name == 'Semidio'), isTrue);
 
-    final augments =
-        await reference.watchByCategory('motherboardAugment', 'it').first;
+    final augments = await reference
+        .watchByCategory('motherboardAugment', 'it')
+        .first;
     final force = augments.firstWhere((a) => a.name == 'Forza');
     expect(force.data['original'], 'Force');
   });
@@ -279,176 +292,208 @@ void main() {
     expect(countAfter, count);
   });
 
-  test('findLegacyDuplicates detects v1 random-uuid builtins superseded by canonical ids',
-      () async {
-    await adversaries.upsertBuiltin(
-      _legacyAdversary('Acid Burrower'),
-      locale: 'en',
-    );
-    await environments.upsertBuiltin(
-      _legacyEnvironment('Abandoned Grove'),
-      locale: 'en',
-    );
-    final legacyAdversary =
-        (await adversaries.watchLibraryForCampaign(campaignId, locale: 'en')
-                .first)
-            .single;
-    final legacyEnvironment =
-        (await environments.watchLibraryForCampaign(campaignId, locale: 'en')
-                .first)
-            .single;
-    expect(legacyAdversary.id, isNot('srd:adversary:acid-burrower'));
-    expect(legacyEnvironment.id, isNot('srd:environment:abandoned-grove'));
+  test(
+    'findLegacyDuplicates detects v1 random-uuid builtins superseded by canonical ids',
+    () async {
+      await adversaries.upsertBuiltin(
+        _legacyAdversary('Acid Burrower'),
+        locale: 'en',
+      );
+      await environments.upsertBuiltin(
+        _legacyEnvironment('Abandoned Grove'),
+        locale: 'en',
+      );
+      final legacyAdversary =
+          (await adversaries
+                  .watchLibraryForCampaign(campaignId, locale: 'en')
+                  .first)
+              .single;
+      final legacyEnvironment =
+          (await environments
+                  .watchLibraryForCampaign(campaignId, locale: 'en')
+                  .first)
+              .single;
+      expect(legacyAdversary.id, isNot('srd:adversary:acid-burrower'));
+      expect(legacyEnvironment.id, isNot('srd:environment:abandoned-grove'));
 
-    // Before the canonical dataset is imported there is nothing to reconcile.
-    expect(await service.findLegacyDuplicates(), isEmpty);
+      // Before the canonical dataset is imported there is nothing to reconcile.
+      expect(await service.findLegacyDuplicates(), isEmpty);
 
-    await service.importAll();
+      await service.importAll();
 
-    final duplicates = await service.findLegacyDuplicates();
-    expect(duplicates, hasLength(2));
+      final duplicates = await service.findLegacyDuplicates();
+      expect(duplicates, hasLength(2));
 
-    final adversary = duplicates.firstWhere((d) => d.isAdversary);
-    expect(adversary.legacyId, legacyAdversary.id);
-    expect(adversary.canonicalId, 'srd:adversary:acid-burrower');
-    expect(adversary.name, 'Acid Burrower');
+      final adversary = duplicates.firstWhere((d) => d.isAdversary);
+      expect(adversary.legacyId, legacyAdversary.id);
+      expect(adversary.canonicalId, 'srd:adversary:acid-burrower');
+      expect(adversary.name, 'Acid Burrower');
 
-    final environment = duplicates.firstWhere((d) => !d.isAdversary);
-    expect(environment.legacyId, legacyEnvironment.id);
-    expect(environment.canonicalId, 'srd:environment:abandoned-grove');
-  });
+      final environment = duplicates.firstWhere((d) => !d.isAdversary);
+      expect(environment.legacyId, legacyEnvironment.id);
+      expect(environment.canonicalId, 'srd:environment:abandoned-grove');
+    },
+  );
 
-  test('reconcileLegacyDuplicates migrates an encounter reference and removes the legacy row',
-      () async {
-    await adversaries.upsertBuiltin(
-      _legacyAdversary('Acid Burrower'),
-      locale: 'en',
-    );
-    final legacy =
-        (await adversaries.watchLibraryForCampaign(campaignId, locale: 'en')
-                .first)
-            .single;
-    await service.importAll();
+  test(
+    'reconcileLegacyDuplicates migrates an encounter reference and removes the legacy row',
+    () async {
+      await adversaries.upsertBuiltin(
+        _legacyAdversary('Acid Burrower'),
+        locale: 'en',
+      );
+      final legacy =
+          (await adversaries
+                  .watchLibraryForCampaign(campaignId, locale: 'en')
+                  .first)
+              .single;
+      await service.importAll();
 
-    final encounters = EncounterRepositoryDrift(db);
-    final encounter = await encounters.create(
-      campaignId: campaignId,
-      name: 'Ambush',
-    );
-    await encounters.addAdversary(encounter.id, legacy.id);
-    final instanceId =
-        (await encounters.watchAdversaries(encounter.id).first).single.id;
+      final encounters = EncounterRepositoryDrift(db);
+      final encounter = await encounters.create(
+        campaignId: campaignId,
+        name: 'Ambush',
+      );
+      await encounters.addAdversary(encounter.id, legacy.id);
+      final instanceId =
+          (await encounters.watchAdversaries(encounter.id).first).single.id;
 
-    final removed = await service.reconcileLegacyDuplicates();
-    expect(removed, 1);
+      final removed = await service.reconcileLegacyDuplicates();
+      expect(removed, 1);
 
-    final library =
-        await adversaries.watchLibraryForCampaign(campaignId, locale: 'en').first;
-    final acidRows = library.where((a) => a.name == 'Acid Burrower').toList();
-    expect(acidRows, hasLength(1));
-    expect(acidRows.single.id, 'srd:adversary:acid-burrower');
+      final library = await adversaries
+          .watchLibraryForCampaign(campaignId, locale: 'en')
+          .first;
+      final acidRows = library.where((a) => a.name == 'Acid Burrower').toList();
+      expect(acidRows, hasLength(1));
+      expect(acidRows.single.id, 'srd:adversary:acid-burrower');
 
-    // The instance survived and now points at the canonical row.
-    final view = (await encounters.watchAdversaries(encounter.id).first).single;
-    expect(view.id, instanceId);
-    expect(view.adversaryId, 'srd:adversary:acid-burrower');
+      // The instance survived and now points at the canonical row.
+      final view =
+          (await encounters.watchAdversaries(encounter.id).first).single;
+      expect(view.id, instanceId);
+      expect(view.adversaryId, 'srd:adversary:acid-burrower');
 
-    expect(await service.findLegacyDuplicates(), isEmpty);
-  });
+      expect(await service.findLegacyDuplicates(), isEmpty);
+    },
+  );
 
-  test('reconcileLegacyDuplicates migrates an encounter environment reference',
-      () async {
-    await environments.upsertBuiltin(
-      _legacyEnvironment('Abandoned Grove'),
-      locale: 'en',
-    );
-    final legacy =
-        (await environments.watchLibraryForCampaign(campaignId, locale: 'en')
-                .first)
-            .single;
-    await service.importAll();
+  test(
+    'reconcileLegacyDuplicates migrates an encounter environment reference',
+    () async {
+      await environments.upsertBuiltin(
+        _legacyEnvironment('Abandoned Grove'),
+        locale: 'en',
+      );
+      final legacy =
+          (await environments
+                  .watchLibraryForCampaign(campaignId, locale: 'en')
+                  .first)
+              .single;
+      await service.importAll();
 
-    final encounters = EncounterRepositoryDrift(db);
-    final encounter = await encounters.create(
-      campaignId: campaignId,
-      name: 'Ambush',
-    );
-    await encounters.setEnvironment(encounter.id, legacy.id);
+      final encounters = EncounterRepositoryDrift(db);
+      final encounter = await encounters.create(
+        campaignId: campaignId,
+        name: 'Ambush',
+      );
+      await encounters.setEnvironment(encounter.id, legacy.id);
 
-    final removed = await service.reconcileLegacyDuplicates();
-    expect(removed, 1);
+      final removed = await service.reconcileLegacyDuplicates();
+      expect(removed, 1);
 
-    final reloaded = (await encounters.watchById(encounter.id).first)!;
-    expect(reloaded.environmentId, 'srd:environment:abandoned-grove');
-  });
+      final reloaded = (await encounters.watchById(encounter.id).first)!;
+      expect(reloaded.environmentId, 'srd:environment:abandoned-grove');
+    },
+  );
 
-  test('import hard-deletes an unreferenced builtin no longer in the dataset',
-      () async {
-    // A retired canonical adversary, referenced by nothing.
-    await db.into(db.adversaries).insert(
-          app.AdversariesCompanion.insert(
-            id: const Value('srd:adversary:removed-bugbear'),
-            campaignId: const Value(null),
-            name: 'Removed Bugbear',
-            source: const Value(tbl.AdversarySource.builtin),
-          ),
-        );
+  test(
+    'import hard-deletes an unreferenced builtin no longer in the dataset',
+    () async {
+      // A retired canonical adversary, referenced by nothing.
+      await db
+          .into(db.adversaries)
+          .insert(
+            app.AdversariesCompanion.insert(
+              id: const Value('srd:adversary:removed-bugbear'),
+              campaignId: const Value(null),
+              name: 'Removed Bugbear',
+              source: const Value(tbl.AdversarySource.builtin),
+            ),
+          );
 
-    await service.importAll();
+      await service.importAll();
 
-    final library =
-        await adversaries.watchLibraryForCampaign(campaignId, locale: 'en').first;
-    expect(
-      library.any((a) => a.id == 'srd:adversary:removed-bugbear'),
-      isFalse,
-      reason: 'unreferenced retired builtin should be hard-deleted',
-    );
-    // And it must actually be gone from the table, not merely hidden.
-    final row = await (db.select(db.adversaries)
-          ..where((t) => t.id.equals('srd:adversary:removed-bugbear')))
-        .getSingleOrNull();
-    expect(row, isNull);
-  });
+      final library = await adversaries
+          .watchLibraryForCampaign(campaignId, locale: 'en')
+          .first;
+      expect(
+        library.any((a) => a.id == 'srd:adversary:removed-bugbear'),
+        isFalse,
+        reason: 'unreferenced retired builtin should be hard-deleted',
+      );
+      // And it must actually be gone from the table, not merely hidden.
+      final row =
+          await (db.select(db.adversaries)
+                ..where((t) => t.id.equals('srd:adversary:removed-bugbear')))
+              .getSingleOrNull();
+      expect(row, isNull);
+    },
+  );
 
-  test('import soft-retires a referenced builtin no longer in the dataset',
-      () async {
-    await db.into(db.adversaries).insert(
-          app.AdversariesCompanion.insert(
-            id: const Value('srd:adversary:removed-hexer'),
-            campaignId: const Value(null),
-            name: 'Removed Hexer',
-            source: const Value(tbl.AdversarySource.builtin),
-          ),
-        );
-    final encounters = EncounterRepositoryDrift(db);
-    final encounter = await encounters.create(
-      campaignId: campaignId,
-      name: 'Old fight',
-    );
-    await encounters.addAdversary(encounter.id, 'srd:adversary:removed-hexer');
+  test(
+    'import soft-retires a referenced builtin no longer in the dataset',
+    () async {
+      await db
+          .into(db.adversaries)
+          .insert(
+            app.AdversariesCompanion.insert(
+              id: const Value('srd:adversary:removed-hexer'),
+              campaignId: const Value(null),
+              name: 'Removed Hexer',
+              source: const Value(tbl.AdversarySource.builtin),
+            ),
+          );
+      final encounters = EncounterRepositoryDrift(db);
+      final encounter = await encounters.create(
+        campaignId: campaignId,
+        name: 'Old fight',
+      );
+      await encounters.addAdversary(
+        encounter.id,
+        'srd:adversary:removed-hexer',
+      );
 
-    await service.importAll();
+      await service.importAll();
 
-    // Still present (not deleted), but archived.
-    final row = await (db.select(db.adversaries)
-          ..where((t) => t.id.equals('srd:adversary:removed-hexer')))
-        .getSingle();
-    expect(row.isArchived, isTrue);
+      // Still present (not deleted), but archived.
+      final row = await (db.select(
+        db.adversaries,
+      )..where((t) => t.id.equals('srd:adversary:removed-hexer'))).getSingle();
+      expect(row.isArchived, isTrue);
 
-    // Hidden from the library ...
-    final library =
-        await adversaries.watchLibraryForCampaign(campaignId, locale: 'en').first;
-    expect(library.any((a) => a.id == 'srd:adversary:removed-hexer'), isFalse);
+      // Hidden from the library ...
+      final library = await adversaries
+          .watchLibraryForCampaign(campaignId, locale: 'en')
+          .first;
+      expect(
+        library.any((a) => a.id == 'srd:adversary:removed-hexer'),
+        isFalse,
+      );
 
-    // ... but still resolvable by id, so the saved encounter keeps working.
-    final resolved =
-        await adversaries.watchById('srd:adversary:removed-hexer').first;
-    expect(resolved, isNotNull);
-  });
+      // ... but still resolvable by id, so the saved encounter keeps working.
+      final resolved = await adversaries
+          .watchById('srd:adversary:removed-hexer')
+          .first;
+      expect(resolved, isNotNull);
+    },
+  );
 
   test('import un-retires a builtin that returns to the dataset', () async {
     // A canonical adversary flagged archived, whose name is back in the SRD.
-    await db.into(db.adversaries).insert(
+    await db
+        .into(db.adversaries)
+        .insert(
           app.AdversariesCompanion.insert(
             id: const Value('srd:adversary:acid-burrower'),
             campaignId: const Value(null),
@@ -460,59 +505,67 @@ void main() {
 
     await service.importAll();
 
-    final row = await (db.select(db.adversaries)
-          ..where((t) => t.id.equals('srd:adversary:acid-burrower')))
-        .getSingle();
+    final row = await (db.select(
+      db.adversaries,
+    )..where((t) => t.id.equals('srd:adversary:acid-burrower'))).getSingle();
     expect(row.isArchived, isFalse, reason: 'back in dataset => un-retired');
 
-    final library =
-        await adversaries.watchLibraryForCampaign(campaignId, locale: 'en').first;
+    final library = await adversaries
+        .watchLibraryForCampaign(campaignId, locale: 'en')
+        .first;
     expect(library.any((a) => a.id == 'srd:adversary:acid-burrower'), isTrue);
   });
 
-  test('import migrates an aliased slug reference to the new canonical id',
-      () async {
-    final aliased = SrdImportService(
-      database: db,
-      adversaryRepository: adversaries,
-      environmentRepository: environments,
-      srdReferenceRepository: reference,
-      slugAliases: const {
-        'srd:adversary:acid-burrower-errata': 'srd:adversary:acid-burrower',
-      },
-    );
+  test(
+    'import migrates an aliased slug reference to the new canonical id',
+    () async {
+      final aliased = SrdImportService(
+        database: db,
+        adversaryRepository: adversaries,
+        environmentRepository: environments,
+        srdReferenceRepository: reference,
+        slugAliases: const {
+          'srd:adversary:acid-burrower-errata': 'srd:adversary:acid-burrower',
+        },
+      );
 
-    // An old-slug adversary referenced by a saved encounter.
-    await db.into(db.adversaries).insert(
-          app.AdversariesCompanion.insert(
-            id: const Value('srd:adversary:acid-burrower-errata'),
-            campaignId: const Value(null),
-            name: 'Acid Burrower',
-            source: const Value(tbl.AdversarySource.builtin),
-          ),
-        );
-    final encounters = EncounterRepositoryDrift(db);
-    final encounter = await encounters.create(
-      campaignId: campaignId,
-      name: 'Ambush',
-    );
-    await encounters.addAdversary(
-      encounter.id,
-      'srd:adversary:acid-burrower-errata',
-    );
+      // An old-slug adversary referenced by a saved encounter.
+      await db
+          .into(db.adversaries)
+          .insert(
+            app.AdversariesCompanion.insert(
+              id: const Value('srd:adversary:acid-burrower-errata'),
+              campaignId: const Value(null),
+              name: 'Acid Burrower',
+              source: const Value(tbl.AdversarySource.builtin),
+            ),
+          );
+      final encounters = EncounterRepositoryDrift(db);
+      final encounter = await encounters.create(
+        campaignId: campaignId,
+        name: 'Ambush',
+      );
+      await encounters.addAdversary(
+        encounter.id,
+        'srd:adversary:acid-burrower-errata',
+      );
 
-    await aliased.importAll();
+      await aliased.importAll();
 
-    // Old slug row gone.
-    final oldRow = await (db.select(db.adversaries)
-          ..where((t) => t.id.equals('srd:adversary:acid-burrower-errata')))
-        .getSingleOrNull();
-    expect(oldRow, isNull);
+      // Old slug row gone.
+      final oldRow =
+          await (db.select(db.adversaries)..where(
+                (t) => t.id.equals('srd:adversary:acid-burrower-errata'),
+              ))
+              .getSingleOrNull();
+      expect(oldRow, isNull);
 
-    // Encounter now points at the new canonical slug.
-    final view = (await encounters.watchAdversaries(encounter.id).first).single;
-    expect(view.adversaryId, 'srd:adversary:acid-burrower');
-  });
+      // Encounter now points at the new canonical slug.
+      final view =
+          (await encounters.watchAdversaries(encounter.id).first).single;
+      expect(view.adversaryId, 'srd:adversary:acid-burrower');
+    },
+  );
 }
 
 Adversary _legacyAdversary(String name) => Adversary(

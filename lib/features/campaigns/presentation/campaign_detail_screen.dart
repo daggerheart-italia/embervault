@@ -4,6 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../world/data/world_providers.dart';
+import '../../world/domain/world_entry.dart';
+import '../../world/presentation/world_entries_screen.dart';
 import '../../characters/data/character_providers.dart';
 import '../../encounters/data/encounter_providers.dart';
 import '../../entity_links/data/entity_link_providers.dart';
@@ -118,25 +121,10 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                     const SizedBox(height: 16),
                     _PlayerViewEntryCard(campaignId: campaign.id),
                     const SizedBox(height: 16),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.comingSoonTitle,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              l10n.comingSoonBody,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    for (final kind in WorldEntryKind.values) ...[
+                      _WorldEntryCard(campaignId: campaign.id, kind: kind),
+                      const SizedBox(height: 16),
+                    ],
                   ],
                 ),
               ),
@@ -352,6 +340,32 @@ class _InfoRow extends StatelessWidget {
           ),
           Text(value, style: Theme.of(context).textTheme.bodyMedium),
         ],
+      ),
+    );
+  }
+}
+
+class _WorldEntryCard extends ConsumerWidget {
+  const _WorldEntryCard({required this.campaignId, required this.kind});
+
+  final String campaignId;
+  final WorldEntryKind kind;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final count = ref
+        .watch(worldEntriesProvider((campaignId: campaignId, kind: kind)))
+        .value
+        ?.length;
+
+    return Card(
+      child: ListTile(
+        leading: Icon(kind.icon),
+        title: Text(kind.title(l10n)),
+        subtitle: Text(count == null ? l10n.loadingEllipsis : '$count'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/campaigns/$campaignId/world/${kind.name}'),
       ),
     );
   }

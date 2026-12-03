@@ -87,17 +87,17 @@ void main() {
       locale: 'it',
     );
 
-    final before = await (db.select(db.environmentTranslations)
-          ..where((t) => t.environmentId.equals(created.id)))
-        .get();
+    final before = await (db.select(
+      db.environmentTranslations,
+    )..where((t) => t.environmentId.equals(created.id))).get();
     expect(before, hasLength(1));
 
     await environments.delete(created.id);
 
     expect(await environments.watchById(created.id).first, isNull);
-    final after = await (db.select(db.environmentTranslations)
-          ..where((t) => t.environmentId.equals(created.id)))
-        .get();
+    final after = await (db.select(
+      db.environmentTranslations,
+    )..where((t) => t.environmentId.equals(created.id))).get();
     expect(after, isEmpty);
   });
 

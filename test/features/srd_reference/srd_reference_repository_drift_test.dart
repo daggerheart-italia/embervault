@@ -127,8 +127,7 @@ void main() {
     final byEnglish = await repository.watchSearch('acid', 'it').first;
     expect(byEnglish.map((e) => e.name), ['Sciogliterra']);
 
-    final byItalian =
-        await repository.watchSearch('sciogliterra', 'it').first;
+    final byItalian = await repository.watchSearch('sciogliterra', 'it').first;
     expect(byItalian.map((e) => e.name), ['Sciogliterra']);
   });
 }

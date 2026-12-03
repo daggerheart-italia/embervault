@@ -119,11 +119,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lastUpdatedLabel => 'Ultimo aggiornamento';
 
   @override
-  String get comingSoonTitle => 'Prossimamente';
+  String get npcsTitle => 'PNG';
 
   @override
-  String get comingSoonBody =>
-      'PNG, Luoghi e Fazioni per questa campagna arriveranno nelle prossime milestone.';
+  String get placesTitle => 'Luoghi';
+
+  @override
+  String get factionsTitle => 'Fazioni';
+
+  @override
+  String get newWorldEntryTooltip => 'Nuovo';
+
+  @override
+  String get noWorldEntriesYet => 'Ancora nulla qui.';
+
+  @override
+  String get deleteWorldEntryTitle => 'Eliminare l\'elemento?';
 
   @override
   String get loadingEllipsis => 'Caricamento…';

@@ -16,6 +16,7 @@ import 'tables/notes_table.dart';
 import 'tables/sessions_table.dart';
 import 'tables/srd_reference_entries_table.dart';
 import 'tables/tags_table.dart';
+import 'tables/world_entries_table.dart';
 
 part 'app_database.g.dart';
 
@@ -43,13 +44,14 @@ part 'app_database.g.dart';
     Encounters,
     EncounterAdversaries,
     CanvasNodes,
+    WorldEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -123,6 +125,10 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(adversaries, adversaries.isArchived);
           await m.addColumn(environments, environments.isArchived);
         }
+      }
+      if (from < 8) {
+        // NPCs, places and factions.
+        await m.createTable(worldEntries);
       }
     },
     beforeOpen: (details) async {

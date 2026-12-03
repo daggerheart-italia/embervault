@@ -171,13 +171,17 @@ void main() {
       final db = AppDatabase(NativeDatabase(file));
       addTearDown(db.close);
 
-      final adv = await (db.select(db.adversaries)..where((t) => t.id.equals('adv-1'))).getSingle();
+      final adv = await (db.select(
+        db.adversaries,
+      )..where((t) => t.id.equals('adv-1'))).getSingle();
       expect(adv.sourceBook, 'core');
       expect(adv.defaultLocale, 'en');
 
-      final advTranslation = await (db.select(db.adversaryTranslations)
-            ..where((t) => t.adversaryId.equals('adv-1') & t.locale.equals('en')))
-          .getSingle();
+      final advTranslation =
+          await (db.select(db.adversaryTranslations)..where(
+                (t) => t.adversaryId.equals('adv-1') & t.locale.equals('en'),
+              ))
+              .getSingle();
       expect(advTranslation.name, 'Acid Burrower');
       expect(advTranslation.originalName, 'Acid Burrower');
       expect(advTranslation.role, 'Solo');
@@ -186,13 +190,17 @@ void main() {
       expect(advTranslation.attackName, 'Claws');
       expect(advTranslation.featsJson, '[{"name":"Bite","text":"Acidic"}]');
 
-      final env = await (db.select(db.environments)..where((t) => t.id.equals('env-1'))).getSingle();
+      final env = await (db.select(
+        db.environments,
+      )..where((t) => t.id.equals('env-1'))).getSingle();
       expect(env.sourceBook, 'core');
       expect(env.defaultLocale, 'en');
 
-      final envTranslation = await (db.select(db.environmentTranslations)
-            ..where((t) => t.environmentId.equals('env-1') & t.locale.equals('en')))
-          .getSingle();
+      final envTranslation =
+          await (db.select(db.environmentTranslations)..where(
+                (t) => t.environmentId.equals('env-1') & t.locale.equals('en'),
+              ))
+              .getSingle();
       expect(envTranslation.name, 'Ancient Woods');
       expect(envTranslation.originalName, 'Ancient Woods');
       expect(envTranslation.type, 'Exploration');
@@ -276,10 +284,10 @@ void main() {
       expect(adv.isArchived, isFalse, reason: 'new column defaults to 0');
       expect(adv.name, 'Acid Burrower');
 
-      final env = await (db.select(
-        db.environments,
-      )..where((t) => t.id.equals('srd:environment:abandoned-grove')))
-          .getSingle();
+      final env =
+          await (db.select(db.environments)
+                ..where((t) => t.id.equals('srd:environment:abandoned-grove')))
+              .getSingle();
       expect(env.isArchived, isFalse);
       expect(env.name, 'Abandoned Grove');
     },

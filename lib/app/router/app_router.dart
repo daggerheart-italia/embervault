@@ -6,6 +6,8 @@ import '../../core/navigation/root_navigator_key.dart';
 import '../../features/campaigns/presentation/campaign_detail_screen.dart';
 import '../../features/campaigns/presentation/campaigns_list_screen.dart';
 import '../../features/characters/presentation/characters_list_screen.dart';
+import '../../features/world/domain/world_entry.dart';
+import '../../features/world/presentation/world_entries_screen.dart';
 import '../../features/encounters/presentation/encounter_editor_screen.dart';
 import '../../features/encounters/presentation/encounters_list_screen.dart';
 import '../../features/graph_view/presentation/graph_screen.dart';
@@ -78,6 +80,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                           ),
                         ],
                       ),
+                      for (final kind in WorldEntryKind.values)
+                        GoRoute(
+                          path: 'world/${kind.name}',
+                          builder: (context, state) => WorldEntriesScreen(
+                            campaignId: state.pathParameters['id']!,
+                            kind: kind,
+                          ),
+                        ),
                       GoRoute(
                         path: 'characters',
                         builder: (context, state) => CharactersListScreen(

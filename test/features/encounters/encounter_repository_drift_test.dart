@@ -113,37 +113,15 @@ void main() {
     );
   });
 
-  test('a duplicated builtin keeps switching language with the active locale',
-      () async {
-    // A builtin SRD adversary with an English parent row and an Italian
-    // translation: both the original and its clone must follow the locale.
-    const flickerfly = Adversary(
-      id: 'srd:adversary:adult-flickerfly',
-      campaignId: null,
-      name: 'Adult Flickerfly',
-      tier: 1,
-      role: 'Skulk',
-      description: '',
-      motivesAndTactics: '',
-      difficulty: 10,
-      thresholds: '',
-      hpMax: 5,
-      stressMax: 3,
-      attackModifier: '',
-      attackName: '',
-      attackRange: '',
-      damage: '',
-      experience: '',
-      feats: [],
-      source: AdversarySource.builtin,
-      isFavorite: false,
-    );
-    await adversaries.upsertBuiltin(flickerfly, locale: 'en');
-    await adversaries.upsertBuiltin(
-      const Adversary(
+  test(
+    'a duplicated builtin keeps switching language with the active locale',
+    () async {
+      // A builtin SRD adversary with an English parent row and an Italian
+      // translation: both the original and its clone must follow the locale.
+      const flickerfly = Adversary(
         id: 'srd:adversary:adult-flickerfly',
         campaignId: null,
-        name: 'Fiammalucciola Adulta',
+        name: 'Adult Flickerfly',
         tier: 1,
         role: 'Skulk',
         description: '',
@@ -160,37 +138,66 @@ void main() {
         feats: [],
         source: AdversarySource.builtin,
         isFavorite: false,
-      ),
-      locale: 'it',
-    );
+      );
+      await adversaries.upsertBuiltin(flickerfly, locale: 'en');
+      await adversaries.upsertBuiltin(
+        const Adversary(
+          id: 'srd:adversary:adult-flickerfly',
+          campaignId: null,
+          name: 'Fiammalucciola Adulta',
+          tier: 1,
+          role: 'Skulk',
+          description: '',
+          motivesAndTactics: '',
+          difficulty: 10,
+          thresholds: '',
+          hpMax: 5,
+          stressMax: 3,
+          attackModifier: '',
+          attackName: '',
+          attackRange: '',
+          damage: '',
+          experience: '',
+          feats: [],
+          source: AdversarySource.builtin,
+          isFavorite: false,
+        ),
+        locale: 'it',
+      );
 
-    final encounter = await encounters.create(
-      campaignId: campaignId,
-      name: 'Ambush',
-    );
-    await encounters.addAdversary(encounter.id, flickerfly.id);
-    final original =
-        (await encounters.watchAdversaries(encounter.id, locale: 'it').first)
-            .single;
-    expect(original.displayName, 'Fiammalucciola Adulta');
-    expect(original.copyCount, 1);
+      final encounter = await encounters.create(
+        campaignId: campaignId,
+        name: 'Ambush',
+      );
+      await encounters.addAdversary(encounter.id, flickerfly.id);
+      final original =
+          (await encounters.watchAdversaries(encounter.id, locale: 'it').first)
+              .single;
+      expect(original.displayName, 'Fiammalucciola Adulta');
+      expect(original.copyCount, 1);
 
-    await encounters.duplicateAdversary(original.id);
+      await encounters.duplicateAdversary(original.id);
 
-    // Both copies resolve to the Italian name while the app is in Italian.
-    final italian =
-        await encounters.watchAdversaries(encounter.id, locale: 'it').first;
-    expect(italian, hasLength(2));
-    expect(italian.every((a) => a.displayName == 'Fiammalucciola Adulta'), isTrue);
-    expect(italian.map((a) => a.copyIndex).toSet(), {1, 2});
-    expect(italian.every((a) => a.copyCount == 2), isTrue);
+      // Both copies resolve to the Italian name while the app is in Italian.
+      final italian = await encounters
+          .watchAdversaries(encounter.id, locale: 'it')
+          .first;
+      expect(italian, hasLength(2));
+      expect(
+        italian.every((a) => a.displayName == 'Fiammalucciola Adulta'),
+        isTrue,
+      );
+      expect(italian.map((a) => a.copyIndex).toSet(), {1, 2});
+      expect(italian.every((a) => a.copyCount == 2), isTrue);
 
-    // Switching to English flips both to the parent English name — the clone
-    // is not frozen to the language active at duplication time.
-    final english =
-        await encounters.watchAdversaries(encounter.id, locale: 'en').first;
-    expect(english.every((a) => a.displayName == 'Adult Flickerfly'), isTrue);
-  });
+      // Switching to English flips both to the parent English name — the clone
+      // is not frozen to the language active at duplication time.
+      final english = await encounters
+          .watchAdversaries(encounter.id, locale: 'en')
+          .first;
+      expect(english.every((a) => a.displayName == 'Adult Flickerfly'), isTrue);
+    },
+  );
 
   test('setDefeated marks the instance without removing it', () async {
     final encounter = await encounters.create(
@@ -316,21 +323,24 @@ void main() {
     );
     await encounters.addAdversary(encounter.id, canonicalId);
 
-    final english =
-        await encounters.watchAdversaries(encounter.id, locale: 'en').first;
+    final english = await encounters
+        .watchAdversaries(encounter.id, locale: 'en')
+        .first;
     expect(english.single.displayName, 'Acid Burrower');
     expect(english.single.role, 'Solo');
 
-    final italian =
-        await encounters.watchAdversaries(encounter.id, locale: 'it').first;
+    final italian = await encounters
+        .watchAdversaries(encounter.id, locale: 'it')
+        .first;
     expect(italian.single.displayName, 'Sciogliterra');
     expect(italian.single.role, 'Solitario');
 
     // A custom name still wins over the translated template name.
     final instanceId = english.single.id;
     await _setCustomName(db, instanceId, 'Capobranco');
-    final renamed =
-        await encounters.watchAdversaries(encounter.id, locale: 'it').first;
+    final renamed = await encounters
+        .watchAdversaries(encounter.id, locale: 'it')
+        .first;
     expect(renamed.single.displayName, 'Capobranco');
   });
 }
@@ -363,11 +373,7 @@ Adversary _builtinAdversary(
   isFavorite: false,
 );
 
-Future<void> _setCustomName(
-  AppDatabase db,
-  String instanceId,
-  String name,
-) {
+Future<void> _setCustomName(AppDatabase db, String instanceId, String name) {
   return (db.update(db.encounterAdversaries)
         ..where((t) => t.id.equals(instanceId)))
       .write(EncounterAdversariesCompanion(customName: Value(name)));

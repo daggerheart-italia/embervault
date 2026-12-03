@@ -284,17 +284,41 @@ abstract class AppLocalizations {
   /// **'Last updated'**
   String get lastUpdatedLabel;
 
-  /// No description provided for @comingSoonTitle.
+  /// No description provided for @npcsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoonTitle;
+  /// **'NPCs'**
+  String get npcsTitle;
 
-  /// No description provided for @comingSoonBody.
+  /// No description provided for @placesTitle.
   ///
   /// In en, this message translates to:
-  /// **'NPCs, Locations and Factions for this campaign arrive in the next milestones.'**
-  String get comingSoonBody;
+  /// **'Places'**
+  String get placesTitle;
+
+  /// No description provided for @factionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Factions'**
+  String get factionsTitle;
+
+  /// No description provided for @newWorldEntryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newWorldEntryTooltip;
+
+  /// No description provided for @noWorldEntriesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get noWorldEntriesYet;
+
+  /// No description provided for @deleteWorldEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete entry?'**
+  String get deleteWorldEntryTitle;
 
   /// No description provided for @loadingEllipsis.
   ///

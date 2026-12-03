@@ -345,68 +345,65 @@ void main() {
       },
     );
 
-    test(
-      'imports a legacy v1 export (name-only builtin references) against '
-      'canonical srd ids',
-      () async {
-        final bytes = await sourceService.exportCampaign(campaignId);
+    test('imports a legacy v1 export (name-only builtin references) against '
+        'canonical srd ids', () async {
+      final bytes = await sourceService.exportCampaign(campaignId);
 
-        // Rewrite the archive as a v1-style file: builtin references carry
-        // only the plaintext name (no canonical id was ever stored in v1).
-        final archive = ZipDecoder().decodeBytes(bytes);
-        final dataFile = archive.findFile('data.json')!;
-        final raw = jsonDecode(utf8.decode(dataFile.content as List<int>))
-            as Map<String, dynamic>;
-        (raw['manifest'] as Map)['formatVersion'] = 1;
-        for (final row in (raw['encounterAdversaries'] as List)) {
-          final m = row as Map<String, dynamic>;
-          if (m['builtinAdversaryName'] != null) m['adversaryId'] = '';
+      // Rewrite the archive as a v1-style file: builtin references carry
+      // only the plaintext name (no canonical id was ever stored in v1).
+      final archive = ZipDecoder().decodeBytes(bytes);
+      final dataFile = archive.findFile('data.json')!;
+      final raw =
+          jsonDecode(utf8.decode(dataFile.content as List<int>))
+              as Map<String, dynamic>;
+      (raw['manifest'] as Map)['formatVersion'] = 1;
+      for (final row in (raw['encounterAdversaries'] as List)) {
+        final m = row as Map<String, dynamic>;
+        if (m['builtinAdversaryName'] != null) m['adversaryId'] = '';
+      }
+      final legacyEnvId = (await (sourceDb.select(
+        sourceDb.environments,
+      )..where((t) => t.name.equals('Frozen Pass'))).getSingle()).id;
+      for (final row in (raw['encounters'] as List)) {
+        final m = row as Map<String, dynamic>;
+        if (m['builtinEnvironmentName'] != null) {
+          m['environmentId'] = legacyEnvId;
         }
-        final legacyEnvId = (await (sourceDb.select(sourceDb.environments)
-              ..where((t) => t.name.equals('Frozen Pass'))).getSingle())
-            .id;
-        for (final row in (raw['encounters'] as List)) {
-          final m = row as Map<String, dynamic>;
-          if (m['builtinEnvironmentName'] != null) {
-            m['environmentId'] = legacyEnvId;
-          }
-        }
-        final legacyZip = ZipEncoder().encode(
-          Archive()
-            ..addFile(
-              ArchiveFile(
-                'data.json',
-                utf8.encode(jsonEncode(raw)).length,
-                utf8.encode(jsonEncode(raw)),
-              ),
-            ),
-        );
+      }
+      final legacyZip = ZipEncoder().encode(
+        Archive()..addFile(
+          ArchiveFile(
+            'data.json',
+            utf8.encode(jsonEncode(raw)).length,
+            utf8.encode(jsonEncode(raw)),
+          ),
+        ),
+      );
 
-        final destDb = AppDatabase(NativeDatabase.memory());
-        addTearDown(destDb.close);
-        await AdversaryRepositoryDrift(destDb).upsertBuiltin(_builtinAdversary);
-        await EnvironmentRepositoryDrift(
-          destDb,
-        ).upsertBuiltin(_builtinEnvironment);
+      final destDb = AppDatabase(NativeDatabase.memory());
+      addTearDown(destDb.close);
+      await AdversaryRepositoryDrift(destDb).upsertBuiltin(_builtinAdversary);
+      await EnvironmentRepositoryDrift(
+        destDb,
+      ).upsertBuiltin(_builtinEnvironment);
 
-        await CampaignPortabilityService(destDb).importCampaign(
-          Uint8List.fromList(legacyZip),
-        );
+      await CampaignPortabilityService(
+        destDb,
+      ).importCampaign(Uint8List.fromList(legacyZip));
 
-        final builtinEncounterRow = await (destDb.select(
-          destDb.encounters,
-        )..where((t) => t.name.equals('Frost Wolf den'))).getSingle();
-        expect(
-          builtinEncounterRow.environmentId,
-          isNotNull,
-          reason: 'v1 name-based reference still resolves on import',
-        );
-        final encounterAdversaries = await (destDb.select(
-          destDb.encounterAdversaries,
-        )..where((t) => t.encounterId.equals(builtinEncounterRow.id))).get();
-        expect(encounterAdversaries, hasLength(1));
-      },
-    );
+      final builtinEncounterRow = await (destDb.select(
+        destDb.encounters,
+      )..where((t) => t.name.equals('Frost Wolf den'))).getSingle();
+      expect(
+        builtinEncounterRow.environmentId,
+        isNotNull,
+        reason: 'v1 name-based reference still resolves on import',
+      );
+      final encounterAdversaries = await (destDb.select(
+        destDb.encounterAdversaries,
+      )..where((t) => t.encounterId.equals(builtinEncounterRow.id))).get();
+      expect(encounterAdversaries, hasLength(1));
+    });
 
     test(
       'skips an EncounterAdversary whose builtin template no longer exists on this install',

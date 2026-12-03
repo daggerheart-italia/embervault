@@ -37,11 +37,7 @@ void main() {
         locale: 'it',
         name: 'Spadone',
         tier: 1,
-        data: {
-          'name': 'Spadone',
-          'original': 'Broadsword',
-          'damage': 'd8 phy',
-        },
+        data: {'name': 'Spadone', 'original': 'Broadsword', 'damage': 'd8 phy'},
       ),
     );
 

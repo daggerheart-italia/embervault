@@ -119,11 +119,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lastUpdatedLabel => 'Last updated';
 
   @override
-  String get comingSoonTitle => 'Coming soon';
+  String get npcsTitle => 'NPCs';
 
   @override
-  String get comingSoonBody =>
-      'NPCs, Locations and Factions for this campaign arrive in the next milestones.';
+  String get placesTitle => 'Places';
+
+  @override
+  String get factionsTitle => 'Factions';
+
+  @override
+  String get newWorldEntryTooltip => 'New';
+
+  @override
+  String get noWorldEntriesYet => 'Nothing here yet.';
+
+  @override
+  String get deleteWorldEntryTitle => 'Delete entry?';
 
   @override
   String get loadingEllipsis => 'Loading…';
