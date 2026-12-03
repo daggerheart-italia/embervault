@@ -27,7 +27,10 @@ class _BackupsSettingsCardState extends ConsumerState<BackupsSettingsCard> {
   }
 
   void _refresh() {
-    setState(() => _backups = ref.read(backupServiceProvider).listBackups());
+    final backups = ref.read(backupServiceProvider).listBackups();
+    setState(() {
+      _backups = backups;
+    });
   }
 
   Future<void> _backupNow() async {

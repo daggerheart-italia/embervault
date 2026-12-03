@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import "../../../shared/models/feat.dart";
 
 enum EncounterStatus { prepared, active, completed }
 
@@ -48,6 +49,7 @@ class EncounterAdversaryView {
     required this.currentStress,
     required this.isDefeated,
     required this.sortOrder,
+    this.feats = const [],
     this.copyIndex = 1,
     this.copyCount = 1,
   });
@@ -63,6 +65,7 @@ class EncounterAdversaryView {
   final int currentStress;
   final bool isDefeated;
   final int sortOrder;
+  final List<Feat> feats;
 
   /// 1-based position of this instance among all instances sharing the same
   /// [adversaryId], in sort order, and the total number of such instances.

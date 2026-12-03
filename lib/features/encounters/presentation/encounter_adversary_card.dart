@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/widgets/feats_list.dart';
 import '../../../shared/widgets/numeric_stepper.dart';
 import '../../notes/presentation/entity_tags_editor.dart';
 import '../data/encounter_providers.dart';
@@ -99,6 +100,7 @@ class EncounterAdversaryCard extends ConsumerWidget {
                 1,
               ),
             ),
+            FeatsList(feats: adversary.feats),
             const SizedBox(height: 4),
             EntityTagsEditor(
               campaignId: campaignId,

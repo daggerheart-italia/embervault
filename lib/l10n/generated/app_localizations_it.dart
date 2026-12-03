@@ -527,7 +527,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get categoryDomain => 'Domini';
 
   @override
-  String get categoryAncestry => 'Ascendenze';
+  String get categoryAncestry => 'Origini';
 
   @override
   String get categoryCommunity => 'Comunità';

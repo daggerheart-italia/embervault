@@ -13,6 +13,7 @@ import '../domain/encounter.dart';
 import '../domain/encounter_repository.dart';
 import 'adversary_picker_dialog.dart';
 import 'encounter_adversary_card.dart';
+import '../../../shared/widgets/feats_list.dart';
 import 'environment_picker_dialog.dart';
 
 class EncounterEditorScreen extends ConsumerStatefulWidget {
@@ -344,21 +345,30 @@ class _EnvironmentCard extends ConsumerWidget {
         ? null
         : ref.watch(environmentByIdProvider(environmentId));
 
+    final environment = environmentAsync?.value;
+
     return Card(
-      child: ListTile(
-        leading: const Icon(Icons.terrain_outlined),
-        title: Text(l10n.environmentLabel),
-        subtitle: Text(
-          environmentAsync?.value?.name ?? l10n.noEnvironmentSelected,
-        ),
-        trailing: TextButton(
-          onPressed: () => showEnvironmentPickerDialog(
-            context,
-            campaignId: campaignId,
-            encounterId: encounter.id,
+      child: Column(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.terrain_outlined),
+            title: Text(l10n.environmentLabel),
+            subtitle: Text(environment?.name ?? l10n.noEnvironmentSelected),
+            trailing: TextButton(
+              onPressed: () => showEnvironmentPickerDialog(
+                context,
+                campaignId: campaignId,
+                encounterId: encounter.id,
+              ),
+              child: Text(l10n.selectAction),
+            ),
           ),
-          child: Text(l10n.selectAction),
-        ),
+          if (environment != null && environment.feats.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: FeatsList(feats: environment.feats),
+            ),
+        ],
       ),
     );
   }

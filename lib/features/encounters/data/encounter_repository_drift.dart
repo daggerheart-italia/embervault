@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../data/db/app_database.dart' as db;
 import '../../../data/db/tables/encounters_table.dart' as db;
+import '../../../shared/models/feat.dart';
 import '../domain/encounter.dart';
 import '../domain/encounter_repository.dart';
 
@@ -155,6 +156,9 @@ class EncounterRepositoryDrift implements EncounterRepository {
           currentStress: instance.currentStress,
           isDefeated: instance.isDefeated,
           sortOrder: instance.sortOrder,
+          feats: Feat.listFromJsonString(
+            (active ?? fallback)?.featsJson ?? template.featsJson,
+          ),
         );
       }).toList();
       return list;

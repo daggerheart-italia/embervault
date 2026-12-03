@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/painting.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 
 import '../storage/settings_store.dart';
 import 'window_size_preset.dart';
