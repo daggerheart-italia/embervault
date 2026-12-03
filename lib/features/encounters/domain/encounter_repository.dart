@@ -25,12 +25,16 @@ abstract class EncounterRepository {
 
   Future<void> delete(String id);
 
-  Stream<List<EncounterAdversaryView>> watchAdversaries(String encounterId);
+  Stream<List<EncounterAdversaryView>> watchAdversaries(
+    String encounterId, {
+    String locale = 'en',
+  });
 
   Future<void> addAdversary(String encounterId, String adversaryId);
 
   /// Clones an existing instance (e.g. "Raider" → "Raider #2"), fresh at
-  /// its template's max HP/Stress.
+  /// its template's max HP/Stress. The clone stores only the "#N" suffix, so
+  /// its displayed name keeps following the active locale.
   Future<void> duplicateAdversary(String encounterAdversaryId);
 
   Future<void> removeAdversary(String encounterAdversaryId);

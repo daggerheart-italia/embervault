@@ -82,7 +82,12 @@ class EncounterRepositoryDrift implements EncounterRepository {
   }
 
   @override
-  Stream<List<EncounterAdversaryView>> watchAdversaries(String encounterId) {
+  Stream<List<EncounterAdversaryView>> watchAdversaries(
+    String encounterId, {
+    String locale = 'en',
+  }) {
+    final activeTr = _db.alias(_db.adversaryTranslations, 'tr_active');
+    final defaultTr = _db.alias(_db.adversaryTranslations, 'tr_default');
     final query =
         _db.select(_db.encounterAdversaries).join([
             innerJoin(
@@ -91,20 +96,59 @@ class EncounterRepositoryDrift implements EncounterRepository {
                 _db.encounterAdversaries.adversaryId,
               ),
             ),
+            leftOuterJoin(
+              activeTr,
+              activeTr.adversaryId.equalsExp(_db.adversaries.id) &
+                  activeTr.locale.equals(locale),
+            ),
+            leftOuterJoin(
+              defaultTr,
+              defaultTr.adversaryId.equalsExp(_db.adversaries.id) &
+                  defaultTr.locale.equalsExp(_db.adversaries.defaultLocale),
+            ),
           ])
           ..where(_db.encounterAdversaries.encounterId.equals(encounterId))
           ..orderBy([OrderingTerm.asc(_db.encounterAdversaries.sortOrder)]);
 
-    return query.watch().map(
-      (rows) => rows.map((row) {
+    return query.watch().map((rows) {
+      // Per-template copy counters, computed over the whole encounter in
+      // sort order so a clone is labelled with its 1-based position among
+      // all instances sharing the same adversaryId.
+      final totalByTemplate = <String, int>{};
+      for (final row in rows) {
+        final id = row.readTable(_db.encounterAdversaries).adversaryId;
+        totalByTemplate[id] = (totalByTemplate[id] ?? 0) + 1;
+      }
+      final seenByTemplate = <String, int>{};
+
+      final list = rows.map((row) {
         final instance = row.readTable(_db.encounterAdversaries);
         final template = row.readTable(_db.adversaries);
+        final active = row.readTableOrNull(activeTr);
+        final fallback = row.readTableOrNull(defaultTr);
+        final resolvedName = _resolveText(
+          active?.name,
+          fallback?.name,
+          template.name,
+        );
+        final resolvedRole = _resolveText(
+          active?.role,
+          fallback?.role,
+          template.role,
+        );
+        final displayName = instance.customName ?? resolvedName;
+
+        final seen = (seenByTemplate[instance.adversaryId] ?? 0) + 1;
+        seenByTemplate[instance.adversaryId] = seen;
+
         return EncounterAdversaryView(
           id: instance.id,
           encounterId: instance.encounterId,
           adversaryId: instance.adversaryId,
-          displayName: instance.customName ?? template.name,
-          role: template.role,
+          displayName: displayName,
+          copyIndex: seen,
+          copyCount: totalByTemplate[instance.adversaryId] ?? 1,
+          role: resolvedRole,
           hpMax: template.hpMax,
           stressMax: template.stressMax,
           currentHp: instance.currentHp,
@@ -112,8 +156,17 @@ class EncounterRepositoryDrift implements EncounterRepository {
           isDefeated: instance.isDefeated,
           sortOrder: instance.sortOrder,
         );
-      }).toList(),
-    );
+      }).toList();
+      return list;
+    });
+  }
+
+  /// Active-locale text first, then the entity's default locale, then the
+  /// language-independent parent column.
+  String _resolveText(String? active, String? fallback, String parent) {
+    if (active != null && active.isNotEmpty) return active;
+    if (fallback != null && fallback.isNotEmpty) return fallback;
+    return parent;
   }
 
   @override
@@ -144,10 +197,6 @@ class EncounterRepositoryDrift implements EncounterRepository {
     final template = await (_db.select(
       _db.adversaries,
     )..where((t) => t.id.equals(source.adversaryId))).getSingle();
-    final siblingCount = await _countForTemplate(
-      source.encounterId,
-      source.adversaryId,
-    );
     final nextOrder = await _nextSortOrder(source.encounterId);
 
     await _db
@@ -156,9 +205,10 @@ class EncounterRepositoryDrift implements EncounterRepository {
           db.EncounterAdversariesCompanion.insert(
             encounterId: source.encounterId,
             adversaryId: source.adversaryId,
-            customName: Value(
-              '${source.customName ?? template.name} #${siblingCount + 1}',
-            ),
+            // No customName: clones are told apart at read time by a
+            // per-template copy counter (watchAdversaries), so the name
+            // keeps following the active locale. customName stays free for
+            // explicit reskin overrides.
             currentHp: Value(template.hpMax),
             currentStress: const Value(0),
             sortOrder: Value(nextOrder),
@@ -233,18 +283,6 @@ class EncounterRepositoryDrift implements EncounterRepository {
         .map((row) => row.read(_db.encounterAdversaries.id.count()) ?? 0)
         .getSingle();
     return count;
-  }
-
-  Future<int> _countForTemplate(String encounterId, String adversaryId) async {
-    final query = _db.selectOnly(_db.encounterAdversaries)
-      ..addColumns([_db.encounterAdversaries.id.count()])
-      ..where(
-        _db.encounterAdversaries.encounterId.equals(encounterId) &
-            _db.encounterAdversaries.adversaryId.equals(adversaryId),
-      );
-    return query
-        .map((row) => row.read(_db.encounterAdversaries.id.count()) ?? 0)
-        .getSingle();
   }
 
   db.EncounterStatus _toDbStatus(EncounterStatus status) => switch (status) {

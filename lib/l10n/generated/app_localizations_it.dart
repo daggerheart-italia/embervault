@@ -993,4 +993,28 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get srdContentRefreshFailed =>
       'Impossibile aggiornare i contenuti SRD — controlla i log.';
+
+  @override
+  String get srdCleanupTitle => 'Pulisci voci SRD duplicate';
+
+  @override
+  String srdCleanupSubtitle(int count) {
+    return 'Rilevate $count voci SRD duplicate da una versione precedente dell\'app. La pulizia sposta i riferimenti (incontri, canvas, tag) sulla voce corretta e rimuove i duplicati. I tuoi contenuti homebrew non vengono toccati.';
+  }
+
+  @override
+  String get srdCleanupAction => 'Pulisci duplicati';
+
+  @override
+  String get srdCleanupConfirmTitle => 'Pulire le voci SRD duplicate?';
+
+  @override
+  String srdCleanupConfirmMessage(int count) {
+    return 'Verranno rimosse $count voci SRD duplicate. I riferimenti in incontri, canvas e tag vengono migrati automaticamente. I tuoi contenuti homebrew non vengono toccati.';
+  }
+
+  @override
+  String srdCleanupDone(int count) {
+    return 'Rimosse $count voci SRD duplicate.';
+  }
 }

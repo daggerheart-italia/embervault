@@ -1,5 +1,7 @@
 import 'package:drift/native.dart';
-import 'package:embervault/data/db/app_database.dart';
+import 'package:embervault/data/db/app_database.dart' hide Adversary;
+import 'package:embervault/features/adversaries/data/adversary_repository_drift.dart';
+import 'package:embervault/features/adversaries/domain/adversary.dart';
 import 'package:embervault/features/campaigns/data/campaign_repository_drift.dart';
 import 'package:embervault/features/characters/data/character_repository_drift.dart';
 import 'package:embervault/features/encounters/data/encounter_repository_drift.dart';
@@ -86,4 +88,61 @@ void main() {
   test('a query with no matches returns no results', () async {
     expect(await search.search('nonexistent-xyz'), isEmpty);
   });
+
+  test('finds an adversary by its translated (Italian) name', () async {
+    const id = 'srd:adversary:acid-burrower';
+    final adversaries = AdversaryRepositoryDrift(db);
+    await adversaries.upsertBuiltin(
+      _builtinAdversary(id, 'Acid Burrower', role: 'Solo'),
+      locale: 'en',
+    );
+    await adversaries.upsertBuiltin(
+      _builtinAdversary(
+        id,
+        'Sciogliterra',
+        role: 'Solitario',
+        originalName: 'Acid Burrower',
+      ),
+      locale: 'it',
+    );
+
+    final results = await search.search('sciogliterra', campaignId: campaignId);
+
+    expect(
+      results.any(
+        (r) =>
+            r.type == SearchResultType.adversary &&
+            r.title == 'Acid Burrower',
+      ),
+      isTrue,
+    );
+  });
 }
+
+Adversary _builtinAdversary(
+  String id,
+  String name, {
+  String role = 'Solo',
+  String originalName = '',
+}) => Adversary(
+  id: id,
+  campaignId: null,
+  name: name,
+  originalName: originalName,
+  tier: 1,
+  role: role,
+  description: '',
+  motivesAndTactics: '',
+  difficulty: 14,
+  thresholds: '8/15',
+  hpMax: 8,
+  stressMax: 3,
+  attackModifier: '+3',
+  attackName: 'Claws',
+  attackRange: 'Very Close',
+  damage: '1d12+2 phy',
+  experience: '',
+  feats: const [],
+  source: AdversarySource.builtin,
+  isFavorite: false,
+);

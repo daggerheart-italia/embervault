@@ -173,12 +173,33 @@ License). Architecturally:
 - `SrdImportService` seeds both from `assets/srd/*.json` on first launch
   (tracked via a `srd.importedVersion` setting, so it never re-runs
   needlessly, and re-running never duplicates rows or touches homebrew —
-  every builtin write is an upsert keyed by name). Settings > Data >
+  builtin writes are upserts keyed by name, and reference rows whose entry
+  was renamed or removed from the bundled JSON are deleted after each
+  category is written). Settings > Data >
   "Refresh SRD content" calls `forceReimport`, which re-reads the bundled
   files regardless of the stored version — for picking up an edited
   translation file without waiting for a version bump. `main.dart` and the
   Settings button both build the service via the same
   `srdImportServiceProvider` (`features/srd_import/srd_import_providers.dart`).
+- **Builtin adversaries/environments use deterministic canonical ids**
+  (`srd:adversary:<slug>` / `srd:environment:<slug>`, ADR-008 §2), so an
+  encounter can reference an SRD adversary across installs without a
+  per-install id lookup. Homebrew rows keep a random UUID.
+- **Garbage collection runs inside the import transaction** (ADR-008 §4).
+  After writing the dataset, `SrdImportService` reconciles builtin rows that
+  are no longer in the bundled JSON at three levels: a slug listed in the
+  alias map (`slugAliases`, empty by default and injectable for tests) has
+  every reference migrated to the new id then hard-deleted; an unreferenced
+  orphan is hard-deleted; a still-referenced orphan is **soft-retired** —
+  flagged `is_archived` (schema v7) so it disappears from the library but
+  survives for saved encounters. Rows back in the dataset are un-retired.
+  Library/picker/global-search queries filter `is_archived = 0`;
+  `watchById` stays unfiltered so existing encounters still resolve a
+  retired adversary. The separate Settings "SRD cleanup" action
+  (`findLegacyDuplicates`/`reconcileLegacyDuplicates`) is what migrates and
+  removes the legacy random-UUID duplicates left by the pre-ADR-008 importer.
+  No "Legacy" badge is rendered yet — the row simply keeps working and stays
+  out of the library.
 - **Test gotcha, again**: a widget test that taps the "Refresh SRD content"
   button and tries to wait out the *real* import (thousands of sequential
   queries) via `pumpAndSettle`/timed `pump()`/`runAsync` never reliably
@@ -418,18 +439,22 @@ License). Architecturally:
   the exact same export twice — which `CampaignAlreadyExistsException`
   catches directly (existing campaign id found → refuse) instead of
   needing a whole remapping pass to guard against it.
-- **Two references don't survive a plain id copy, and need special
-  handling**: an Encounter's `environmentId` and an `EncounterAdversary`'s
-  `adversaryId` can point at a *builtin* (SRD) row, and builtin rows get a
-  fresh, install-specific id the first time `SrdImportService` seeds them
-  (ADR-006) — the same "Frost Wolf" has a different id on every install.
-  The export includes an extra name field for these two cases
-  (`builtinEnvironmentName`/`builtinAdversaryName`); import re-resolves the
-  reference by name against *this* install's SRD data instead of trusting
-  the exported id. If the named builtin no longer exists on the
+- **Builtin references are re-resolved by name, not copied by id.** An
+  Encounter's `environmentId` and an `EncounterAdversary`'s `adversaryId`
+  can point at a *builtin* (SRD) row. Since ADR-008 those rows use
+  deterministic canonical ids (`srd:adversary:...`) that are the same on
+  every install, but exports still carry an extra plaintext name field
+  (`builtinEnvironmentName`/`builtinAdversaryName`) and import re-resolves
+  against *this* install's SRD data — this keeps v1 exports (random-UUID
+  builtins) importable onto canonical installs. When several rows share a
+  name (a legacy UUID duplicate plus the canonical row before cleanup), the
+  resolver prefers the canonical `srd:...` id rather than throwing on the
+  ambiguous match. If the named builtin no longer exists on the
   destination (SRD renamed, or simply not imported there), the reference
   clears to `null` (Encounter) or the row is skipped entirely
-  (EncounterAdversary) rather than left dangling.
+  (EncounterAdversary) rather than left dangling. The exported file is
+  versioned via `manifest.formatVersion` (currently 2); older files are
+  accepted and newer ones rejected with `UnsupportedCampaignFormatException`.
 - **Attachments aren't bundled.** `Campaigns.bannerImagePath` and
   `Characters.portraitPath` exist in the schema but nothing sets them yet
   (no image-picker feature has shipped) — there's currently nothing to
@@ -484,11 +509,29 @@ milestone actually builds real sync, table by table, as needed.
 
 Schema changes bump `AppDatabase.schemaVersion` and add a branch to
 `onUpgrade` (see `app_database.dart`) — never edit a migration that has
-already shipped. Migration tests hand-build the *old* schema with raw SQL
-(`sqlite3` package) rather than Drift's schema-snapshot tooling — simpler to
-set up for a young project with one migration so far; worth switching to
-`drift_dev`'s schema export/`SchemaVerifier` if migrations get numerous
-enough that hand-writing old-schema SQL becomes error-prone.
+already shipped. 
+
+Starting with schema v6 (ADR-008), official Drift schema snapshots are
+exported to `drift_schemas/drift_schema_v<version>.json` via:
+```bash
+dart run drift_dev schema dump lib/data/db/app_database.dart drift_schemas/drift_schema_v<version>.json
+```
+Testing migrations combines two complementary approaches:
+- **Data preservation tests** (`test/data/db/app_database_migration_test.dart`):
+  hand-build legacy database states with raw SQL (`sqlite3` package) and
+  verify that user data (campaigns, sessions, notes, character stats, and
+  translations) is preserved and correctly transformed without loss.
+- **Structural DDL verification**: uses `drift_dev`'s schema export tooling
+  under `drift_schemas/` as formal checkpoints to ensure that migrated
+  databases and freshly created databases produce identical schemas for future
+  version upgrades (v6 -> v7+).
+
+Schema v7 (ADR-008 §4) adds `adversaries.is_archived` and
+`environments.is_archived` (boolean, default 0) for soft-retired builtin
+rows. The migration branch is guarded with `if (from >= 3)` so a
+v1 database — where the `adversaries`/`environments` tables are created
+fresh with the column already present — doesn't try to add it twice; the
+v1 -> current data-preservation test covers exactly that path.
 
 ## What Milestone 0 deliberately does not include
 

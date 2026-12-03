@@ -89,8 +89,21 @@ class GlobalSearchRepositoryDrift implements GlobalSearchRepository {
         : await (_db.select(_db.adversaries)
                 ..where(
                   (t) =>
-                      t.name.like(pattern) &
-                      (t.campaignId.isNull() | t.campaignId.equals(campaignId)),
+                      (t.name.like(pattern) |
+                          t.id.isInQuery(
+                            _db.selectOnly(_db.adversaryTranslations)
+                              ..addColumns([
+                                _db.adversaryTranslations.adversaryId,
+                              ])
+                              ..where(
+                                _db.adversaryTranslations.name.like(pattern) |
+                                    _db.adversaryTranslations.originalName.like(
+                                      pattern,
+                                    ),
+                              ),
+                          )) &
+                      (t.campaignId.isNull() | t.campaignId.equals(campaignId)) &
+                      t.isArchived.equals(false),
                 )
                 ..limit(limitPerType))
               .get();
@@ -100,8 +113,21 @@ class GlobalSearchRepositoryDrift implements GlobalSearchRepository {
         : await (_db.select(_db.environments)
                 ..where(
                   (t) =>
-                      t.name.like(pattern) &
-                      (t.campaignId.isNull() | t.campaignId.equals(campaignId)),
+                      (t.name.like(pattern) |
+                          t.id.isInQuery(
+                            _db.selectOnly(_db.environmentTranslations)
+                              ..addColumns([
+                                _db.environmentTranslations.environmentId,
+                              ])
+                              ..where(
+                                _db.environmentTranslations.name.like(pattern) |
+                                    _db.environmentTranslations.originalName.like(
+                                      pattern,
+                                    ),
+                              ),
+                          )) &
+                      (t.campaignId.isNull() | t.campaignId.equals(campaignId)) &
+                      t.isArchived.equals(false),
                 )
                 ..limit(limitPerType))
               .get();

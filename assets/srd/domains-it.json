@@ -1,43 +1,53 @@
 [
   {
     "name": "Arcano",
+    "original": "Arcana",
     "description": "L'Arcano è il dominio della magia innata e istintiva. Coloro che scelgono questo percorso attingono alle forze grezze ed enigmatiche dei regni per manipolare sia la propria energia che gli elementi. L'Arcano offre a chi lo esercita un potere volatile, ma incredibilmente potente se incanalato correttamente. Il dominio \"Arcano\" è accessibile alle classi Druido e Stregone."
   },
   {
     "name": "Lame",
+    "original": "Blade",
     "description": "Le Lame rappresentano la padronanza delle armi. Che sia con l'acciaio, con una freccia o addirittura con un braccio modificato, chi segue questa strada ha l'abilità di troncare la vita altrui. I detentori di Lame si dedicano a ottenere un potere inesorabile sulla morte. Il dominio \"Lame\" è accessibile alle classi Guardiano, Guerriero e Assassino."
   },
   {
     "name": "Ossa",
+    "original": "Bone",
     "description": "Le Ossa sono il dominio della tattica e del corpo. I suoi praticanti esercitano un controllo straordinario sulle proprie abilità fisiche e un occhio attento a prevedere il comportamento degli avversari in battaglia. Gli adepti delle Ossa acquisiscono una comprensione senza pari dei corpi e dei loro movimenti. Il dominio \"Ossa\" è accessibile alle classi Ranger, Guerriero e Lottatore."
   },
   {
     "name": "Codice",
+    "original": "Codex",
     "description": "Il Codice è il dominio dello studio intensivo della magia. Chi cerca la conoscenza magica si rivolge alle equazioni del potere registrate nei libri, scritte su pergamene, incise sui muri o tatuate sui corpi. Il Codice offre una comprensione della magia imponente e versatile ai devoti che perseguono una conoscenza che va oltre i confini della comune saggezza. Il dominio \"Codice\" è accessibile alle classi Bardo e Mago."
   },
   {
     "name": "Terrore",
+    "original": "Dread",
     "void": false,
-    "description": "Il Terrore è il dominio degli incubi e della paura. Coloro che scelgono questa via possono evocare mostruosità, indebolire i propri nemici e incanalare una magia terrificante per distruggerli. Il Terrore conferisce ai suoi seguaci un potere su forze che la maggior parte ha troppa paura di utilizzare. Il dominio \"Terrore\" è accessibile alle classi Warlock e Strega."
+    "description": "Il Terrore è il dominio degli incubi e della paura. Coloro che scelgono questo percorso possono evocare mostruosità, indebolire gli avversari e incanalare magie terrificanti per distruggere i propri nemici. Il Terrore conferisce ai suoi seguaci il potere su forze che la maggior parte delle persone ha troppo timore di scatenare. Il dominio \"Terrore\" è accessibile alle classi Warlock e Strega."
   },
   {
-    "name": "Grazia ",
+    "name": "Grazia",
+    "original": "Grace",
     "description": "La Grazia è il dominio del carisma. Attraverso racconti estasianti, incantesimi o un velo di menzogna, coloro che incanalano questo potere ridefiniscono le percezioni dei loro avversari, piegandole al loro volere. La Grazia offre a chi la pratica magnetismo grezzo e padronanza del linguaggio. Il dominio \"Grazia\" è accessibile alle classi Bardo, Fuorilegge e Warlock."
   },
   {
     "name": "Mezzanotte",
+    "original": "Midnight",
     "description": "La Mezzanotte è il dominio delle ombre e della segretezza. Con astuti trucchi, abili magie o con il favore delle tenebre, coloro che incanalano queste forze praticano l’arte dell’oscurità e possono scoprire tesori nascosti. La Mezzanotte offre ai suoi praticanti il potere di controllare e creare enigmi. Il dominio \"Mezzanotte\" è accessibile alle classi Fuorilegge, Stregone e Assassino."
   },
   {
     "name": "Saggezza",
-    "description": "La Saggezza è il dominio del mondo naturale. Coloro che percorrono questo sentiero attingono al potere incondizionato della terra e delle sue creature per liberare la magia grezza. La Saggezza concede ai suoi adepti la vitalità di un fiore che sboccia e la ferocia di un predatore famelico. Il dominio \"Mezzanotte\" è accessibile alle classi Druido e Ranger."
+    "original": "Sage",
+    "description": "La Saggezza è il dominio del mondo naturale. Coloro che percorrono questo sentiero attingono al potere incondizionato della terra e delle sue creature per liberare la magia grezza. La Saggezza concede ai suoi adepti la vitalità di un fiore che sboccia e la ferocia di un predatore famelico. Il dominio \"Saggezza\" è accessibile alle classi Druido, Ranger e Strega."
   },
   {
     "name": "Splendore",
+    "original": "Splendor",
     "description": "Lo Splendore è il dominio della vita. Grazie alle sue magie, i seguaci ottengono l’abilità di guarire e, in una certa misura, di controllare la morte. Lo Splendore offre ai suoi discepoli la magnifica abilità di dare e di porre fine alla vita. Il dominio \"Splendore\" è accessibile alle classi Consacrato e Mago."
   },
   {
     "name": "Valore",
-    "description": "Il Valore è il dominio della protezione. Sia in attacco che in difesa, chi sceglie questa disciplina incanala una forza formidabile per proteggere gli alleati in battaglia. Il Valore offre un grande potere a coloro che sollevano il loro scudo in difesa degli altri. Il dominio \"Splendore\" è accessibile alle classi Guardiano, Consacrato e Lottatore."
+    "original": "Valor",
+    "description": "Il Valore è il dominio della protezione. Sia in attacco che in difesa, chi sceglie questa disciplina incanala una forza formidabile per proteggere gli alleati in battaglia. Il Valore offre un grande potere a coloro che sollevano il loro scudo in difesa degli altri. Il dominio \"Valore\" è accessibile alle classi Guardiano, Consacrato e Lottatore."
   }
 ]

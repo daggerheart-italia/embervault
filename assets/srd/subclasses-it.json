@@ -1,0 +1,1002 @@
+﻿[
+	{
+		"name": "Ferale",
+		"original": "Beastbound",
+		"description": "Scegliete il Ferale se volete creare un legame profondo con un alleato animale.",
+		"spellcast_trait": "Agilità",
+		"extras": "# IL COMPAGNO DEL RANGER\n\nQuando scegliete la sottoclasse Ferale del ranger, prendete la scheda del compagno. Questa scheda serve a tenere traccia delle informazioni importanti sul compagno del personaggio e può essere posizionata sotto il lato destro della scheda del personaggio per facilitarne la visualizzazione.\n\n### FASE 1: DATE UN NOME AL COMPAGNO\n\nDecidete insieme al GM che tipo di animale avete come compagno. Dategli un nome e aggiungete una sua immagine alla scheda del compagno.\n\n### FASE 2: SCRIVETE IL PUNTEGGIO DI EVASIONE\n\nScrivete il punteggio di Evasione del compagno, che parte da 10.\n\n### FASE 3: SCEGLIETE L’ESPERIENZA DEL COMPAGNO\n\nCreate due Esperienze per il vostro compagno in base al suo addestramento e alla storia che avete insieme.\n\nIniziate con +2 in entrambe le Esperienze. Ogni volta che guadagnate una nuova Esperienza, anche il compagno ne guadagna una. Tutte le nuove Esperienze partono da +2.\n\n> **Esempi di Esperienze del compagno:** *Agile, Amichevole, Animale da Riporto, Animale Servizievole, Arrampicatore Esperto, Cavalcatura Fidata, Compagno Reale, Diversivo Spericolato, Fedele Fino alla Fine, Guardiano della Foresta, Guida Esperta, Intimidatorio, Li Troveremo Sempre, Massima Allerta, Nessuno Viene Lasciato Indietro, Non Puoi Colpire ciò che non Trovi, Protettivo, Raccapricciante, Scout, Vigile*\n\n### FASE 4: SCEGLIETE IL LORO ATTACCO E REGISTRATE IL DADO DI DANNO\n\nInfine, descrivete il metodo di infliggere danni del vostro compagno (il suo attacco base), il tipo di danno (fisico o magico) e registratelo nella sezione “Attacco e Danni”. Al livello 1, il dado di danno del compagno è un d6 e la sua distanza è Mischia.\n\n## IL COMPAGNO IN GIOCO\n\nLe sezioni seguenti illustrano le basi del giocare con il compagno del ranger.\n\n### TIRI INCANTESIMO, SPERANZA ED ESPERIENZE\n\nEffettuate un Tiro Incantesimo per entrare in contatto con il vostro compagno e ordinargli di agire. Spendete una Speranza per aggiungere un’Esperienza del compagno al tiro. In caso di successo con Speranza, se la vostra prossima azione si basa sul successo del vostro compagno, otterrete vantaggio al tiro.\n\n### COMBATTERE CON IL COMPAGNO\n\nQuando ordinate al vostro compagno di attaccare, questi ottiene tutti i benefici che normalmente si applicano solo a voi (come gli effetti di “Focus del Ranger”). In caso di successo, il suo tiro per i danni utilizza la vostra Competenza ma il suo dado di danno.\n\n### SUBIRE DANNI COME STRESS\n\n- Quando il compagno subisce un danno qualsiasi, marca uno Stress. Quando marca l’ultimo Stress, esce di scena (nascondendosi, fuggendo o con un’azione simile). Rimane indisponibile fino all’inizio del vostro prossimo riposo lungo, quando farà ritorno con 1 Stress recuperato.\n- Quando scegliete una mossa di interludio che rimuove lo Stress su di voi, il compagno rimuove un numero uguale di Stress.\n\n## FAR SALIRE DI LIVELLO IL COMPAGNO\n\nQuando il personaggio sale di livello, scegliete un’opzione disponibile per il compagno dall’elenco seguente e registratela sulla scheda:\n\n- **Intelligente:** Il compagno guadagna bonus +1 permanente a una sua Esperienza a scelta.\n- **Luce nell’Oscurità:** Conta come una Speranza aggiuntiva per il vostro personaggio.\n- **Conforto:** Una volta per riposo, quando vi prendete un momento di tranquillità per badare al vostro compagno, potete guadagnare una Speranza o entrambi potete eliminare uno Stress.\n- **Corazzato:** Quando il vostro compagno subisce danni, potete usare una delle vostre Caselle Armatura invece di marcare uno dei suoi Stress.\n- **Feroce:** Aumentate di una categoria i dadi di danno o la portata del compagno (da d6 a d8, da Ravvicinata a Lontana e così via).\n- **Resistente:** Il compagno guadagna uno Stress aggiuntivo.\n- **Legame:** Quando subite il vostro ultimo Punto Ferita, il vostro compagno si precipita al vostro fianco per confortarvi. Tira un numero di d6 pari agli Stress non marcati di cui dispone e li marca. Se almeno uno dei d6 lanciati ottiene un 6, il compagno vi aiuta a rialzarvi. Potete recuperare l’ultimo Punto Ferita e tornare in scena.\n- **Consapevole:** Il compagno guadagna bonus +2 permanente alla sua Evasione.",
+		"foundations": [
+			{
+				"name": "Compagno",
+				"text": "Avete un compagno animale a vostra scelta (a discrezione del GM). Rimane al vostro fianco a meno che non gli ordiniate di fare altrimenti.\n\nPrendete la scheda del Compagno del Ranger. Quando fate salire di livello il vostro personaggio, scegliete anche un’opzione di aumento di livello per il vostro compagno da questa scheda.",
+				"icon": "companion"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Addestramento Intensivo",
+				"text": "Scegliete un’ulteriore opzione di aumento di livello per il vostro compagno.",
+				"icon": "experttraining"
+			},
+			{
+				"name": "Uniti nella Battaglia",
+				"text": "Quando un avversario vi attacca mentre si trova in Mischia con il vostro compagno, guadagnate bonus +2 alla vostra Evasione contro l’attacco.",
+				"icon": "battlebonded"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Addestramento Avanzato",
+				"text": "Scegliete due opzioni di aumento di livello aggiuntive per il compagno.",
+				"icon": "advancedtraining"
+			},
+			{
+				"name": "Amico Fedele",
+				"text": "Una volta per riposo lungo, quando il danno di un attacco marcherebbe l’ultimo Stress del vostro compagno oppure subireste il vostro ultimo Punto Ferita, ed entrambi siete entro distanza Prossima, voi o il vostro compagno potete accorrere al fianco dell’altro e marcare quello Stress o subire quel danno.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "loyalfriend"
+			}
+		]
+	},
+	{
+		"name": "Chiamata del Coraggio",
+		"original": "Call of the Brave",
+		"description": "Rispondete alla Chiamata del Coraggio se volete usare la forza dei vostri nemici per alimentare il vostro potere.",
+		"foundations": [
+			{
+				"name": "Coraggio",
+				"text": "Quando fallite un tiro con Paura, guadagnate una Speranza.",
+				"icon": "courage"
+			},
+			{
+				"name": "Riti di Battaglia",
+				"text": "Una volta per riposo lungo, prima di tentare qualcosa di incredibilmente pericoloso o di affrontare un nemico che vi supera chiaramente, descrivete il rituale che eseguite o i preparativi che fate. Quando lo fate, rimuovete 2 Stress e guadagnate 2 Speranze.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "battleritual"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Raccogliere la Sfida",
+				"text": "Siete vigili di fronte al pericolo crescente. Quando avete 2 o meno Punti Ferita, potete tirare un d20 come Dado Speranza.",
+				"icon": "risetochallenge"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Commilitoni",
+				"text": "Il vostro saldo coraggio è un punto fermo nel caos della battaglia per i vostri alleati. Potete effettuare un Tiro Combinato una volta in più per sessione. Inoltre, quando un alleato inizia un Tiro Combinato con voi, deve spendere solo 2 Speranze per farlo.",
+				"icon": "camaraderie"
+			}
+		]
+	},
+	{
+		"name": "Chiamata dello Sterminatore",
+		"original": "Call of the Slayer",
+		"description": "Rispondete alla Chiamata dello Sterminatore se volete abbattere gli avversari con una forza immensa.",
+		"foundations": [
+			{
+				"name": "Sterminatore",
+				"text": "Ottenete una riserva di dadi chiamata Dadi dello Sterminatore. Quando effettuate un tiro con Speranza, potete mettere un d6 su questa carta invece di guadagnare una Speranza, aggiungendo il dado alla riserva. Potete conservare un numero massimo di Dadi dello Sterminatore pari alla vostra Competenza. Quando effettuate un tiro attacco o di danno, potete spendere un numero qualsiasi di Dadi dello Sterminatore, tirandoli e aggiungendo il loro risultato al tiro. Alla fine di ogni sessione, cancellate i Dadi dello Sterminatore non spesi da questa carta e guadagnate una Speranza per ogni dado cancellato.",
+				"icon": "slayer",
+				"tracked": true,
+				"use_amount": "proficiency",
+				"condition": "session"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Specialista delle Armi",
+				"text": "Potete maneggiare più armi con letale maestria. Quando avete successo in un attacco, potete spendere una Speranza per aggiungere uno dei dadi di danno della vostra arma secondaria al tiro di danno. Inoltre, una volta per riposo lungo, quando tirate i Dadi dello Sterminatore, potete ripetere l’esito di qualsiasi 1.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "weaponspecialist"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Addestramento Marziale",
+				"text": "Siete un guerriero che ispira tutti coloro che viaggiano con voi. Il vostro gruppo ha accesso alla mossa di interludio Addestramento Marziale. Per usare questa mossa durante un riposo, descrivete come istruite e vi allenate con il gruppo. Voi e ogni alleato che sceglie questa mossa di interludio guadagnate un Dado dello Sterminatore d6. Un PG con un Dado dello Sterminatore può spenderlo per tirare il dado e aggiungere il risultato a un tiro attacco o di danno a sua scelta.",
+				"icon": "martialpreparation"
+			}
+		]
+	},
+	{
+		"name": "Emissario Divino",
+		"original": "Divine Wielder",
+		"description": "Scegliete l’Emissario Divino se volete dominare il campo di battaglia con un’arma benedetta.",
+		"spellcast_trait": "Forza",
+		"foundations": [
+			{
+				"name": "Arma Animata",
+				"text": "Quando impugnate un’arma con portata Mischia o Prossima, questa può volare dalla vostra mano per attaccare un avversario entro distanza Ravvicinata e poi tornare nelle vostre mani. Potete marcare uno Stress per colpire un altro avversario entro portata con lo stesso tiro attacco.",
+				"icon": "spiritweapon"
+			},
+			{
+				"name": "Tocco Ristoratore",
+				"text": "Una volta per riposo lungo, toccando una creatura potete curare 2 Punti Ferita o rimuovere 2 Stress.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "sparingtouch"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Devoto",
+				"text": "Quando tirate i Dadi Preghiera, potete tirare un dado aggiuntivo e scartare il risultato più basso. Inoltre, potete usare il privilegio “Tocco Ristoratore” due volte invece di una per riposo lungo.",
+				"icon": "devout"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Risonanza Celestiale",
+				"text": "Quando tirate i danni per la vostra “Arma Animata”, se i risultati dei dadi coincidono, raddoppiate il valore di ogni dado corrispondente. Ad esempio, se ottenete due 5, questi contano come due 10.",
+				"icon": "sacredresonance"
+			}
+		]
+	},
+	{
+		"name": "Potere Elementale",
+		"original": "Elemental Origin",
+		"description": "Scegliete il Potere Elementale se volete incanalare la potenza grezza di un particolare elemento.",
+		"spellcast_trait": "Istinto",
+		"foundations": [
+			{
+				"name": "Elementalista",
+				"text": "Scegliete uno dei seguenti elementi alla creazione del personaggio: aria, terra, fuoco, fulmine, acqua.\n\nPotete plasmare questo elemento generando effetti innocui. Inoltre, spendendo una Speranza e descrivendo in che modo il controllo su questo elemento favorisce un tiro azione che state per effettuare, ottenete bonus +2 al tiro azione o bonus +3 al tiro per i danni.",
+				"icon": "elementalist"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Scudo della Natura",
+				"text": "Potete invocare il vostro elemento per proteggervi dai danni. Quando un tiro attacco contro di voi ha successo, potete marcare uno Stress e descrivere come usate il vostro elemento per difendervi. Quando lo fate, tirate un d6 e aggiungete il risultato alla vostra Evasione contro l’attacco.",
+				"icon": "naturalevasion"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Trascendenza",
+				"text": "Una volta per riposo lungo, potete trasformarvi in una manifestazione fisica del vostro elemento. Quando lo fate, descrivete la vostra trasformazione e ottenete a vostra scelta due dei seguenti benefici, fino al riposo successivo:\n\n- Bonus +4 alla soglia di danno Grave\n- Bonus +1 a un tratto del personaggio a scelta\n- Bonus +1 alla Competenza\n- Bonus +2 all’Evasione",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "transcendence"
+			}
+		]
+	},
+	{
+		"name": "Ombra Notturna",
+		"original": "Nightwalker",
+		"description": "Scegliete l’Ombra Notturna se volete manipolare le ombre per muovervi con il favore delle tenebre.",
+		"spellcast_trait": "Astuzia",
+		"foundations": [
+			{
+				"name": "Passo d’Ombra",
+				"text": "Potete spostarvi da un’ombra a un’altra. Quando vi spostate in un’area di oscurità o nell’ombra proiettata da un’altra creatura o da un oggetto, potete **marcare uno Stress** per scomparire dal luogo in cui vi trovate e riapparire all’interno di un’altra ombra entro distanza Lontana. Quando riapparite, siete Ammantati.",
+				"icon": "shadowstepper"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Nube di Tenebra",
+				"text": "Effettuate un Tiro Incantesimo (15). Se riuscite, create una nube oscura temporanea che copre ogni cosa fino a distanza Ravvicinata. Chiunque si trovi all’interno di questa nube non può vedere al di fuori di essa, e chiunque si trovi al di fuori di essa non può vedere al suo interno. Siete considerati Ammantati da qualsiasi avversario per il quale la nube blocca la linea di vista.",
+				"icon": "darkcloud"
+			},
+			{
+				"name": "Adrenalina",
+				"text": "Quando siete Vulnerabili, aggiungete il vostro livello ai tiri per i danni.",
+				"icon": "adrenaline"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Ombra Sfuggente",
+				"text": "Guadagnate bonus +1 permanente all’Evasione. Potete usare il vostro privilegio “Passo d’Ombra” per muovervi fino a distanza Remota.",
+				"icon": "fleetingshadow"
+			},
+			{
+				"name": "Svanire",
+				"text": "Marcate uno Stress per diventare Ammantati in qualsiasi momento. Quando vi Ammantate con questo privilegio, eliminate automaticamente la condizione di Trattenuto, se presente. Rimanete Ammantati in questo modo finché non tirate con Paura o fino al prossimo riposo.",
+				"icon": "vanishingact"
+			}
+		]
+	},
+	{
+		"name": "Potere Primordiale",
+		"original": "Primal Origin",
+		"description": "Scegliete il Potere Primordiale se volete estendere la versatilità dei vostri incantesimi in modo dirompente.",
+		"spellcast_trait": "Istinto",
+		"foundations": [
+			{
+				"name": "Manipolare la Magia",
+				"text": "Il vostro Potere Primordiale vi permette di modificare l’essenza stessa della magia. Dopo aver lanciato un incantesimo o aver effettuato un attacco con un’arma che infligge danni magici, potete marcare uno Stress per attivare un effetto a scelta tra i seguenti:\n\n- Estendere la portata dell’incantesimo o dell’attacco di una categoria\n- Ottenere bonus +2 al risultato del tiro azione\n- Raddoppiare un dado di danno a scelta\n- Colpire un altro bersaglio entro portata",
+				"icon": "manipulatemagic"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Aiuto Incantato",
+				"text": "Potete potenziare la magia altrui grazie alla vostra essenza. Quando Aiutate un Alleato con un Tiro Incantesimo, potete tirare un d8 come dado vantaggio. Una volta per riposo lungo, dopo che un alleato ha effettuato un Tiro Incantesimo con il vostro aiuto, potete scambiare i risultati dei suoi Dadi Dualità.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "enchantedaid"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Infusione Incantata",
+				"text": "Potete raccogliere energia magica per potenziare le vostre capacità. Quando subite un danno magico, diventate Infusi. In alternativa, potete spendere 2 Speranze per diventare Infusi. Quando effettuate con successo un attacco che infligge danni magici mentre siete Infusi, potete rilasciare tale condizione per ottenere bonus +10 al tiro per i danni o bonus +3 alla Difficoltà del Tiro Reazione che il bersaglio deve effettuare a causa dell’incantesimo. La condizione di Infuso termina al prossimo riposo lungo.",
+				"icon": "arcanecharge"
+			}
+		]
+	},
+	{
+		"name": "Scuola della Conoscenza",
+		"original": "School of Knowledge",
+		"description": "Scegliete la Scuola della Conoscenza se volete comprendere a fondo il mondo che vi circonda.",
+		"spellcast_trait": "Conoscenza",
+		"foundations": [
+			{
+				"name": "Preparato",
+				"text": "Prendete una carta dominio aggiuntiva del vostro livello o di livello inferiore da un dominio a cui avete accesso.",
+				"icon": "prepared"
+			},
+			{
+				"name": "Iniziato",
+				"text": "Quando utilizzate un’Esperienza, potete marcare uno Stress invece di spendere Speranza. Se lo fate, raddoppiate il modificatore dell’Esperienza per quel tiro.",
+				"icon": "adept"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Esperto",
+				"text": "Prendete una carta dominio aggiuntiva del vostro livello o di livello inferiore da un dominio a cui avete accesso.",
+				"icon": "prepared"
+			},
+			{
+				"name": "Memoria Perfetta",
+				"text": "Una volta per riposo, quando richiamate una carta dominio nella vostra riserva, potete ridurre di 1 il suo Costo di Richiamo.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "shortRest",
+				"icon": "perfectrecall"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Brillante",
+				"text": "Prendete una carta dominio aggiuntiva del vostro livello o di livello inferiore da un dominio a cui avete accesso.",
+				"icon": "brilliant"
+			},
+			{
+				"name": "Padronanza Affinata",
+				"text": "Quando utilizzate un’Esperienza, tirate un d6. Con un risultato di 5 o superiore, potete utilizzarla senza spendere Speranza.",
+				"icon": "honedexpertise"
+			}
+		]
+	},
+	{
+		"name": "Scuola della Guerra",
+		"original": "School of War",
+		"description": "Scegliete la Scuola della Guerra se volete ricorrere ai sortilegi più devastanti.",
+		"spellcast_trait": "Conoscenza",
+		"foundations": [
+			{
+				"name": "Magia da Battaglia",
+				"text": "Avete concentrato i vostri sforzi per diventare una forza incontrastabile sul campo di battaglia. Guadagnate una casella aggiuntiva di Punti Ferita.",
+				"icon": "battlemage"
+			},
+			{
+				"name": "Affronta la Tua Paura",
+				"text": "Quando avete successo con Paura in un tiro attacco, infliggete 1d10 danni magici addizionali.",
+				"icon": "faceyourfear"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Evoca Scudo",
+				"text": "Potete evocare una barriera protettiva di magia. Finché avete almeno 2 Speranze, aggiungete la vostra Competenza alla vostra Evasione.",
+				"icon": "conjureshield"
+			},
+			{
+				"name": "Alimentato dalla Paura",
+				"text": "Il danno magico addizionale del privilegio “Affronta la Tua Paura” aumenta a 2d10.",
+				"icon": "fueledbyfear"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Prosperare nel Caos",
+				"text": "Quando un attacco va a segno, potete marcare uno Stress dopo aver tirato i danni per costringere il bersaglio a subire un Punto Ferita aggiuntivo.",
+				"icon": "thriveinchaos"
+			},
+			{
+				"name": "Non Conoscerai la Paura",
+				"text": "Il danno magico addizionale del privilegio “Affronta la Tua Paura” aumenta a 3d10.",
+				"icon": "havenofear"
+			}
+		]
+	},
+	{
+		"name": "Valoroso",
+		"original": "Stalwart",
+		"description": "Scegliete il Valoroso se volete incassare i colpi più pesanti e continuare a combattere.",
+		"foundations": [
+			{
+				"name": "Saldo",
+				"text": "Guadagnate bonus +1 permanente alle soglie di danno.",
+				"icon": "unwavering"
+			},
+			{
+				"name": "Volontà di Ferro",
+				"text": "Quando subite danni fisici, potete marcare un’ulteriore Casella Armatura per ridurne la gravità.",
+				"icon": "ironwill"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Implacabile",
+				"text": "Guadagnate bonus +2 permanente alle soglie di danno.",
+				"icon": "unrelenting"
+			},
+			{
+				"name": "Compagni d’Arme",
+				"text": "Quando un alleato entro distanza Ravvicinata subisce danni, potete marcare una Casella Armatura per ridurne la gravità di una soglia.",
+				"icon": "partnersinarms"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Imperturbabile",
+				"text": "Guadagnate bonus +3 permanente alle soglie di danno.",
+				"icon": "undaunted"
+			},
+			{
+				"name": "Protettore Fedele",
+				"text": "Quando un alleato entro distanza Ravvicinata ha 2 o meno Punti Ferita e sta per subire un danno, potete marcare uno Stress per correre al suo fianco e subire il danno al suo posto.",
+				"icon": "loyalprotector"
+			}
+		]
+	},
+	{
+		"name": "Ladro",
+		"original": "Syndicate",
+		"description": "Scegliete il Ladro se volete avere una rete di contatti ovunque l’avventura vi conduca.",
+		"spellcast_trait": "Astuzia",
+		"foundations": [
+			{
+				"name": "Legami",
+				"text": "Quando arrivate in una città o in un altro luogo importante, descrivete una persona che avete già conosciuto e che vive qui. Datele un nome, annotate in che modo pensate che possa esservi utile e scegliete un fatto dalla seguente lista:\n\n- Mi deve un favore, ma sarà difficile trovarla.\n- Chiederà qualcosa in cambio.\n- È sempre in gran difficoltà.\n- Una volta stavamo insieme. È una lunga storia.\n- Non ci siamo lasciati in buoni rapporti.",
+				"icon": "wellconnected"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Amici Ovunque",
+				"text": "Una volta per sessione, è possibile chiamare brevemente in aiuto un contatto dalla dubbia fama. Scegliete uno dei seguenti benefici e descrivete cosa lo spinga ad aiutarvi in questo momento:\n\n- Vi fornisce 1 manciata d’oro, uno strumento unico o un oggetto normale che la situazione richiede.\n- Al prossimo tiro azione, il suo aiuto concede bonus +3 al risultato del Dado Speranza o Paura.\n- La prossima volta che infliggete un danno, attaccherà a distanza lo stesso bersaglio da una posizione nascosta, aggiungendo 2d8 al vostro tiro per i danni.",
+				"icon": "contacts"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Supporto Fidato",
+				"text": "Potete utilizzare il privilegio “Amici Ovunque” tre volte per sessione. Le seguenti opzioni si aggiungono all’elenco dei benefici che potete scegliere quando utilizzate questo privilegio:\n\n- Quando subite 1 o più Punti Ferita, può accorrere per proteggervi, riducendo di 1 i Punti Ferita subiti.\n- Quando effettuate un Tiro Presenza in una conversazione, vi sostiene. Potete tirare un d20 come Dado Speranza.",
+				"icon": "reliablebackup"
+			}
+		]
+	},
+	{
+		"name": "Trovatore",
+		"original": "Troubadour",
+		"description": "Scegliete il Trovatore se volete evocare la forza della musica per sostenere i vostri alleati.",
+		"spellcast_trait": "Presenza",
+		"foundations": [
+			{
+				"name": "Musico Eccezionale",
+				"text": "Potete eseguire tre diversi tipi di canzoni, una volta ciascuna per riposo lungo; descrivete il modo in cui vi esibite per gli altri per ottenere il beneficio indicato:\n\n- **Canzone Popolare:** Voi e tutti gli alleati entro distanza Ravvicinata recuperate un Punto Ferita.\n- **Canto Epico:** Rendete temporaneamente Vulnerabile un bersaglio entro distanza Ravvicinata.\n- **Ballata:** Voi e tutti gli alleati entro distanza Ravvicinata guadagnate una Speranza.",
+				"tracked": true,
+				"use_amount": "3",
+				"condition": "longRest",
+				"icon": "giftedperformer"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Maestro",
+				"text": "Le vostre canzoni accendono il coraggio di chi le ascolta. Quando assegnate un Dado A Raccolta a un alleato, questi può guadagnare una Speranza o rimuovere uno Stress.",
+				"icon": "maestro"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Virtuoso",
+				"text": "Siete tra i più grandi musicisti mai vissuti e la vostra abilità è illimitata. Potete eseguire ogni canzone del privilegio “Musico Eccezionale” due volte invece di una sola per riposo lungo.",
+				"tracked": true,
+				"use_amount": "2",
+				"condition": "longRest",
+				"icon": "virtuoso"
+			}
+		]
+	},
+	{
+		"name": "Vendicatore",
+		"original": "Vengeance",
+		"description": "Scegliete il Vendicatore se volete punire i nemici che feriscono voi o i vostri alleati.",
+		"foundations": [
+			{
+				"name": "A Suo Agio",
+				"text": "Guadagnate uno Stress aggiuntivo.",
+				"icon": "atease"
+			},
+			{
+				"name": "Vendetta",
+				"text": "Quando un avversario in Mischia riesce a sferrare un attacco contro di voi, potete marcare 2 Stress per costringere l’attaccante a subire un Punto Ferita.",
+				"icon": "revenge"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Rappresaglia",
+				"text": "Quando un avversario danneggia un alleato entro distanza di Mischia, ottenete bonus +1 alla Competenza per il successivo attacco riuscito contro quell’avversario.",
+				"icon": "actofreprisal"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Nemesi",
+				"text": "Spendete 2 Speranze per Dare Priorità a un avversario fino al vostro prossimo riposo. Quando effettuate un attacco contro l’avversario a cui avete Dato Priorità, potete scambiare i risultati dei Dadi Speranza e Paura. Potete Dare Priorità a un solo avversario alla volta.",
+				"icon": "nemesis"
+			}
+		]
+	},
+	{
+		"name": "Gilda dei Carnefici",
+		"original": "Executioners Guild",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Scegliete la Gilda dei Carnefici se volete abbattere i vostri bersagli con precisione letale.",
+		"spellcast_trait": "Agilità",
+		"foundations": [
+			{
+				"name": "Primo Colpo",
+				"text": "La prima volta che in una scena colpite un bersaglio, infliggete il doppio dei danni.",
+				"icon": "firststrike"
+			},
+			{
+				"name": "Imboscata",
+				"text": "Il privilegio “Marchiare a Morte” utilizza d6 invece di d4.",
+				"icon": "ambush"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Colpo Mortale",
+				"text": "Quando infliggete danno Grave a una creatura, potete marcare uno Stress per costringerla a subire un Punto Ferita aggiuntivo.",
+				"icon": "deathstrike"
+			},
+			{
+				"name": "Posa dello Scorpione",
+				"text": "Ottenete un bonus di +2 all’Evasione contro gli attacchi sferrati da una creatura che è Marchiata a Morte.",
+				"icon": "scorpionspoise"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Colpo Preciso",
+				"text": "Una volta per ogni Riposo lungo, quando fallite un attacco, potete spendere una Speranza per trasformarlo in un successo.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "truestrike"
+			},
+			{
+				"name": "Colpo alle Spalle",
+				"text": "Il privilegio “Marchiare a Morte” utilizza d8 invece di d6.",
+				"icon": "backstab"
+			}
+		]
+	},
+	{
+		"name": "Gilda degli Avvelenatori",
+		"original": "Poisoners Guild",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Scegliete la Gilda degli Avvelenatori se volete debilitare gli avversari con terribili tormenti.",
+		"spellcast_trait": "Conoscenza",
+		"foundations": [
+			{
+				"name": "Composti Tossici",
+				"text": "Marcate uno Stress per posizionare 1d4+1 gettoni su questa carta. Quando effettuate con successo un attacco con un’arma, potete spendere un gettone per affliggere il bersaglio con un veleno scelto tra i seguenti:\n\n- Petalo Spettrale: Il bersaglio diventa temporaneamente Vulnerabile.\n- Spora del Sepolcro: Il bersaglio deve anche marcare uno Stress.\n- Erba della Sanguisuga: Infliggete 1d6 danni aggiuntivi con questo attacco.\n\nQuando effettuate un Riposo lungo, rimuovete tutti i gettoni non spesi.",
+				"tokens": true,
+				"icon": "toxicconcoctions"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Compendio dei Veleni",
+				"text": "Conoscete anche questi veleni:\n\n- Viticcio della Mezzanotte: Il bersaglio ha svantaggio ai tiri attacco finché non marca uno Stress per rimuovere questa condizione.\n- Radice della Gorgone: Il bersaglio diventa temporaneamente Trattenuto.",
+				"icon": "poisoncompendium"
+			},
+			{
+				"name": "Zanne Gemelle",
+				"text": "Quando un bersaglio Marchiato a Morte viene afflitto da un veleno che conoscete, potete spendere un gettone aggiuntivo per infliggere anche l’effetto di un secondo veleno tra quelli che conoscete.",
+				"icon": "twinfang"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Venomante",
+				"text": "Conoscete anche questi veleni:\n\n- Seme della Rovina: Il bersaglio subisce una penalità di −3 alle proprie soglie di danno fino alla fine della scena. Questo effetto non è cumulativo.\n- Foglia della Paura: Infliggete danni aggiuntivi pari al risultato del vostro Dado Paura in questo attacco.\n- Spina Cadaverica: Il bersaglio subisce svantaggio ai Tiri Reazione fino alla fine della scena.",
+				"icon": "venomancer"
+			},
+			{
+				"name": "Benedizione della Vipera",
+				"text": "Siete immuni ai veleni e alle altre tossine.",
+				"icon": "addersblessing"
+			}
+		]
+	},
+	{
+		"name": "Juggernaut",
+		"original": "Juggernaut",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Giocate il Juggernaut se volete polverizzare i nemici con colpi micidiali.",
+		"foundations": [
+			{
+				"name": "Rude",
+				"text": "Ottenete un bonus permanente di +3 alla soglia di danno Grave.",
+				"icon": "rugged"
+			},
+			{
+				"name": "Sopraffare",
+				"text": "Quando un attacco contro un bersaglio ha successo, potete spendere una Speranza per scaraventarlo a distanza Ravvicinata o per costringerlo a marcare uno Stress.",
+				"icon": "overwhelm"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Circondato",
+				"text": "Quando attaccate con un’arma da Mischia, potete spendere un numero qualsiasi di Speranze per attaccare un egual numero di creature aggiuntive entro distanza di Mischia.",
+				"icon": "surrounded"
+			},
+			{
+				"name": "Occhio per Occhio",
+				"text": "Una volta per riposo, quando un avversario entro distanza di Mischia vi fa perdere un qualsiasi numero di Punti Ferita, potete marcare uno Stress per costringerlo a subire lo stesso numero di Punti Ferita.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"icon": "eyeforaneye"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Ebrezza della Lotta",
+				"text": "Quando ottenete un successo critico con un attacco con un’arma da Mischia, guadagnate una Speranza aggiuntiva, rimuovete uno Stress aggiuntivo e ottenete un bonus di +1 alla Competenza per quell’attacco.",
+				"icon": "pummeljoy"
+			},
+			{
+				"name": "Non è Ancora Finita",
+				"text": "Quando subite un danno Grave, potete guadagnare una Speranza o rimuovere uno Stress.",
+				"icon": "notdoneyet"
+			}
+		]
+	},
+	{
+		"name": "Artista Marziale",
+		"original": "Martial Artist",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Giocate l’Artista Marziale se volete sconfiggere gli avversari con un ampio arsenale di mosse e tecniche.",
+		"spellcast_trait": "Istinto",
+		"extras": "# POSE MARZIALI\n\nPrendete la scheda delle Pose Marziali per tenere traccia delle pose che il vostro personaggio conosce, di quale posa è attiva e del vostro Focus attuale. Scegliete due pose dal rango 1 quando prendete per la prima volta questa sottoclasse. Ogni volta che salite di livello, scegliete una posa aggiuntiva tra quelle del vostro rango o di rango inferiore.\n\n## FOCUS\n\nIl Focus rappresenta l’equilibrio, la lucidità e l’autocontrollo del personaggio. Una volta per riposo, durante un momento di calma, potete liberare la mente per rifocalizzare il vostro istinto marziale. Azzerate la traccia del Focus, poi tirate un numero di d6 pari all’Istinto: prendete il risultato migliore come vostro punteggio di Focus. Potete accumulare un massimo di 6 punti Focus.\n\nPotete spendere un Focus per assumere una Posa Marziale che conoscete e ottenerne gli effetti. Potete assumere solo le pose contrassegnate come conosciute e non potete avere più di una posa attiva alla volta. Uscite da una posa quando subite un danno Grave, perdete l’ultimo Punto Ferita, assumete una posa differente o alla fine della scena.\n\n## RANGO 1\n\n- **Favorita:** Ottenete un bonus ai tiri di danno pari a un tratto a vostra scelta.\n- **Rinvigorente:** In caso di attacco riuscito, tirate un d4. Se ottenete un risultato pari a 4, ottenete un Focus.\n- **Rapida:** Quando effettuate un attacco, potete spendere un Focus o marcare uno Stress per attaccare un’altra creatura entro la portata di quell’attacco.\n- **Affidabile:** Ottenete un bonus +1 ai tiri attacco.\n\n## RANGO 2\n\n- **Aggressiva:** Ottenete una penalità di −1 all’Evasione. In caso di attacco riuscito, lanciate un dado di danno aggiuntivo e scartate il risultato più basso.\n- **Radicata:** Ottenete un bonus di +2 alle soglie di danno. Mentre siete in questa posa, non potete essere spostato contro la vostra volontà.\n- **Difensiva:** I tiri attacco che vi prendono di mira da una distanza di Mischia hanno svantaggio, a meno che l’attaccante non marchi uno Stress.\n- **Ultraterrena:** In caso di attacco riuscito, potete infliggere danni fisici o magici.\n\n## RANGO 3\n\n- **Uncinante:** In caso di attacco riuscito entro distanza di Mischia, potete spendere un Focus o marcare uno Stress per Immobilizzare temporaneamente il bersaglio o gettarlo fino a distanza Ravvicinata.\n- **Spaventosa:** In caso di attacco riuscito, il bersaglio deve marcare uno Stress.\n- **Stabile:** Potete spendere un Focus al posto di una Casella Armatura per ridurre il danno.\n- **Vigilante:** Quando siete bersaglio di un attacco, potete marcare uno Stress per ottenere un bonus di d6 alla vostra Evasione contro l’attacco.\n\n## RANGO 4\n\n- **Devastante:** Quando infliggete un danno Grave, potete spendere una Speranza per costringere il bersaglio a subire un Punto Ferita aggiuntivo.\n- **Stringente:** Quando ottenete un 1 su un dado di danno, potete considerarlo invece come il valore più alto sul dado.\n- **Affinata:** Spendete un Focus prima di effettuare un tiro attacco per ottenere un bonus di +1 alla Competenza per quell’attacco.\n- **Isolante:** Ottenete vantaggio ai tiri attacco quando non ci sono altre creature a distanza Prossima da voi o dal vostro bersaglio.",
+		"foundations": [
+			{
+				"name": "Postura del Combattente",
+				"text": "Potete incanalare la vostra determinazione per assumere pose marziali che vi garantiscono benefici in combattimento. Prendete la scheda delle Pose Marziali e scegliete due Pose Marziali dal rango 1. Ogni volta che il personaggio sale di livello, scegliete una posa aggiuntiva tra quelle del suo rango o di rango inferiore.",
+				"icon": "stancefighter"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Guardia Alta",
+				"text": "Quando siete il bersaglio di un attacco, potete spendere un Focus per ottenere un bonus all’Evasione pari al vostro rango contro quell’attacco.",
+				"icon": "keendefenses"
+			},
+			{
+				"name": "Cannone Spirituale",
+				"text": "Spendete un Focus per effettuare un Tiro Istinto contro un avversario a distanza Lontana. In caso di successo, infliggete d20+3 danni magici utilizzando la vostra Competenza.",
+				"icon": "focuscannon"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Oltre il Limite",
+				"text": "Una volta per riposo, potete compiere un’impresa atletica incredibile, come correre sull’acqua, saltare da un tetto all’altro a grande distanza o scalare un edificio senza bisogno di tirare i dadi. Quando lo fate, ottenete una Speranza ed eliminate uno Stress.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"icon": "limitbreaker"
+			},
+			{
+				"name": "Seguire la Corrente",
+				"text": "Potete marcare uno Stress invece di spendere un Focus per passare a una diversa Posa Marziale. Inoltre, potete spendere un Focus invece di marcare uno Stress per iniziare una Combinazione di Colpi.",
+				"icon": "flowstate"
+			}
+		]
+	},
+	{
+		"name": "Patto dell’Infinito",
+		"original": "Pact of the Endless",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Stringete il Patto dell’Infinito per opporvi tenacemente al nemico e ingannare la morte.",
+		"spellcast_trait": "Presenza",
+		"foundations": [
+			{
+				"name": "Mantello del Patrono",
+				"text": "Spendete un Favore per ammantarvi dell’aspetto terrificante del Patrono, che permane finché non subite un danno Grave o la scena non termina. Finché l’effetto è attivo, ottenete un bonus alle soglie di danno pari al rango e vantaggio ai tiri azione per intimidire un bersaglio.",
+				"icon": "patronsmantle"
+			},
+			{
+				"name": "Abbraccio del Senzamorte",
+				"text": "Una volta per riposo, spendete un numero qualsiasi di Favori per tirare lo stesso numero di Dadi del Patrono. Per ogni risultato pari o superiore a 4, recuperate un Punto Ferita.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"icon": "deathlessembrace"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Invocazione Straziante",
+				"text": "Quando un avversario prende di mira voi o un alleato entro distanza Prossima con un attacco, potete spendere un Favore per infliggergli svantaggio al tiro. Se l’avversario fallisce il tiro, deve anche marcare uno Stress.",
+				"icon": "harrowinginvocation"
+			},
+			{
+				"name": "Assorbimento del Danno",
+				"text": "Una volta per riposo, potete spendere un Favore per dimezzare il danno subito.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"icon": "damagesink"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Egida Oscura",
+				"text": "Una volta per riposo lungo, quando subireste dei danni, potete spendere un Favore invece di subire Punti Ferita.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "darkaegis"
+			},
+			{
+				"name": "Prosciugare",
+				"text": "Quando un avversario attacca voi o un alleato entro distanza Prossima, potete spendere un Favore per Prosciugare la sua energia vitale. Quando lo fate, l’avversario deve marcare uno Stress e voi potete rimuoverne uno. Mentre è Prosciugato, il bersaglio usa un d12 invece di un d20 per i tiri attacco (compresi quelli con vantaggio o svantaggio) finché non fallisce un tiro.",
+				"icon": "drainingbane"
+			}
+		]
+	},
+	{
+		"name": "Patto dell’Ira",
+		"original": "Pact of the Wrathful",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Stringete il Patto dell’Ira per distruggere chi osa contrastarvi.",
+		"spellcast_trait": "Presenza",
+		"foundations": [
+			{
+				"name": "Furia del Patrono",
+				"text": "Spendete un Favore per infondere nei vostri attacchi il potere del Patrono finché non infliggete danni Gravi o la scena non termina. Quando tirate per i danni mentre questo effetto è attivo, tirate anche un numero di Dadi del Patrono pari al vostro rango e aggiungete il risultato ai danni inflitti.",
+				"icon": "patronsfury"
+			},
+			{
+				"name": "Vendetta Letale",
+				"text": "Quando subite un numero qualsiasi di Punti Ferita a causa di un attacco, potete spendere un Favore per tirare un numero di Dadi del Patrono pari al Favore speso. Per ogni risultato pari o superiore a 4, l’attaccante subisce un Punto Ferita.",
+				"icon": "deadlyvengeance"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Portata Minacciosa",
+				"text": "Spendete un Favore per aumentare la portata dell’arma primaria di una categoria (per esempio da Mischia a Prossima o da Prossima a Ravvicinata) fino a un massimo pari alla portata Remota. Questo effetto termina quando riuscite in un attacco con quell’arma.",
+				"icon": "menacingreach"
+			},
+			{
+				"name": "Umilia i Miei Nemici",
+				"text": "Quando ottenete un successo con Speranza in un tiro azione contro un bersaglio, potete spendere un numero qualsiasi di Favori per costringere il bersaglio a marcare un egual numero di Stress.",
+				"icon": "diminishmyfoes"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Attacco Terrificante",
+				"text": "Spendete un Favore per ripetere il tiro di un numero qualsiasi dei vostri dadi di danno. Potete continuare a spendere Favore per riutilizzare il privilegio sullo stesso tiro.",
+				"icon": "fearsomeattack"
+			},
+			{
+				"name": "Ira dell’Oltremondo",
+				"text": "Una volta per riposo, quando subite danni, potete spendere un numero qualsiasi di Favori per tirare altrettanti Dadi del Patrono e scegliere come bersaglio un numero di creature entro distanza Ravvicinata pari al risultato più alto. Ogni bersaglio perde un Punto Ferita.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"icon": "otherworldlyire"
+			}
+		]
+	},
+	{
+		"name": "Strega Liminale",
+		"original": "Hedge",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Giocate la Strega Liminale per usare le vostre arti così da potenziare voi e il vostro gruppo.",
+		"spellcast_trait": "Conoscenza",
+		"foundations": [
+			{
+				"name": "Erbe Officinali",
+				"text": "Quando voi o un alleato presente nella scena recuperate 1 o più Punti Ferita o Stress grazie all’uso di una scorta, aumentate di 1 il numero di Punti Ferita o Stress recuperati.",
+				"icon": "herbalremedies"
+			},
+			{
+				"name": "Talismano Incantato",
+				"text": "Una volta per riposo, potete infondere la vostra essenza in un piccolo oggetto. Spendete un numero qualsiasi di Speranze per posizionare un numero uguale di gettoni su questa carta. Quando la persona che possiede il talismano subisce danni, spendete un gettone per ridurre di uno il numero di Punti Ferita che subisce. Rimuovete tutti i gettoni da questa carta quando riposate.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"tokens": true,
+				"maxTokens": "hope",
+				"icon": "enchantedtalisman"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Camminare Tra i Mondi",
+				"text": "Durante un momento di calma, effettuate un Tiro Incantesimo (13). Una volta per riposo, in caso di successo, potete marcare uno Stress per varcare il velo della morte e conversare con qualsiasi spirito nelle vicinanze. Posizionate su questa carta un numero di gettoni pari al vostro tratto da Incantatore e rimuovetene uno ogni volta che uno spirito risponde a una domanda. Quando l’ultimo gettone viene rimosso o alla fine della scena, tornate nel Regno dei Mortali nello stesso punto in cui l’avevate lasciato.",
+				"tokens": true,
+				"maxTokens": "spellcast",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"icon": "walkbetweenworlds"
+			},
+			{
+				"name": "Malia Vessante",
+				"text": "Avete vantaggio agli attacchi contro le creature che avete Maledetto.",
+				"icon": "vexingmalison"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Cerchio di Potere",
+				"text": "Una volta per riposo, tracciate attorno a voi un cerchio sul terreno, che delinea un’area che vi circonda a distanza Prossima, e posizionate su questa carta un numero di gettoni pari al vostro tratto da Incantatore. Mentre vi trovate all’interno di questo cerchio, voi e i vostri alleati ottenete un bonus di +2 alle soglie di danno, ai tiri attacco e all’Evasione. Rimuovete un gettone ogni volta che voi o un alleato all’interno del cerchio effettuate un tiro attacco o un avversario vi manca. Questo incantesimo dura fino a quando l’ultimo gettone non viene rimosso o finché non uscite dal cerchio.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"tokens": true,
+				"maxTokens": "spellcast",
+				"icon": "circleofpower"
+			}
+		]
+	},
+	{
+		"name": "Strega Lunare",
+		"original": "Moon",
+		"void": false,
+		"source": "Hope & Fear",
+		"description": "Giocate la Strega Lunare per richiamare il favore degli astri e potenziare la vostra magia.",
+		"spellcast_trait": "Istinto",
+		"foundations": [
+			{
+				"name": "Incanto Notturno",
+				"text": "Effettuate un Tiro Incantesimo (13) per avvolgervi in un’aura di Incanto. Mentre siete sotto l’effetto dell’Incanto, avete vantaggio ai tiri che sfruttano il vostro aspetto illusorio. Inoltre, gli avversari entro distanza Ravvicinata devono marcare uno Stress per attaccarvi.\n\nA meno che voi non marchiate uno Stress per mantenere l’Incanto, questo svanisce quando subite almeno un Punto Ferita o infliggete danni.",
+				"icon": "nightsglamour"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Chiaro di Luna",
+				"text": "Una volta per sessione, potete evocare una colonna di luce lunare che illumina l’area entro distanza Ravvicinata fino alla fine della scena. Mentre siete nella luce lunare, voi e i vostri alleati ottenete un bonus di +1 ai Tiri Incantesimo e potete vedere attraverso le Illusioni.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "session",
+				"icon": "moonbeam"
+			},
+			{
+				"name": "Ira della Pallida Luce",
+				"text": "Quando una creatura Maledetta entro distanza Remota fallisce un attacco, deve marcare uno Stress.",
+				"icon": "ireofpalelight"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Fasi Lunari",
+				"text": "All’inizio di ogni sessione, tirate un d6 e posizionatelo su questa carta. Ottenete l’effetto corrispondente fino alla fine della sessione.\n\nTiro | Fase | Effetto\n--- | --- | ---\n1 | Nuova | Spendete una Speranza per annullare un danno Minore.\n2–3 | Crescente | +2 ai tiri di danno.\n4 | Piena | +3 alle soglie di danno.\n5–6 | Calante | +1 all’Evasione.\n\nUna volta per riposo, potete spendere una Speranza per aumentare di uno il valore di questo dado. Se aumentate il valore di un 6, questo diventa un 1.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "perRest",
+				"icon": "lunarphases"
+			}
+		]
+	},
+	{
+		"name": "Custode del Rinnovamento",
+		"original": "Warden of Renewal",
+		"description": "Scegliete il Custode del Rinnovamento se volete evocare potenti magie per curare i vostri compagni.",
+		"spellcast_trait": "Istinto",
+		"foundations": [
+			{
+				"name": "Illuminazione della Natura",
+				"text": "Una volta per riposo lungo, potete creare uno spazio di serenità naturale entro distanza Ravvicinata. Quando trascorrete alcuni minuti di riposo all’interno dello spazio, rimuovete un valore totale di Stress pari al vostro Istinto, a scelta tra voi e i vostri alleati.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "clarityofnature"
+			},
+			{
+				"name": "Rigenerazione",
+				"text": "Toccate una creatura e spendete 3 Speranze. La creatura recupera 1d4 Punti Ferita.",
+				"icon": "regeneration"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Onda Rigenerante",
+				"text": "Potete bersagliare con il privilegio “Rigenerazione” creature entro distanza Prossima.",
+				"icon": "regenerativereach"
+			},
+			{
+				"name": "Protezione del Guardiano",
+				"text": "Una volta per riposo lungo, spendete 2 Speranze per curare 2 Punti Ferita a 1d4 alleati entro distanza Ravvicinata.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "wardensprotection"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Difensore",
+				"text": "La vostra trasformazione animale incarna uno spirito protettore della guarigione e del rinnovamento. Quando siete in Forma Bestiale e un alleato entro distanza Ravvicinata marca 2 o più Punti Ferita, potete marcare uno Stress per ridurre di 1 il numero di Punti Ferita che marca.",
+				"icon": "defender"
+			}
+		]
+	},
+	{
+		"name": "Custode degli Elementi",
+		"original": "Warden of the Elements",
+		"description": "Scegliete il Custode degli Elementi se volete incarnare gli elementi primigeni della natura.",
+		"spellcast_trait": "Istinto",
+		"foundations": [
+			{
+				"name": "Incarnazione Elementale",
+				"text": "Marcate uno Stress per Incanalare uno dei seguenti elementi finché non subite un danno Grave o fino al vostro prossimo riposo:\n\n- **Fuoco:** Quando un avversario in Mischia vi infligge danno, subisce 1d10 danni magici.\n- **Terra:** Guadagnate un bonus alle soglie di danno pari alla vostra Competenza.\n- **Acqua:** Quando infliggete danno a un avversario in Mischia, tutti gli altri avversari entro distanza Prossima devono marcare uno Stress.\n- **Aria:** Potete librarvi in aria, ottenendo vantaggio ai Tiri Agilità.",
+				"icon": "elementalincarnation"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Aura Elementale",
+				"text": "Una volta per riposo, mentre Incanalate, potete ammantarvi di un’aura corrispondente al vostro elemento. L’aura colpisce i bersagli entro distanza Ravvicinata finché non smettete di Incanalare.\n\n- **Fuoco:** Quando un avversario marca 1 o più Punti Ferita, deve marcare anche uno Stress.\n- **Terra:** Gli alleati ottengono bonus +1 alla Forza.\n- **Acqua:** Quando un avversario vi infligge un danno, potete marcare uno Stress per spostarlo ovunque entro distanza Prossima da dove si trova.\n- **Aria:** Quando voi o un alleato subite danni da un attacco non in Mischia, riducete i danni di 1d8.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "shortRest",
+				"icon": "elementalaura"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Dominio Elementale",
+				"text": "Incarnate ulteriormente il vostro elemento. Mentre Incanalate, ottenete il beneficio corrispondente:\n\n- **Fuoco:** Bonus +1 alla Competenza per gli attacchi e gli incantesimi che infliggono danni.\n- **Terra:** Quando subite Punti Ferita, tirate un d6 per ogni Punto Ferita subito. Per ogni risultato di 6, riducete di 1 il numero di Punti Ferita subiti.\n- **Acqua:** Quando un attacco contro di voi ha successo, potete marcare uno Stress per rendere l’attaccante temporaneamente Vulnerabile.\n- **Aria:** Guadagnate bonus +1 all’Evasione e potete volare.",
+				"icon": "elementaldominion"
+			}
+		]
+	},
+	{
+		"name": "Apripista",
+		"original": "Wayfinder",
+		"description": "Scegliete l’Apripista se volete cacciare le vostre prede e colpirle con forza letale.",
+		"spellcast_trait": "Agilità",
+		"foundations": [
+			{
+				"name": "Cacciatore Spietato",
+				"text": "Quando effettuate un tiro per i danni, potete marcare uno Stress per ottenere bonus +1 alla Competenza. Inoltre, quando infliggete un danno Grave a un avversario, quest’ultimo deve marcare uno Stress.",
+				"icon": "ruthlesspredator"
+			},
+			{
+				"name": "La Via Prosegue",
+				"text": "Quando viaggiate verso un luogo già visitato o portate con voi un oggetto che è già stato in quel luogo, potete individuare il percorso più breve e diretto verso tale destinazione.",
+				"icon": "pathforward"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Predatore Furtivo",
+				"text": "Quando il vostro Focus compie un attacco contro di voi, ottenete bonus +2 alla vostra Evasione contro tale attacco.",
+				"icon": "elusivepredator"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Predatore Dominante",
+				"text": "Prima di effettuare un tiro attacco contro il vostro Focus, potete spendere una Speranza. Se l’attacco ha successo, rimuovete una Paura dalla riserva di Paura del GM.",
+				"icon": "apexpredator"
+			}
+		]
+	},
+	{
+		"name": "Sentinella Alata",
+		"original": "Winged Sentinel",
+		"description": "Scegliete la Sentinella Alata se volete spiccare il volo e sferrare colpi devastanti dal cielo.",
+		"spellcast_trait": "Forza",
+		"foundations": [
+			{
+				"name": "Ali di Luce",
+				"text": "Potete volare. Quando siete in volo, potete:\n\n- Marcare uno Stress per afferrare e trasportare un’altra creatura consenziente della vostra taglia o più piccola.\n- Spendere una Speranza per infliggere 1d8 danni extra in un attacco riuscito.",
+				"icon": "wingsoflight"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Volto Celeste",
+				"text": "Il vostro volto soprannaturale incute timore e paura. Quando siete in volo, avete vantaggio ai Tiri Presenza. Quando avete successo con Speranza in un Tiro Presenza, potete rimuovere una Paura dalla riserva di Paura del GM invece di guadagnare Speranza.",
+				"icon": "ethereal"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Ascendente",
+				"text": "Guadagnate bonus +4 permanente alla soglia di danno Grave.",
+				"icon": "ascendant"
+			},
+			{
+				"name": "Potere degli Dèi",
+				"text": "Quando siete in volo grazie al privilegio “Ali di Luce”, infliggete 1d12 danni extra invece di 1d8.",
+				"icon": "powerofthegods"
+			}
+		]
+	},
+	{
+		"name": "Oratore",
+		"original": "Wordsmith",
+		"description": "Scegliete l’Oratore se volete servirvi del potere delle parole e affascinare le folle.",
+		"spellcast_trait": "Presenza",
+		"foundations": [
+			{
+				"name": "Discorso Ispiratore",
+				"text": "Una volta per riposo lungo, potete pronunciare un discorso accorato e ispiratore. Tutti gli alleati entro distanza Lontana rimuovono 2 Stress.",
+				"tracked": true,
+				"use_amount": "1",
+				"condition": "longRest",
+				"icon": "rousingspeech"
+			},
+			{
+				"name": "Cuore di Poeta",
+				"text": "Dopo aver effettuato un tiro azione per impressionare, persuadere o offendere qualcuno, potete spendere una Speranza per aggiungere un d4 al tiro.",
+				"icon": "heartofapoet"
+			}
+		],
+		"specializations": [
+			{
+				"name": "Eloquente",
+				"text": "Le vostre parole toccanti aumentano il morale. Una volta per sessione, quando incoraggiate un alleato, potete scegliere una delle seguenti opzioni:\n\n- Permettergli di trovare un oggetto o uno strumento comune di cui ha bisogno.\n- Aiutare un Alleato senza spendere Speranza.\n- Assegnargli una mossa di interludio aggiuntiva durante il prossimo riposo.",
+				"icon": "eloquent"
+			}
+		],
+		"masteries": [
+			{
+				"name": "Poesia Epica",
+				"text": "Il Dado A Raccolta aumenta a d10. Inoltre, quando Aiutate un Alleato, potete narrare il momento come se steste scrivendo la storia del suo eroismo in un libro di memorie. Quando lo fate, tirate un d10 come dado vantaggio.",
+				"icon": "epicpoetry"
+			}
+		]
+	}
+]

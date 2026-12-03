@@ -119,10 +119,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('5/6'), findsOneWidget);
 
-      // Duplicate — the clone gets its own numbered name and starts undamaged.
+      // Duplicate — the clone gets a copy badge (no frozen custom name).
       await tester.tap(find.byTooltip('Duplicate'));
       await tester.pumpAndSettle();
-      expect(find.text('Raider #2'), findsOneWidget);
+      expect(find.text('2'), findsOneWidget);
       expect(find.text('6/6'), findsOneWidget);
 
       // Mark the original defeated.

@@ -64,7 +64,7 @@
         }
     },
     {
-        "name": "Camminare Sui Muri",
+        "name": "Camminare sui Muri",
         "original": "Wall Walk",
         "level": "1",
         "domain": "Arcano",
@@ -87,7 +87,7 @@
         }
     },
     {
-        "name": "Tocco Delle Braci",
+        "name": "Tocco delle Braci",
         "original": "Cinder Grasp",
         "level": "2",
         "domain": "Arcano",
@@ -216,7 +216,7 @@
         }
     },
     {
-        "name": "Fulmine A Catena",
+        "name": "Fulmine a Catena",
         "original": "Chain Lightning",
         "level": "5",
         "domain": "Arcano",
@@ -306,7 +306,7 @@
         }
     },
     {
-        "name": "Padronanza Dell'arcano",
+        "name": "Padronanza dell'Arcano",
         "original": "Arcana-Touched",
         "level": "7",
         "domain": "Arcano",
@@ -335,7 +335,7 @@
         "type": "Incantesimo",
         "recall": "2",
         "icon": "cloakingblast",
-        "text": "Quando effettuate con successo un **Tiro Incantesimo** per lanciare un incantesimo diverso, potete **spendere una Speranza** per diventare *Ammantati*. Mentre siete *Ammantati*, rimanete invisibili se restate fermi fino a quando un avversario si sposta dove normalmente vi vedrebbe. Quando vi muovete nella linea di vista di un avversario o effettuate un attacco, non siete più *Ammantati*.",
+        "text": "Quando effettuate con successo un **Tiro Incantesimo** per lanciare un incantesimo diverso, potete **spendere una Speranza** per diventare *Ammantati*. Mentre siete *Ammantati*, rimanete invisibili se restate fermi anche quando un avversario si sposta dove normalmente vi vedrebbe. Quando vi muovete nella linea di vista di un avversario o effettuate un attacco, non siete più *Ammantati*.",
         "actions": {
             "spend": {
                 "hope": 1
@@ -502,7 +502,7 @@
         "vtt": []
     },
     {
-        "name": "Non È Abbastanza",
+        "name": "Non è abbastanza",
         "original": "Not Good Enough",
         "level": "1",
         "domain": "Lame",
@@ -520,7 +520,7 @@
         "type": "Abilità",
         "recall": "0",
         "icon": "whirlwind",
-        "text": "Effettuate un attacco contro un bersaglio entro distanza Prossima. In caso di successo, **spendete una Speranza** per attaccare con lo stesso risultato tutti gli altri bersagli entro distanza Prossima. Tutti gli avversari aggiuntivi contro cui avete successo con questa abilità subiscono metà dei danni.",
+        "text": "Quando effettuate con successo un attacco contro un bersaglio entro distanza Prossima, potete **spendere una Speranza** per attaccare con lo stesso risultato tutti gli altri bersagli entro distanza Prossima. Tutti gli avversari aggiuntivi contro cui avete successo con questa abilità subiscono metà dei danni.",
         "actions": {
             "spend": {
                 "hope": 1
@@ -557,7 +557,7 @@
         "type": "Abilità",
         "recall": "1",
         "icon": "reckless",
-        "text": "**Marcate uno Stress** per ottenere vantaggio su un attacco.",
+        "text": "**Marcate uno Stress** per ottenere vantaggio a un attacco.",
         "actions": {
             "spend": {
                 "stress": 1
@@ -641,7 +641,7 @@
         "vtt": []
     },
     {
-        "name": "Vantaggio Del Campione",
+        "name": "Vantaggio del Campione",
         "original": "Champion’s Edge",
         "level": "5",
         "domain": "Lame",
@@ -666,11 +666,11 @@
         "type": "Abilità",
         "recall": "0",
         "icon": "vitality",
-        "text": "Quando selezionate questa carta, ottenete permanentemente due dei seguenti vantaggi:\n\n-  Una casella Stress\n-  Una casella Punti Ferita\n-  Bonus +2 alla soglia di danno\n\nQuindi mettete questa carta nella riserva in modo permanente.",
+        "text": "Quando selezionate questa carta, ottenete permanentemente due dei seguenti vantaggi:\n\n-  Una casella Stress\n-  Una casella Punti Ferita\n-  Bonus +2 alle soglie di danno\n\nQuindi mettete questa carta nella riserva in modo permanente.",
         "vtt": []
     },
     {
-        "name": "Temprato Dalla Battaglia",
+        "name": "Temprato dalla Battaglia",
         "original": "Battle-Hardened",
         "level": "6",
         "domain": "Lame",
@@ -705,7 +705,7 @@
         "vtt": []
     },
     {
-        "name": "Padronanza Della Lama",
+        "name": "Padronanza della Lama",
         "original": "Blade-Touched",
         "level": "7",
         "domain": "Lame",
@@ -794,7 +794,7 @@
         "vtt": []
     },
     {
-        "name": "Fendente Del Mietitore",
+        "name": "Fendente del Mietitore",
         "original": "Reaper’s Strike",
         "level": "9",
         "domain": "Lame",
@@ -820,7 +820,7 @@
         }
     },
     {
-        "name": "Mastino Della Guerra",
+        "name": "Mastino della Guerra",
         "original": "Battle Monster",
         "level": "10",
         "domain": "Lame",
@@ -885,14 +885,14 @@
         "vtt": []
     },
     {
-        "name": "in Arrivo",
+        "name": "In arrivo",
         "original": "I See It Coming",
         "level": "1",
         "domain": "Ossa",
         "type": "Abilità",
         "recall": "1",
         "icon": "iseeitcoming",
-        "text": "Quando siete bersaglio di un attacco effettuato da oltre la distanza di Mischia, potete **marcare uno Stress** per tirare un **d4** e ottenere un bonus all'Evasione pari al risultato.",
+        "text": "Quando siete bersaglio di un attacco effettuato da oltre la distanza di Mischia, potete **marcare uno Stress** per tirare un **d4** e ottenere un bonus all'Evasione pari al risultato contro tale attacco.",
         "actions": {
             "spend": {
                 "stress": 1
@@ -1023,7 +1023,7 @@
         "vtt": []
     },
     {
-        "name": "Conosci il Tuo Nemico",
+        "name": "Conosci il tuo Nemico",
         "original": "Know Thy Enemy",
         "level": "5",
         "domain": "Ossa",
@@ -1093,7 +1093,7 @@
         "vtt": []
     },
     {
-        "name": "Padronanza Delle Ossa",
+        "name": "Padronanza delle Ossa",
         "original": "Bone-Touched",
         "level": "7",
         "domain": "Ossa",
@@ -1195,7 +1195,7 @@
         "type": "Abilità",
         "recall": "3",
         "icon": "splinteringstrike",
-        "text": "**Spendete una Speranza** e attaccate tutti gli avversari nel raggio d'azione della vostra arma. Una volta per ogni riposo lungo, se ottenete un successo contro uno qualsiasi dei bersagli, sommate il danno inflitto, quindi ridistribuitelo a piacere tra i bersagli contro cui avete avuto successo. Quando infliggete danno a un bersaglio, tirate un dado di danno aggiuntivo e sommatelo al danno inflitto a quel bersaglio.",
+        "text": "**Spendete una Speranza** e attaccate tutti gli avversari nel raggio d'azione della vostra arma. Una volta per riposo lungo, se ottenete un successo contro uno qualsiasi dei bersagli, determinate il danno inflitto e distribuitelo a piacere tra i bersagli contro cui avete avuto successo. Ogni bersaglio subisce il danno che gli avete assegnato, più il risultato del tiro di un dado di danno addizionale.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
@@ -1258,8 +1258,8 @@
         "text": "***Spinta Magica:*** Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza di Mischia. In caso di successo, il bersaglio viene respinto fino a distanza Lontana e subisce **d10+2** danni magici pari alla vostra Competenza.\n\n***Armatura di Tava:*** **Spendete una Speranza** per conferire a un bersaglio che potete toccare bonus +1 al suo Punteggio di Armatura fino al suo prossimo riposo o fino a quando non lanciate nuovamente **Armatura di Tava**.\n\n***Spunzone di Ghiaccio:*** Effettuate un **Tiro Incantesimo (12)** per evocare una grande punta di ghiaccio entro distanza Lontana. Se la usate come arma, effettuate invece il Tiro Incantesimo contro la Difficoltà del bersaglio. In caso di successo, infliggete **d6** danni fisici applicando la vostra Competenza.",
         "grimoire_spells": [
             {
-                "name": "Power Push",
-                "description": "Make a Spellcast Roll against a target within Melee range. On a success, they are knocked back to Far range and take d10+2 magic damage using your Proficiency.",
+                "name": "Spinta Magica",
+                "description": "Effettuate un Tiro Incantesimo contro un bersaglio entro distanza di Mischia. In caso di successo, il bersaglio viene respinto fino a distanza Lontana e subisce d10+2 danni magici pari alla vostra Competenza.",
                 "range": "Melee",
                 "actions": {
                     "toHit": {
@@ -1276,8 +1276,8 @@
                 }
             },
             {
-                "name": "Tava's Armor",
-                "description": "Spend a Hope to give a target you can touch a +1 bonus to their Armor Score until their next rest or you cast Tava's Armor again.",
+                "name": "Armatura di Tava",
+                "description": "Spendete una Speranza per conferire a un bersaglio che potete toccare bonus +1 al suo Punteggio di Armatura fino al suo prossimo riposo o fino a quando non lanciate nuovamente Armatura di Tava.",
                 "range": "Touch",
                 "actions": {
                     "spend": {
@@ -1286,8 +1286,8 @@
                 }
             },
             {
-                "name": "Ice Spike",
-                "description": "Make a Spellcast Roll (12) to summon a large ice spike within Far range. On a success, deal d6 physical damage using your Proficiency.",
+                "name": "Spunzone di Ghiaccio",
+                "description": "Effettuate un Tiro Incantesimo (12) per evocare una grande punta di ghiaccio entro distanza Lontana. Se la usate come arma, effettuate invece il Tiro Incantesimo contro la Difficoltà del bersaglio. In caso di successo, infliggete d6 danni fisici applicando la vostra Competenza.",
                 "range": "Far",
                 "actions": {
                     "toHit": {
@@ -1327,8 +1327,8 @@
         "condition": "perRest",
         "grimoire_spells": [
             {
-                "name": "Slumber",
-                "description": "Make a Spellcast Roll against a target within Very Close range. On a success, they're Asleep until they take damage or the GM spends a Fear on their turn to clear this condition.",
+                "name": "Torpore",
+                "description": "Effettuate un Tiro Incantesimo contro un bersaglio entro distanza Prossima. In caso di successo, il bersaglio è Addormentato fino a quando non subisce danni o il GM spende una Paura nel suo turno per rimuovere questa condizione.",
                 "range": "Very Close",
                 "actions": {
                     "toHit": {
@@ -1340,8 +1340,8 @@
                 }
             },
             {
-                "name": "Arcane Barrage",
-                "description": "Once per rest, spend any number of Hope and shoot magical projectiles at a target within Close range. Roll d6s equal to the Hope spent and deal that much magic damage.",
+                "name": "Salva Arcana",
+                "description": "Una volta per riposo, spendete un numero qualsiasi di Speranze e lanciate proiettili magici che colpiscono un bersaglio entro distanza Ravvicinata. Tirate un numero di d6 pari alle Speranze spese e infliggete il totale come danni magici al bersaglio.",
                 "range": "Close",
                 "tracked": true,
                 "condition": "perRest",
@@ -1355,8 +1355,8 @@
                 }
             },
             {
-                "name": "Telepathy",
-                "description": "Spend a Hope to open a line of mental communication with one target you can see. Lasts until your next rest or you cast Telepathy again.",
+                "name": "Telepatia",
+                "description": "Spendete una Speranza per aprire una linea di comunicazione mentale con un bersaglio che potete vedere. Questo legame dura fino al vostro prossimo riposo o fino a quando non lanciate nuovamente Telepatia.",
                 "range": "Sight",
                 "actions": {
                     "spend": {
@@ -1385,8 +1385,8 @@
         "text": "***Fiamma Selvaggia:*** Effettuate un **Tiro Incantesimo** contro un massimo di tre avversari entro distanza di Mischia. I bersagli contro cui avete successo subiscono **2d6** danni magici e devono marcare uno Stress mentre fiamme eruttano dalla vostra mano.\n\n***Mano Magica:*** Evocate una mano magica delle stesse dimensioni e forza della vostra che potete comandare entro una distanza Lontana.\n\n***Foschia Misteriosa:*** Effettuate un **Tiro Incantesimo (13)** per evocare temporaneamente una fitta nebbia entro distanza Prossima. La nebbia occulta quest'area e tutto ciò che contiene.",
         "grimoire_spells": [
             {
-                "name": "Wild Flame",
-                "description": "Make a Spellcast Roll against up to three adversaries within Melee range. Targets you succeed against take 2d6 magic damage and must mark a Stress.",
+                "name": "Fiamma Selvaggia",
+                "description": "Effettuate un Tiro Incantesimo contro un massimo di tre avversari entro distanza di Mischia. I bersagli contro cui avete successo subiscono 2d6 danni magici e devono marcare uno Stress mentre fiamme eruttano dalla vostra mano.",
                 "range": "Melee",
                 "actions": {
                     "toHit": {
@@ -1403,13 +1403,13 @@
                 }
             },
             {
-                "name": "Magic Hand",
-                "description": "You conjure a magical hand with the same size and strength as your own within Far range.",
+                "name": "Mano Magica",
+                "description": "Evocate una mano magica delle stesse dimensioni e forza della vostra che potete comandare entro una distanza Lontana.",
                 "range": "Far"
             },
             {
-                "name": "Mysterious Mist",
-                "description": "Make a Spellcast Roll (13) to cast a temporary thick fog within Very Close range. The fog heavily obscures this area and everything in it.",
+                "name": "Foschia Misteriosa",
+                "description": "Effettuate un Tiro Incantesimo (13) per evocare temporaneamente una fitta nebbia entro distanza Prossima. La nebbia occulta quest'area e tutto ciò che contiene.",
                 "range": "Very Close",
                 "actions": {
                     "toHit": {
@@ -1441,13 +1441,13 @@
         "text": "***Camuffamento:*** Modificate magicamente il vostro aspetto e i vostri vestiti per evitare di essere riconosciuti.\n\n***Gemellare:*** **Spendete 2 Speranze** per lanciare questo incantesimo su voi stesso o su un alleato entro distanza Ravvicinata. La prossima volta che il bersaglio effettua un attacco, può colpire un bersaglio aggiuntivo entro la portata contro cui il suo tiro attacco avrebbe avuto successo. Potete mantenere attivo questo incantesimo su una sola creatura alla volta.\n\n***Illusione:*** Effettuate un **Tiro Incantesimo (14)**. In caso di successo, create un'illusione visiva non più grande di voi entro distanza Ravvicinata che dura finché la osservate. Solo chi la osserva entro distanza di Mischia può capirne la natura illusoria.",
         "grimoire_spells": [
             {
-                "name": "Adjust Appearance",
-                "description": "You magically shift your appearance and clothing to avoid recognition.",
+                "name": "Camuffamento",
+                "description": "Modificate magicamente il vostro aspetto e i vostri vestiti per evitare di essere riconosciuti.",
                 "range": "Self"
             },
             {
-                "name": "Parallela",
-                "description": "Spend 2 Hope to cast this spell on yourself or an ally within Close range. The next time the target makes an attack, they can hit an additional target within range that their attack roll would succeed against.",
+                "name": "Gemellare",
+                "description": "Spendete 2 Speranze per lanciare questo incantesimo su voi stesso o su un alleato entro distanza Ravvicinata. La prossima volta che il bersaglio effettua un attacco, può colpire un bersaglio aggiuntivo entro la portata contro cui il suo tiro attacco avrebbe avuto successo. Potete mantenere attivo questo incantesimo su una sola creatura alla volta.",
                 "range": "Close",
                 "actions": {
                     "spend": {
@@ -1456,8 +1456,8 @@
                 }
             },
             {
-                "name": "Illusion",
-                "description": "Make a Spellcast Roll (14). On a success, create a temporary visual illusion no larger than you within Close range. It holds up to scrutiny until an observer is within Melee range.",
+                "name": "Illusione",
+                "description": "Effettuate un Tiro Incantesimo (14). In caso di successo, create un'illusione visiva non più grande di voi entro distanza Ravvicinata che dura finché la osservate. Solo chi la osserva entro distanza di Mischia può capirne la natura illusoria.",
                 "range": "Close",
                 "actions": {
                     "toHit": {
@@ -1497,8 +1497,8 @@
         },
         "grimoire_spells": [
             {
-                "name": "Runic Lock",
-                "description": "Make a Spellcast Roll (15) on an object you are touching that can close. Once per rest on a success, lock the object so it can only be opened by creatures of your choice.",
+                "name": "Chiavistello Runico",
+                "description": "Effettuate un Tiro Incantesimo (15) su un oggetto che state toccando e che può essere chiuso (come una serratura, uno scrigno o una scatola). Una volta per riposo, in caso di successo, potete chiudere l'oggetto in modo che possa essere aperto solo da creature a vostra scelta. Qualcuno con accesso alla magia e un'ora di tempo per studiare l'incantesimo può aprirlo.",
                 "range": "Touch",
                 "tracked": true,
                 "condition": "perRest",
@@ -1512,8 +1512,8 @@
                 }
             },
             {
-                "name": "Arcane Door",
-                "description": "When you have no adversaries within Melee range, make a Spellcast Roll (13). On a success, spend a Hope to create a portal to a point within Far range you can see. It closes once a creature passes through.",
+                "name": "Varco Arcano",
+                "description": "Quando non avete avversari entro distanza di Mischia, effettuate un Tiro Incantesimo (13). In caso di successo, spendete una Speranza per creare un portale dalla vostra posizione fino a un punto entro distanza Lontana che potete vedere. Il portale si chiude non appena una creatura lo oltrepassa.",
                 "range": "Far",
                 "actions": {
                     "toHit": {
@@ -1528,8 +1528,8 @@
                 }
             },
             {
-                "name": "Reveal",
-                "description": "Make a Spellcast Roll. If there is anything magically hidden within Close range, it is revealed.",
+                "name": "Svelare",
+                "description": "Effettuate un Tiro Incantesimo. Se c'è qualcosa di nascosto con la magia entro distanza Ravvicinata, viene rivelato.",
                 "range": "Close",
                 "actions": {
                     "toHit": {
@@ -1561,8 +1561,8 @@
         "text": "***Levitazione:*** Effettuate un **Tiro Incantesimo** per sollevare temporaneamente in aria un bersaglio che potete vedere e spostarlo entro distanza Ravvicinata dalla sua posizione di partenza.\n\n***Smentire:*** **Spendete una Speranza** per costringere un bersaglio entro distanza di Mischia a effettuare un **Tiro Reazione (15)**. In caso di fallimento, questi dimentica l'ultimo minuto della vostra conversazione.\n\n***Cerchio Runico:*** **Marcate uno Stress** per creare un cerchio magico temporaneo sul terreno dove vi trovate. Tutti gli avversari che si trovano o entrano a distanza di Mischia subiscono **2d12+4** danni magici e vengono respinti indietro a distanza Prossima.",
         "grimoire_spells": [
             {
-                "name": "Levitation",
-                "description": "Make a Spellcast Roll to temporarily lift a target you can see up into the air and move them within Close range of their original position.",
+                "name": "Levitazione",
+                "description": "Effettuate un Tiro Incantesimo per sollevare temporaneamente in aria un bersaglio che potete vedere e spostarlo entro distanza Ravvicinata dalla sua posizione di partenza.",
                 "range": "Sight",
                 "actions": {
                     "toHit": {
@@ -1574,8 +1574,8 @@
                 }
             },
             {
-                "name": "Recant",
-                "description": "Spend a Hope to force a target within Melee range to make a Reaction Roll (15). On a failure, they forget the last minute of your conversation.",
+                "name": "Smentire",
+                "description": "Spendete una Speranza per costringere un bersaglio entro distanza di Mischia a effettuare un Tiro Reazione (15). In caso di fallimento, questi dimentica l'ultimo minuto della vostra conversazione.",
                 "range": "Melee",
                 "actions": {
                     "spend": {
@@ -1584,8 +1584,8 @@
                 }
             },
             {
-                "name": "Rune Circle",
-                "description": "Mark a Stress to create a temporary magical circle on the ground where you stand. All adversaries within Melee range take 2d12+4 magic damage and are knocked back to Very Close range.",
+                "name": "Cerchio Runico",
+                "description": "Marcate uno Stress per creare un cerchio magico temporaneo sul terreno dove vi trovate. Tutti gli avversari che si trovano o entrano a distanza di Mischia subiscono 2d12+4 danni magici e vengono respinti indietro a distanza Prossima.",
                 "range": "Melee",
                 "actions": {
                     "spend": {
@@ -1624,8 +1624,8 @@
         },
         "grimoire_spells": [
             {
-                "name": "Mystic Tether",
-                "description": "Make a Spellcast Roll against a target within Far range. On a success, they are temporarily Restrained and must mark a Stress. Flying creatures are grounded and Restrained.",
+                "name": "Laccio Mistico",
+                "description": "Effettuate un Tiro Incantesimo contro un bersaglio entro distanza Lontana. In caso di successo, il bersaglio viene temporaneamente Trattenuto e deve marcare uno Stress. Se bersagliate una creatura volante, questo incantesimo la fa atterrare e la Trattiene temporaneamente.",
                 "range": "Far",
                 "actions": {
                     "toHit": {
@@ -1637,8 +1637,8 @@
                 }
             },
             {
-                "name": "Fireball",
-                "description": "Make a Spellcast Roll against a target within Very Far range. On a success, a sphere of fire explodes on impact. The target and all creatures within Very Close range must make a Reaction Roll (13). Those who fail take d20+5 magic damage using your Proficiency; those who succeed take half.",
+                "name": "Palla di Fuoco",
+                "description": "Effettuate un Tiro Incantesimo contro un bersaglio entro distanza Remota. In caso di successo, scagliate una sfera di fuoco verso di esso che esplode all'impatto. Il bersaglio e tutte le creature entro distanza Prossima da esso devono effettuare un Tiro Reazione (13). I bersagli che falliscono subiscono d20+5 danni magici applicando la vostra Competenza. I bersagli che superano il tiro subiscono metà dei danni.",
                 "range": "Very Far",
                 "actions": {
                     "toHit": {
@@ -1678,8 +1678,8 @@
         "condition": "perRest",
         "grimoire_spells": [
             {
-                "name": "Repudiate",
-                "description": "You can interrupt a magical effect taking place. Make a Spellcast Roll. Once per rest on a success, the effect stops and any consequences are avoided.",
+                "name": "Ripudiare",
+                "description": "Potete interrompere un effetto magico in atto. Effettuate un tiro reazione usando il vostro tratto da Incantatore. Una volta per riposo, in caso di successo, l'effetto si interrompe e tutte le conseguenze vengono evitate.",
                 "range": "Sight",
                 "tracked": true,
                 "condition": "perRest",
@@ -1693,8 +1693,8 @@
                 }
             },
             {
-                "name": "Create Construct",
-                "description": "Spend a Hope to animate objects around you into a construct that obeys basic commands. Make a Spellcast Roll to command them. Their attacks deal 2d10+3 physical damage. Can only maintain one construct at a time; they fall apart when they take any damage.",
+                "name": "Creare Costrutto",
+                "description": "Spendete una Speranza per scegliere un gruppo di oggetti intorno a voi e creare un costrutto animato che obbedisce a comandi di base. Effettuate un Tiro Incantesimo per dargli ordini. Se necessario, condivide la vostra Evasione e i vostri tratti e i suoi attacchi infliggono 2d10+3 danni fisici. Potete mantenere solo un costrutto alla volta e questo si disintegra quando subisce danni.",
                 "range": "Close",
                 "actions": {
                     "toHit": {
@@ -1724,14 +1724,14 @@
         "type": "Grimorio",
         "recall": "2",
         "icon": "bookofgrynn",
-        "text": "***Deflessione Arcana:*** Una volta per ogni riposo lungo, spendete una Speranza per annullare il danno di un attacco che ha come bersaglio voi o un alleato entro distanza Prossima.\n\n***Cronolucchetto:*** Scegliete un oggetto entro distanza Lontana. L'oggetto si ferma nel tempo e nello spazio esattamente dove si trova fino al vostro prossimo riposo. Se una creatura cerca di spostarlo, effettuate un **Tiro Incantesimo** contro di essa per impedirglielo.\n\n***Muro di Fiamme:*** Effettuate un **Tiro Incantesimo (15)**. In caso di successo, create un muro di fiamme magiche tra due punti entro distanza Lontana. Tutte le creature nel suo percorso devono scegliere da che parte stare e qualsiasi cosa oltrepassi il muro subisce **4d10+3** danni magici.",
+        "text": "***Deflessione Arcana:*** Una volta per ogni riposo lungo, spendete una Speranza per annullare il danno di un attacco che ha come bersaglio voi o un alleato entro distanza Prossima.\n\n***Cronolucchetto:*** Scegliete un oggetto entro distanza Lontana. L'oggetto si ferma nel tempo e nello spazio esattamente dove si trova fino al vostro prossimo riposo. Se una creatura cerca di spostarlo, effettuate un **Tiro Incantesimo** contro di essa per impedirglielo.\n\n***Muro di Fiamme:*** Effettuate un **Tiro Incantesimo (15)**. In caso di successo, create un muro temporaneo di fiamme magiche tra due punti entro distanza Lontana. Tutte le creature nel suo percorso devono scegliere da che parte stare e qualsiasi cosa oltrepassi il muro subisce **4d10+3** danni magici.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
         "grimoire_spells": [
             {
-                "name": "Arcane Deflection",
-                "description": "Once per long rest, spend a Hope to negate the damage of an attack targeting you or an ally within Very Close range.",
+                "name": "Deflessione Arcana",
+                "description": "Una volta per ogni riposo lungo, spendete una Speranza per annullare il danno di un attacco che ha come bersaglio voi o un alleato entro distanza Prossima.",
                 "range": "Very Close",
                 "tracked": true,
                 "condition": "longRest",
@@ -1742,13 +1742,13 @@
                 }
             },
             {
-                "name": "Time Lock",
-                "description": "Target an object within Far range. That object stops in time and space exactly where it is until your next rest. Make a Spellcast Roll to maintain it if a creature tries to move it.",
+                "name": "Cronolucchetto",
+                "description": "Scegliete un oggetto entro distanza Lontana. L'oggetto si ferma nel tempo e nello spazio esattamente dove si trova fino al vostro prossimo riposo. Se una creatura cerca di spostarlo, effettuate un Tiro Incantesimo contro di essa per impedirglielo.",
                 "range": "Far"
             },
             {
-                "name": "Wall of Flame",
-                "description": "Make a Spellcast Roll (15). On a success, create a temporary wall of magical flame between two points within Far range. Anything that passes through the wall takes 4d10+3 magic damage.",
+                "name": "Muro di Fiamme",
+                "description": "Effettuate un Tiro Incantesimo (15). In caso di successo, create un muro temporaneo di fiamme magiche tra due punti entro distanza Lontana. Tutte le creature nel suo percorso devono scegliere da che parte stare e qualsiasi cosa oltrepassi il muro subisce 4d10+3 danni magici.",
                 "range": "Far",
                 "actions": {
                     "toHit": {
@@ -1801,7 +1801,7 @@
         "type": "Incantesimo",
         "recall": "2",
         "icon": "teleport",
-        "text": "Una volta per ogni riposo lungo, potete teletrasportare istantaneamente voi stesso e un numero qualsiasi di bersagli consenzienti entro distanza Ravvicinata in un luogo in cui siete già stati. Scegliete una delle seguenti opzioni, quindi effettuate un **Tiro Incantesimo (16)** :\n\n- Se conoscete molto bene il luogo, ottenete bonus +3.\n- Se avete visitato spesso il luogo, ottenete bonus +1.\n- Se avete visitato il luogo raramente, non ottenete alcun modificatore.\n- Se ci siete stati solo una volta, ottenete penalità -2.\n\nSe l'operazione ha esito positivo, apparirete nel punto che intendevate raggiungere. In caso contrario apparirete fuori rotta, a una distanza proporzionata all'entità del fallimento.",
+        "text": "Una volta per ogni riposo lungo, potete teletrasportare istantaneamente voi stessi e un numero qualsiasi di bersagli consenzienti entro distanza Ravvicinata in un luogo in cui siete già stati. Scegliete una delle seguenti opzioni, quindi effettuate un **Tiro Incantesimo (16)**:\n\n- Se conoscete molto bene il luogo, ottenete bonus +3.\n- Se avete visitato spesso il luogo, ottenete bonus +1.\n- Se avete visitato il luogo raramente, non ottenete alcun modificatore.\n- Se ci siete stati solo una volta, ottenete penalità -2.\n\nSe l'operazione ha esito positivo, apparirete nel punto che intendevate raggiungere. In caso contrario apparirete fuori rotta, a una distanza proporzionata all'entità del fallimento.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
@@ -1836,7 +1836,7 @@
         }
     },
     {
-        "name": "Sigillo Del Castigo",
+        "name": "Sigillo del Castigo",
         "original": "Sigil of Retribution",
         "level": "6",
         "domain": "Codice",
@@ -1860,8 +1860,8 @@
         "condition": "perRest",
         "grimoire_spells": [
             {
-                "name": "Pass Through",
-                "description": "Make a Spellcast Roll (13). Once per rest on a success, you and all creatures touching you can pass through a wall or door within Close range.",
+                "name": "Oltrepasso",
+                "description": "Effettuate un Tiro Incantesimo (13). Una volta per riposo, in caso di successo, voi e tutte le creature che vi toccano potete oltrepassare un muro o una porta entro distanza Ravvicinata. L'effetto termina quando tutti si trovano dall'altra parte.",
                 "range": "Close",
                 "tracked": true,
                 "condition": "perRest",
@@ -1875,8 +1875,8 @@
                 }
             },
             {
-                "name": "Plane Gate",
-                "description": "Make a Spellcast Roll (14). Once per long rest on a success, open a gateway to a location in another dimension or plane of existence you have been to before. The gateway lasts until your next rest.",
+                "name": "Portale Dimensionale",
+                "description": "Effettuate un Tiro Incantesimo (14). Una volta per ogni riposo lungo, se il tiro ha esito positivo, aprite un portale verso un luogo in un'altra dimensione o piano dell'esistenza in cui siete già stati. Il portale rimane aperto fino al vostro prossimo riposo.",
                 "range": "Self",
                 "tracked": true,
                 "condition": "longRest",
@@ -1893,7 +1893,7 @@
         "vtt": []
     },
     {
-        "name": "Padronanza Del Codice",
+        "name": "Padronanza del Codice",
         "original": "Codex-Touched",
         "level": "7",
         "domain": "Codice",
@@ -1925,8 +1925,8 @@
         "condition": "longRest",
         "grimoire_spells": [
             {
-                "name": "Memory Delve",
-                "description": "Make a Spellcast Roll against a target within Far range. On a success, peer into the target's mind and ask the GM a question about a memory the target has.",
+                "name": "Tuffo nella Memoria",
+                "description": "Effettuate un Tiro Incantesimo contro un bersaglio entro distanza Lontana. In caso di successo, scrutate nella mente del bersaglio e ponete una domanda al GM. Il GM descrive qualsiasi ricordo del bersaglio pertinente alla risposta.",
                 "range": "Far",
                 "actions": {
                     "toHit": {
@@ -1938,8 +1938,8 @@
                 }
             },
             {
-                "name": "Shared Clarity",
-                "description": "Once per long rest, spend a Hope to choose two willing creatures. When one would mark Stress, they can choose between the two of them who marks it. Lasts until their next rest.",
+                "name": "Lucidità Condivisa",
+                "description": "Una volta per ogni riposo lungo, spendete una Speranza per scegliere due creature consenzienti. Quando una di esse dovrebbe marcare Stress, possono scegliere chi delle due lo marcherà. Questo incantesimo dura fino al loro prossimo riposo.",
                 "range": "Close",
                 "tracked": true,
                 "condition": "longRest",
@@ -1989,8 +1989,8 @@
         "condition": "longRest",
         "grimoire_spells": [
             {
-                "name": "Transform",
-                "description": "Make a Spellcast Roll (15). On a success, transform into an inanimate object no larger than twice your normal size. You can remain in this shape until you take damage.",
+                "name": "Trasformazione",
+                "description": "Effettuate un Tiro Incantesimo (15). In caso di successo, vi trasformate in un oggetto inanimato non più grande del doppio della vostra taglia normale. Potete rimanere in questa forma finché non subite danni.",
                 "range": "Self",
                 "actions": {
                     "toHit": {
@@ -2002,8 +2002,8 @@
                 }
             },
             {
-                "name": "Eternal Enervation",
-                "description": "Once per long rest, make a Spellcast Roll against a target within Close range. On a success, they become permanently Vulnerable and cannot clear this condition by any means.",
+                "name": "Spossatezza Eterna",
+                "description": "Una volta per riposo lungo, effettuate un Tiro Incantesimo contro un bersaglio entro distanza Ravvicinata. In caso di successo, il bersaglio diventa permanentemente Vulnerabile. Non può liberarsi di questa condizione in alcun modo.",
                 "range": "Close",
                 "tracked": true,
                 "condition": "longRest",
@@ -2063,11 +2063,11 @@
         "type": "Grimorio",
         "recall": "2",
         "icon": "bookofyarrow",
-        "text": "***Inceppatempo:*** Effettuate un **Tiro Incantesimo (18)**. In caso di successo, il tempo rallenta temporaneamente fino a fermarsi per tutti quelli che si trovano entro distanza Lontana tranne voi. Riprende il suo normale scorrere la prossima volta che effettuate un tiro azione che ha come bersaglio un'altra creatura.\n\n***Immunità alla Magia:*** **Spendete 5 Speranze** per diventare immune ai danni da magia fino al prossimo riposo.",
+        "text": "***Inceppatempo:*** Effettuate un **Tiro Incantesimo (18)**. In caso di successo, il tempo rallenta temporaneamente fino a fermarsi per tutti quelli che si trovano entro distanza Lontana tranne voi. Riprende il suo normale scorrere la prossima volta che effettuate un tiro azione che ha come bersaglio un'altra creatura.\n\n***Immunità alla Magia:*** **Spendete 5 Speranze** per diventare immune al danno magico fino al prossimo riposo.",
         "grimoire_spells": [
             {
-                "name": "Timejammer",
-                "description": "Make a Spellcast Roll (18). On a success, time temporarily slows to a halt for everyone within Far range except for you. It resumes the next time you make an action roll that targets another creature.",
+                "name": "Inceppatempo",
+                "description": "Effettuate un Tiro Incantesimo (18). In caso di successo, il tempo rallenta temporaneamente fino a fermarsi per tutti quelli che si trovano entro distanza Lontana tranne voi. Riprende il suo normale scorrere la prossima volta che effettuate un tiro azione che ha come bersaglio un'altra creatura.",
                 "range": "Far",
                 "actions": {
                     "toHit": {
@@ -2079,8 +2079,8 @@
                 }
             },
             {
-                "name": "Magic Immunity",
-                "description": "Spend 5 Hope to become immune to magic damage until your next rest.",
+                "name": "Immunità alla Magia",
+                "description": "Spendete 5 Speranze per diventare immune al danno magico fino al prossimo riposo.",
                 "range": "Self",
                 "actions": {
                     "spend": {
@@ -2146,7 +2146,7 @@
         "level": "1",
         "domain": "Grazia",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "0",
         "icon": "enrapture",
         "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Ravvicinata. In caso di successo, il bersaglio diventa temporaneamente *Affascinato*. Mentre è *Affascinato*, l'attenzione del bersaglio è fissa su di voi, restringendo il suo campo visivo e ignorando altri suoni tranne la vostra voce. Una volta per riposo, in caso di successo, potete **marcare uno Stress** per costringere il bersaglio *Affascinato* a marcare uno Stress a sua volta.",
         "tracked": true,
@@ -2304,7 +2304,7 @@
         }
     },
     {
-        "name": "Lettura Della Mente",
+        "name": "Lettura della Mente",
         "original": "Thought Delver",
         "level": "5",
         "domain": "Grazia",
@@ -2327,7 +2327,7 @@
         }
     },
     {
-        "name": "Voce Della Discordia",
+        "name": "Voce della Discordia",
         "original": "Words of Discord",
         "level": "5",
         "domain": "Grazia",
@@ -2367,7 +2367,7 @@
         "vtt": []
     },
     {
-        "name": "Condividere L'onere",
+        "name": "Condividere l'Onere",
         "original": "Share the Burden",
         "level": "6",
         "domain": "Grazia",
@@ -2404,7 +2404,7 @@
         "vtt": []
     },
     {
-        "name": "Padronanza Della Grazia",
+        "name": "Padronanza della Grazia",
         "original": "Grace-Touched",
         "level": "7",
         "domain": "Grazia",
@@ -2429,7 +2429,7 @@
         "type": "Incantesimo",
         "recall": "0",
         "icon": "astralprojection",
-        "text": "Una volta per ogni riposo lungo, **marcate uno Stress** per creare una copia proiettata di voi stessi che può apparire in qualsiasi luogo voi siate stato in precedenza.\n\nPotete vedere e sentire attraverso la copia come se foste al suo posto e influenzare il mondo come se vi trovaste in quel luogo. Una creatura che esamina la copia può capire che si tratta di un fenomeno magico. Questo effetto dura fino al vostro prossimo riposo o fino a quando la copia subisce danni.",
+        "text": "Una volta per ogni riposo lungo, **marcate uno Stress** per creare una copia proiettata di voi stessi che può apparire in qualsiasi luogo voi siate stati in precedenza.\n\nPotete vedere e sentire attraverso la copia come se foste al suo posto e influenzare il mondo come se vi trovaste in quel luogo. Una creatura che esamina la copia può capire che si tratta di un fenomeno magico. Questo effetto dura fino al vostro prossimo riposo o fino a quando la copia subisce danni.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
@@ -2478,7 +2478,7 @@
         "type": "Incantesimo",
         "recall": "3",
         "icon": "copycat",
-        "text": "Una volta per riposo lungo, questa carta può imitare i privilegi di un'altra carta dominio di livello 8 o inferiore nella dotazione di un altro giocatore. **Spendete Speranza pari alla metà del livello della carta** per utilizzarla. L'effetto dura fino al prossimo riposo o fino a quando il proprietario della carta non la mette nella sua riserva.",
+        "text": "Una volta per riposo lungo, questa carta può imitare i privilegi di un'altra carta dominio di livello 8 o inferiore nella dotazione di un altro giocatore. **Spendete Speranza pari alla metà del livello della carta selezionata** per utilizzarla. L'effetto dura fino al prossimo riposo o fino a quando il proprietario della carta non la mette nella sua riserva.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
@@ -2493,7 +2493,7 @@
         "vtt": []
     },
     {
-        "name": "Segreti Del Mestiere",
+        "name": "Segreti del Mestiere",
         "original": "Master of the Craft",
         "level": "9",
         "domain": "Grazia",
@@ -2631,7 +2631,7 @@
         }
     },
     {
-        "name": "Legacci Dell'ombra",
+        "name": "Legacci dell'Ombra",
         "original": "Shadowbind",
         "level": "2",
         "domain": "Mezzanotte",
@@ -2809,7 +2809,7 @@
         }
     },
     {
-        "name": "Padronanza Della Mezzanotte",
+        "name": "Padronanza della Mezzanotte",
         "original": "Midnight-Touched",
         "level": "7",
         "domain": "Mezzanotte",
@@ -2901,7 +2901,7 @@
         }
     },
     {
-        "name": "Rintocco Del Crepuscolo",
+        "name": "Rintocco del Crepuscolo",
         "original": "Twilight Toll",
         "level": "9",
         "domain": "Mezzanotte",
@@ -2954,7 +2954,7 @@
         }
     },
     {
-        "name": "Spettro Nel Buio",
+        "name": "Spettro nel Buio",
         "original": "Specter of the Dark",
         "level": "10",
         "domain": "Mezzanotte",
@@ -2977,7 +2977,7 @@
         "type": "Abilità",
         "recall": "0",
         "icon": "giftedtracker",
-        "text": "Quando seguite le tracce di una creatura specifica o di un gruppo di creature basandovi sui segni del loro passaggio, potete **spendere qualsiasi numero di Speranze** e porre al GM altrettante domande dalla lista seguente.\n\n-  In che direzione sono andati?\n-  Quanto tempo fa hanno oltrepassato questo luogo?\n-  Cosa stavano facendo in questo luogo?\n-  Quanti erano?\n\nQuando incontrate creature che avete seguito in questo modo, ottenete bonus +1 all'Evasione contro di loro.",
+        "text": "Quando seguite le tracce di una creatura specifica o di un gruppo di creature basandovi sui segni del loro passaggio, potete **spendere un qualsiasi numero di Speranze** e porre al GM altrettante domande dalla lista seguente.\n\n-  In che direzione sono andati?\n-  Quanto tempo fa hanno oltrepassato questo luogo?\n-  Cosa stavano facendo in questo luogo?\n-  Quanti erano?\n\nQuando incontrate creature che avete seguito in questo modo, ottenete bonus +1 all'Evasione contro di loro.",
         "actions": {
             "spend": {
                 "hope": {
@@ -2989,7 +2989,7 @@
         "vtt": []
     },
     {
-        "name": "Lingua Della Natura",
+        "name": "Lingua della Natura",
         "original": "Nature’s Tongue",
         "level": "1",
         "domain": "Saggezza",
@@ -3073,7 +3073,7 @@
         }
     },
     {
-        "name": "Famiglio Della Natura",
+        "name": "Famiglio della Natura",
         "original": "Natural Familiar",
         "level": "2",
         "domain": "Saggezza",
@@ -3205,7 +3205,7 @@
         }
     },
     {
-        "name": "Prato Del Risanamento",
+        "name": "Prato del Risanamento",
         "original": "Healing Field",
         "level": "4",
         "domain": "Saggezza",
@@ -3262,7 +3262,7 @@
         "vtt": []
     },
     {
-        "name": "Fortezza Della Selva",
+        "name": "Fortezza della Selva",
         "original": "Wild Fortress",
         "level": "5",
         "domain": "Saggezza",
@@ -3317,7 +3317,7 @@
         "vtt": []
     },
     {
-        "name": "Padronanza Della Saggezza",
+        "name": "Padronanza della Saggezza",
         "original": "Sage-Touched",
         "level": "7",
         "domain": "Saggezza",
@@ -3350,7 +3350,7 @@
         "vtt": []
     },
     {
-        "name": "Spiriti Della Foresta",
+        "name": "Spiriti della Foresta",
         "original": "Forest Sprites",
         "level": "8",
         "domain": "Saggezza",
@@ -3397,7 +3397,7 @@
         }
     },
     {
-        "name": "Santuario Della Natura",
+        "name": "Santuario della Natura",
         "original": "Fane of the Wilds",
         "level": "9",
         "domain": "Saggezza",
@@ -3417,14 +3417,14 @@
         "type": "Incantesimo",
         "recall": "1",
         "icon": "plantdominion",
-        "text": "Effettuate un **Tiro Incantesimo (18)**. Una volta per ogni riposo lungo, in caso di successo rimodellate la vegetazione circostante entro distanza Lontana. Ad esempio, potete far crescere alberi all'istante, liberare un sentiero da fitti rampicanti o creare un muro di radici.",
+        "text": "Effettuate un **Tiro Incantesimo (18)**. Una volta per ogni riposo lungo in caso di successo, rimodellate la vegetazione circostante entro distanza Lontana. Ad esempio, potete far crescere alberi all'istante, liberare un sentiero da fitti rampicanti o creare un muro di radici.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
         "vtt": []
     },
     {
-        "name": "Forza Della Natura",
+        "name": "Forza della Natura",
         "original": "Force of Nature",
         "level": "10",
         "domain": "Saggezza",
@@ -3455,7 +3455,7 @@
         "type": "Incantesimo",
         "recall": "2",
         "icon": "tempest",
-        "text": "Scegliete un tipo di precipitazione tra le seguenti ed effettuate un **Tiro Incantesimo** contro tutti i bersagli entro distanza Lontana. I bersagli contro cui avete successo ne subiscono gli effetti finché il GM non spende un Paura nel proprio turno per terminare questo incantesimo.\n\n- ***Tormenta di Neve***: Infliggete **2d20+8** danni magici e i bersagli sono temporaneamente *Vulnerabili*.\n- ***Uragano***: Infliggete **3d10+10** danni magici e scegliete una direzione in cui soffia il vento. I bersagli non possono muoversi controvento.\n- ***Tempesta di Sabbia***: Infliggete **5d6+9** danni magici. Gli attacchi effettuati oltre distanza di Mischia hanno svantaggio.",
+        "text": "Scegliete un tipo di precipitazione tra le seguenti ed effettuate un **Tiro Incantesimo** contro tutti i bersagli entro distanza Lontana. I bersagli contro cui avete successo ne subiscono gli effetti finché il GM non spende una Paura nel proprio turno per terminare questo incantesimo.\n\n- ***Tormenta di Neve***: Infliggete **2d20+8** danni magici e i bersagli sono temporaneamente *Vulnerabili*.\n- ***Uragano***: Infliggete **3d10+10** danni magici e scegliete una direzione in cui soffia il vento. I bersagli non possono muoversi controvento.\n- ***Tempesta di Sabbia***: Infliggete **5d6+9** danni magici. Gli attacchi effettuati oltre distanza di Mischia hanno svantaggio.",
         "actions": {
             "toHit": {
                 "kind": "duality",
@@ -3608,7 +3608,7 @@
         }
     },
     {
-        "name": "Voce Della Ragione",
+        "name": "Voce della Ragione",
         "original": "Voice of Reason",
         "level": "3",
         "domain": "Splendore",
@@ -3626,7 +3626,7 @@
         "type": "Incantesimo",
         "recall": "1",
         "icon": "divination",
-        "text": "Una volta per riposo lungo, **spendete 3 Speranze** per entrare in contatto con forze ultraterrene e porre una domanda a cui sia possibile rispondere con 'sì' o 'no' su un evento, una persona, un luogo o una situazione nel prossimo futuro. Per un istante, il presente svanisce e scorgete la risposta davanti a voi.",
+        "text": "Una volta per riposo lungo, **spendete 3 Speranze** per entrare in contatto con forze ultraterrene e porre una domanda a cui sia possibile rispondere con “sì” o “no” su un evento, una persona, un luogo o una situazione nel prossimo futuro. Per un istante, il presente svanisce e scorgete la risposta davanti a voi.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
@@ -3760,7 +3760,7 @@
         }
     },
     {
-        "name": "Padronanza Dello Splendore",
+        "name": "Padronanza dello Splendore",
         "original": "Splendor-Touched",
         "level": "7",
         "domain": "Splendore",
@@ -3962,7 +3962,7 @@
         }
     },
     {
-        "name": "Sono il Tuo Scudo",
+        "name": "Sono il tuo Scudo",
         "original": "I Am Your Shield",
         "level": "1",
         "domain": "Valore",
@@ -4041,7 +4041,7 @@
         }
     },
     {
-        "name": "Conta su di Me",
+        "name": "Conta Su di Me",
         "original": "Lean on Me",
         "level": "3",
         "domain": "Valore",
@@ -4138,7 +4138,7 @@
         "vtt": []
     },
     {
-        "name": "in Piedi!",
+        "name": "In Piedi!",
         "original": "Rise Up",
         "level": "6",
         "domain": "Valore",
@@ -4176,7 +4176,7 @@
         "vtt": []
     },
     {
-        "name": "Padronanza Del Valore",
+        "name": "Padronanza del Valore",
         "original": "Valor-Touched",
         "level": "7",
         "domain": "Valore",
@@ -4261,7 +4261,7 @@
         "vtt": []
     },
     {
-        "name": "Guidarli con L'esempio",
+        "name": "Guidarli con l'Esempio",
         "original": "Lead by Example",
         "level": "9",
         "domain": "Valore",
@@ -4299,7 +4299,7 @@
         "vtt": []
     },
     {
-        "name": "Colpo Atroce",
+        "name": "Folgore Avvizzente",
         "original": "Blighting Strike",
         "level": "1",
         "domain": "Terrore",
@@ -4307,19 +4307,19 @@
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "blightingstrike",
-        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Lontana. Con un successo:\n\n- Con un tiro con Speranza, infliggete **d6+1** danni magici usando la vostra Competenza. Con un tiro con Paura, infliggete **d10+1** danni magici usando la vostra Competenza.\n- Il successivo attacco con successo del bersaglio infligge danni dimezzati.\n\nCon un fallimento, dovete spendere una Speranza o marcare uno Stress.",
+        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Lontana. In caso di successo:\n\n- Se tirate con Speranza, infliggete **d6+1** danni magici applicando la vostra Competenza. Se tirate con Paura, infliggete **d10+1** danni magici applicando la vostra Competenza.\n- Il prossimo attacco riuscito del bersaglio infligge metà dei danni.\n\nIn caso di fallimento, dovete spendere una Speranza o marcare uno Stress.",
         "vtt": []
     },
     {
-        "name": "Orrenda Rappresaglia",
+        "name": "Castigo Orribile",
         "original": "Hideous Retribution",
         "level": "2",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "hideousretribution",
-        "text": "Quando un alleato entro distanza Ravvicinata subisce danno da un bersaglio che potete vedere, potete effettuare un tiro di reazione contro il bersaglio usando il vostro tratto da Incantatore. Con un successo, **marcate uno Stress** per infliggere **d6** danni magici usando la vostra Competenza.",
+        "text": "Quando un alleato entro distanza Ravvicinata subisce danni da un bersaglio che potete vedere, potete effettuare un **Tiro Reazione** contro il bersaglio utilizzando il vostro tratto da Incantatore. In caso di successo, **marcate uno Stress** per infliggere **d6** danni magici applicando la vostra Competenza.",
         "vtt": []
     },
     {
@@ -4331,11 +4331,11 @@
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "terrify",
-        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Ravvicinata. Con un successo, il bersaglio marca **1d4** Stress e potete far fuggire il bersaglio di una fascia di distanza da voi (ad esempio da Prossima a Ravvicinata o da Ravvicinata a Lontana). Con un successo con Paura, il bersaglio diventa anche temporaneamente *Vulnerabile*.",
+        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Ravvicinata. In caso di successo, il bersaglio deve marcare **1d4** Stress e potete costringerlo ad allontanarsi di una categoria di distanza da voi (per esempio, da Prossima a Ravvicinata o da Ravvicinata a Lontana). In caso di successo con Paura, il bersaglio diventa anche temporaneamente *Vulnerabile*.",
         "vtt": []
     },
     {
-        "name": "Velo d'Ombra",
+        "name": "Velo Liminale",
         "original": "Umbral Veil",
         "level": "1",
         "domain": "Terrore",
@@ -4343,7 +4343,7 @@
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "umbralveil",
-        "text": "Una volta per riposo, potete **marcare uno Stress** per avvolgervi in un'energia ombrosa. Quando lo fate, collocate su questa carta un numero di gettoni pari al numero di Paura nella riserva del GM. Dopo che un tiro attacco è stato effettuato contro di voi, potete spendere un qualsiasi numero di gettoni per applicare una penalità di −1 al risultato per ogni gettone speso.\n\nAlla fine della scena, rimuovete tutti i gettoni non spesi.",
+        "text": "Una volta per riposo, potete **marcare uno Stress** per avvolgervi in un campo di energia oscura. Quando lo fate, posizionate su questa carta un numero di gettoni pari alle Paure del GM. Dopo che viene effettuato un tiro attacco contro di voi, potete spendere un numero qualsiasi di gettoni per applicare una penalità di −1 al risultato per ogni gettone speso.\n\nAlla fine della scena, rimuovete tutti i gettoni non spesi.",
         "tokens": true,
         "vtt": []
     },
@@ -4356,22 +4356,22 @@
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "siphonessence",
-        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Prossima. Una volta per riposo lungo, con un successo, il bersaglio subisce **d12+4** danni magici usando la vostra Competenza. Con un successo con Paura, ottenete un bonus +1 alla vostra Competenza per questo attacco.\n\nRecuperate un numero di Punti Ferita pari ai Punti Ferita marcati dal bersaglio a causa di questo attacco.",
+        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Prossima. In caso di successo e una volta per riposo lungo, il bersaglio subisce **d12+4** danni magici applicando la vostra Competenza. In caso di successo con Paura, ottenete un bonus +1 alla Competenza per questo attacco.\n\nRecuperate un numero di Punti Ferita pari ai Punti Ferita subiti dal bersaglio a causa di questo attacco.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
         "vtt": []
     },
     {
-        "name": "Catene dell'Afflizione",
+        "name": "Catene della Sofferenza",
         "original": "Chains of Affliction",
         "level": "4",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "chainsofaffliction",
-        "text": "**Marcate 2 Stress** per *Incatenare* temporaneamente un bersaglio entro distanza Ravvicinata. Quando una creatura *Incatenata* infligge danno, il bersaglio del suo attacco marca un Punto Ferita in meno del normale. Non potete avere più di una creatura *Incatenata* alla volta.",
+        "text": "**Marcate 2 Stress** per *Incatenare* temporaneamente un bersaglio entro distanza Ravvicinata. Quando una creatura *Incatenata* infligge danni, il bersaglio del suo attacco subisce un Punto Ferita in meno rispetto al normale. Non potete *Incatenare* più di una creatura alla volta.",
         "vtt": []
     },
     {
@@ -4380,10 +4380,10 @@
         "level": "1",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "0",
         "source": "Hope & Fear",
         "icon": "voiceofdread",
-        "text": "Potete parlare magicamente a una creatura che potete vedere, tormentandola con le vostre parole. Effettuate un **Tiro Incantesimo** contro di essa. Con un successo, la creatura deve marcare uno Stress ed è pietrificata dal terrore, diventando temporaneamente *Trattenuta*.",
+        "text": "Potete parlare magicamente a una creatura che riuscite a vedere, tormentandola con le vostre parole. Effettuate un **Tiro Incantesimo** contro di essa. In caso di successo, la creatura deve marcare uno Stress e rimane paralizzata dal terrore, diventando temporaneamente *Trattenuta*.",
         "vtt": []
     },
     {
@@ -4395,38 +4395,38 @@
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "sharedtrauma",
-        "text": "Potete trasferire la sofferenza da una creatura a un'altra. Una volta per riposo, marcate un qualsiasi numero di Punti Ferita su una creatura consenziente entro distanza di Mischia per recuperare un numero pari di Punti Ferita su un'altra creatura consenziente entro distanza di Mischia.",
+        "text": "Potete trasferire la sofferenza da una creatura a un'altra. Una volta per riposo, una creatura consenziente entro distanza di Mischia può subire un qualsiasi numero di Punti Ferita per curarne altrettanti a un'altra creatura, anch'essa consenziente e sempre entro distanza di Mischia.",
         "tracked": true,
         "use_amount": "1",
         "condition": "perRest",
         "vtt": []
     },
     {
-        "name": "Evoca Orrore",
+        "name": "Evocare Orrore",
         "original": "Summon Horror",
         "level": "4",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "summonhorror",
-        "text": "**Marcate uno Stress** per evocare una creatura ultraterrena che infligge **d8+1** danni magici usando il vostro tratto da Incantatore a un bersaglio entro distanza Lontana. Se il bersaglio marca qualsiasi Punto Ferita da questo attacco, deve superare un **Tiro Reazione (12)** per farsi forza contro l'orrore oppure marcare un numero pari di Stress.\n\nDopo aver effettuato l'attacco, la creatura si dissolve.",
+        "text": "Una volta per scena, potete **marcare uno Stress** per evocare una creatura ultraterrena che infligge **d8+1** danni magici utilizzando il vostro tratto da Incantatore a un bersaglio alla distanza Lontana. Se il bersaglio subisce danni da questo attacco, deve superare un **Tiro Reazione (12)** per contrastare il terrore oppure marcare lo stesso numero di Stress.\n\nDopo aver sferrato l'attacco, la creatura svanisce.",
         "vtt": []
     },
     {
-        "name": "Colpo Infausto",
+        "name": "Colpo Crudele",
         "original": "Dire Strike",
         "level": "5",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "direstrike",
-        "text": "Quando un bersaglio marca un qualsiasi numero di Punti Ferita da un attacco effettuato da voi, potete **spendere una Speranza** per prosciugare il suo potere. Il GM perde una Paura.",
+        "text": "Quando un bersaglio subisce Punti Ferita a seguito di un vostro attacco, potete **spendere una Speranza** per prosciugarne il potere. Il GM perde una Paura.",
         "vtt": []
     },
     {
-        "name": "Attacco a Sorpresa",
+        "name": "Sobbalzo di Paura",
         "original": "Jump Scare",
         "level": "6",
         "domain": "Terrore",
@@ -4434,19 +4434,19 @@
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "jumpscare",
-        "text": "Quando infliggete danni magici a un bersaglio, potete **marcare uno Stress** per teletrasportarvi a distanza di Mischia con esso. Quando lo fate, il bersaglio è *Vulnerable* finché non marca 1 o più Punti Ferita.",
+        "text": "Quando infliggete danni magici a un bersaglio, potete **marcare uno Stress** per teletrasportarvi a distanza di Mischia con lui. Quando lo fate, il bersaglio rimane *Vulnerabile* finché non subisce 1 o più Punti Ferita.",
         "vtt": []
     },
     {
-        "name": "Esercito Oscuro",
+        "name": "Armata delle Tenebre",
         "original": "Dark Army",
         "level": "8",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "darkarmy",
-        "text": "Effettuate un **Tiro Incantesimo (14)**. Una volta per riposo lungo con un successo, potete evocare fiendi che vi circondano e si muovono con voi. Collocate 8 gettoni su questa carta. Quando infliggete danno a un bersaglio entro distanza Prossima, potete spendere un qualsiasi numero di gettoni per aggiungere **1d8** al vostro tiro di danno per ogni gettone speso. Inoltre, quando subite danno, potete spendere un qualsiasi numero di gettoni per ridurre il danno di **1d8** per ogni gettone speso. Ogni volta che spendete un gettone, un fiend agisce per conto vostro, poi scompare.\n\nQuando effettuate un riposo, rimuovete tutti i gettoni non spesi.",
+        "text": "Effettuate un **Tiro Incantesimo (14)**. Una volta per riposo lungo, in caso di successo, potete evocare un gruppo di demoni che vi circondano e si muovono con voi. Posizionate 8 gettoni su questa carta. Quando infliggete danno a un bersaglio entro distanza Prossima, potete spendere un numero qualsiasi di gettoni per aggiungere **1d8** per ogni gettone speso al vostro tiro di danno. Inoltre, quando subite danno, potete spendere un numero qualsiasi di gettoni per ridurlo di **1d8** per ogni gettone speso. Ogni volta che spendete un gettone, un demone agisce obbedendo ai vostri ordini, poi scompare.\n\nQuando vi riposate, eliminate tutti i gettoni non spesi.",
         "tracked": true,
         "use_amount": "1",
         "condition": "longRest",
@@ -4455,34 +4455,34 @@
         "vtt": []
     },
     {
-        "name": "Nebbia Spettrale",
+        "name": "Foschia Spettrale",
         "original": "Spectral Mist",
         "level": "5",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "0",
         "source": "Hope & Fear",
         "icon": "spectralmist",
-        "text": "**Spendete 2 Speranze** per evocare una nebbia inquietante che rende voi e gli alleati a vostra scelta entro distanza Ravvicinata momentaneamente incorporei. Mentre una creatura è incorporea, può attraversare oggetti solidi ed è immune ai danni fisici. Torna corporea dopo aver attraversato un oggetto solido o aver effettuato un tiro azione. Altrimenti, questo effetto dura fino alla fine della scena.",
+        "text": "**Spendete 2 Speranze** per evocare una nebbia inquietante che rende momentaneamente incorporei voi e gli alleati di vostra scelta entro distanza Ravvicinata. Finché una creatura è incorporea, può attraversare oggetti solidi ed è immune ai danni fisici. Torna a essere corporea dopo aver oltrepassato un oggetto solido o aver effettuato un tiro azione. In caso contrario, questo effetto dura fino alla fine della scena.",
         "vtt": []
     },
     {
-        "name": "Tocco del Terrore",
+        "name": "Padronanza del Terrore",
         "original": "Dread-Touched",
         "level": "7",
         "domain": "Terrore",
         "type": "Abilità",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "dreadtouched",
-        "text": "Quando 4 o più carte dominio nella vostra dotazione provengono dal dominio Terrore, ottenete i seguenti benefici:\n\n- Quando ottenete un successo con Paura, potete **marcare 2 Stress** per impedire al GM di guadagnare una Paura.\n- Una volta per riposo quando effettuate un tiro azione, potete ottenere un bonus al tiro pari al numero di Paura nella riserva del GM.",
+        "text": "Quando 4 o più carte dominio nella vostra dotazione appartengono al dominio del Terrore, ottenete i seguenti benefici:\n\n- Quando ottenete un successo con Paura, potete **marcare 2 Stress** per impedire al GM di ottenere Paura.\n- Una volta per riposo, quando effettuate un tiro azione, potete ottenere un bonus al tiro pari al totale di Paure del GM.",
         "tracked": true,
         "use_amount": "1",
         "condition": "perRest",
         "vtt": []
     },
     {
-        "name": "Carne Inquieta",
+        "name": "Carni Innaturali",
         "original": "Eldritch Flesh",
         "level": "8",
         "domain": "Terrore",
@@ -4490,7 +4490,7 @@
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "eldritchflesh",
-        "text": "Ottenete un bonus +1 alle vostre soglie di danno per ogni Stress che avete marcato.\n\nInoltre, quando tirate con Paura, potete **spendere 2 Speranze** per cancellare una Casella Armatura.",
+        "text": "Ottenete un bonus +1 alle soglie di danno per ogni Stress che avete marcato.\n\nInoltre, quando tirate con Paura, potete **spendere 2 Speranze** per cancellare una Casella Armatura.",
         "vtt": []
     },
     {
@@ -4499,10 +4499,10 @@
         "level": "6",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "darkfire",
-        "text": "**Spendete un qualsiasi numero di Speranze** per bersagliare un numero pari di avversari entro distanza Ravvicinata. Ogni bersaglio effettua un **Tiro Reazione (15)**. I bersagli che falliscono subiscono **d8+6** danni magici usando il vostro tratto da Incantatore mentre vengono avvolti dal fuoco oscuro. I bersagli che riescono subiscono danni dimezzati.",
+        "text": "Una volta per scena, potete **spendere un numero qualsiasi di Speranze** per scegliere come bersagli un numero uguale di avversari entro distanza Ravvicinata. Ogni bersaglio effettua un **Tiro Reazione (15)**. I bersagli che falliscono subiscono **d8+6** danni magici usando il vostro tratto da Incantatore e vengono avvolti da un fuoco oscuro. I bersagli che superano il tiro subiscono metà dei danni.",
         "vtt": []
     },
     {
@@ -4511,10 +4511,10 @@
         "level": "7",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "wallofhunger",
-        "text": "Effettuate un **Tiro Incantesimo (10)**. Con un successo, potete **spendere una Speranza** per creare un muro visibile di energia necrotica brulicante tra due punti entro distanza Lontana. Il muro dura finché non marcate un Punto Ferita o lanciate di nuovo questo incantesimo. Una creatura all'interno del muro quando appare o che lo attraversa deve marcare 2 Stress.",
+        "text": "Effettuate un **Tiro Incantesimo (10)**. In caso di successo, potete **spendere una Speranza** per creare un muro visibile di energia necrotica che si contorce tra due punti entro distanza Lontana. Il muro perdura finché non subite un Punto Ferita o lanciate nuovamente questo incantesimo. Una creatura che si trova all'interno del muro quando appare o che lo oltrepassa deve marcare 2 Stress.",
         "vtt": []
     },
     {
@@ -4523,34 +4523,34 @@
         "level": "9",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "damnation",
-        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Lontana. Con un successo, **marcate un qualsiasi numero di Stress** per tirare un numero pari di **d20**, infliggendo danni magici pari al risultato totale. Se questo attacco sconfigge il bersaglio, tutti gli avversari entro distanza Lontana dal bersaglio devono marcare uno Stress.",
+        "text": "Effettuate un **Tiro Incantesimo** contro un bersaglio entro distanza Lontana. In caso di successo, **marcate un numero qualsiasi di Stress** per tirare altrettanti **d20**, infliggendo danni magici pari al risultato totale. Se questo attacco sconfigge il bersaglio, tutti gli avversari entro distanza Lontana da quest'ultimo devono marcare uno Stress.",
         "vtt": []
     },
     {
-        "name": "Gusto dell'Angoscia",
+        "name": "Assaporare l'Angoscia",
         "original": "Savor the Anguish",
         "level": "9",
         "domain": "Terrore",
-        "type": "Incantesimo",
+        "type": "Abilità",
         "recall": "1",
         "source": "Hope & Fear",
         "icon": "savortheanguish",
-        "text": "Quando un avversario entro distanza Ravvicinata subisce danno Grave, potete rimuovere uno Stress.",
+        "text": "Quando un avversario entro distanza Ravvicinata subisce un danno Grave, potete rimuovere uno Stress.",
         "vtt": []
     },
     {
-        "name": "Incarnazione del Terrore",
+        "name": "Avatar del Terrore",
         "original": "Avatar of Terror",
         "level": "10",
         "domain": "Terrore",
         "type": "Incantesimo",
-        "recall": "1",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "avatarofterror",
-        "text": "**Marcate uno Stress** per trasformarvi in una creatura alimentata dalla paura. Mentre siete in questa forma, ottenete un bonus di **1d6** ai vostri tiri di danno per ogni Paura nella riserva del GM. Inoltre, guadagnate una Speranza quando il GM spende una Paura per mettere in primo piano un avversario entro distanza Prossima.\n\nPrima di effettuare un tiro azione, dovete spendere una Speranza. Se non potete, tornate alla vostra forma normale.",
+        "text": "**Marcate uno Stress** per trasformarvi in un essere che si nutre di terrore. In questa forma ottenete un bonus di **1d6** ai vostri tiri di danno per ogni Paura posseduta dal GM. Inoltre, ottenete una Speranza quando il GM spende una Paura per rendere protagonista un avversario entro distanza Prossima.\n\nFinché siete in questa forma, dovete spendere una Speranza prima di effettuare un tiro azione. Se non potete, ritornate alla vostra forma originale.",
         "vtt": []
     },
     {
@@ -4558,11 +4558,11 @@
         "original": "Invoke Torment",
         "level": "10",
         "domain": "Terrore",
-        "type": "Incantesimo",
-        "recall": "1",
+        "type": "Abilità",
+        "recall": "2",
         "source": "Hope & Fear",
         "icon": "invoketorment",
-        "text": "Infliggete danni doppi ai bersagli che hanno tutti i loro Stress marcati.\n\nInoltre, quando un avversario entro distanza Ravvicinata viene sconfitto con tutti i suoi Stress marcati, guadagnate una Speranza.",
+        "text": "Infliggete il doppio dei danni ai bersagli che hanno marcato tutto il loro Stress.\n\nInoltre, se un avversario entro distanza Ravvicinata viene sconfitto quando ha marcato tutto il suo Stress, ottenete una Speranza.",
         "vtt": []
     }
 ]

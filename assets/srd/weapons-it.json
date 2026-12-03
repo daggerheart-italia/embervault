@@ -10,7 +10,7 @@
         "damage": "d8 fis",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "sword"
     },
     {
@@ -48,7 +48,7 @@
         "damage": "d10+3 fis",
         "burden": "A-due-mani",
         "feat_name": "Massiccio",
-        "feat_text": "-1 all'Evasione; con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "−1 all’Evasione; in caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "evasion": "-1",
         "icon": "greatsword"
     },
@@ -75,7 +75,7 @@
         "damage": "d12+3 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all'Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "warhammer"
     },
@@ -126,7 +126,7 @@
         "damage": "d8 fis",
         "burden": "A-una-mano",
         "feat_name": "Rapido",
-        "feat_text": "Quando effettui un attacco, puoi marcare Stress per prendere di mira un'altra creatura entro la portata.",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "rapier"
     },
     {
@@ -140,7 +140,7 @@
         "damage": "d10+2 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "halberd"
     },
@@ -191,7 +191,7 @@
         "damage": "d8+3 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "bow"
     },
@@ -254,7 +254,7 @@
         "damage": "d8 mag",
         "burden": "A-una-mano",
         "feat_name": "Ritornante",
-        "feat_text": "Quando questa arma viene lanciata entro la sua portata, ricompare nella tua mano immediatamente dopo l'attacco.",
+        "feat_text": "Quando quest’arma viene lanciata entro la sua portata, ritorna in mano immediatamente dopo l’attacco.",
         "icon": "returningblade"
     },
     {
@@ -292,7 +292,7 @@
         "damage": "d6 mag",
         "burden": "A-due-mani",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche: Presenza, Mischia, d8..",
+        "feat_text": "Quest’arma può essere usata anche con le seguenti statistiche — Presenza, Mischia, d8.",
         "icon": "scepter"
     },
     {
@@ -318,7 +318,7 @@
         "damage": "d6 mag",
         "burden": "A-due-mani",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "quarterstaff"
     },
     {
@@ -332,7 +332,7 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "improvedsword"
     },
     {
@@ -370,7 +370,7 @@
         "damage": "d10+6 fis",
         "burden": "A-due-mani",
         "feat_name": "Massiccio",
-        "feat_text": "-1 all'Evasione; con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "−1 all’Evasione; in caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "evasion": "-1",
         "icon": "improvedgreatsword"
     },
@@ -397,7 +397,7 @@
         "damage": "d12+6 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all'Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "improvedwarhammer"
     },
@@ -448,7 +448,7 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Rapido",
-        "feat_text": "Quando effettui un attacco, puoi marcare Stress per prendere di mira un'altra creatura entro la portata.",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "improvedrapier"
     },
     {
@@ -462,7 +462,7 @@
         "damage": "d10+5 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "improvedhalberd"
     },
@@ -513,7 +513,7 @@
         "damage": "d8+6 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "improvedbow"
     },
@@ -528,7 +528,7 @@
         "damage": "d10+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "gildedfalchion"
     },
     {
@@ -542,12 +542,12 @@
         "damage": "d10+6 fis",
         "burden": "A-due-mani",
         "feat_name": "Brutale",
-        "feat_text": "Quando ottieni il valore massimo su un dado di danno, tira un dado di danno aggiuntivo.",
+        "feat_text": "Quando ottenete il valore massimo su un dado di danno, tirate un dado di danno aggiuntivo.",
         "icon": "knuckleblades",
         "source": "Hope & Fear"
     },
     {
-        "name": "Spada di Urok",
+        "name": "Spada Urok",
         "original": "Urok Broadsword",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -557,7 +557,7 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Letale",
-        "feat_text": "Quando infliggi danno Grave, il bersaglio deve segnare un PF aggiuntivo.",
+        "feat_text": "Quando infliggete danno Grave, il bersaglio subisce un PF aggiuntivo.",
         "icon": "urok"
     },
     {
@@ -571,11 +571,11 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Rapido",
-        "feat_text": "Quando effettui un attacco, puoi marcare Stress per prendere di mira un'altra creatura entro la portata.",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "bladedwhip"
     },
     {
-        "name": "Alabarda d'Acciaio",
+        "name": "Alabarda d’Acciaio",
         "original": "Steelforged Halberd",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -584,8 +584,8 @@
         "range": "Prossima",
         "damage": "d8+4 fis",
         "burden": "A-due-mani",
-        "feat_name": "Spaventoso",
-        "feat_text": "Con un attacco riuscito, il bersaglio deve marcare Stress.",
+        "feat_name": "Spaventosa",
+        "feat_text": "In caso di attacco riuscito, il bersaglio deve marcare uno Stress.",
         "icon": "steelforgedhalberd"
     },
     {
@@ -599,7 +599,7 @@
         "damage": "d8+5 fis",
         "burden": "A-due-mani",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "scythe"
     },
     {
@@ -613,7 +613,7 @@
         "damage": "d8+6 fis",
         "burden": "A-due-mani",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tira un d6. Con un risultato di 1, devi marcare Stress per ricaricare quest'arma prima di poterla usare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "blunderbuss",
         "source": "Hope & Fear"
     },
@@ -628,7 +628,7 @@
         "damage": "d6+6 fis",
         "burden": "A-due-mani",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "greatbow"
     },
     {
@@ -642,7 +642,7 @@
         "damage": "d6+5 fis",
         "burden": "A-due-mani",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "finehairbow"
     },
     {
@@ -682,7 +682,7 @@
         "icon": "improvedglowingrings"
     },
     {
-        "name": "Rune Mistiche Perfezionati",
+        "name": "Rune Mistiche Perfezionate",
         "original": "Improved Hand Runes",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -704,7 +704,7 @@
         "damage": "d8+3 mag",
         "burden": "A-una-mano",
         "feat_name": "Ritornante",
-        "feat_text": "Quando questa arma viene lanciata entro la sua portata, ricompare nella tua mano immediatamente dopo l'attacco.",
+        "feat_text": "Quando quest’arma viene lanciata entro la sua portata, ritorna in mano immediatamente dopo l’attacco.",
         "icon": "returningblade"
     },
     {
@@ -742,7 +742,7 @@
         "damage": "d6+3 mag",
         "burden": "A-due-mani",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche: Presenza, Mischia, d8+3..",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Presenza, Mischia, d8+3.",
         "icon": "scepter"
     },
     {
@@ -768,11 +768,11 @@
         "damage": "d6+3 mag",
         "burden": "A-due-mani",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "improveddualstaff"
     },
     {
-        "name": "Lama dell'Ego",
+        "name": "Lama dell’Ego",
         "original": "Ego Blade",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -781,8 +781,8 @@
         "range": "Mischia",
         "damage": "d12+4 mag",
         "burden": "A-una-mano",
-        "feat_name": "Sfarzoso",
-        "feat_text": "Devi avere Presenza 0 o inferiore per usare questa arma.",
+        "feat_name": "Sfarzosa",
+        "feat_text": "Dovete avere una Presenza pari o inferiore a 0 per usare quest’arma.",
         "icon": "egoblade"
     },
     {
@@ -796,7 +796,7 @@
         "damage": "d10+4 mag",
         "burden": "A-due-mani",
         "feat_name": "Versatile",
-        "feat_text": "Questa arma può essere usata anche con queste statistiche: Conoscenza, Lontana, d6+3.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Conoscenza, Lontana, d6+3.",
         "icon": "castingsword"
     },
     {
@@ -810,7 +810,7 @@
         "damage": "d8+4 mag",
         "burden": "A-una-mano",
         "feat_name": "Spaventoso",
-        "feat_text": "Con un attacco riuscito, il bersaglio deve marcare Stress.",
+        "feat_text": "In caso di attacco riuscito, il bersaglio deve marcare uno Stress.",
         "icon": "devouringdagger"
     },
     {
@@ -824,7 +824,7 @@
         "damage": "d8+6 mag",
         "burden": "A-due-mani",
         "feat_name": "Esplosivo",
-        "feat_text": "Con un attacco riuscito contro un bersaglio a distanza di Mischia, tutti gli altri avversari a distanza Prossima devono superare un Tiro Reazione (14) o subire metà danno.",
+        "feat_text": "Dopo un attacco riuscito contro un bersaglio entro distanza di Mischia, tutti gli altri avversari entro distanza Prossima devono superare un Tiro Reazione (14) o subire la metà dei danni.",
         "icon": "hammerofexota"
     },
     {
@@ -838,7 +838,7 @@
         "damage": "d6+4 mag",
         "burden": "A-due-mani",
         "feat_name": "Brutale",
-        "feat_text": "Quando ottieni il valore massimo su un dado di danno, tira un dado di danno aggiuntivo.",
+        "feat_text": "Quando ottenete il valore massimo su un dado di danno, tirate un dado di danno aggiuntivo.",
         "icon": "yutari"
     },
     {
@@ -852,7 +852,7 @@
         "damage": "d6+4 mag",
         "burden": "A-due-mani",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "elderbow"
     },
     {
@@ -866,11 +866,11 @@
         "damage": "d6+3 mag",
         "burden": "A-una-mano",
         "feat_name": "Rinvigorente",
-        "feat_text": "Con un attacco riuscito, tira un d4. Con un risultato di 4, rimuovi Stress.",
+        "feat_text": "Dopo un attacco riuscito, tirate un d4. Se ottenete 4, rimuovete uno Stress.",
         "icon": "scepter"
     },
     {
-        "name": "Bacchetta dell'Incanto",
+        "name": "Bacchetta dell’Incanto",
         "original": "Wand of Enthrallment",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -880,7 +880,7 @@
         "damage": "d6+4 mag",
         "burden": "A-una-mano",
         "feat_name": "Persuadente",
-        "feat_text": "Prima di effettuare un Tiro Presenza, puoi marcare Stress per ottenere un bonus +2 al risultato.",
+        "feat_text": "Prima di effettuare un Tiro Presenza, potete marcare uno Stress per ottenere bonus +2 al risultato.",
         "icon": "wand"
     },
     {
@@ -894,7 +894,7 @@
         "damage": "d6+4 mag",
         "burden": "A-due-mani",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "keepersstaff"
     },
     {
@@ -908,7 +908,7 @@
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "advancedsword"
     },
     {
@@ -946,7 +946,7 @@
         "damage": "d10+9 fis",
         "burden": "A-due-mani",
         "feat_name": "Massiccio",
-        "feat_text": "-1 all'Evasione; con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "−1 all’Evasione; in caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "evasion": "-1",
         "icon": "advancedgreatsword"
     },
@@ -973,7 +973,7 @@
         "damage": "d12+9 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all'Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "advancedwarhammer"
     },
@@ -1024,7 +1024,7 @@
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Rapido",
-        "feat_text": "Quando effettui un attacco, puoi marcare Stress per prendere di mira un'altra creatura entro la portata.",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "advancedrapier"
     },
     {
@@ -1038,7 +1038,7 @@
         "damage": "d10+8 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "advancedhalberd"
     },
@@ -1089,7 +1089,7 @@
         "damage": "d8+9 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "advancedbow"
     },
@@ -1104,7 +1104,7 @@
         "damage": "d8+5 fis",
         "burden": "A-una-mano",
         "feat_name": "Ala Tagliente",
-        "feat_text": "Ottieni un bonus ai tuoi tiri di danno pari alla tua Agilità.",
+        "feat_text": "Ottenete un bonus ai tiri di danno pari alla vostra Agilità.",
         "icon": "flickerflyblade"
     },
     {
@@ -1118,13 +1118,13 @@
         "damage": "d12+7 fis",
         "burden": "A-due-mani",
         "feat_name": "Coraggioso",
-        "feat_text": "-1 all'Evasione; +3 alla soglia di danno Grave.",
+        "feat_text": "−1 all’Evasione; +3 alla soglia di danno Grave",
         "evasion": "-1",
         "severe_damage_threshold": "+3",
         "icon": "bravesword"
     },
     {
-        "name": "Martello dell'Ira",
+        "name": "Martello dell’Ira",
         "original": "Hammer of Wrath",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -1134,7 +1134,7 @@
         "damage": "d10+7 fis",
         "burden": "A-due-mani",
         "feat_name": "Devastatore",
-        "feat_text": "Prima di effettuare un tiro attacco, puoi marcare Stress per usare un d20 come dado di danno.",
+        "feat_text": "Prima di effettuare un tiro attacco, potete marcare uno Stress per usare un d20 come dado di danno.",
         "icon": "hammerofwrath"
     },
     {
@@ -1148,7 +1148,7 @@
         "damage": "d10+7 fis",
         "burden": "A-due-mani",
         "feat_name": "Protettore",
-        "feat_text": "+1 al Punteggio di Armatura.",
+        "feat_text": "+1 al Punteggio di Armatura",
         "armor_score": "+1",
         "icon": "labrysaxe"
     },
@@ -1163,7 +1163,7 @@
         "damage": "d10+5 fis",
         "burden": "A-una-mano",
         "feat_name": "Da Duello",
-        "feat_text": "Quando non ci sono altre creature a distanza Ravvicinata dal bersaglio, ottieni vantaggio sul tuo tiro attacco contro di esso.",
+        "feat_text": "Quando non ci sono altre creature entro distanza Ravvicinata del bersaglio, ottenete vantaggio ai tiri attacco nei suoi confronti.",
         "icon": "meridiancutlass"
     },
     {
@@ -1177,7 +1177,7 @@
         "damage": "d10+7 fis",
         "burden": "A-una-mano",
         "feat_name": "Retrattile",
-        "feat_text": "La lama può essere nascosta nell'elsa per evitare di essere rilevata.",
+        "feat_text": "La lama può ritrarsi nell’elsa per evitare di essere individuata.",
         "icon": "retractablesaber"
     },
     {
@@ -1191,7 +1191,7 @@
         "damage": "d10+8 fis",
         "burden": "A-due-mani",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "doubleflail"
     },
     {
@@ -1205,7 +1205,7 @@
         "damage": "d10+7 fis",
         "burden": "A-due-mani",
         "feat_name": "Brutale",
-        "feat_text": "Quando ottieni il valore massimo su un dado di danno, tira un dado di danno aggiuntivo.",
+        "feat_text": "Quando ottenete il valore massimo su un dado di danno, tirate un dado di danno aggiuntivo.",
         "icon": "talonblades"
     },
     {
@@ -1219,7 +1219,7 @@
         "damage": "d6+8 fis",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tira un d6. Con un risultato di 1, devi marcare Stress per ricaricare quest'arma prima di poterla usare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "blackpowder"
     },
     {
@@ -1233,11 +1233,11 @@
         "damage": "d6+7 fis",
         "burden": "A-due-mani",
         "feat_name": "Versatile",
-        "feat_text": "Questa arma può essere usata anche con queste statistiche: Agility, Mischia, d10+5..",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Agilità, Mischia, d10+5.",
         "icon": "spikedbow"
     },
     {
-        "name": "Guanti Arcani Superiore",
+        "name": "Guanti Arcani Superiori",
         "original": "Advanced Arcane Gauntlets",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -1261,7 +1261,7 @@
         "icon": "advancedhallowedaxe"
     },
     {
-        "name": "Anelli Splendenti Superiore",
+        "name": "Anelli Splendenti Superiori",
         "original": "Advanced Glowing Rings",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -1273,7 +1273,7 @@
         "icon": "advancedglowingrings"
     },
     {
-        "name": "Rune Mistiche Superiore",
+        "name": "Rune Mistiche Superiori",
         "original": "Advanced Hand Runes",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -1295,7 +1295,7 @@
         "damage": "d8+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Ritornante",
-        "feat_text": "Quando questa arma viene lanciata entro la sua portata, ricompare nella tua mano immediatamente dopo l'attacco.",
+        "feat_text": "Quando quest’arma viene lanciata entro la sua portata, ritorna in mano immediatamente dopo l’attacco.",
         "icon": "advancedreturningblade"
     },
     {
@@ -1333,7 +1333,7 @@
         "damage": "d6+6 mag",
         "burden": "A-due-mani",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche: Presenza, Mischia, d8+4..",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Presenza, Mischia, d8+4.",
         "icon": "advancedscepter"
     },
     {
@@ -1359,7 +1359,7 @@
         "damage": "d6+6 mag",
         "burden": "A-due-mani",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "advancedgreatstaff"
     },
     {
@@ -1373,7 +1373,7 @@
         "damage": "d10+8 mag",
         "burden": "A-due-mani",
         "feat_name": "Buona Sorte",
-        "feat_text": "Con un attacco fallito, puoi marcare Stress per ritirare il tuo attacco.",
+        "feat_text": "Dopo un attacco fallito, potete marcare uno Stress per ripetere il tiro dell’attacco.",
         "icon": "axeoffortunis"
     },
     {
@@ -1387,7 +1387,7 @@
         "damage": "d10+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Guaritore",
-        "feat_text": "Durante l'interludio, recupera automaticamente un Punto Ferita.",
+        "feat_text": "Durante gli interludi, guarite automaticamente un Punto Ferita.",
         "icon": "blessedanlace"
     },
     {
@@ -1401,7 +1401,7 @@
         "damage": "d10+7 fis o mag",
         "burden": "A-una-mano",
         "feat_name": "Ultraterreno",
-        "feat_text": "Con un attacco riuscito, puoi infliggere danno fisico o magico.",
+        "feat_text": "In caso di attacco riuscito, potete infliggere danni fisici o magici.",
         "icon": "ghostblade"
     },
     {
@@ -1415,7 +1415,7 @@
         "damage": "d20+4 mag",
         "burden": "A-una-mano",
         "feat_name": "Doloroso",
-        "feat_text": "Ogni volta che effettui un attacco riuscito, devi marcare Stress.",
+        "feat_text": "Ogni volta che effettuate un attacco riuscito, dovete marcare uno Stress.",
         "icon": "runesofruin"
     },
     {
@@ -1429,7 +1429,7 @@
         "damage": "d10+5 mag",
         "burden": "A-una-mano",
         "feat_name": "Torcitempo",
-        "feat_text": "Puoi scegliere il bersaglio del tuo attacco dopo aver effettuato il tiro attacco.",
+        "feat_text": "Scegliete il bersaglio del vostro attacco dopo aver effettuato il tiro attacco.",
         "icon": "widgastpendant"
     },
     {
@@ -1443,7 +1443,7 @@
         "damage": "d6+7 mag",
         "burden": "A-due-mani",
         "feat_name": "Tracciante",
-        "feat_text": "Quando ottieni 1 su un dado di danno, infligge invece 6 danni.",
+        "feat_text": "Quando ottenete 1 su un dado di danno, infliggete invece 6 danni.",
         "icon": "gildedbow"
     },
     {
@@ -1457,7 +1457,7 @@
         "damage": "d6+7 mag",
         "burden": "A-due-mani",
         "feat_name": "Ustionante",
-        "feat_text": "Quando ottieni 6 su un dado di danno, il bersaglio deve marcare Stress.",
+        "feat_text": "Quando ottenete un 6 su un dado di danno, il bersaglio deve marcare uno Stress.",
         "icon": "firestaff"
     },
     {
@@ -1471,7 +1471,7 @@
         "damage": "d6+7 mag",
         "burden": "A-una-mano",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "mageorb"
     },
     {
@@ -1485,7 +1485,7 @@
         "damage": "d6+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tira un d6. Con un risultato di 1, devi marcare Stress per ricaricare quest'arma prima di poterla usare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "ilmarisrifle"
     },
     {
@@ -1499,7 +1499,7 @@
         "damage": "d8+9 fis",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "legendarybroadsword"
     },
     {
@@ -1537,7 +1537,7 @@
         "damage": "d10+12 fis",
         "burden": "A-due-mani",
         "feat_name": "Massiccio",
-        "feat_text": "-1 all'Evasione; con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "−1 all’Evasione; in caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "evasion": "-1",
         "icon": "legendarygreatsword"
     },
@@ -1564,7 +1564,7 @@
         "damage": "d12+12 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all'Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "legendarywarhammer"
     },
@@ -1615,7 +1615,7 @@
         "damage": "d8+9 fis",
         "burden": "A-una-mano",
         "feat_name": "Rapido",
-        "feat_text": "Quando effettui un attacco, puoi marcare Stress per prendere di mira un'altra creatura entro la portata.",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "legendaryrapier"
     },
     {
@@ -1629,7 +1629,7 @@
         "damage": "d10+11 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "legendaryhalberd"
     },
@@ -1680,7 +1680,7 @@
         "damage": "d8+12 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia.",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "legendarybow"
     },
@@ -1694,8 +1694,8 @@
         "range": "Mischia",
         "damage": "d10+9 fis",
         "burden": "A-due-mani",
-        "feat_name": "Rapido",
-        "feat_text": "Quando effettui un attacco, puoi marcare Stress per prendere di mira un'altra creatura entro la portata.",
+        "feat_name": "Rapida",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "dualsword"
     },
     {
@@ -1709,7 +1709,7 @@
         "damage": "d10+11 fis",
         "burden": "A-una-mano",
         "feat_name": "Concussivo",
-        "feat_text": "Con un attacco riuscito, puoi spendere una Speranza per respingere il bersaglio a distanza Lontana.",
+        "feat_text": "Dopo un attacco riuscito, potete spendere una Speranza per spingere indietro il bersaglio fino a distanza Lontana.",
         "icon": "impactgauntlet"
     },
     {
@@ -1723,7 +1723,7 @@
         "damage": "d12+13 fis",
         "burden": "A-due-mani",
         "feat_name": "Distruttiva",
-        "feat_text": "-1 ad Agilità; con un attacco riuscito, tutti gli avversari a distanza Prossima devono marcare Stress.",
+        "feat_text": "−1 all’Agilità; in caso di attacco riuscito, tutti gli avversari entro distanza Prossima devono marcare uno Stress.",
         "agility": "-1",
         "icon": "sledgeaxe"
     },
@@ -1738,7 +1738,7 @@
         "damage": "d8+9 fis",
         "burden": "A-una-mano",
         "feat_name": "Seghettato",
-        "feat_text": "Quando ottieni 1 su un dado di danno, infligge invece 8 danni.",
+        "feat_text": "Quando ottenete 1 su un dado di danno, infliggete invece 8 danni.",
         "icon": "curveddagger"
     },
     {
@@ -1752,7 +1752,7 @@
         "damage": "d8+10 fis",
         "burden": "A-due-mani",
         "feat_name": "Allungata",
-        "feat_text": "L'attacco di questa arma colpisce tutti gli avversari in linea entro la portata.",
+        "feat_text": "L’attacco di quest’arma colpisce tutti gli avversari in linea entro la portata.",
         "icon": "extendedpolearm"
     },
     {
@@ -1766,7 +1766,7 @@
         "damage": "d8+9 fis",
         "burden": "A-due-mani",
         "feat_name": "Uncinante",
-        "feat_text": "Con un attacco riuscito, puoi spendere una Speranza per Trattenere il bersaglio o tirarlo a distanza di Mischia con te.",
+        "feat_text": "In caso di attacco riuscito, potete spendere una Speranza per Trattenere il bersaglio o trascinarlo entro una distanza di Mischia da voi.",
         "icon": "swingingblade"
     },
     {
@@ -1780,7 +1780,7 @@
         "damage": "d6+11 fis",
         "burden": "A-due-mani",
         "feat_name": "Rimbalzo",
-        "feat_text": "Marca 1 o più Stress per colpire altrettanti bersagli entro la portata dell'attacco.",
+        "feat_text": "Marcate 1 o più punti Stress per colpire altrettanti bersagli entro portata.",
         "icon": "ricochetaxes"
     },
     {
@@ -1794,7 +1794,7 @@
         "damage": "d6+11 fis",
         "burden": "A-due-mani",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "aantaribow"
     },
     {
@@ -1808,7 +1808,7 @@
         "damage": "d6+12 fis",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tira un d6. Con un 1, devi marcare Stress per ricaricare quest'arma prima di poterla usare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "handcannon"
     },
     {
@@ -1848,7 +1848,7 @@
         "icon": "legendaryrings"
     },
     {
-        "name": "Rune Mistiche Leggendari",
+        "name": "Rune Mistiche Leggendarie",
         "original": "Legendary Hand Runes",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -1870,7 +1870,7 @@
         "damage": "d8+9 mag",
         "burden": "A-una-mano",
         "feat_name": "Ritornante",
-        "feat_text": "Quando questa arma viene lanciata entro la sua portata, ricompare nella tua mano immediatamente dopo l'attacco.",
+        "feat_text": "Quando quest’arma viene lanciata entro la sua portata, ritorna in mano immediatamente dopo l’attacco.",
         "icon": "legendaryreturning"
     },
     {
@@ -1908,7 +1908,7 @@
         "damage": "d6+9 mag",
         "burden": "A-due-mani",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche: Presenza, Mischia, d8+6..",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Presenza, Mischia, d8+6.",
         "icon": "legendaryscepter"
     },
     {
@@ -1934,7 +1934,7 @@
         "damage": "d6+9 mag",
         "burden": "A-due-mani",
         "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "legendarygreatstaff"
     },
     {
@@ -1947,8 +1947,8 @@
         "range": "Mischia",
         "damage": "d10+11 mag",
         "burden": "A-due-mani",
-        "feat_name": "Caldo",
-        "feat_text": "Questa arma taglia attraverso il materiale solido.",
+        "feat_name": "Calda",
+        "feat_text": "Quest’arma può tagliare materiali solidi.",
         "icon": "swordoflightflame"
     },
     {
@@ -1962,7 +1962,7 @@
         "damage": "d10+9 mag",
         "burden": "A-due-mani",
         "feat_name": "Risucchio Vitale",
-        "feat_text": "Con un attacco riuscito, tira un d6. Con un risultato di 6, recuperi un Punto Ferita o rimuovi Stress.",
+        "feat_text": "In caso di attacco riuscito, tirate un d6. Con un 6, curate un Punto Ferita o rimuovete uno Stress.",
         "icon": "siphoninggauntlets"
     },
     {
@@ -1976,7 +1976,7 @@
         "damage": "d10+9 mag",
         "burden": "A-due-mani",
         "feat_name": "Avido",
-        "feat_text": "Spendi una manciata d'oro per ottenere un bonus +1 alla tua Competenza su un tiro di danno.",
+        "feat_text": "Spendete una manciata d’oro per ottenere bonus +1 alla vostra Competenza in un tiro di danno.",
         "icon": "midasscythe"
     },
     {
@@ -1989,8 +1989,8 @@
         "range": "Ravvicinata",
         "damage": "d8+9 mag",
         "burden": "A-una-mano",
-        "feat_name": "Potente",
-        "feat_text": "Con un attacco riuscito, tira un dado di danno aggiuntivo e scarta il risultato più basso.",
+        "feat_name": "Potenti",
+        "feat_text": "In caso di attacco riuscito, tirate un dado di danno aggiuntivo e scartate il risultato più basso.",
         "icon": "floatingbladeshards"
     },
     {
@@ -2004,7 +2004,7 @@
         "damage": "d20+7 mag",
         "burden": "A-due-mani",
         "feat_name": "Doloroso",
-        "feat_text": "Ogni volta che effettui un attacco riuscito, devi marcare Stress.",
+        "feat_text": "Ogni volta che effettuate un attacco riuscito, dovete marcare uno Stress.",
         "icon": "bloodstaff"
     },
     {
@@ -2018,7 +2018,7 @@
         "damage": "d6+13 mag",
         "burden": "A-due-mani",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri attacco.",
+        "feat_text": "+1 ai tiri attacco",
         "icon": "thistlebow"
     },
     {
@@ -2032,7 +2032,7 @@
         "damage": "d8+13 mag",
         "burden": "A-una-mano",
         "feat_name": "Torcitempo",
-        "feat_text": "Puoi scegliere il bersaglio del tuo attacco dopo aver effettuato il tiro attacco.",
+        "feat_text": "Potete scegliere il bersaglio dopo aver effettuato il tiro attacco.",
         "icon": "wandofessek"
     },
     {
@@ -2046,7 +2046,7 @@
         "damage": "d6+13 mag",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tira un d6. Con un risultato di 1, devi marcare Stress per ricaricare quest'arma prima di poterla usare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "magusrevolver"
     },
     {
@@ -2060,7 +2060,7 @@
         "damage": "d6+9 mag",
         "burden": "A-due-mani",
         "feat_name": "Doppio Colpo",
-        "feat_text": "Ottieni un bonus ai tuoi tiri di danno pari al tuo livello.",
+        "feat_text": "Ottenete un bonus al tiro per i danni pari al vostro livello.",
         "icon": "fusiongloves"
     },
     {
@@ -2073,8 +2073,8 @@
         "range": "Mischia",
         "damage": "d8 fis",
         "burden": "A-una-mano",
-        "feat_name": "Accoppiato",
-        "feat_text": "+2 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_name": "Accoppiata",
+        "feat_text": "+2 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "shortsword"
     },
     {
@@ -2089,7 +2089,7 @@
         "damage": "d4 fis",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "+1 al Punteggio di Armatura.",
+        "feat_text": "+1 al Punteggio di Armatura",
         "icon": "roundshield"
     },
     {
@@ -2104,7 +2104,7 @@
         "damage": "d6 fis",
         "burden": "A-una-mano",
         "feat_name": "Barriera",
-        "feat_text": "+2 al Punteggio di Armatura; -1 all'Evasione.",
+        "feat_text": "+2 al Punteggio di Armatura; −1 all’Evasione",
         "evasion": "-1",
         "armorScore": "+2",
         "icon": "towershield"
@@ -2120,7 +2120,7 @@
         "damage": "d8 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "+2 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_text": "+2 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "smalldagger"
     },
     {
@@ -2148,7 +2148,7 @@
         "damage": "d6 fis",
         "burden": "A-una-mano",
         "feat_name": "Agganciato",
-        "feat_text": "Se l'attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
+        "feat_text": "Se l’attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
         "icon": "grappler"
     },
     {
@@ -2173,8 +2173,8 @@
         "range": "Mischia",
         "damage": "d8+2 fis",
         "burden": "A-una-mano",
-        "feat_name": "Accoppiato",
-        "feat_text": "+3 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_name": "Accoppiata",
+        "feat_text": "+3 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "improvedsword"
     },
     {
@@ -2188,7 +2188,7 @@
         "damage": "d4+2 fis",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "+2 al Punteggio di Armatura.",
+        "feat_text": "+2 al Punteggio di Armatura",
         "armor_score": "+2",
         "icon": "improvedroundshield"
     },
@@ -2203,7 +2203,7 @@
         "damage": "d6+2 fis",
         "burden": "A-una-mano",
         "feat_name": "Barriera",
-        "feat_text": "+3 al Punteggio di Armatura; -1 all'Evasione.",
+        "feat_text": "+3 al Punteggio di Armatura; −1 all’Evasione",
         "armor_score": "+3",
         "evasion": "-1",
         "icon": "improvedtowershield"
@@ -2219,7 +2219,7 @@
         "damage": "d8+2 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "+3 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_text": "+3 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "improvedsmalldagger"
     },
     {
@@ -2247,7 +2247,7 @@
         "damage": "d6+2 fis",
         "burden": "A-una-mano",
         "feat_name": "Agganciato",
-        "feat_text": "Se l'attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
+        "feat_text": "Se l’attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
         "icon": "grappler"
     },
     {
@@ -2272,8 +2272,8 @@
         "range": "Mischia",
         "damage": "d6+2 fis",
         "burden": "A-una-mano",
-        "feat_name": "Doppia funzione",
-        "feat_text": "+1 al Punteggio di Armatura; +1 al danno dell'arma primaria a distanza di Mischia.",
+        "feat_name": "Doppia Funzione",
+        "feat_text": "+1 al Punteggio di Armatura; +1 al danno dell’arma primaria entro distanza di Mischia",
         "armor_score": "+1",
         "icon": "spikedshield"
     },
@@ -2288,7 +2288,7 @@
         "damage": "d6+2 fis",
         "burden": "A-una-mano",
         "feat_name": "Parata",
-        "feat_text": "Quando venite attaccati, tirate i dadi di danno. Se uno dei dadi di danno dell'attaccante ha lo stesso valore di uno dei vostri, i risultati corrispondenti vengono scartati dai dadi di danno dell'attaccante prima di calcolare il danno subito.",
+        "feat_text": "Quando venite attaccati, tirate i dadi di danno. Se uno dei dadi di danno dell’attaccante ha lo stesso valore di uno dei vostri, i risultati corrispondenti vengono scartati dai dadi di danno dell’attaccante prima di calcolare il danno subito.",
         "icon": "parryingdagger"
     },
     {
@@ -2302,7 +2302,7 @@
         "damage": "d6+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Ritornante",
-        "feat_text": "Quando questa arma viene lanciata entro la sua portata, ricompare nella tua mano immediatamente dopo l'attacco.",
+        "feat_text": "Quando quest’arma viene lanciata entro la sua portata, ritorna in mano immediatamente dopo l’attacco.",
         "icon": "returningaxe"
     },
     {
@@ -2315,8 +2315,8 @@
         "range": "Mischia",
         "damage": "d8+4 fis",
         "burden": "A-una-mano",
-        "feat_name": "Accoppiato",
-        "feat_text": "+4 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_name": "Accoppiata",
+        "feat_text": "+4 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "advancedsword"
     },
     {
@@ -2330,7 +2330,7 @@
         "damage": "d4+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "+3 al Punteggio di Armatura.",
+        "feat_text": "+3 al Punteggio di Armatura",
         "armor_score": "+3",
         "icon": "advancedroundshield"
     },
@@ -2345,7 +2345,7 @@
         "damage": "d6+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Barriera",
-        "feat_text": "+4 al Punteggio di Armatura; -1 all'Evasione.",
+        "feat_text": "+4 al Punteggio di Armatura; −1 all’Evasione",
         "armor_score": "+4",
         "evasion": "-1",
         "icon": "advancedtowershield"
@@ -2361,7 +2361,7 @@
         "damage": "d8+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "+4 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_text": "+4 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "advancedsmalldagger"
     },
     {
@@ -2389,7 +2389,7 @@
         "damage": "d6+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Agganciato",
-        "feat_text": "Se l'attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
+        "feat_text": "Se l’attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
         "icon": "grappler"
     },
     {
@@ -2415,7 +2415,7 @@
         "damage": "d4+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Deflettente",
-        "feat_text": "Al prossimo attacco, potete marcare una Casella Armatura per ottenere un bonus all'Evasione pari al Punteggio di Armatura.",
+        "feat_text": "Al prossimo attacco, potete marcare una Casella Armatura per ottenere un bonus all’Evasione pari al Punteggio attuale di Armatura.",
         "icon": "buckler"
     },
     {
@@ -2429,11 +2429,11 @@
         "damage": "d6+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Infuso",
-        "feat_text": "Segna Stress per ottenere un bonus di +1 alla tua Competenza su un attacco con arma primaria.",
+        "feat_text": "Marcate uno Stress per ottenere bonus +1 alla Competenza per un attacco con l’arma primaria.",
         "icon": "poweredgauntlet"
     },
     {
-        "name": "Frombola a Mano",
+        "name": "Fionda",
         "original": "Hand Sling",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
@@ -2443,7 +2443,7 @@
         "damage": "d6+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Questa arma può essere usata anche con queste statistiche: Agilità, Ravvicinata, d8+4.",
+        "feat_text": "Quest’arma può essere usata anche con le seguenti statistiche — Astuzia, Ravvicinata, d8+4.",
         "icon": ""
     },
     {
@@ -2456,8 +2456,8 @@
         "range": "Mischia",
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
-        "feat_name": "Accoppiato",
-        "feat_text": "+5 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_name": "Accoppiata",
+        "feat_text": "+5 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "legendaryshortsword"
     },
     {
@@ -2471,7 +2471,7 @@
         "damage": "d4+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "+4 al Punteggio di Armatura.",
+        "feat_text": "+4 al Punteggio di Armatura",
         "armor_score": "+4",
         "icon": "legendaryroundshield"
     },
@@ -2486,7 +2486,7 @@
         "damage": "d6+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Barriera",
-        "feat_text": "+5 al Punteggio di Armatura; -1 all'Evasione.",
+        "feat_text": "+5 al Punteggio di Armatura; −1 all’Evasione",
         "armor_score": "+5",
         "evasion": "-1",
         "icon": "legendarytowershield"
@@ -2502,7 +2502,7 @@
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "+5 al danno dell'arma primaria contro i bersagli a distanza di Mischia.",
+        "feat_text": "+5 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "legendarysmalldagger"
     },
     {
@@ -2530,7 +2530,7 @@
         "damage": "d6+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Agganciato",
-        "feat_text": "Se l'attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
+        "feat_text": "Se l’attacco ha successo, potete trascinare il bersaglio a distanza di Mischia.",
         "icon": "grappler"
     },
     {
@@ -2556,11 +2556,11 @@
         "damage": "d4+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Riparo",
-        "feat_text": "Quando marcate uno Slot Armatura, riduce il danno per voi e per tutti gli alleati entro distanza di Mischia da voi che hanno subito lo stesso attacco.",
+        "feat_text": "Quando marcate una Casella Armatura, riducete il danno subito a voi e a tutti gli alleati entro una distanza di Mischia da voi che hanno subito lo stesso attacco.",
         "icon": "braveshield"
     },
     {
-        "name": "Artigli a Nocchiere",
+        "name": "Nocche Artigliate",
         "original": "Knuckle Claws",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
@@ -2569,8 +2569,8 @@
         "range": "Mischia",
         "damage": "d6+8 fis",
         "burden": "A-una-mano",
-        "feat_name": "Doppio Colpo",
-        "feat_text": "Quando effettui un attacco con l'arma primaria, puoi infliggere danno a un altro bersaglio a distanza di Mischia.",
+        "feat_name": "Raddoppio",
+        "feat_text": "Quando effettuate un attacco con l’arma primaria, potete infliggere danni a un altro bersaglio entro distanza di Mischia.",
         "icon": "knuckleclaws"
     },
     {
@@ -2584,7 +2584,7 @@
         "damage": "d4 fis",
         "burden": "A-una-mano",
         "feat_name": "Sotto Tiro",
-        "feat_text": "Con un attacco riuscito, il tuo prossimo attacco contro lo stesso bersaglio con la tua arma primaria riesce automaticamente.",
+        "feat_text": "Dopo un attacco riuscito, il vostro prossimo attacco contro lo stesso bersaglio effettuato con l’arma primaria avrà automaticamente successo.",
         "icon": "primershard"
     },
     {
@@ -2654,7 +2654,7 @@
         "damage": "d12+3 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all’Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "wheelchair"
     },
@@ -2669,7 +2669,7 @@
         "damage": "d12+6 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all’Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "wheelchair"
     },
@@ -2684,7 +2684,7 @@
         "damage": "d12+9 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all’Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "wheelchair"
     },
@@ -2699,7 +2699,7 @@
         "damage": "d12+12 fis",
         "burden": "A-due-mani",
         "feat_name": "Pesante",
-        "feat_text": "-1 all’Evasione.",
+        "feat_text": "−1 all’Evasione",
         "evasion": "-1",
         "icon": "wheelchair"
     },
@@ -2714,7 +2714,7 @@
         "damage": "d6 mag",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri per colpire.",
+        "feat_text": "+1 al tiro attacco",
         "icon": "wheelchair"
     },
     {
@@ -2728,7 +2728,7 @@
         "damage": "d6+3 mag",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri per colpire.",
+        "feat_text": "+1 al tiro attacco",
         "icon": "wheelchair"
     },
     {
@@ -2742,7 +2742,7 @@
         "damage": "d6+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri per colpire.",
+        "feat_text": "+1 al tiro attacco",
         "icon": "wheelchair"
     },
     {
@@ -2756,7 +2756,7 @@
         "damage": "d6+9 mag",
         "burden": "A-una-mano",
         "feat_name": "Affidabile",
-        "feat_text": "+1 ai tiri per colpire.",
+        "feat_text": "+1 al tiro attacco",
         "icon": "wheelchair"
     },
     {
@@ -2769,13 +2769,13 @@
         "range": "Mischia",
         "damage": "d10+3 fis",
         "burden": "A-due-mani",
-        "feat_name": "Rapido",
-        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per bersagliare un'altra creatura entro la distanza.",
+        "feat_name": "Rapida",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per attaccare un’altra creatura entro portata.",
         "icon": "katana",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni",
+        "name": "Tirapugni d'Ottone",
         "original": "Brass Knuckles",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2785,9 +2785,7 @@
         "damage": "d8+1 fis",
         "burden": "A-una-mano",
         "icon": "brassknuckles",
-        "source": "Hope & Fear",
-        "feat_name": "Accoppiato",
-        "feat_text": "bonus +2 al danno dell'arma primaria contro bersagli a distanza di Mischia"
+        "source": "Hope & Fear"
     },
     {
         "name": "Scimitarra",
@@ -2803,7 +2801,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale Intricato",
+        "name": "Pugnale Ritorto",
         "original": "Twisted Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2813,12 +2811,12 @@
         "damage": "d8 fis",
         "burden": "A-una-mano",
         "feat_name": "Perforante",
-        "feat_text": "Il danno inflitto con quest'arma tratta la soglia Maggiore del bersaglio come se avesse una penalità di -2.",
+        "feat_text": "La soglia di danno Maggiore del bersaglio diminuisce di 2 contro quest’arma.",
         "icon": "twisteddagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Spada Frusta",
+        "name": "Spada a Frusta",
         "original": "Whipsword",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2828,12 +2826,12 @@
         "damage": "d8 fis",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Astuzia, Mischia, d10.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Astuzia, Mischia, d10.",
         "icon": "whipsword",
         "source": "Hope & Fear"
     },
     {
-        "name": "Dardo a Corda",
+        "name": "Dardo di Corda",
         "original": "Rope Dart",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2846,7 +2844,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Luminosa",
+        "name": "Spada Lucente",
         "original": "Brightsword",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2859,7 +2857,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Lama d'Ombra",
+        "name": "Lama dell'Ombra",
         "original": "Shadowblade",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2868,8 +2866,8 @@
         "range": "Mischia",
         "damage": "d8 fis o mag",
         "burden": "A-una-mano",
-        "feat_name": "Ultraterreno",
-        "feat_text": "Con un attacco riuscito, potete infliggere danni fisici o magici.",
+        "feat_name": "Ultraterrena",
+        "feat_text": "In caso di attacco riuscito, potete infliggere danni fisici o magici.",
         "icon": "shadowblade",
         "source": "Hope & Fear"
     },
@@ -2883,13 +2881,13 @@
         "range": "Ravvicinata",
         "damage": "d6+1 mag",
         "burden": "A-una-mano",
-        "feat_name": "Rimbalzo",
-        "feat_text": "Quando lanciate quest'arma, ritorna nella vostra mano. Quando effettuate un attacco, potete marcare uno Stress per colpire un'altra creatura entro distanza Prossima dal primo bersaglio con quell'attacco.",
+        "feat_name": "Colpo di Rimbalzo",
+        "feat_text": "L’arma ritorna nella vostra mano dopo averla lanciata. Quando attaccate, potete marcare uno Stress per bersagliare un’altra creatura entro distanza Prossima dal primo bersaglio.",
         "icon": "enchantedchakram",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale da Incantatore",
+        "name": "Pugnale da Lancio",
         "original": "Casting Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2899,12 +2897,12 @@
         "damage": "d6 mag",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Istinto, Mischia, d8.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Istinto, Mischia, d8.",
         "icon": "castingdagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pistola a Ruota Runica",
+        "name": "Pistola Runica",
         "original": "Runelock Pistol",
         "primary_or_secondary": "Primaria",
         "tier": "1",
@@ -2914,7 +2912,7 @@
         "damage": "d6+3 mag",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Con un risultato di 1, dovete marcare uno Stress per ricaricare quest'arma prima di poter sparare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "runelockpistol",
         "source": "Hope & Fear"
     },
@@ -2928,8 +2926,8 @@
         "range": "Remota",
         "damage": "d10+3 mag",
         "burden": "A-due-mani",
-        "feat_name": "Mirato",
-        "feat_text": "Il vostro attacco ha svantaggio se il bersaglio si trova entro distanza Prossima da voi o entro distanza di Mischia da uno dei vostri alleati. Potete marcare uno Stress per ignorare questa penalità.",
+        "feat_name": "Mirare",
+        "feat_text": "L’attacco ha svantaggio se prendete di mira un bersaglio entro distanza Prossima da voi o di Mischia da un vostro alleato. Potete marcare uno Stress per ignorare lo svantaggio.",
         "icon": "arcanerifle",
         "source": "Hope & Fear"
     },
@@ -2943,13 +2941,13 @@
         "range": "Mischia",
         "damage": "d10+6 fis",
         "burden": "A-due-mani",
-        "feat_name": "Rapido",
-        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per bersagliare un'altra creatura entro la distanza.",
+        "feat_name": "Rapida",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per attaccare un’altra creatura entro portata.",
         "icon": "katana",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni Perfezionato",
+        "name": "Tirapugni d’Ottone Perfezionati",
         "original": "Improved Brass Knuckles",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -2975,7 +2973,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale Intricato Perfezionato",
+        "name": "Pugnale Ritorto Perfezionato",
         "original": "Improved Twisted Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -2985,12 +2983,12 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Perforante",
-        "feat_text": "Il danno inflitto con quest'arma tratta la soglia Maggiore del bersaglio come se avesse una penalità di -2.",
+        "feat_text": "La soglia di danno Maggiore del bersaglio diminuisce di 2 contro quest’arma.",
         "icon": "twisteddagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Spada Frusta Perfezionata",
+        "name": "Spada a Frusta Perfezionata",
         "original": "Improved Whipsword",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3000,12 +2998,12 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Astuzia, Mischia, d10+3.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Astuzia, Mischia, d10+3.",
         "icon": "whipsword",
         "source": "Hope & Fear"
     },
     {
-        "name": "Dardo a Corda Perfezionato",
+        "name": "Dardo di Corda Perfezionato",
         "original": "Improved Rope Dart",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3018,7 +3016,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Picco da Guerra",
+        "name": "Piccone d’Arme",
         "original": "War Pick",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3028,7 +3026,7 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Letale",
-        "feat_text": "Quando infliggete danno Grave, il bersaglio deve marcare un Punto Ferita aggiuntivo.",
+        "feat_text": "Quando infliggete danno Grave, il bersaglio subisce un PF aggiuntivo.",
         "icon": "warpick",
         "source": "Hope & Fear"
     },
@@ -3058,12 +3056,12 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Parata",
-        "feat_text": "Quando venite attaccati, tirate i dadi di danno di quest'arma. Se uno qualsiasi dei dadi di danno dell'attaccante ottiene lo stesso valore dei vostri dadi, i risultati corrispondenti vengono scartati dai dadi di danno dell'attaccante prima che il danno che subite venga calcolato.",
+        "feat_text": "Quando venite attaccati, tirate i dadi di danno di quest’arma. Scartate ogni dado di danno dell’avversario che abbia ottenuto lo stesso risultato dei vostri prima di calcolare il danno totale.",
         "icon": "bladedfan",
         "source": "Hope & Fear"
     },
     {
-        "name": "Bisturi del Chirurgo",
+        "name": "Bisturi di Cyrurgien",
         "original": "Cyrurgien’s Scalpel",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3073,12 +3071,12 @@
         "damage": "d8+3 fis",
         "burden": "A-una-mano",
         "feat_name": "Spaventoso",
-        "feat_text": "Con un attacco riuscito, il bersaglio deve marcare uno Stress.",
+        "feat_text": "In caso di attacco riuscito, il bersaglio deve marcare uno Stress.",
         "icon": "cyrurgiensscalpel",
         "source": "Hope & Fear"
     },
     {
-        "name": "Lancia da Torneo",
+        "name": "Lancia da Cavaliere",
         "original": "Lance",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3088,7 +3086,7 @@
         "damage": "d10+5 fis",
         "burden": "A-due-mani",
         "feat_name": "Ingombrante",
-        "feat_text": "-1 ad Astuzia",
+        "feat_text": "−1 all’Astuzia",
         "finesse": "-1",
         "icon": "lance",
         "source": "Hope & Fear"
@@ -3103,13 +3101,13 @@
         "range": "Prossima",
         "damage": "d6+6 fis",
         "burden": "A-una-mano",
-        "feat_name": "Scorta",
-        "feat_text": "Potete lanciare quest'arma a un bersaglio entro distanza Lontana effettuando un tiro attacco usando Agilità senza doverla recuperare, poiché ne avete sempre un'altra a portata di mano.",
+        "feat_name": "A Volontà",
+        "feat_text": "Potete lanciare un giavellotto a un bersaglio entro distanza Lontana con un tiro attacco di Agilità senza doverlo recuperare; ne avete sempre un altro a disposizione.",
         "icon": "javelins",
         "source": "Hope & Fear"
     },
     {
-        "name": "Luminosa Perfezionata",
+        "name": "Spada Lucente Perfezionata",
         "original": "Improved Brightsword",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3122,7 +3120,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Lama d'Ombra Perfezionata",
+        "name": "Lama dell’Ombra Perfezionata",
         "original": "Improved Shadowblade",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3131,8 +3129,8 @@
         "range": "Mischia",
         "damage": "d8+3 fis o mag",
         "burden": "A-una-mano",
-        "feat_name": "Ultraterreno",
-        "feat_text": "Con un attacco riuscito, potete infliggere danni fisici o magici.",
+        "feat_name": "Ultraterrena",
+        "feat_text": "In caso di attacco riuscito, potete infliggere danni fisici o magici.",
         "icon": "improvedshadowblade",
         "source": "Hope & Fear"
     },
@@ -3146,13 +3144,13 @@
         "range": "Ravvicinata",
         "damage": "d6+4 mag",
         "burden": "A-una-mano",
-        "feat_name": "Rimbalzo",
-        "feat_text": "Quando lanciate quest'arma, ritorna nella vostra mano. Quando effettuate un attacco, potete marcare uno Stress per colpire un'altra creatura entro distanza Prossima dal primo bersaglio con quell'attacco.",
+        "feat_name": "Colpo di Rimbalzo",
+        "feat_text": "L’arma ritorna nella vostra mano dopo averla lanciata. Quando attaccate, potete marcare uno Stress per bersagliare un’altra creatura entro distanza Prossima dal primo bersaglio.",
         "icon": "improvedenchantedchakram",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale da Incantatore Perfezionato",
+        "name": "Pugnale da Lancio Perfezionato",
         "original": "Improved Casting Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3162,12 +3160,12 @@
         "damage": "d6+3 mag",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Istinto, Mischia, d8+3.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Istinto, Mischia, d8+3.",
         "icon": "improvedcastingdagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pistola a Ruota Runica Perfezionata",
+        "name": "Pistola Runica Perfezionata",
         "original": "Improved Runelock Pistol",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3177,7 +3175,7 @@
         "damage": "d6+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Con un risultato di 1, dovete marcare uno Stress per ricaricare quest'arma prima di poter sparare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "improvedrunelockpistol",
         "source": "Hope & Fear"
     },
@@ -3191,13 +3189,13 @@
         "range": "Remota",
         "damage": "d10+6 mag",
         "burden": "A-due-mani",
-        "feat_name": "Mirato",
-        "feat_text": "Il vostro attacco ha svantaggio se il bersaglio si trova entro distanza Prossima da voi o entro distanza di Mischia da uno dei vostri alleati. Potete marcare uno Stress per ignorare questa penalità.",
+        "feat_name": "Mirare",
+        "feat_text": "L’attacco ha svantaggio se prendete di mira un bersaglio entro distanza Prossima da voi o di Mischia da un vostro alleato. Potete marcare uno Stress per ignorare lo svantaggio.",
         "icon": "improvedarcanerifle",
         "source": "Hope & Fear"
     },
     {
-        "name": "Mazza da Passeggio Incantata",
+        "name": "Shillelagh Incantato",
         "original": "Enchanted Shillelagh",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3206,14 +3204,14 @@
         "range": "Mischia",
         "damage": "d8+3 mag",
         "burden": "A-una-mano",
-        "feat_name": "Protettrice",
-        "feat_text": "+1 al vostro Punteggio di Armatura",
+        "feat_name": "Protettore",
+        "feat_text": "+1 al Punteggio di Armatura",
         "armor_score": "+1",
         "icon": "enchantedshillelagh",
         "source": "Hope & Fear"
     },
     {
-        "name": "Rasoio del Trasporto",
+        "name": "Rasoio della Dislocazione",
         "original": "Displacement Razor",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3222,13 +3220,13 @@
         "range": "Mischia",
         "damage": "d8+3 mag",
         "burden": "A-due-mani",
-        "feat_name": "Omnipresente",
-        "feat_text": "Potete effettuare attacchi contro bersagli entro distanza Remota, ma dovete farlo con svantaggio.",
+        "feat_name": "Onnipresente",
+        "feat_text": "Potete attaccare bersagli fino a distanza Remota, ma con svantaggio.",
         "icon": "displacementrazor",
         "source": "Hope & Fear"
     },
     {
-        "name": "Bracciali Incantati",
+        "name": "Braccialetti Stregati",
         "original": "Spellbound Bangles",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3251,7 +3249,7 @@
         "damage": "d8+3 mag",
         "burden": "A-una-mano",
         "feat_name": "Ustionante",
-        "feat_text": "Quando ottenete il risultato massimo su un dado di danno, il bersaglio deve marcare uno Stress.",
+        "feat_text": "Quando ottenete il punteggio massimo su un dado di danno, il bersaglio deve marcare uno Stress.",
         "icon": "furygem",
         "source": "Hope & Fear"
     },
@@ -3265,13 +3263,13 @@
         "range": "Ravvicinata",
         "damage": "d8+3 mag",
         "burden": "A-due-mani",
-        "feat_name": "Salva",
-        "feat_text": "Spendete una Speranza per bersagliare un gruppo di creature entro la distanza. I bersagli contro cui avete successo subiscono danni dimezzati.",
+        "feat_name": "Rinvigorente",
+        "feat_text": "Dopo un attacco riuscito, tirate un d4. Se ottenete 4, rimuovete uno Stress.",
         "icon": "enchantedlute",
         "source": "Hope & Fear"
     },
     {
-        "name": "Arco Splintershaft",
+        "name": "Arco di Schegge",
         "original": "Splintershaft Bow",
         "primary_or_secondary": "Primaria",
         "tier": "2",
@@ -3280,13 +3278,13 @@
         "range": "Lontana",
         "damage": "d6+6 mag",
         "burden": "A-due-mani",
-        "feat_name": "Salva",
-        "feat_text": "Spendete una Speranza per bersagliare un gruppo di creature entro la portata. I bersagli contro cui avete successo subiscono danni dimezzati.",
+        "feat_name": "Salva di Frecce",
+        "feat_text": "Spendete una Speranza per bersagliare un gruppo di creature entro portata. I bersagli colpiti subiscono metà dei danni.",
         "icon": "splintershaftbow",
         "source": "Hope & Fear"
     },
     {
-        "name": "Katana Avanzata",
+        "name": "Katana Superiore",
         "original": "Advanced Katana",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3295,13 +3293,13 @@
         "range": "Mischia",
         "damage": "d10+9 fis",
         "burden": "A-due-mani",
-        "feat_name": "Rapido",
-        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per bersagliare un'altra creatura entro la distanza.",
+        "feat_name": "Rapida",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per attaccare un’altra creatura entro portata.",
         "icon": "katana",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni Avanzato",
+        "name": "Tirapugni d’Ottone Superiore",
         "original": "Advanced Brass Knuckles",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3314,7 +3312,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Scimitarra Avanzata",
+        "name": "Scimitarra Superiore",
         "original": "Advanced Scimitar",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3327,7 +3325,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale Intricato Avanzato",
+        "name": "Pugnale Ritorto Superiore",
         "original": "Advanced Twisted Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3337,12 +3335,12 @@
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Perforante",
-        "feat_text": "Il danno inflitto con quest'arma tratta la soglia Maggiore del bersaglio come se avesse una penalità di -2.",
+        "feat_text": "La soglia di danno Maggiore del bersaglio diminuisce di 2 contro quest’arma.",
         "icon": "advancedtwisteddagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Spada Frusta Avanzata",
+        "name": "Spada a Frusta Superiore",
         "original": "Advanced Whipsword",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3352,12 +3350,12 @@
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Astuzia, Mischia, d10+6.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Astuzia, Mischia, d10+6.",
         "icon": "whipsword",
         "source": "Hope & Fear"
     },
     {
-        "name": "Dardo a Corda Avanzato",
+        "name": "Dardo di Corda Superiore",
         "original": "Advanced Rope Dart",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3370,7 +3368,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Martello Lampo",
+        "name": "Maglio Fulmineo",
         "original": "Blitz Hammer",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3379,8 +3377,8 @@
         "range": "Mischia",
         "damage": "d10+7 fis",
         "burden": "A-due-mani",
-        "feat_name": "Acceleratore",
-        "feat_text": "Una volta per scena, marcate uno Stress per muovervi a distanza Lontana e poi effettuare un attacco. Ottenete un bonus +1 alla vostra Competenza su questo attacco.",
+        "feat_name": "Accelerazione",
+        "feat_text": "Una volta per scena, potete marcare uno Stress per muovervi fino a distanza Lontana e attaccare. Ottenete +1 alla vostra Competenza per questo attacco.",
         "icon": "blitzhammer",
         "source": "Hope & Fear"
     },
@@ -3395,7 +3393,7 @@
         "damage": "d8+7 fis",
         "burden": "A-una-mano",
         "feat_name": "Perforante",
-        "feat_text": "Il danno inflitto con quest'arma tratta la soglia Maggiore del bersaglio come se avesse una penalità di -2.",
+        "feat_text": "La soglia di danno Maggiore del bersaglio diminuisce di 2 contro quest’arma.",
         "icon": "platinumestoc",
         "source": "Hope & Fear"
     },
@@ -3409,13 +3407,13 @@
         "range": "Prossima",
         "damage": "d10+5 fis",
         "burden": "A-due-mani",
-        "feat_name": "Puntamento",
-        "feat_text": "Quando un avversario entro la distanza di quest'arma vi infligge danno, potete marcare 2 Stress per costringerlo a marcare un Punto Ferita.",
+        "feat_name": "Preparata",
+        "feat_text": "Quando subite danno da un avversario entro la portata di quest’arma, potete marcare 2 Stress per infliggergli 1 Punto Ferita.",
         "icon": "soldierspike",
         "source": "Hope & Fear"
     },
     {
-        "name": "Falce Incatenata",
+        "name": "Falce a Catena",
         "original": "Chained Scythe",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3424,13 +3422,13 @@
         "range": "Prossima",
         "damage": "d10+5 fis",
         "burden": "A-due-mani",
-        "feat_name": "Rapido",
-        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per bersagliare un'altra creatura entro la distanza.",
+        "feat_name": "Rapida",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "chainedscythe",
         "source": "Hope & Fear"
     },
     {
-        "name": "Spada Canora",
+        "name": "Spada Canterina",
         "original": "Singing Sword",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3439,8 +3437,8 @@
         "range": "Prossima",
         "damage": "d8+5 fis",
         "burden": "A-una-mano",
-        "feat_name": "Ispiratrice",
-        "feat_text": "Quando ottenete un Successo Critico su un attacco, tutti i PG entro distanza Ravvicinata guadagnano una Speranza.",
+        "feat_name": "Incoraggiare",
+        "feat_text": "Quando ottenete un Successo Critico in un attacco, tutti i PG entro distanza Ravvicinata guadagnano una Speranza.",
         "icon": "singingsword",
         "source": "Hope & Fear"
     },
@@ -3454,13 +3452,13 @@
         "range": "Ravvicinata",
         "damage": "d8+7 fis",
         "burden": "A-una-mano",
-        "feat_name": "Rimbalzante",
-        "feat_text": "Quando lanciate quest'arma, ritorna nella vostra mano. Su un attacco fallito, potete ritirare il vostro attacco con svantaggio.",
+        "feat_name": "Sempre Con Voi",
+        "feat_text": "Quando scagliate quest’arma, vi ritorna in mano. Potete ripetere un tiro attacco fallito, ma subendo svantaggio.",
         "icon": "bladedstar",
         "source": "Hope & Fear"
     },
     {
-        "name": "Luminosa Avanzata",
+        "name": "Spada Lucente Superiore",
         "original": "Advanced Brightsword",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3473,7 +3471,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Lama d'Ombra Avanzata",
+        "name": "Lama dell’Ombra Superiore",
         "original": "Advanced Shadowblade",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3482,13 +3480,13 @@
         "range": "Mischia",
         "damage": "d8+6 fis o mag",
         "burden": "A-una-mano",
-        "feat_name": "Ultraterreno",
-        "feat_text": "Con un attacco riuscito, potete infliggere danni fisici o magici.",
+        "feat_name": "Ultraterrena",
+        "feat_text": "In caso di attacco riuscito, potete infliggere danni fisici o magici.",
         "icon": "improvedshadowblade",
         "source": "Hope & Fear"
     },
     {
-        "name": "Chakram Incantato Avanzato",
+        "name": "Chakram Incantato Superiore",
         "original": "Advanced Enchanted Chakram",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3497,13 +3495,13 @@
         "range": "Ravvicinata",
         "damage": "d6+7 mag",
         "burden": "A-una-mano",
-        "feat_name": "Rimbalzo",
-        "feat_text": "Quando lanciate quest'arma, ritorna nella vostra mano. Quando effettuate un attacco, potete marcare uno Stress per colpire un'altra creatura entro distanza Prossima dal primo bersaglio con quell'attacco.",
+        "feat_name": "Colpo di Rimbalzo",
+        "feat_text": "L’arma ritorna nella vostra mano dopo averla lanciata. Quando attaccate, potete marcare uno Stress per bersagliare un’altra creatura entro distanza Prossima dal primo bersaglio.",
         "icon": "improvedenchantedchakram",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale da Incantatore Avanzato",
+        "name": "Pugnale da Lancio Superiore",
         "original": "Advanced Casting Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3513,12 +3511,12 @@
         "damage": "d6+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Istinto, Mischia, d8+6.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Istinto, Mischia, d8+6.",
         "icon": "improvedcastingdagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pistola a Ruota Runica Avanzata",
+        "name": "Pistola Runica Superiore",
         "original": "Advanced Runelock Pistol",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3528,12 +3526,12 @@
         "damage": "d6+9 mag",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Con un risultato di 1, dovete marcare uno Stress per ricaricare quest'arma prima di poter sparare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "improvedrunelockpistol",
         "source": "Hope & Fear"
     },
     {
-        "name": "Fucile Arcano Avanzato",
+        "name": "Fucile Arcano Superiore",
         "original": "Advanced Arcane Rifle",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3542,13 +3540,13 @@
         "range": "Remota",
         "damage": "d10+9 mag",
         "burden": "A-due-mani",
-        "feat_name": "Mirato",
-        "feat_text": "Il vostro attacco ha svantaggio se il bersaglio si trova entro distanza Prossima da voi o entro distanza di Mischia da uno dei vostri alleati. Potete marcare uno Stress per ignorare questa penalità.",
+        "feat_name": "Mirare",
+        "feat_text": "L’attacco ha svantaggio se prendete di mira un bersaglio entro distanza Prossima da voi o di Mischia da un vostro alleato. Potete marcare uno Stress per ignorare lo svantaggio.",
         "icon": "improvedarcanerifle",
         "source": "Hope & Fear"
     },
     {
-        "name": "Maglio a Reazione",
+        "name": "Maglio a Razzo",
         "original": "Rocket Maul",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3558,7 +3556,7 @@
         "damage": "d10+7 mag",
         "burden": "A-due-mani",
         "feat_name": "Concussivo",
-        "feat_text": "Con un attacco riuscito, potete spendere una Speranza per spingere indietro il bersaglio fino a distanza Lontana.",
+        "feat_text": "Dopo un attacco riuscito, potete spendere una Speranza per spingere indietro il bersaglio fino a distanza Lontana.",
         "icon": "rocketmaul",
         "source": "Hope & Fear"
     },
@@ -3573,12 +3571,12 @@
         "damage": "d10+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Perforante",
-        "feat_text": "Il danno inflitto con quest'arma tratta la soglia Maggiore del bersaglio come se avesse una penalità di -2.",
+        "feat_text": "La soglia di danno Maggiore del bersaglio diminuisce di 2 contro quest’arma.",
         "icon": "crystalspear",
         "source": "Hope & Fear"
     },
     {
-        "name": "Bacchetta ad Arco",
+        "name": "Bacchetta Arcuante",
         "original": "Arc Wand",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3588,7 +3586,7 @@
         "damage": "d8+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Rimbalzo",
-        "feat_text": "Marcate un qualsiasi numero di Stress per bersagliare altrettante creature aggiuntive entro la distanza dell'attacco.",
+        "feat_text": "Marcate 1 o più punti Stress per colpire altrettanti bersagli entro portata.",
         "icon": "arcwand",
         "source": "Hope & Fear"
     },
@@ -3603,12 +3601,12 @@
         "damage": "d8+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Congelante",
-        "feat_text": "Quando un attacco da quest'arma costringe un bersaglio a marcare 2 o più PF, il bersaglio diventa temporaneamente *Trattenuto*.",
+        "feat_text": "Un bersaglio che subisce 2 o più Punti Ferita da quest’arma diventa temporaneamente *Trattenuto*.",
         "icon": "rimescepter",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pistola con Lama",
+        "name": "Gunblade",
         "original": "Gunblade",
         "primary_or_secondary": "Primaria",
         "tier": "3",
@@ -3618,7 +3616,7 @@
         "damage": "d6+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Agilità, Mischia, d8+6.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Agilità, Mischia, d8+6.",
         "icon": "gunblade",
         "source": "Hope & Fear"
     },
@@ -3632,8 +3630,8 @@
         "range": "Lontana",
         "damage": "d6+7 mag",
         "burden": "A-una-mano",
-        "feat_name": "Catalitico",
-        "feat_text": "Con un attacco riuscito, potete marcare uno Stress per concedere a un alleato entro distanza Ravvicinata un bonus +3 al suo prossimo tiro attacco.",
+        "feat_name": "Catalizzatore",
+        "feat_text": "Dopo un attacco riuscito, potete marcare uno Stress per assegnare a un alleato entro distanza Ravvicinata un bonus di +3 al prossimo tiro attacco.",
         "icon": "staffofaugma",
         "source": "Hope & Fear"
     },
@@ -3647,13 +3645,13 @@
         "range": "Mischia",
         "damage": "d10+12 fis",
         "burden": "A-due-mani",
-        "feat_name": "Rapido",
-        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per bersagliare un'altra creatura entro la distanza.",
+        "feat_name": "Rapida",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per attaccare un’altra creatura entro portata.",
         "icon": "legendarykatana",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni Leggendario",
+        "name": "Tirapugni d’Ottone Leggendario",
         "original": "Legendary Brass Knuckles",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3679,7 +3677,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale Intricato Leggendario",
+        "name": "Pugnale Ritorto Leggendario",
         "original": "Legendary Twisted Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3689,12 +3687,12 @@
         "damage": "d8+9 fis",
         "burden": "A-una-mano",
         "feat_name": "Perforante",
-        "feat_text": "Il danno inflitto con quest'arma tratta la soglia Maggiore del bersaglio come se avesse una penalità di -2.",
+        "feat_text": "La soglia di danno Maggiore del bersaglio diminuisce di 2 contro quest’arma.",
         "icon": "legendarytwisteddagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Spada Frusta Leggendaria",
+        "name": "Spada a Frusta Leggendaria",
         "original": "Legendary Whipsword",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3704,12 +3702,12 @@
         "damage": "d8+9 fis",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Astuzia, Mischia, d10+9.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Astuzia, Mischia, d10+9.",
         "icon": "whipsword",
         "source": "Hope & Fear"
     },
     {
-        "name": "Dardo a Corda Leggendario",
+        "name": "Dardo di Corda Leggendario",
         "original": "Legendary Rope Dart",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3722,7 +3720,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Artiglio di Drago Reciso",
+        "name": "Artiglio del Drago",
         "original": "Severed Dragon Claw",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3732,13 +3730,13 @@
         "damage": "d10+11 fis",
         "burden": "A-una-mano",
         "feat_name": "Distruttivo",
-        "feat_text": "-1 ad Agilità; con un attacco riuscito, tutti gli avversari entro distanza Prossima devono marcare uno Stress.",
+        "feat_text": "−1 all’Agilità. Dopo un attacco riuscito, tutti gli avversari entro distanza Prossima devono marcare uno Stress.",
         "agility": "-1",
         "icon": "severeddragonclaw",
         "source": "Hope & Fear"
     },
     {
-        "name": "Bastone dell'Infinito",
+        "name": "Bastone Infinito",
         "original": "Infinite Staff",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3747,8 +3745,8 @@
         "range": "Mischia",
         "damage": "d10+9 fis",
         "burden": "A-due-mani",
-        "feat_name": "Estensibile",
-        "feat_text": "Potete aumentare la distanza di quest'arma fino a Remota. Subite una penalità di -1 ai tiri attacco per ogni fascia di distanza di cui la aumentate (come da Mischia a Prossima, da Prossima a Ravvicinata o da Ravvicinata a Lontana).",
+        "feat_name": "Estensione",
+        "feat_text": "Potete incrementare la portata dell’arma fino a Remota. Ricevete una penalità di −1 al tiro attacco per ogni categoria di incremento (da Mischia a Prossima, da Prossima a Ravvicinata, o da Ravvicinata a Lontana).",
         "icon": "infinitestaff",
         "source": "Hope & Fear"
     },
@@ -3762,8 +3760,8 @@
         "range": "Prossima",
         "damage": "d10+9 fis",
         "burden": "A-due-mani",
-        "feat_name": "Devastante",
-        "feat_text": "Prima di effettuare un tiro attacco, potete marcare uno Stress per usare un d20 come dado di danno.",
+        "feat_name": "Devastatore",
+        "feat_text": "Prima di effettuare un tiro attacco, potete marcare uno Stress per usare il d20 come dado di danno.",
         "icon": "becdecorbin",
         "source": "Hope & Fear"
     },
@@ -3778,7 +3776,7 @@
         "damage": "d8+12 fis",
         "burden": "A-due-mani",
         "feat_name": "Incendiaria",
-        "feat_text": "-1 ad Agilità; con un attacco riuscito, tutte le creature entro distanza Prossima dal bersaglio devono marcare un Punto Ferita.",
+        "feat_text": "−1 all’Agilità. Dopo un attacco riuscito, tutte le creature entro distanza Prossima dal bersaglio subiscono 1 Punto Ferita.",
         "agility": "-1",
         "icon": "blackpowderserpentine",
         "source": "Hope & Fear"
@@ -3793,13 +3791,13 @@
         "range": "Lontana",
         "damage": "d6+11 fis",
         "burden": "A-una-mano",
-        "feat_name": "Rapido",
-        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per bersagliare un'altra creatura entro la distanza.",
+        "feat_name": "Rapida",
+        "feat_text": "Quando effettuate un attacco, potete marcare uno Stress per colpire un’altra creatura entro portata.",
         "icon": "clockworkcrossbow",
         "source": "Hope & Fear"
     },
     {
-        "name": "Archibugio",
+        "name": "Schioppo",
         "original": "Arquebus",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3809,12 +3807,12 @@
         "damage": "d8+10 fis",
         "burden": "A-due-mani",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Con un risultato di 1, dovete marcare uno Stress per ricaricare quest'arma prima di poter sparare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "arquebus",
         "source": "Hope & Fear"
     },
     {
-        "name": "Luminosa Leggendaria",
+        "name": "Spada Lucente Leggendaria",
         "original": "Legendary Brightsword",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3827,7 +3825,7 @@
         "source": "Hope & Fear"
     },
     {
-        "name": "Lama d'Ombra Leggendaria",
+        "name": "Lama dell’Ombra Leggendaria",
         "original": "Legendary Shadowblade",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3836,8 +3834,8 @@
         "range": "Mischia",
         "damage": "d8+9 fis o mag",
         "burden": "A-una-mano",
-        "feat_name": "Ultraterreno",
-        "feat_text": "Con un attacco riuscito, potete infliggere danni fisici o magici.",
+        "feat_name": "Ultraterrena",
+        "feat_text": "In caso di attacco riuscito, potete infliggere danni fisici o magici.",
         "icon": "legendaryshadowblade",
         "source": "Hope & Fear"
     },
@@ -3851,13 +3849,13 @@
         "range": "Ravvicinata",
         "damage": "d6+10 mag",
         "burden": "A-una-mano",
-        "feat_name": "Rimbalzo",
-        "feat_text": "Quando lanciate quest'arma, ritorna nella vostra mano. Quando effettuate un attacco, potete marcare uno Stress per colpire un'altra creatura entro distanza Prossima dal primo bersaglio con quell'attacco.",
+        "feat_name": "Colpo di Rimbalzo",
+        "feat_text": "L’arma ritorna nella vostra mano dopo averla lanciata. Quando attaccate, potete marcare uno Stress per bersagliare un’altra creatura entro distanza Prossima dal primo bersaglio.",
         "icon": "legendaryenchantedchakram",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pugnale da Incantatore Leggendario",
+        "name": "Pugnale da Lancio Leggendario",
         "original": "Legendary Casting Dagger",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3867,12 +3865,12 @@
         "damage": "d6+9 mag",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Istinto, Mischia, d8+9.",
+        "feat_text": "Quest’arma può essere utilizzata anche con le seguenti statistiche — Istinto, Mischia, d8+9.",
         "icon": "legendarycastingdagger",
         "source": "Hope & Fear"
     },
     {
-        "name": "Pistola a Ruota Runica Leggendaria",
+        "name": "Pistola Runica Leggendaria",
         "original": "Legendary Runelock Pistol",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3882,7 +3880,7 @@
         "damage": "d6+12 mag",
         "burden": "A-una-mano",
         "feat_name": "Ricarica",
-        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Con un risultato di 1, dovete marcare uno Stress per ricaricare quest'arma prima di poter sparare di nuovo.",
+        "feat_text": "Dopo aver effettuato un attacco, tirate un d6. Se ottenete 1, dovete marcare uno Stress per ricaricare quest’arma prima di poter sparare nuovamente.",
         "icon": "legendaryrunelockpistol",
         "source": "Hope & Fear"
     },
@@ -3896,8 +3894,8 @@
         "range": "Remota",
         "damage": "d10+12 mag",
         "burden": "A-due-mani",
-        "feat_name": "Mirato",
-        "feat_text": "Il vostro attacco ha svantaggio se il bersaglio si trova entro distanza Prossima da voi o entro distanza di Mischia da uno dei vostri alleati. Potete marcare uno Stress per ignorare questa penalità.",
+        "feat_name": "Mirare",
+        "feat_text": "L’attacco ha svantaggio se prendete di mira un bersaglio entro distanza Prossima da voi o di Mischia da un vostro alleato. Potete marcare uno Stress per ignorare lo svantaggio.",
         "icon": "legendaryarcanerifle",
         "source": "Hope & Fear"
     },
@@ -3911,8 +3909,8 @@
         "range": "Mischia",
         "damage": "d8+10 mag",
         "burden": "A-una-mano",
-        "feat_name": "Seghettato",
-        "feat_text": "Quando ottenete un 1 su un dado di danno, l'arma infligge invece 8 danni.",
+        "feat_name": "Seghettata",
+        "feat_text": "Quando ottenete 1 sul dado di danno, consideratelo come un 8.",
         "icon": "starmetalblade",
         "source": "Hope & Fear"
     },
@@ -3926,13 +3924,13 @@
         "range": "Mischia",
         "damage": "d8+9 mag",
         "burden": "A-una-mano",
-        "feat_name": "Velenosa",
-        "feat_text": "Quando infliggete danno Maggiore o superiore con quest'arma, il bersaglio diventa temporaneamente *Vulnerabile*.",
+        "feat_name": "Avvelenatrice",
+        "feat_text": "Quando causate danno Maggiore o superiore con quest’arma, il bersaglio diventa temporaneamente *Vulnerabile*.",
         "icon": "addersfang",
         "source": "Hope & Fear"
     },
     {
-        "name": "Lama del Demone",
+        "name": "Taglio del Demone",
         "original": "Demon’s Edge",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3941,13 +3939,13 @@
         "range": "Mischia",
         "damage": "d8+10 mag",
         "burden": "A-una-mano",
-        "feat_name": "Inquietante",
-        "feat_text": "Quando sconfiggete una creatura con quest'arma, tutti gli avversari entro distanza Ravvicinata devono marcare uno Stress.",
+        "feat_name": "Disturbante",
+        "feat_text": "Quando sconfiggete una creatura con quest’arma, tutti gli avversari entro distanza Ravvicinata devono marcare uno Stress.",
         "icon": "demonsedge",
         "source": "Hope & Fear"
     },
     {
-        "name": "Gran d'Ascia del Dio della Tempesta",
+        "name": "Ascia Bipenne del Dio delle Tempeste",
         "original": "Storm God’s Greataxe",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3957,12 +3955,12 @@
         "damage": "d10+9 mag",
         "burden": "A-due-mani",
         "feat_name": "Rimbalzo",
-        "feat_text": "Marcate un qualsiasi numero di Stress per bersagliare altrettante creature aggiuntive entro la distanza dell'attacco.",
+        "feat_text": "Marcate 1 o più punti Stress per colpire altrettanti bersagli entro portata.",
         "icon": "stormgodsgreataxe",
         "source": "Hope & Fear"
     },
     {
-        "name": "Spadone Etereo",
+        "name": "Zweihänder Etereo",
         "original": "Ethereal Zweihänder",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3972,12 +3970,12 @@
         "damage": "d10+9 mag",
         "burden": "A-due-mani",
         "feat_name": "Etereo",
-        "feat_text": "Dovete marcare uno Stress per evocare quest'arma. Dura fino alla fine della scena.",
+        "feat_text": "Dovete marcare 1 Stress per evocare quest’arma. Rimane fino alla fine della scena.",
         "icon": "etherealzweihnder",
         "source": "Hope & Fear"
     },
     {
-        "name": "Arbalesta Gravitazionale",
+        "name": "Balestra Pesante della Gravità",
         "original": "Gravity Arbalest",
         "primary_or_secondary": "Primaria",
         "tier": "4",
@@ -3987,7 +3985,7 @@
         "damage": "d8+6 mag",
         "burden": "A-due-mani",
         "feat_name": "Magnetica",
-        "feat_text": "Quando effettuate un attacco con quest'arma, potete spendere una Speranza per costringere tutti gli avversari entro distanza Prossima dal bersaglio a effettuare un **Tiro Reazione (16)**. Le creature che falliscono devono marcare uno Stress e vengono trascinate a distanza di Mischia dal bersaglio.",
+        "feat_text": "Quando attaccate con quest’arma, potete spendere una Speranza per costringere tutti gli avversari entro distanza Prossima dal bersaglio a effettuare un **Tiro Reazione (16)**. Chi fallisce deve marcare uno Stress e viene trascinato a distanza di Mischia dal bersaglio.",
         "icon": "gravityarbalest",
         "source": "Hope & Fear"
     },
@@ -4001,13 +3999,13 @@
         "range": "Mischia",
         "damage": "d8 fis",
         "burden": "A-una-mano",
-        "feat_name": "Combo",
-        "feat_text": "In caso di attacco riuscito con la vostra arma primaria a distanza di Mischia, potete marcare uno Stress per ottenere un bonus +1 alla vostra Competenza per questo attacco.",
+        "feat_name": "Sequenza di Colpi",
+        "feat_text": "Dopo un attacco riuscito con l’arma primaria, potete marcare uno Stress per guadagnare un bonus +1 alla vostra Competenza per calcolare i danni di questo attacco.",
         "icon": "hatchet",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni",
+        "name": "Tirapugni d'Ottone Secondario",
         "original": "Offhand Brass Knuckles",
         "primary_or_secondary": "Secondaria",
         "tier": "1",
@@ -4017,7 +4015,7 @@
         "damage": "d8 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "bonus +2 al danno dell'arma primaria contro bersagli a distanza di Mischia",
+        "feat_text": "+2 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "brassknuckles",
         "source": "Hope & Fear"
     },
@@ -4031,13 +4029,13 @@
         "range": "Mischia",
         "damage": "d8 fis",
         "burden": "A-una-mano",
-        "feat_name": "Scorta",
-        "feat_text": "Potete lanciare quest'arma a distanza Ravvicinata effettuando un tiro attacco con Astuzia. Non dovete recuperarla, dato che ne avete sempre un'altra a portata di mano.",
+        "feat_name": "A Volontà",
+        "feat_text": "Potete lanciare un coltello a un bersaglio entro distanza Ravvicinata con un tiro attacco di Astuzia senza doverlo recuperare; ne avete sempre un altro a disposizione.",
         "icon": "throwingknives",
         "source": "Hope & Fear"
     },
     {
-        "name": "Mantello da Combattimento",
+        "name": "Cappa da Combattimento",
         "original": "Fighting Cloak",
         "primary_or_secondary": "Secondaria",
         "tier": "1",
@@ -4046,8 +4044,8 @@
         "range": "Mischia",
         "damage": "d4 fis",
         "burden": "A-una-mano",
-        "feat_name": "Imbottito",
-        "feat_text": "bonus +2 alle soglie di danno",
+        "feat_name": "Imbottita",
+        "feat_text": "+2 alle soglie di danno",
         "threshold_major": "+2",
         "threshold_severe": "+2",
         "icon": "fightingcloak",
@@ -4058,29 +4056,29 @@
         "original": "Rune Shield",
         "primary_or_secondary": "Secondaria",
         "tier": "1",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Conoscenza",
         "range": "Mischia",
         "damage": "d4 mag",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "bonus +1 al Punteggio di Armatura",
+        "feat_text": "+1 al Punteggio di Armatura",
         "armor_score": "+1",
         "icon": "runeshield",
         "source": "Hope & Fear"
     },
     {
-        "name": "Rune del Focus",
+        "name": "Rune di Puntamento",
         "original": "Focus Runes",
         "primary_or_secondary": "Secondaria",
         "tier": "1",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Istinto",
         "range": "Prossima",
         "damage": "d6 mag",
         "burden": "A-una-mano",
-        "feat_name": "Concentrato",
-        "feat_text": "bonus +1 al danno dell'arma primaria contro bersagli a distanza Prossima",
+        "feat_name": "Puntamento",
+        "feat_text": "+1 al danno dell’arma primaria contro bersagli entro distanza Prossima",
         "icon": "focusrunes",
         "source": "Hope & Fear"
     },
@@ -4094,13 +4092,13 @@
         "range": "Mischia",
         "damage": "d8+2 fis",
         "burden": "A-una-mano",
-        "feat_name": "Combo",
-        "feat_text": "In caso di attacco riuscito con la vostra arma primaria a distanza di Mischia, potete marcare uno Stress per ottenere un bonus +2 alla vostra Competenza per questo attacco.",
+        "feat_name": "Sequenza di Colpi",
+        "feat_text": "Dopo un attacco riuscito con l’arma primaria, potete marcare uno Stress per guadagnare un bonus +1 alla vostra Competenza per calcolare i danni di questo attacco.",
         "icon": "improvedhatchet",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni Perfezionati",
+        "name": "Tirapugni d’Ottone Secondario Perfezionato",
         "original": "Improved Offhand Brass Knuckles",
         "primary_or_secondary": "Secondaria",
         "tier": "2",
@@ -4110,7 +4108,7 @@
         "damage": "d8+2 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "bonus +3 al danno dell'arma primaria contro bersagli a distanza di Mischia",
+        "feat_text": "+3 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "brassknuckles",
         "source": "Hope & Fear"
     },
@@ -4124,13 +4122,13 @@
         "range": "Mischia",
         "damage": "d8+2 fis",
         "burden": "A-una-mano",
-        "feat_name": "Scorta",
-        "feat_text": "Potete lanciare quest'arma a distanza Ravvicinata effettuando un tiro attacco con Astuzia. Non dovete recuperarla, dato che ne avete sempre un'altra a portata di mano.",
+        "feat_name": "A Volontà",
+        "feat_text": "Potete lanciare un coltello a un bersaglio entro distanza Ravvicinata con un tiro attacco di Astuzia senza doverlo recuperare; ne avete sempre un altro a disposizione.",
         "icon": "throwingknives",
         "source": "Hope & Fear"
     },
     {
-        "name": "Mantello da Combattimento Perfezionato",
+        "name": "Cappa da Combattimento Perfezionata",
         "original": "Improved Fighting Cloak",
         "primary_or_secondary": "Secondaria",
         "tier": "2",
@@ -4139,8 +4137,8 @@
         "range": "Mischia",
         "damage": "d4+2 fis",
         "burden": "A-una-mano",
-        "feat_name": "Imbottito",
-        "feat_text": "bonus +3 alle soglie di danno",
+        "feat_name": "Imbottita",
+        "feat_text": "+3 alle soglie di danno",
         "threshold_major": "+3",
         "threshold_severe": "+3",
         "icon": "fightingcloak",
@@ -4151,34 +4149,34 @@
         "original": "Improved Rune Shield",
         "primary_or_secondary": "Secondaria",
         "tier": "2",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Conoscenza",
         "range": "Mischia",
         "damage": "d4+2 mag",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "bonus +2 al Punteggio di Armatura",
+        "feat_text": "+2 al Punteggio di Armatura",
         "armor_score": "+2",
         "icon": "runeshield",
         "source": "Hope & Fear"
     },
     {
-        "name": "Rune del Focus Perfezionate",
+        "name": "Rune di Puntamento Perfezionate",
         "original": "Improved Focus Runes",
         "primary_or_secondary": "Secondaria",
         "tier": "2",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Istinto",
         "range": "Prossima",
         "damage": "d6+2 mag",
         "burden": "A-una-mano",
-        "feat_name": "Concentrato",
-        "feat_text": "bonus +1 al danno dell'arma primaria contro bersagli a distanza Prossima",
+        "feat_name": "Puntamento",
+        "feat_text": "+1 al danno dell’arma primaria contro bersagli entro distanza Prossima",
         "icon": "focusrunes",
         "source": "Hope & Fear"
     },
     {
-        "name": "Manganello Retrattile",
+        "name": "Manganello Estensibile",
         "original": "Collapsible Baton",
         "primary_or_secondary": "Secondaria",
         "tier": "2",
@@ -4188,22 +4186,22 @@
         "damage": "d8 fis",
         "burden": "A-una-mano",
         "feat_name": "Non Letale",
-        "feat_text": "Quando un bersaglio dovrebbe subire un qualsiasi numero di Punti Ferita da un attacco con quest'arma, marca invece un numero equivalente di Stress.",
+        "feat_text": "Invece di infliggere danno in forma di Punti Ferita, quest’arma costringe il bersaglio a marcare altrettanti Stress.",
         "icon": "collapsiblebaton",
         "source": "Hope & Fear"
     },
     {
-        "name": "Bracciale Arcano",
+        "name": "Vambrace Stregato",
         "original": "Eldritch Vambrace",
         "primary_or_secondary": "Secondaria",
         "tier": "2",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Istinto",
         "range": "Mischia",
         "damage": "d8 mag",
         "burden": "A-una-mano",
         "feat_name": "Deflettente",
-        "feat_text": "Quando subite un attacco, potete marcare una Casella Armatura per ottenere un bonus alla vostra Evasione pari al vostro Punteggio di Armatura contro quell'attacco.",
+        "feat_text": "Al prossimo attacco, potete marcare una Casella Armatura per ottenere un bonus all’Evasione pari al Punteggio di Armatura.",
         "icon": "eldritchvambrace",
         "source": "Hope & Fear"
     },
@@ -4218,13 +4216,13 @@
         "damage": "d6+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Doppia Funzione",
-        "feat_text": "bonus +1 al Punteggio di Armatura; bonus +1 al danno dell'arma primaria a distanza di Mischia",
+        "feat_text": "+1 al Punteggio di Armatura; +1 al danno dell’arma primaria contro bersagli a distanza di Mischia",
         "armor_score": "+1",
         "icon": "segmentedstaff",
         "source": "Hope & Fear"
     },
     {
-        "name": "Filo Spinato",
+        "name": "Filo del Rasoio",
         "original": "Razor Wire",
         "primary_or_secondary": "Secondaria",
         "tier": "2",
@@ -4233,13 +4231,13 @@
         "range": "Prossima",
         "damage": "d6+3 fis",
         "burden": "A-una-mano",
-        "feat_name": "Avviluppante",
-        "feat_text": "In caso di attacco riuscito con la vostra arma primaria contro un bersaglio a distanza Prossima, potete spendere una Speranza per rendere il bersaglio temporaneamente *Vulnerabile*.",
+        "feat_name": "Laccio",
+        "feat_text": "Dopo un attacco riuscito dell’arma primaria verso un bersaglio entro distanza Prossima, potete spendere una Speranza per renderlo temporaneamente *Vulnerabile*.",
         "icon": "razorwire",
         "source": "Hope & Fear"
     },
     {
-        "name": "Accetta Avanzata",
+        "name": "Accetta Superiore",
         "original": "Advanced Hatchet",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
@@ -4248,13 +4246,13 @@
         "range": "Mischia",
         "damage": "d8+4 fis",
         "burden": "A-una-mano",
-        "feat_name": "Combo",
-        "feat_text": "In caso di attacco riuscito con la vostra arma primaria a distanza di Mischia, potete marcare uno Stress per ottenere un bonus +1 alla vostra Competenza per questo attacco.",
+        "feat_name": "Sequenza di Colpi",
+        "feat_text": "Dopo un attacco riuscito con l’arma primaria, potete marcare uno Stress per guadagnare un bonus +1 alla vostra Competenza per calcolare i danni di questo attacco.",
         "icon": "advancedhatchet",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni Avanzati",
+        "name": "Tirapugni d’Ottone Secondario Superiore",
         "original": "Advanced Offhand Brass Knuckles",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
@@ -4264,12 +4262,12 @@
         "damage": "d8+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "bonus +4 al danno dell'arma primaria contro bersagli a distanza di Mischia",
+        "feat_text": "+4 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "brassknuckles",
         "source": "Hope & Fear"
     },
     {
-        "name": "Coltelli da Lancio Avanzati",
+        "name": "Coltelli da Lancio Superiori",
         "original": "Advanced Throwing Knives",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
@@ -4278,13 +4276,13 @@
         "range": "Mischia",
         "damage": "d8+4 fis",
         "burden": "A-una-mano",
-        "feat_name": "Scorta",
-        "feat_text": "Potete lanciare quest'arma a distanza Ravvicinata effettuando un tiro attacco con Astuzia. Non dovete recuperarla, dato che ne avete sempre un'altra a portata di mano.",
+        "feat_name": "A Volontà",
+        "feat_text": "Potete lanciare un coltello a un bersaglio entro distanza Ravvicinata con un tiro attacco di Astuzia senza doverlo recuperare; ne avete sempre un altro a disposizione.",
         "icon": "throwingknives",
         "source": "Hope & Fear"
     },
     {
-        "name": "Mantello da Combattimento Avanzato",
+        "name": "Cappa da Combattimento Superiore",
         "original": "Advanced Fighting Cloak",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
@@ -4293,46 +4291,46 @@
         "range": "Mischia",
         "damage": "d4+4 fis",
         "burden": "A-una-mano",
-        "feat_name": "Imbottito",
-        "feat_text": "bonus +4 alle soglie di danno",
+        "feat_name": "Imbottita",
+        "feat_text": "+4 alle soglie di danno",
         "threshold_major": "+4",
         "threshold_severe": "+4",
         "icon": "fightingcloak",
         "source": "Hope & Fear"
     },
     {
-        "name": "Scudo Runico Avanzato",
+        "name": "Scudo Runico Superiore",
         "original": "Advanced Rune Shield",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Conoscenza",
         "range": "Mischia",
         "damage": "d4+4 mag",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "bonus +3 al Punteggio di Armatura",
+        "feat_text": "+3 al Punteggio di Armatura",
         "armor_score": "+3",
         "icon": "runeshield",
         "source": "Hope & Fear"
     },
     {
-        "name": "Rune del Focus Avanzate",
+        "name": "Rune di Puntamento Superiori",
         "original": "Advanced Focus Runes",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Istinto",
         "range": "Prossima",
         "damage": "d6+4 mag",
         "burden": "A-una-mano",
-        "feat_name": "Concentrato",
-        "feat_text": "bonus +1 al danno dell'arma primaria contro bersagli a distanza Prossima",
+        "feat_name": "Puntamento",
+        "feat_text": "+1 al danno dell’arma primaria contro bersagli entro distanza Prossima",
         "icon": "advancedfocusrunes",
         "source": "Hope & Fear"
     },
     {
-        "name": "Martello dell'Artigiano",
+        "name": "Martello dell’Inventore",
         "original": "Tinker’s Hammer",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
@@ -4342,7 +4340,7 @@
         "damage": "d8+4 fis",
         "burden": "A-una-mano",
         "feat_name": "Fidato",
-        "feat_text": "bonus +1 ai tiri attacco effettuati con la vostra arma primaria",
+        "feat_text": "+1 ai tiri attacco dell’arma primaria",
         "icon": "tinkershammer",
         "source": "Hope & Fear"
     },
@@ -4351,13 +4349,13 @@
         "original": "Vorpal Shard",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Conoscenza",
         "range": "Mischia",
         "damage": "d4 mag",
         "burden": "A-una-mano",
-        "feat_name": "Mirato",
-        "feat_text": "Quando fallite un attacco con arma, potete spendere una Speranza per far riuscire il vostro prossimo attacco con arma.",
+        "feat_name": "Bersaglio Designato",
+        "feat_text": "Quando fallite un tiro attacco con un’arma, potete spendere una Speranza per riuscire automaticamente al prossimo attacco con un’arma.",
         "icon": "vorpalshard",
         "source": "Hope & Fear"
     },
@@ -4366,13 +4364,13 @@
         "original": "Soul Chain",
         "primary_or_secondary": "Secondaria",
         "tier": "3",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Presenza",
         "range": "Prossima",
         "damage": "d6+5 mag",
         "burden": "A-una-mano",
-        "feat_name": "Drenante",
-        "feat_text": "In caso di attacco riuscito, potete spendere una Speranza per costringere il bersaglio a marcare uno Stress. Se lo fa, rimuovete uno Stress.",
+        "feat_name": "Prosciugatrice",
+        "feat_text": "Dopo un attacco riuscito, potete spendere una Speranza per costringere il bersaglio a marcare uno Stress. Se lo fa, rimuovete uno Stress.",
         "icon": "soulchain",
         "source": "Hope & Fear"
     },
@@ -4387,7 +4385,7 @@
         "damage": "d6+5 fis",
         "burden": "A-una-mano",
         "feat_name": "Versatile",
-        "feat_text": "Quest'arma può essere usata anche con queste statistiche — Agilità, Mischia, d8+5.",
+        "feat_text": "Quest’arma può essere usata anche con le seguenti statistiche — Agilità, Mischia, d8+5.",
         "icon": "wardart",
         "source": "Hope & Fear"
     },
@@ -4401,13 +4399,13 @@
         "range": "Mischia",
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
-        "feat_name": "Combo",
-        "feat_text": "In caso di attacco riuscito con la vostra arma primaria a distanza di Mischia, potete marcare uno Stress per ottenere un bonus +1 alla vostra Competenza per questo attacco.",
+        "feat_name": "Sequenza di Colpi",
+        "feat_text": "Dopo un attacco riuscito con l’arma primaria, potete marcare uno Stress per guadagnare un bonus +1 alla vostra Competenza per calcolare i danni di questo attacco.",
         "icon": "legendaryhatchet",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tirapugni Leggendari",
+        "name": "Tirapugni d’Ottone Secondario Leggendario",
         "original": "Legendary Offhand Brass Knuckles",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
@@ -4417,7 +4415,7 @@
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
         "feat_name": "Accoppiato",
-        "feat_text": "bonus +5 al danno dell'arma primaria contro bersagli a distanza di Mischia",
+        "feat_text": "+5 al danno dell’arma primaria contro bersagli entro distanza di Mischia",
         "icon": "brassknuckles",
         "source": "Hope & Fear"
     },
@@ -4431,13 +4429,13 @@
         "range": "Mischia",
         "damage": "d8+6 fis",
         "burden": "A-una-mano",
-        "feat_name": "Scorta",
-        "feat_text": "Potete lanciare quest'arma a distanza Ravvicinata effettuando un tiro attacco con Astuzia. Non dovete recuperarla, dato che ne avete sempre un'altra a portata di mano.",
+        "feat_name": "A Volontà",
+        "feat_text": "Potete lanciare un coltello a un bersaglio entro distanza Ravvicinata con un tiro attacco di Astuzia senza doverlo recuperare; ne avete sempre un altro a disposizione.",
         "icon": "throwingknives",
         "source": "Hope & Fear"
     },
     {
-        "name": "Mantello da Combattimento Leggendario",
+        "name": "Cappa da Combattimento Leggendaria",
         "original": "Legendary Fighting Cloak",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
@@ -4446,8 +4444,8 @@
         "range": "Mischia",
         "damage": "d4+6 fis",
         "burden": "A-una-mano",
-        "feat_name": "Imbottito",
-        "feat_text": "bonus +5 alle soglie di danno",
+        "feat_name": "Imbottita",
+        "feat_text": "+5 alle soglie di danno",
         "threshold_major": "+5",
         "threshold_severe": "+5",
         "icon": "fightingcloak",
@@ -4458,29 +4456,29 @@
         "original": "Legendary Rune Shield",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Conoscenza",
         "range": "Mischia",
         "damage": "d4+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Protettore",
-        "feat_text": "bonus +4 al Punteggio di Armatura",
+        "feat_text": "+4 al Punteggio di Armatura",
         "armor_score": "+4",
         "icon": "runeshield",
         "source": "Hope & Fear"
     },
     {
-        "name": "Rune del Focus Leggendarie",
+        "name": "Rune di Puntamento Leggendarie",
         "original": "Legendary Focus Runes",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Istinto",
         "range": "Prossima",
         "damage": "d6+6 mag",
         "burden": "A-una-mano",
-        "feat_name": "Concentrato",
-        "feat_text": "bonus +1 al danno dell'arma primaria contro bersagli a distanza Prossima",
+        "feat_name": "Puntamento",
+        "feat_text": "+1 al danno dell’arma primaria contro bersagli entro distanza Prossima",
         "icon": "legendaryfocusrunes",
         "source": "Hope & Fear"
     },
@@ -4494,8 +4492,8 @@
         "range": "Mischia",
         "damage": "d4+6 fis",
         "burden": "A-una-mano",
-        "feat_name": "Invertito",
-        "feat_text": "Quando effettuate un tiro attacco con arma tirando con Paura, ottenete una Speranza.",
+        "feat_name": "Al Contrario",
+        "feat_text": "Quando con l’arma effettuate un tiro attacco con Paura, guadagnate una Speranza.",
         "icon": "voidneedle",
         "source": "Hope & Fear"
     },
@@ -4504,43 +4502,43 @@
         "original": "Echo Blade",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Presenza",
         "range": "Mischia",
         "damage": "d4+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Raddoppio",
-        "feat_text": "Quando avete successo in un attacco con la vostra arma primaria, potete infliggere danno a un altro bersaglio a distanza di Mischia.",
+        "feat_text": "Quando riuscite in un attacco con l’arma primaria potete causare lo stesso danno a un secondo bersaglio entro distanza di Mischia.",
         "icon": "echoblade",
         "source": "Hope & Fear"
     },
     {
-        "name": "Sfera di Moebius",
+        "name": "Globo di Möbius",
         "original": "Möbius Orb",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Conoscenza",
         "range": "Mischia",
         "damage": "d8+6 mag",
         "burden": "A-una-mano",
         "feat_name": "Ricorsivo",
-        "feat_text": "Quando ottenete il valore massimo su un dado di danno, tirate un dado di danno aggiuntivo e aggiungete il risultato al danno totale. Questa caratteristica può attivarsi ripetutamente.",
+        "feat_text": "Quando ottenete il risultato massimo su un dado di danno, lanciate un dado aggiuntivo per calcolare il totale. Questo effetto può attivarsi ripetutamente.",
         "icon": "mobiusorb",
         "source": "Hope & Fear"
     },
     {
-        "name": "Tentacolo di Sangue Nero",
+        "name": "Filamento di Sangue Nero",
         "original": "Blackblood Tendril",
         "primary_or_secondary": "Secondaria",
         "tier": "4",
-        "physical_or_magical": "Fisica",
+        "physical_or_magical": "Magica",
         "trait": "Istinto",
         "range": "Ravvicinata",
         "damage": "d6+8 mag",
         "burden": "A-una-mano",
         "feat_name": "Velenoso",
-        "feat_text": "Quando un bersaglio marca un qualsiasi numero di Punti Ferita da un attacco che avete tirato con Paura, marca un numero equivalente di Stress.",
+        "feat_text": "Quando il bersaglio subisce un qualsiasi numero di Punti Ferita dopo un vostro attacco con Paura, marca lo stesso numero di Stress.",
         "icon": "blackbloodtendril",
         "source": "Hope & Fear"
     }

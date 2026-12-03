@@ -111,24 +111,113 @@ void main() {
     expect((await adversaries.watchById(created.id).first)!.isFavorite, isTrue);
   });
 
-  test('delete removes the adversary', () async {
+  test('delete removes the adversary and cascades to translations', () async {
     final created = await adversaries.createHomebrew(
       campaignId: campaignId,
       name: 'Doomed',
+      locale: 'it',
     );
+
+    final before = await (db.select(db.adversaryTranslations)
+          ..where((t) => t.adversaryId.equals(created.id)))
+        .get();
+    expect(before, hasLength(1));
 
     await adversaries.delete(created.id);
 
     expect(await adversaries.watchById(created.id).first, isNull);
+    final after = await (db.select(db.adversaryTranslations)
+          ..where((t) => t.adversaryId.equals(created.id)))
+        .get();
+    expect(after, isEmpty);
   });
+
+  test(
+    'multilingual: watchLibraryForCampaign and watchById resolve active locale with fallback',
+    () async {
+      const canonicalId = 'srd:adversary:acid-burrower';
+
+      // 1. Insert English builtin
+      await adversaries.upsertBuiltin(
+        _sampleAdversary(
+          'Acid Burrower',
+          id: canonicalId,
+          role: 'Solo',
+          attackName: 'Claws',
+        ),
+        locale: 'en',
+      );
+
+      // 2. Insert Italian translation for the same canonical ID
+      await adversaries.upsertBuiltin(
+        _sampleAdversary(
+          'Sciogliterra',
+          id: canonicalId,
+          originalName: 'Acid Burrower',
+          role: 'Solitario',
+          attackName: 'Artigli',
+        ),
+        locale: 'it',
+      );
+
+      // Verify in English
+      final enList = await adversaries
+          .watchLibraryForCampaign(campaignId, locale: 'en')
+          .first;
+      expect(enList, hasLength(1));
+      expect(enList.single.id, canonicalId);
+      expect(enList.single.name, 'Acid Burrower');
+      expect(enList.single.role, 'Solo');
+      expect(enList.single.attackName, 'Claws');
+
+      // Verify in Italian
+      final itList = await adversaries
+          .watchLibraryForCampaign(campaignId, locale: 'it')
+          .first;
+      expect(itList, hasLength(1));
+      expect(itList.single.id, canonicalId);
+      expect(itList.single.name, 'Sciogliterra');
+      expect(itList.single.originalName, 'Acid Burrower');
+      expect(itList.single.role, 'Solitario');
+      expect(itList.single.attackName, 'Artigli');
+
+      // 3. Create Homebrew with only Italian
+      final homebrew = await adversaries.createHomebrew(
+        campaignId: campaignId,
+        name: 'Drago del Vulcano',
+        role: 'Leggendario',
+        locale: 'it',
+      );
+
+      // Watch in Italian: sees Italian name
+      final itWatched = await adversaries
+          .watchById(homebrew.id, locale: 'it')
+          .first;
+      expect(itWatched!.name, 'Drago del Vulcano');
+
+      // Watch in English: falls back gracefully to default locale name
+      final enWatched = await adversaries
+          .watchById(homebrew.id, locale: 'en')
+          .first;
+      expect(enWatched!.name, 'Drago del Vulcano');
+    },
+  );
 }
 
-Adversary _sampleAdversary(String name, {int hpMax = 8}) => Adversary(
-  id: '',
+Adversary _sampleAdversary(
+  String name, {
+  String id = '',
+  String originalName = '',
+  String role = 'Solo',
+  String attackName = 'Claws',
+  int hpMax = 8,
+}) => Adversary(
+  id: id,
   campaignId: null,
   name: name,
+  originalName: originalName,
   tier: 1,
-  role: 'Solo',
+  role: role,
   description: 'A horse-sized insect with digging claws and acidic blood.',
   motivesAndTactics: 'Burrow, drag away, feed, reposition',
   difficulty: 14,
@@ -136,7 +225,7 @@ Adversary _sampleAdversary(String name, {int hpMax = 8}) => Adversary(
   hpMax: hpMax,
   stressMax: 3,
   attackModifier: '+3',
-  attackName: 'Claws',
+  attackName: attackName,
   attackRange: 'Very Close',
   damage: '1d12+2 phy',
   experience: 'Tremor Sense +2',

@@ -60,7 +60,11 @@ class _EnvironmentTabState extends ConsumerState<EnvironmentTab> {
                 final filtered = _query.isEmpty
                     ? environments
                     : environments
-                          .where((e) => e.name.toLowerCase().contains(_query))
+                          .where(
+                            (e) =>
+                                e.name.toLowerCase().contains(_query) ||
+                                e.originalName.toLowerCase().contains(_query),
+                          )
                           .toList();
                 if (filtered.isEmpty) {
                   return Center(child: Text(l10n.noEnvironmentsFound));
@@ -116,10 +120,23 @@ class _EnvironmentCard extends ConsumerWidget {
           expandedAlignment: Alignment.centerLeft,
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           title: Text(environment.name),
-          subtitle: Text(
-            environment.type.isEmpty
-                ? l10n.tierLine(environment.tier)
-                : l10n.tierAndTypeLine(environment.tier, environment.type),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                environment.type.isEmpty
+                    ? l10n.tierLine(environment.tier)
+                    : l10n.tierAndTypeLine(environment.tier, environment.type),
+              ),
+              if (environment.originalName.isNotEmpty &&
+                  environment.originalName != environment.name)
+                Text(
+                  'ing. ${environment.originalName}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.hintColor,
+                  ),
+                ),
+            ],
           ),
           trailing: environment.source == EnvironmentSource.homebrew
               ? IconButton(

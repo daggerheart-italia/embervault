@@ -73,7 +73,11 @@ class _EnvironmentPickerDialogState
                   final filtered = _query.isEmpty
                       ? environments
                       : environments
-                            .where((e) => e.name.toLowerCase().contains(_query))
+                            .where(
+                              (e) =>
+                                  e.name.toLowerCase().contains(_query) ||
+                                  e.originalName.toLowerCase().contains(_query),
+                            )
                             .toList();
                   if (filtered.isEmpty) {
                     return Center(child: Text(l10n.noEnvironmentsFound));

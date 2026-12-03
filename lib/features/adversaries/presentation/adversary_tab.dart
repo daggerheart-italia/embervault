@@ -59,7 +59,11 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
                 final filtered = _query.isEmpty
                     ? adversaries
                     : adversaries
-                          .where((a) => a.name.toLowerCase().contains(_query))
+                          .where(
+                            (a) =>
+                                a.name.toLowerCase().contains(_query) ||
+                                a.originalName.toLowerCase().contains(_query),
+                          )
                           .toList();
                 if (filtered.isEmpty) {
                   return Center(child: Text(l10n.noAdversariesFound));
@@ -115,10 +119,23 @@ class _AdversaryCard extends ConsumerWidget {
           expandedAlignment: Alignment.centerLeft,
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           title: Text(adversary.name),
-          subtitle: Text(
-            adversary.role.isEmpty
-                ? l10n.tierLine(adversary.tier)
-                : l10n.tierAndRoleLine(adversary.tier, adversary.role),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                adversary.role.isEmpty
+                    ? l10n.tierLine(adversary.tier)
+                    : l10n.tierAndRoleLine(adversary.tier, adversary.role),
+              ),
+              if (adversary.originalName.isNotEmpty &&
+                  adversary.originalName != adversary.name)
+                Text(
+                  'ing. ${adversary.originalName}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.hintColor,
+                  ),
+                ),
+            ],
           ),
           trailing: adversary.source == AdversarySource.homebrew
               ? IconButton(

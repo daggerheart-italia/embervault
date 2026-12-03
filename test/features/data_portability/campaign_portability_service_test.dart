@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:drift/native.dart';
 import 'package:embervault/core/constants/entity_types.dart';
 import 'package:embervault/data/db/app_database.dart'
@@ -229,6 +231,180 @@ void main() {
           destDb.encounterAdversaries,
         )..where((t) => t.encounterId.equals(builtinEncounterRow.id))).get();
         expect(encounterAdversaries.single.adversaryId, destBuiltinAdvId);
+      },
+    );
+
+    test(
+      're-resolves a builtin reference to the canonical srd row even when '
+      'the destination has a duplicate legacy UUID row for the same name',
+      () async {
+        final bytes = await sourceService.exportCampaign(campaignId);
+
+        final destDb = AppDatabase(NativeDatabase.memory());
+        addTearDown(destDb.close);
+        // Simulate an un-cleaned install: the canonical importer row plus a
+        // leftover legacy UUID row for the same "Frost Wolf" name. A naive
+        // getSingleOrNull would throw here.
+        const canonicalAdv = Adversary(
+          id: 'srd:adversary:frost-wolf',
+          campaignId: null,
+          name: 'Frost Wolf',
+          tier: 1,
+          role: 'Skulk',
+          description: '',
+          motivesAndTactics: '',
+          difficulty: 10,
+          thresholds: '',
+          hpMax: 5,
+          stressMax: 3,
+          attackModifier: '',
+          attackName: '',
+          attackRange: '',
+          damage: '',
+          experience: '',
+          feats: [],
+          source: AdversarySource.builtin,
+          isFavorite: false,
+        );
+        await AdversaryRepositoryDrift(destDb).upsertBuiltin(canonicalAdv);
+        // A legacy duplicate with a *different* (random-looking) id.
+        await AdversaryRepositoryDrift(destDb).upsertBuiltin(
+          const Adversary(
+            id: 'legacy-uuid-frost-wolf',
+            campaignId: null,
+            name: 'Frost Wolf',
+            tier: 1,
+            role: 'Skulk',
+            description: '',
+            motivesAndTactics: '',
+            difficulty: 10,
+            thresholds: '',
+            hpMax: 5,
+            stressMax: 3,
+            attackModifier: '',
+            attackName: '',
+            attackRange: '',
+            damage: '',
+            experience: '',
+            feats: [],
+            source: AdversarySource.builtin,
+            isFavorite: false,
+          ),
+        );
+        const canonicalEnv = Environment(
+          id: 'srd:environment:frozen-pass',
+          campaignId: null,
+          name: 'Frozen Pass',
+          tier: 1,
+          type: 'Exploration',
+          description: '',
+          impulses: '',
+          difficulty: '',
+          potentialAdversaries: '',
+          feats: [],
+          source: EnvironmentSource.builtin,
+          isFavorite: false,
+        );
+        await EnvironmentRepositoryDrift(destDb).upsertBuiltin(canonicalEnv);
+        // A legacy duplicate with a *different* (random-looking) id.
+        await EnvironmentRepositoryDrift(destDb).upsertBuiltin(
+          const Environment(
+            id: 'legacy-uuid-frozen-pass',
+            campaignId: null,
+            name: 'Frozen Pass',
+            tier: 1,
+            type: 'Exploration',
+            description: '',
+            impulses: '',
+            difficulty: '',
+            potentialAdversaries: '',
+            feats: [],
+            source: EnvironmentSource.builtin,
+            isFavorite: false,
+          ),
+        );
+
+        await CampaignPortabilityService(destDb).importCampaign(bytes);
+
+        final builtinEncounterRow = await (destDb.select(
+          destDb.encounters,
+        )..where((t) => t.name.equals('Frost Wolf den'))).getSingle();
+        expect(
+          builtinEncounterRow.environmentId,
+          'srd:environment:frozen-pass',
+        );
+
+        final encounterAdversaries = await (destDb.select(
+          destDb.encounterAdversaries,
+        )..where((t) => t.encounterId.equals(builtinEncounterRow.id))).get();
+        expect(
+          encounterAdversaries.single.adversaryId,
+          'srd:adversary:frost-wolf',
+          reason: 'canonical srd row preferred over legacy UUID duplicate',
+        );
+      },
+    );
+
+    test(
+      'imports a legacy v1 export (name-only builtin references) against '
+      'canonical srd ids',
+      () async {
+        final bytes = await sourceService.exportCampaign(campaignId);
+
+        // Rewrite the archive as a v1-style file: builtin references carry
+        // only the plaintext name (no canonical id was ever stored in v1).
+        final archive = ZipDecoder().decodeBytes(bytes);
+        final dataFile = archive.findFile('data.json')!;
+        final raw = jsonDecode(utf8.decode(dataFile.content as List<int>))
+            as Map<String, dynamic>;
+        (raw['manifest'] as Map)['formatVersion'] = 1;
+        for (final row in (raw['encounterAdversaries'] as List)) {
+          final m = row as Map<String, dynamic>;
+          if (m['builtinAdversaryName'] != null) m['adversaryId'] = '';
+        }
+        final legacyEnvId = (await (sourceDb.select(sourceDb.environments)
+              ..where((t) => t.name.equals('Frozen Pass'))).getSingle())
+            .id;
+        for (final row in (raw['encounters'] as List)) {
+          final m = row as Map<String, dynamic>;
+          if (m['builtinEnvironmentName'] != null) {
+            m['environmentId'] = legacyEnvId;
+          }
+        }
+        final legacyZip = ZipEncoder().encode(
+          Archive()
+            ..addFile(
+              ArchiveFile(
+                'data.json',
+                utf8.encode(jsonEncode(raw)).length,
+                utf8.encode(jsonEncode(raw)),
+              ),
+            ),
+        );
+
+        final destDb = AppDatabase(NativeDatabase.memory());
+        addTearDown(destDb.close);
+        await AdversaryRepositoryDrift(destDb).upsertBuiltin(_builtinAdversary);
+        await EnvironmentRepositoryDrift(
+          destDb,
+        ).upsertBuiltin(_builtinEnvironment);
+
+        await CampaignPortabilityService(destDb).importCampaign(
+          Uint8List.fromList(legacyZip),
+        );
+
+        final builtinEncounterRow = await (destDb.select(
+          destDb.encounters,
+        )..where((t) => t.name.equals('Frost Wolf den'))).getSingle();
+        expect(
+          builtinEncounterRow.environmentId,
+          isNotNull,
+          reason: 'v1 name-based reference still resolves on import',
+        );
+        final encounterAdversaries = await (destDb.select(
+          destDb.encounterAdversaries,
+        )..where((t) => t.encounterId.equals(builtinEncounterRow.id))).get();
+        expect(encounterAdversaries, hasLength(1));
       },
     );
 

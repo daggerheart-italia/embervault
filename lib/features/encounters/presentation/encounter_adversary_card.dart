@@ -37,13 +37,24 @@ class EncounterAdversaryCard extends ConsumerWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    adversary.displayName,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      decoration: adversary.isDefeated
-                          ? TextDecoration.lineThrough
-                          : null,
-                    ),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          adversary.displayName,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                decoration: adversary.isDefeated
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
+                        ),
+                      ),
+                      if (adversary.copyCount > 1) ...[
+                        const SizedBox(width: 8),
+                        _CopyBadge(index: adversary.copyIndex),
+                      ],
+                    ],
                   ),
                 ),
                 IconButton(
@@ -106,6 +117,34 @@ class EncounterAdversaryCard extends ConsumerWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Small numeric badge shown next to a duplicated adversary's name (e.g. "2"
+/// for the second copy of the same template). Only rendered when more than
+/// one instance of the template exists in the encounter.
+class _CopyBadge extends StatelessWidget {
+  const _CopyBadge({required this.index});
+
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        '$index',
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onSecondaryContainer,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );

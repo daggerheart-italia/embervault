@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -45,3 +46,11 @@ class LocaleController extends _$LocaleController {
 
   static List<Locale> get supportedLocales => AppLocalizations.supportedLocales;
 }
+
+/// The active UI locale as a plain language code (`'en'`, `'it'`), falling
+/// back to [LocaleController.fallback] before the user picks one. Data
+/// providers watch this to resolve translations (ADR-008).
+final activeLocaleCodeProvider = Provider<String>((ref) {
+  return ref.watch(localeControllerProvider)?.languageCode ??
+      LocaleController.fallback.languageCode;
+});

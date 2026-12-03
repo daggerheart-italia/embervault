@@ -992,4 +992,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get srdContentRefreshFailed =>
       'Couldn\'t refresh SRD content — check the logs.';
+
+  @override
+  String get srdCleanupTitle => 'Clean up duplicate SRD entries';
+
+  @override
+  String srdCleanupSubtitle(int count) {
+    return 'Found $count duplicate SRD entries left over from an older version of the app. Cleaning up re-points their references (encounters, canvas, tags) to the correct entry and removes the duplicates. Your homebrew content is never touched.';
+  }
+
+  @override
+  String get srdCleanupAction => 'Clean up duplicates';
+
+  @override
+  String get srdCleanupConfirmTitle => 'Clean up duplicate SRD entries?';
+
+  @override
+  String srdCleanupConfirmMessage(int count) {
+    return 'This will remove $count duplicate SRD entries. References in encounters, the canvas, and tags are migrated automatically. Your homebrew content is not affected.';
+  }
+
+  @override
+  String srdCleanupDone(int count) {
+    return 'Removed $count duplicate SRD entries.';
+  }
 }

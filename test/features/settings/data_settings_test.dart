@@ -30,6 +30,7 @@ import '../../test_utils/fake_local_settings_store.dart';
 class _FakeSrdImportService extends SrdImportService {
   _FakeSrdImportService(AppDatabase db)
     : super(
+        database: db,
         adversaryRepository: AdversaryRepositoryDrift(db),
         environmentRepository: EnvironmentRepositoryDrift(db),
         srdReferenceRepository: SrdReferenceRepositoryDrift(db),

@@ -925,7 +925,7 @@
     "thresholds": "7/14",
     "hp": "7",
     "stress": "5",
-    "atk": "+1",
+    "atk": "+4",
     "attack": "Cutlass",
     "range": "Melee",
     "damage": "1d12+2 phy",
@@ -1940,7 +1940,7 @@
     "description": "An especially muscular giant wielding a warhammer larger than a human.",
     "motives_and_tactics": "Make a living, overwhelm, slam, topple",
     "difficulty": "15",
-    "thresholds": "12/28",
+    "thresholds": "14/28",
     "hp": "7",
     "stress": "4",
     "atk": "+2",
@@ -2162,7 +2162,7 @@
     "thresholds": "9/19",
     "hp": "5",
     "stress": "3",
-    "atk": "+2",
+    "atk": "-2",
     "attack": "Rapier",
     "range": "Melee",
     "damage": "1d6+2 phy",
@@ -2661,8 +2661,8 @@
     "type": "Leader",
     "description": "A perfectly beautiful and infinitely cruel demon with a gleaming spear and elegant robes.",
     "motives_and_tactics": "Condescend, declare premature victory, prove superiority",
-    "difficulty": "19",
-    "thresholds": "20/36",
+    "difficulty": "18",
+    "thresholds": "18/36",
     "hp": "7",
     "stress": "5",
     "atk": "+4",
@@ -3766,6 +3766,10 @@
       {
         "name": "Cornered - Passive",
         "text": "Mark a Stress instead of spending a Fear to spotlight the Ashen Tyrant."
+      },
+      {
+        "name": "Injured Wings - Passive",
+        "text": "While flying, the Ashen Tyrant gains a +1 bonus to their difficulty."
       },
       {
         "name": "Ashes to Ashes - Passive",

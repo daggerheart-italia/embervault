@@ -69,6 +69,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           const _DataSettingsCard(),
+          const _SrdCleanupCard(),
           const SizedBox(height: 24),
           Text(
             l10n.backupsSectionTitle,
@@ -155,6 +156,104 @@ class _DataSettingsCardState extends ConsumerState<_DataSettingsCard> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SrdCleanupCard extends ConsumerStatefulWidget {
+  const _SrdCleanupCard();
+
+  @override
+  ConsumerState<_SrdCleanupCard> createState() => _SrdCleanupCardState();
+}
+
+class _SrdCleanupCardState extends ConsumerState<_SrdCleanupCard> {
+  bool _isCleaning = false;
+
+  Future<void> _cleanup(int count) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final scheme = Theme.of(context).colorScheme;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.srdCleanupConfirmTitle),
+        content: Text(l10n.srdCleanupConfirmMessage(count)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: scheme.error),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.srdCleanupAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    setState(() => _isCleaning = true);
+    try {
+      final removed = await ref
+          .read(srdImportServiceProvider)
+          .reconcileLegacyDuplicates();
+      ref.invalidate(legacyDuplicatesProvider);
+      if (mounted) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.srdCleanupDone(removed))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isCleaning = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final duplicatesAsync = ref.watch(legacyDuplicatesProvider);
+
+    return duplicatesAsync.when(
+      loading: () => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
+      data: (duplicates) {
+        if (duplicates.isEmpty) return const SizedBox.shrink();
+        final count = duplicates.length;
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.srdCleanupTitle,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.srdCleanupSubtitle(count),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 12),
+                FilledButton.tonalIcon(
+                  onPressed: _isCleaning ? null : () => _cleanup(count),
+                  icon: _isCleaning
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.cleaning_services_outlined),
+                  label: Text(l10n.srdCleanupAction),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -10,6 +10,7 @@ class Adversary {
     required this.id,
     required this.campaignId,
     required this.name,
+    this.originalName = '',
     required this.tier,
     required this.role,
     required this.description,
@@ -25,7 +26,11 @@ class Adversary {
     required this.experience,
     required this.feats,
     required this.source,
+    this.sourceBook = 'core',
+    this.defaultLocale = 'en',
+    this.activeLocale = 'en',
     required this.isFavorite,
+    this.isArchived = false,
   });
 
   final String id;
@@ -34,6 +39,9 @@ class Adversary {
   /// campaign.
   final String? campaignId;
   final String name;
+
+  /// The original English name from the SRD, for bilingual search and attribution.
+  final String originalName;
   final int tier;
   final String role;
   final String description;
@@ -49,5 +57,13 @@ class Adversary {
   final String experience;
   final List<Feat> feats;
   final AdversarySource source;
+  final String sourceBook;
+  final String defaultLocale;
+  final String activeLocale;
   final bool isFavorite;
+
+  /// True when this builtin row was retired from the SRD dataset but is
+  /// still referenced by saved content (ADR-008 §4). Hidden from the
+  /// library; preserved so existing encounters keep resolving.
+  final bool isArchived;
 }

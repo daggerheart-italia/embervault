@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../data/db/app_database.dart' as db;
 import '../../../data/db/tables/adversaries_table.dart' as db;
@@ -12,19 +13,51 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
   final db.AppDatabase _db;
 
   @override
-  Stream<List<Adversary>> watchLibraryForCampaign(String campaignId) {
-    final query = _db.select(_db.adversaries)
-      ..where((t) => t.campaignId.isNull() | t.campaignId.equals(campaignId))
-      ..orderBy([(t) => OrderingTerm.asc(t.name)]);
-    return query.watch().map((rows) => rows.map(_toDomain).toList());
+  Stream<List<Adversary>> watchLibraryForCampaign(
+    String campaignId, {
+    String locale = 'en',
+  }) {
+    final translationAlias = _db.alias(_db.adversaryTranslations, 'tr');
+    final query = _db.select(_db.adversaries).join([
+      leftOuterJoin(
+        translationAlias,
+        translationAlias.adversaryId.equalsExp(_db.adversaries.id) &
+            translationAlias.locale.equals(locale),
+      ),
+    ])..where(
+        _db.adversaries.campaignId.isNull() |
+            _db.adversaries.campaignId.equals(campaignId),
+      );
+    query.where(_db.adversaries.isArchived.equals(false));
+
+    return query.watch().map((rows) {
+      final list = rows.map((row) {
+        final adversaryRow = row.readTable(_db.adversaries);
+        final tr = row.readTableOrNull(translationAlias);
+        return _toDomain(adversaryRow, tr, activeLocale: locale);
+      }).toList();
+      list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      return list;
+    });
   }
 
   @override
-  Stream<Adversary?> watchById(String id) {
-    final query = _db.select(_db.adversaries)..where((t) => t.id.equals(id));
-    return query.watchSingleOrNull().map(
-      (row) => row == null ? null : _toDomain(row),
-    );
+  Stream<Adversary?> watchById(String id, {String locale = 'en'}) {
+    final translationAlias = _db.alias(_db.adversaryTranslations, 'tr');
+    final query = _db.select(_db.adversaries).join([
+      leftOuterJoin(
+        translationAlias,
+        translationAlias.adversaryId.equalsExp(_db.adversaries.id) &
+            translationAlias.locale.equals(locale),
+      ),
+    ])..where(_db.adversaries.id.equals(id));
+
+    return query.watchSingleOrNull().map((row) {
+      if (row == null) return null;
+      final adversaryRow = row.readTable(_db.adversaries);
+      final tr = row.readTableOrNull(translationAlias);
+      return _toDomain(adversaryRow, tr, activeLocale: locale);
+    });
   }
 
   @override
@@ -37,28 +70,47 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
     int hpMax = 0,
     int stressMax = 0,
     int difficulty = 0,
-  }) {
-    return _db
-        .into(_db.adversaries)
+    String locale = 'en',
+    String sourceBook = 'homebrew',
+  }) async {
+    final id = const Uuid().v4();
+    final row = await _db.into(_db.adversaries).insertReturning(
+      db.AdversariesCompanion.insert(
+        id: Value(id),
+        campaignId: Value(campaignId),
+        name: name,
+        tier: Value(tier),
+        role: Value(role),
+        description: Value(description),
+        hpMax: Value(hpMax),
+        stressMax: Value(stressMax),
+        difficulty: Value(difficulty),
+        source: Value(db.AdversarySource.homebrew),
+        sourceBook: Value(sourceBook),
+        defaultLocale: Value(locale),
+      ),
+    );
+
+    final translation = await _db
+        .into(_db.adversaryTranslations)
         .insertReturning(
-          db.AdversariesCompanion.insert(
-            campaignId: Value(campaignId),
+          db.AdversaryTranslationsCompanion.insert(
+            adversaryId: id,
+            locale: locale,
             name: name,
-            tier: Value(tier),
+            originalName: Value(name),
             role: Value(role),
             description: Value(description),
-            hpMax: Value(hpMax),
-            stressMax: Value(stressMax),
-            difficulty: Value(difficulty),
-            source: Value(db.AdversarySource.homebrew),
           ),
-        )
-        .then(_toDomain);
+        );
+
+    return _toDomain(row, translation, activeLocale: locale);
   }
 
   @override
   Future<void> update(
     String id, {
+    String? locale,
     String? name,
     int? tier,
     String? role,
@@ -74,8 +126,14 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
     String? damage,
     String? experience,
     List<Feat>? feats,
-  }) {
-    return (_db.update(_db.adversaries)..where((t) => t.id.equals(id))).write(
+  }) async {
+    final existing = await (_db.select(_db.adversaries)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (existing == null) return;
+
+    final targetLocale = locale ?? existing.defaultLocale;
+
+    // Update parent table mechanics and fallback text
+    await (_db.update(_db.adversaries)..where((t) => t.id.equals(id))).write(
       db.AdversariesCompanion(
         name: name == null ? const Value.absent() : Value(name),
         tier: tier == null ? const Value.absent() : Value(tier),
@@ -112,6 +170,44 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
             : Value(Feat.encodeList(feats)),
       ),
     );
+
+    // Update translation row for targetLocale
+    final existingTr = await (_db.select(_db.adversaryTranslations)
+          ..where((t) => t.adversaryId.equals(id) & t.locale.equals(targetLocale)))
+        .getSingleOrNull();
+
+    if (existingTr != null) {
+      await (_db.update(_db.adversaryTranslations)
+            ..where((t) => t.adversaryId.equals(id) & t.locale.equals(targetLocale)))
+          .write(
+        db.AdversaryTranslationsCompanion(
+          name: name != null ? Value(name) : const Value.absent(),
+          role: role != null ? Value(role) : const Value.absent(),
+          description: description != null ? Value(description) : const Value.absent(),
+          motivesAndTactics: motivesAndTactics != null ? Value(motivesAndTactics) : const Value.absent(),
+          attackName: attackName != null ? Value(attackName) : const Value.absent(),
+          attackRange: attackRange != null ? Value(attackRange) : const Value.absent(),
+          experience: experience != null ? Value(experience) : const Value.absent(),
+          featsJson: feats != null ? Value(Feat.encodeList(feats)) : const Value.absent(),
+        ),
+      );
+    } else {
+      await _db.into(_db.adversaryTranslations).insert(
+        db.AdversaryTranslationsCompanion.insert(
+          adversaryId: id,
+          locale: targetLocale,
+          name: name ?? existing.name,
+          originalName: Value(existing.name),
+          role: Value(role ?? existing.role),
+          description: Value(description ?? existing.description),
+          motivesAndTactics: Value(motivesAndTactics ?? existing.motivesAndTactics),
+          attackName: Value(attackName ?? existing.attackName),
+          attackRange: Value(attackRange ?? existing.attackRange),
+          experience: Value(experience ?? existing.experience),
+          featsJson: Value(feats != null ? Feat.encodeList(feats) : existing.featsJson),
+        ),
+      );
+    }
   }
 
   @override
@@ -127,67 +223,134 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
   }
 
   @override
-  Future<void> upsertBuiltin(Adversary adversary) async {
-    final existing =
-        await (_db.select(_db.adversaries)..where(
-              (t) =>
-                  t.campaignId.isNull() &
-                  t.source.equalsValue(db.AdversarySource.builtin) &
-                  t.name.equals(adversary.name),
-            ))
-            .getSingleOrNull();
+  Future<void> upsertBuiltin(
+    Adversary adversary, {
+    String locale = 'en',
+  }) async {
+    final existing = adversary.id.isNotEmpty
+        ? await (_db.select(_db.adversaries)..where((t) => t.id.equals(adversary.id))).getSingleOrNull()
+        : await (_db.select(_db.adversaries)
+            ..where((t) =>
+                t.campaignId.isNull() &
+                t.source.equalsValue(db.AdversarySource.builtin) &
+                t.name.equals(adversary.name))).getSingleOrNull();
 
-    final companion = db.AdversariesCompanion(
-      campaignId: const Value(null),
-      name: Value(adversary.name),
-      tier: Value(adversary.tier),
-      role: Value(adversary.role),
-      description: Value(adversary.description),
-      motivesAndTactics: Value(adversary.motivesAndTactics),
-      difficulty: Value(adversary.difficulty),
-      thresholds: Value(adversary.thresholds),
-      hpMax: Value(adversary.hpMax),
-      stressMax: Value(adversary.stressMax),
-      attackModifier: Value(adversary.attackModifier),
-      attackName: Value(adversary.attackName),
-      attackRange: Value(adversary.attackRange),
-      damage: Value(adversary.damage),
-      experience: Value(adversary.experience),
-      featsJson: Value(Feat.encodeList(adversary.feats)),
-      source: const Value(db.AdversarySource.builtin),
-    );
+    final targetId = adversary.id.isNotEmpty
+        ? adversary.id
+        : (existing?.id ?? const Uuid().v4());
+
+    final isDefaultLocale = locale == adversary.defaultLocale || existing == null;
 
     if (existing == null) {
-      await _db.into(_db.adversaries).insert(companion);
-    } else {
-      await (_db.update(
-        _db.adversaries,
-      )..where((t) => t.id.equals(existing.id))).write(companion);
+      await _db.into(_db.adversaries).insert(
+        db.AdversariesCompanion(
+          id: Value(targetId),
+          campaignId: const Value(null),
+          name: Value(adversary.name),
+          tier: Value(adversary.tier),
+          role: Value(adversary.role),
+          description: Value(adversary.description),
+          motivesAndTactics: Value(adversary.motivesAndTactics),
+          difficulty: Value(adversary.difficulty),
+          thresholds: Value(adversary.thresholds),
+          hpMax: Value(adversary.hpMax),
+          stressMax: Value(adversary.stressMax),
+          attackModifier: Value(adversary.attackModifier),
+          attackName: Value(adversary.attackName),
+          attackRange: Value(adversary.attackRange),
+          damage: Value(adversary.damage),
+          experience: Value(adversary.experience),
+          featsJson: Value(Feat.encodeList(adversary.feats)),
+          source: const Value(db.AdversarySource.builtin),
+          sourceBook: Value(adversary.sourceBook),
+          defaultLocale: Value(adversary.defaultLocale),
+        ),
+      );
+    } else if (isDefaultLocale) {
+      await (_db.update(_db.adversaries)..where((t) => t.id.equals(targetId))).write(
+        db.AdversariesCompanion(
+          name: Value(adversary.name),
+          tier: Value(adversary.tier),
+          role: Value(adversary.role),
+          description: Value(adversary.description),
+          motivesAndTactics: Value(adversary.motivesAndTactics),
+          difficulty: Value(adversary.difficulty),
+          thresholds: Value(adversary.thresholds),
+          hpMax: Value(adversary.hpMax),
+          stressMax: Value(adversary.stressMax),
+          attackModifier: Value(adversary.attackModifier),
+          attackName: Value(adversary.attackName),
+          attackRange: Value(adversary.attackRange),
+          damage: Value(adversary.damage),
+          experience: Value(adversary.experience),
+          featsJson: Value(Feat.encodeList(adversary.feats)),
+          sourceBook: Value(adversary.sourceBook),
+          defaultLocale: Value(adversary.defaultLocale),
+        ),
+      );
     }
+
+    // Upsert translation row for this locale
+    await _db.into(_db.adversaryTranslations).insertOnConflictUpdate(
+      db.AdversaryTranslationsCompanion(
+        adversaryId: Value(targetId),
+        locale: Value(locale),
+        name: Value(adversary.name),
+        originalName: Value(adversary.originalName.isNotEmpty ? adversary.originalName : adversary.name),
+        role: Value(adversary.role),
+        description: Value(adversary.description),
+        motivesAndTactics: Value(adversary.motivesAndTactics),
+        attackName: Value(adversary.attackName),
+        attackRange: Value(adversary.attackRange),
+        experience: Value(adversary.experience),
+        featsJson: Value(Feat.encodeList(adversary.feats)),
+      ),
+    );
   }
 
-  Adversary _toDomain(db.Adversary row) => Adversary(
+  Adversary _toDomain(
+    db.Adversary row,
+    db.AdversaryTranslation? tr, {
+    String activeLocale = 'en',
+  }) => Adversary(
     id: row.id,
     campaignId: row.campaignId,
-    name: row.name,
+    name: (tr != null && tr.name.isNotEmpty) ? tr.name : row.name,
+    originalName: tr?.originalName ?? '',
     tier: row.tier,
-    role: row.role,
-    description: row.description,
-    motivesAndTactics: row.motivesAndTactics,
+    role: (tr != null && tr.role.isNotEmpty) ? tr.role : row.role,
+    description: (tr != null && tr.description.isNotEmpty)
+        ? tr.description
+        : row.description,
+    motivesAndTactics: (tr != null && tr.motivesAndTactics.isNotEmpty)
+        ? tr.motivesAndTactics
+        : row.motivesAndTactics,
     difficulty: row.difficulty,
     thresholds: row.thresholds,
     hpMax: row.hpMax,
     stressMax: row.stressMax,
     attackModifier: row.attackModifier,
-    attackName: row.attackName,
-    attackRange: row.attackRange,
+    attackName: (tr != null && tr.attackName.isNotEmpty)
+        ? tr.attackName
+        : row.attackName,
+    attackRange: (tr != null && tr.attackRange.isNotEmpty)
+        ? tr.attackRange
+        : row.attackRange,
     damage: row.damage,
-    experience: row.experience,
-    feats: Feat.listFromJsonString(row.featsJson),
+    experience: (tr != null && tr.experience.isNotEmpty)
+        ? tr.experience
+        : row.experience,
+    feats: tr != null
+        ? Feat.listFromJsonString(tr.featsJson)
+        : Feat.listFromJsonString(row.featsJson),
     source: switch (row.source) {
       db.AdversarySource.builtin => AdversarySource.builtin,
       db.AdversarySource.homebrew => AdversarySource.homebrew,
     },
+    sourceBook: row.sourceBook,
+    defaultLocale: row.defaultLocale,
+    activeLocale: activeLocale,
     isFavorite: row.isFavorite,
+    isArchived: row.isArchived,
   );
 }

@@ -23,6 +23,14 @@ class SrdCategoryTab extends ConsumerStatefulWidget {
 class _SrdCategoryTabState extends ConsumerState<SrdCategoryTab> {
   String _query = '';
 
+  /// Matches the translated name and the original English name (ADR-008 §2),
+  /// so a GM can search either language.
+  bool _matches(SrdReferenceEntry entry) {
+    if (entry.name.toLowerCase().contains(_query)) return true;
+    final original = entry.data['original'];
+    return original is String && original.toLowerCase().contains(_query);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -53,9 +61,7 @@ class _SrdCategoryTabState extends ConsumerState<SrdCategoryTab> {
               data: (entries) {
                 final filtered = _query.isEmpty
                     ? entries
-                    : entries
-                          .where((e) => e.name.toLowerCase().contains(_query))
-                          .toList();
+                    : entries.where(_matches).toList();
                 if (filtered.isEmpty) {
                   return Center(child: Text(l10n.noReferenceResults));
                 }
@@ -80,12 +86,17 @@ class _ReferenceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final original = entry.data['original'];
+    final showOriginal =
+        original is String && original.isNotEmpty && original != entry.name;
+
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: ExpansionTile(
         expandedAlignment: Alignment.centerLeft,
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         title: Text(entry.name),
+        subtitle: showOriginal ? Text('ing. $original') : null,
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         children: [SrdReferenceDetail(data: entry.data)],
       ),
