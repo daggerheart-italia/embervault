@@ -23,7 +23,5 @@ final environmentByIdProvider = StreamProvider.family<Environment?, String>((
   id,
 ) {
   final locale = ref.watch(activeLocaleCodeProvider);
-  return ref
-      .watch(environmentRepositoryProvider)
-      .watchById(id, locale: locale);
+  return ref.watch(environmentRepositoryProvider).watchById(id, locale: locale);
 });

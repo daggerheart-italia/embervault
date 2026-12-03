@@ -46,9 +46,18 @@ bool activatorsMatch(SingleActivator a, SingleActivator b) =>
 /// Settings > Shortcuts list and nowhere else, so it doesn't need to be
 /// localized beyond the platform-conventional modifier names.
 String describeActivator(SingleActivator activator) {
+  if (Platform.isMacOS) {
+    return [
+      if (activator.control) '⌃',
+      if (activator.alt) '⌥',
+      if (activator.shift) '⇧',
+      if (activator.meta) '⌘',
+      _keyLabel(activator.trigger),
+    ].join();
+  }
   final parts = <String>[
     if (activator.control) 'Ctrl',
-    if (activator.meta) (Platform.isMacOS ? 'Cmd' : 'Win'),
+    if (activator.meta) (Platform.isLinux ? 'Super' : 'Win'),
     if (activator.alt) 'Alt',
     if (activator.shift) 'Shift',
     _keyLabel(activator.trigger),

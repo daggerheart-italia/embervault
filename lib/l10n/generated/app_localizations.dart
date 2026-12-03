@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @toggleFullscreenButton.
   ///
   /// In en, this message translates to:
-  /// **'Toggle fullscreen (F11)'**
+  /// **'Toggle fullscreen'**
   String get toggleFullscreenButton;
 
   /// No description provided for @windowSizePresetLabel.
@@ -1451,7 +1451,7 @@ abstract class AppLocalizations {
   /// No description provided for @commandPaletteTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Command palette (Ctrl+K)'**
+  /// **'Command palette'**
   String get commandPaletteTooltip;
 
   /// No description provided for @commandPaletteHint.

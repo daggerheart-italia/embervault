@@ -312,24 +312,26 @@ class CampaignPortabilityService {
   /// relying on `getSingleOrNull` (which throws on multiple matches) we
   /// prefer the canonical id when present and fall back to the first row.
   Future<String?> _resolveBuiltinAdversaryId(String name) async {
-    final rows = await (_db.select(_db.adversaries)..where(
-          (t) =>
-              t.campaignId.isNull() &
-              t.source.equalsValue(db.AdversarySource.builtin) &
-              t.name.equals(name),
-        ))
-        .get();
+    final rows =
+        await (_db.select(_db.adversaries)..where(
+              (t) =>
+                  t.campaignId.isNull() &
+                  t.source.equalsValue(db.AdversarySource.builtin) &
+                  t.name.equals(name),
+            ))
+            .get();
     return _preferCanonicalId(rows.map((r) => r.id), _adversaryIdPrefix);
   }
 
   Future<String?> _resolveBuiltinEnvironmentId(String name) async {
-    final rows = await (_db.select(_db.environments)..where(
-          (t) =>
-              t.campaignId.isNull() &
-              t.source.equalsValue(db.AdversarySource.builtin) &
-              t.name.equals(name),
-        ))
-        .get();
+    final rows =
+        await (_db.select(_db.environments)..where(
+              (t) =>
+                  t.campaignId.isNull() &
+                  t.source.equalsValue(db.AdversarySource.builtin) &
+                  t.name.equals(name),
+            ))
+            .get();
     return _preferCanonicalId(rows.map((r) => r.id), _environmentIdPrefix);
   }
 

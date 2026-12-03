@@ -56,7 +56,10 @@ class SrdImportService {
     'domain': (en: 'domains.json', it: 'domains-it.json'),
     'item': (en: 'items.json', it: 'items-it.json'),
     'subclass': (en: 'subclasses.json', it: 'subclasses-it.json'),
-    'transformation': (en: 'transformations.json', it: 'transformations-it.json'),
+    'transformation': (
+      en: 'transformations.json',
+      it: 'transformations-it.json',
+    ),
     'weapon': (en: 'weapons.json', it: 'weapons-it.json'),
   };
 
@@ -197,11 +200,7 @@ class SrdImportService {
     for (final reference in data.references) {
       await _writeReferenceLocale(reference.category, 'en', reference.en);
       if (reference.it != null) {
-        await _writeReferenceLocale(
-          reference.category,
-          'it',
-          reference.it!,
-        );
+        await _writeReferenceLocale(reference.category, 'it', reference.it!);
       }
     }
 
@@ -310,7 +309,8 @@ class SrdImportService {
   /// every install, so encounters can reference it without name lookups.
   String _adversaryId(String name) => '$_adversaryIdPrefix${_slugify(name)}';
 
-  String _environmentId(String name) => '$_environmentIdPrefix${_slugify(name)}';
+  String _environmentId(String name) =>
+      '$_environmentIdPrefix${_slugify(name)}';
 
   String _slugify(String name) {
     return name
@@ -346,11 +346,14 @@ class SrdImportService {
     _SrdData data,
   ) async {
     // 0. Un-retire anything still present in the dataset.
-    final currentAdversaryIds = {for (final raw in data.adversaryEn)
-      if (_string(raw, 'name').isNotEmpty) _adversaryId(_string(raw, 'name'))};
+    final currentAdversaryIds = {
+      for (final raw in data.adversaryEn)
+        if (_string(raw, 'name').isNotEmpty) _adversaryId(_string(raw, 'name')),
+    };
     final currentEnvironmentIds = {
       for (final raw in data.environmentEn)
-        if (_string(raw, 'name').isNotEmpty) _environmentId(_string(raw, 'name'))
+        if (_string(raw, 'name').isNotEmpty)
+          _environmentId(_string(raw, 'name')),
     };
 
     await database.customStatement(
@@ -368,23 +371,23 @@ class SrdImportService {
     for (final entry in slugAliases.entries) {
       final oldId = entry.key;
       final newId = entry.value;
-      final oldAdversary = await (database.select(database.adversaries)
-            ..where((t) => t.id.equals(oldId)))
-          .getSingleOrNull();
+      final oldAdversary = await (database.select(
+        database.adversaries,
+      )..where((t) => t.id.equals(oldId))).getSingleOrNull();
       if (oldAdversary != null && oldAdversary.campaignId == null) {
         await _migrateAdversaryReferences(oldId, newId);
-        await (database.delete(database.adversaries)
-              ..where((t) => t.id.equals(oldId)))
-            .go();
+        await (database.delete(
+          database.adversaries,
+        )..where((t) => t.id.equals(oldId))).go();
       }
-      final oldEnvironment = await (database.select(database.environments)
-            ..where((t) => t.id.equals(oldId)))
-          .getSingleOrNull();
+      final oldEnvironment = await (database.select(
+        database.environments,
+      )..where((t) => t.id.equals(oldId))).getSingleOrNull();
       if (oldEnvironment != null && oldEnvironment.campaignId == null) {
         await _migrateEnvironmentReferences(oldId, newId);
-        await (database.delete(database.environments)
-              ..where((t) => t.id.equals(oldId)))
-            .go();
+        await (database.delete(
+          database.environments,
+        )..where((t) => t.id.equals(oldId))).go();
       }
     }
 
@@ -394,9 +397,9 @@ class SrdImportService {
   }
 
   Future<void> _garbageCollectAdversaries(Set<String> currentIds) async {
-    final rows = await (database.select(database.adversaries)
-          ..where((t) => t.campaignId.isNull()))
-        .get();
+    final rows = await (database.select(
+      database.adversaries,
+    )..where((t) => t.campaignId.isNull())).get();
     for (final row in rows) {
       if (row.source.name != 'builtin') continue;
       if (currentIds.contains(row.id)) continue;
@@ -414,18 +417,17 @@ class SrdImportService {
           [row.id],
         );
       } else {
-        await database.customStatement(
-          'DELETE FROM adversaries WHERE id = ?',
-          [row.id],
-        );
+        await database.customStatement('DELETE FROM adversaries WHERE id = ?', [
+          row.id,
+        ]);
       }
     }
   }
 
   Future<void> _garbageCollectEnvironments(Set<String> currentIds) async {
-    final rows = await (database.select(database.environments)
-          ..where((t) => t.campaignId.isNull()))
-        .get();
+    final rows = await (database.select(
+      database.environments,
+    )..where((t) => t.campaignId.isNull())).get();
     for (final row in rows) {
       if (row.source.name != 'builtin') continue;
       if (currentIds.contains(row.id)) continue;
@@ -449,76 +451,92 @@ class SrdImportService {
   }
 
   Future<bool> _isAdversaryReferenced(String id) async {
-    final instances = await database.customSelect(
-      'SELECT 1 FROM encounter_adversaries WHERE adversary_id = ? LIMIT 1',
-      variables: [Variable.withString(id)],
-    ).get();
+    final instances = await database
+        .customSelect(
+          'SELECT 1 FROM encounter_adversaries WHERE adversary_id = ? LIMIT 1',
+          variables: [Variable.withString(id)],
+        )
+        .get();
     if (instances.isNotEmpty) return true;
-    final links = await database.customSelect(
-      'SELECT 1 FROM entity_links WHERE (source_type = ? AND source_id = ?) '
-      'OR (target_type = ? AND target_id = ?) LIMIT 1',
-      variables: [
-        Variable.withString(EntityTypes.adversary),
-        Variable.withString(id),
-        Variable.withString(EntityTypes.adversary),
-        Variable.withString(id),
-      ],
-    ).get();
+    final links = await database
+        .customSelect(
+          'SELECT 1 FROM entity_links WHERE (source_type = ? AND source_id = ?) '
+          'OR (target_type = ? AND target_id = ?) LIMIT 1',
+          variables: [
+            Variable.withString(EntityTypes.adversary),
+            Variable.withString(id),
+            Variable.withString(EntityTypes.adversary),
+            Variable.withString(id),
+          ],
+        )
+        .get();
     if (links.isNotEmpty) return true;
-    final tags = await database.customSelect(
-      'SELECT 1 FROM entity_tags WHERE entity_type = ? AND entity_id = ? '
-      'LIMIT 1',
-      variables: [
-        Variable.withString(EntityTypes.adversary),
-        Variable.withString(id),
-      ],
-    ).get();
+    final tags = await database
+        .customSelect(
+          'SELECT 1 FROM entity_tags WHERE entity_type = ? AND entity_id = ? '
+          'LIMIT 1',
+          variables: [
+            Variable.withString(EntityTypes.adversary),
+            Variable.withString(id),
+          ],
+        )
+        .get();
     if (tags.isNotEmpty) return true;
-    final canvas = await database.customSelect(
-      'SELECT 1 FROM canvas_nodes WHERE entity_type = ? AND entity_id = ? '
-      'LIMIT 1',
-      variables: [
-        Variable.withString(EntityTypes.adversary),
-        Variable.withString(id),
-      ],
-    ).get();
+    final canvas = await database
+        .customSelect(
+          'SELECT 1 FROM canvas_nodes WHERE entity_type = ? AND entity_id = ? '
+          'LIMIT 1',
+          variables: [
+            Variable.withString(EntityTypes.adversary),
+            Variable.withString(id),
+          ],
+        )
+        .get();
     return canvas.isNotEmpty;
   }
 
   Future<bool> _isEnvironmentReferenced(String id) async {
-    final encounters = await database.customSelect(
-      'SELECT 1 FROM encounters WHERE environment_id = ? LIMIT 1',
-      variables: [Variable.withString(id)],
-    ).get();
+    final encounters = await database
+        .customSelect(
+          'SELECT 1 FROM encounters WHERE environment_id = ? LIMIT 1',
+          variables: [Variable.withString(id)],
+        )
+        .get();
     if (encounters.isNotEmpty) return true;
-    final links = await database.customSelect(
-      'SELECT 1 FROM entity_links WHERE (source_type = ? AND source_id = ?) '
-      'OR (target_type = ? AND target_id = ?) LIMIT 1',
-      variables: [
-        Variable.withString(EntityTypes.environment),
-        Variable.withString(id),
-        Variable.withString(EntityTypes.environment),
-        Variable.withString(id),
-      ],
-    ).get();
+    final links = await database
+        .customSelect(
+          'SELECT 1 FROM entity_links WHERE (source_type = ? AND source_id = ?) '
+          'OR (target_type = ? AND target_id = ?) LIMIT 1',
+          variables: [
+            Variable.withString(EntityTypes.environment),
+            Variable.withString(id),
+            Variable.withString(EntityTypes.environment),
+            Variable.withString(id),
+          ],
+        )
+        .get();
     if (links.isNotEmpty) return true;
-    final tags = await database.customSelect(
-      'SELECT 1 FROM entity_tags WHERE entity_type = ? AND entity_id = ? '
-      'LIMIT 1',
-      variables: [
-        Variable.withString(EntityTypes.environment),
-        Variable.withString(id),
-      ],
-    ).get();
+    final tags = await database
+        .customSelect(
+          'SELECT 1 FROM entity_tags WHERE entity_type = ? AND entity_id = ? '
+          'LIMIT 1',
+          variables: [
+            Variable.withString(EntityTypes.environment),
+            Variable.withString(id),
+          ],
+        )
+        .get();
     if (tags.isNotEmpty) return true;
-    final canvas = await database.customSelect(
-      'SELECT 1 FROM canvas_nodes WHERE entity_type = ? AND entity_id = ? '
-      'LIMIT 1',
-      variables: [
-        Variable.withString(EntityTypes.environment),
-        Variable.withString(id),
-      ],
-    ).get();
+    final canvas = await database
+        .customSelect(
+          'SELECT 1 FROM canvas_nodes WHERE entity_type = ? AND entity_id = ? '
+          'LIMIT 1',
+          variables: [
+            Variable.withString(EntityTypes.environment),
+            Variable.withString(id),
+          ],
+        )
+        .get();
     return canvas.isNotEmpty;
   }
 
@@ -537,9 +555,7 @@ class SrdImportService {
       if (row.id.startsWith(_adversaryIdPrefix)) continue;
       final canonicalId = _adversaryId(row.name);
       if (!adversaryIds.contains(canonicalId)) continue;
-      duplicates.add(
-        SrdDuplicate.adversary(row.id, canonicalId, row.name),
-      );
+      duplicates.add(SrdDuplicate.adversary(row.id, canonicalId, row.name));
     }
 
     final environments = await database.select(database.environments).get();
@@ -550,9 +566,7 @@ class SrdImportService {
       if (row.id.startsWith(_environmentIdPrefix)) continue;
       final canonicalId = _environmentId(row.name);
       if (!environmentIds.contains(canonicalId)) continue;
-      duplicates.add(
-        SrdDuplicate.environment(row.id, canonicalId, row.name),
-      );
+      duplicates.add(SrdDuplicate.environment(row.id, canonicalId, row.name));
     }
 
     return duplicates;
@@ -578,13 +592,13 @@ class SrdImportService {
           );
         }
         if (duplicate.isAdversary) {
-          await (database.delete(database.adversaries)
-                ..where((t) => t.id.equals(duplicate.legacyId)))
-              .go();
+          await (database.delete(
+            database.adversaries,
+          )..where((t) => t.id.equals(duplicate.legacyId))).go();
         } else {
-          await (database.delete(database.environments)
-                ..where((t) => t.id.equals(duplicate.legacyId)))
-              .go();
+          await (database.delete(
+            database.environments,
+          )..where((t) => t.id.equals(duplicate.legacyId))).go();
         }
       }
       return duplicates.length;
@@ -654,13 +668,13 @@ class SrdImportService {
     final idColumn = source ? 'source_id' : 'target_id';
     final collision = source
         ? 'e2.source_type = entity_links.source_type '
-            'AND e2.source_id = ? '
-            'AND e2.target_type = entity_links.target_type '
-            'AND e2.target_id = entity_links.target_id'
+              'AND e2.source_id = ? '
+              'AND e2.target_type = entity_links.target_type '
+              'AND e2.target_id = entity_links.target_id'
         : 'e2.source_type = entity_links.source_type '
-            'AND e2.source_id = entity_links.source_id '
-            'AND e2.target_type = entity_links.target_type '
-            'AND e2.target_id = ?';
+              'AND e2.source_id = entity_links.source_id '
+              'AND e2.target_type = entity_links.target_type '
+              'AND e2.target_id = ?';
     await database.customStatement(
       'DELETE FROM entity_links WHERE $typeColumn = ? AND $idColumn = ? '
       'AND EXISTS (SELECT 1 FROM entity_links AS e2 WHERE $collision)',
@@ -772,11 +786,7 @@ class _SrdData {
 }
 
 class _ReferenceData {
-  _ReferenceData({
-    required this.category,
-    required this.en,
-    required this.it,
-  });
+  _ReferenceData({required this.category, required this.en, required this.it});
 
   final String category;
   final List<Map<String, dynamic>> en;

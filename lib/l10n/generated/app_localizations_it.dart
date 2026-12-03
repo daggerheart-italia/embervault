@@ -229,7 +229,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get fullscreenWindowedLabel => 'Schermo intero / finestra';
 
   @override
-  String get toggleFullscreenButton => 'Attiva/disattiva schermo intero (F11)';
+  String get toggleFullscreenButton => 'Attiva/disattiva schermo intero';
 
   @override
   String get windowSizePresetLabel => 'Dimensione finestra predefinita';
@@ -759,7 +759,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get defeatedLabel => 'Sconfitto';
 
   @override
-  String get commandPaletteTooltip => 'Tavolozza comandi (Ctrl+K)';
+  String get commandPaletteTooltip => 'Tavolozza comandi';
 
   @override
   String get commandPaletteHint => 'Cerca o digita un comando...';

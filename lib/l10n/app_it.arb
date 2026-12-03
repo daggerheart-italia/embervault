@@ -69,7 +69,7 @@
   "windowSectionTitle": "Finestra",
   "windowNotSupported": "La gestione della finestra è disponibile solo su desktop.",
   "fullscreenWindowedLabel": "Schermo intero / finestra",
-  "toggleFullscreenButton": "Attiva/disattiva schermo intero (F11)",
+  "toggleFullscreenButton": "Attiva/disattiva schermo intero",
   "windowSizePresetLabel": "Dimensione finestra predefinita",
   "presetCompact": "Compatta",
   "presetMedium": "Media",
@@ -246,7 +246,7 @@
   "removeAction": "Rimuovi",
   "defeatedLabel": "Sconfitto",
 
-  "commandPaletteTooltip": "Tavolozza comandi (Ctrl+K)",
+  "commandPaletteTooltip": "Tavolozza comandi",
   "commandPaletteHint": "Cerca o digita un comando...",
   "commandGoToCampaigns": "Vai a Campagne",
   "commandGoToLibrary": "Vai a Libreria",

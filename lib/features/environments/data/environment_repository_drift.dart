@@ -18,16 +18,17 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
     String locale = 'en',
   }) {
     final translationAlias = _db.alias(_db.environmentTranslations, 'tr');
-    final query = _db.select(_db.environments).join([
-      leftOuterJoin(
-        translationAlias,
-        translationAlias.environmentId.equalsExp(_db.environments.id) &
-            translationAlias.locale.equals(locale),
-      ),
-    ])..where(
-        _db.environments.campaignId.isNull() |
-            _db.environments.campaignId.equals(campaignId),
-      );
+    final query =
+        _db.select(_db.environments).join([
+          leftOuterJoin(
+            translationAlias,
+            translationAlias.environmentId.equalsExp(_db.environments.id) &
+                translationAlias.locale.equals(locale),
+          ),
+        ])..where(
+          _db.environments.campaignId.isNull() |
+              _db.environments.campaignId.equals(campaignId),
+        );
     query.where(_db.environments.isArchived.equals(false));
 
     return query.watch().map((rows) {
@@ -71,19 +72,21 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
     String sourceBook = 'homebrew',
   }) async {
     final id = const Uuid().v4();
-    final row = await _db.into(_db.environments).insertReturning(
-      db.EnvironmentsCompanion.insert(
-        id: Value(id),
-        campaignId: Value(campaignId),
-        name: name,
-        tier: Value(tier),
-        type: Value(type),
-        description: Value(description),
-        source: Value(db.AdversarySource.homebrew),
-        sourceBook: Value(sourceBook),
-        defaultLocale: Value(locale),
-      ),
-    );
+    final row = await _db
+        .into(_db.environments)
+        .insertReturning(
+          db.EnvironmentsCompanion.insert(
+            id: Value(id),
+            campaignId: Value(campaignId),
+            name: name,
+            tier: Value(tier),
+            type: Value(type),
+            description: Value(description),
+            source: Value(db.AdversarySource.homebrew),
+            sourceBook: Value(sourceBook),
+            defaultLocale: Value(locale),
+          ),
+        );
 
     final translation = await _db
         .into(_db.environmentTranslations)
@@ -114,7 +117,9 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
     String? potentialAdversaries,
     List<Feat>? feats,
   }) async {
-    final existing = await (_db.select(_db.environments)..where((t) => t.id.equals(id))).getSingleOrNull();
+    final existing = await (_db.select(
+      _db.environments,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
     if (existing == null) return;
 
     final targetLocale = locale ?? existing.defaultLocale;
@@ -142,39 +147,54 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
     );
 
     // Update translation row for targetLocale
-    final existingTr = await (_db.select(_db.environmentTranslations)
-          ..where((t) => t.environmentId.equals(id) & t.locale.equals(targetLocale)))
-        .getSingleOrNull();
+    final existingTr =
+        await (_db.select(_db.environmentTranslations)..where(
+              (t) => t.environmentId.equals(id) & t.locale.equals(targetLocale),
+            ))
+            .getSingleOrNull();
 
     if (existingTr != null) {
-      await (_db.update(_db.environmentTranslations)
-            ..where((t) => t.environmentId.equals(id) & t.locale.equals(targetLocale)))
+      await (_db.update(_db.environmentTranslations)..where(
+            (t) => t.environmentId.equals(id) & t.locale.equals(targetLocale),
+          ))
           .write(
-        db.EnvironmentTranslationsCompanion(
-          name: name != null ? Value(name) : const Value.absent(),
-          type: type != null ? Value(type) : const Value.absent(),
-          description: description != null ? Value(description) : const Value.absent(),
-          impulses: impulses != null ? Value(impulses) : const Value.absent(),
-          potentialAdversaries: potentialAdversaries != null
-              ? Value(potentialAdversaries)
-              : const Value.absent(),
-          featsJson: feats != null ? Value(Feat.encodeList(feats)) : const Value.absent(),
-        ),
-      );
+            db.EnvironmentTranslationsCompanion(
+              name: name != null ? Value(name) : const Value.absent(),
+              type: type != null ? Value(type) : const Value.absent(),
+              description: description != null
+                  ? Value(description)
+                  : const Value.absent(),
+              impulses: impulses != null
+                  ? Value(impulses)
+                  : const Value.absent(),
+              potentialAdversaries: potentialAdversaries != null
+                  ? Value(potentialAdversaries)
+                  : const Value.absent(),
+              featsJson: feats != null
+                  ? Value(Feat.encodeList(feats))
+                  : const Value.absent(),
+            ),
+          );
     } else {
-      await _db.into(_db.environmentTranslations).insert(
-        db.EnvironmentTranslationsCompanion.insert(
-          environmentId: id,
-          locale: targetLocale,
-          name: name ?? existing.name,
-          originalName: Value(existing.name),
-          type: Value(type ?? existing.type),
-          description: Value(description ?? existing.description),
-          impulses: Value(impulses ?? existing.impulses),
-          potentialAdversaries: Value(potentialAdversaries ?? existing.potentialAdversaries),
-          featsJson: Value(feats != null ? Feat.encodeList(feats) : existing.featsJson),
-        ),
-      );
+      await _db
+          .into(_db.environmentTranslations)
+          .insert(
+            db.EnvironmentTranslationsCompanion.insert(
+              environmentId: id,
+              locale: targetLocale,
+              name: name ?? existing.name,
+              originalName: Value(existing.name),
+              type: Value(type ?? existing.type),
+              description: Value(description ?? existing.description),
+              impulses: Value(impulses ?? existing.impulses),
+              potentialAdversaries: Value(
+                potentialAdversaries ?? existing.potentialAdversaries,
+              ),
+              featsJson: Value(
+                feats != null ? Feat.encodeList(feats) : existing.featsJson,
+              ),
+            ),
+          );
     }
   }
 
@@ -196,39 +216,48 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
     String locale = 'en',
   }) async {
     final existing = environment.id.isNotEmpty
-        ? await (_db.select(_db.environments)..where((t) => t.id.equals(environment.id))).getSingleOrNull()
-        : await (_db.select(_db.environments)
-            ..where((t) =>
-                t.campaignId.isNull() &
-                t.source.equalsValue(db.AdversarySource.builtin) &
-                t.name.equals(environment.name))).getSingleOrNull();
+        ? await (_db.select(
+            _db.environments,
+          )..where((t) => t.id.equals(environment.id))).getSingleOrNull()
+        : await (_db.select(_db.environments)..where(
+                (t) =>
+                    t.campaignId.isNull() &
+                    t.source.equalsValue(db.AdversarySource.builtin) &
+                    t.name.equals(environment.name),
+              ))
+              .getSingleOrNull();
 
     final targetId = environment.id.isNotEmpty
         ? environment.id
         : (existing?.id ?? const Uuid().v4());
 
-    final isDefaultLocale = locale == environment.defaultLocale || existing == null;
+    final isDefaultLocale =
+        locale == environment.defaultLocale || existing == null;
 
     if (existing == null) {
-      await _db.into(_db.environments).insert(
-        db.EnvironmentsCompanion(
-          id: Value(targetId),
-          campaignId: const Value(null),
-          name: Value(environment.name),
-          tier: Value(environment.tier),
-          type: Value(environment.type),
-          description: Value(environment.description),
-          impulses: Value(environment.impulses),
-          difficulty: Value(environment.difficulty),
-          potentialAdversaries: Value(environment.potentialAdversaries),
-          featsJson: Value(Feat.encodeList(environment.feats)),
-          source: const Value(db.AdversarySource.builtin),
-          sourceBook: Value(environment.sourceBook),
-          defaultLocale: Value(environment.defaultLocale),
-        ),
-      );
+      await _db
+          .into(_db.environments)
+          .insert(
+            db.EnvironmentsCompanion(
+              id: Value(targetId),
+              campaignId: const Value(null),
+              name: Value(environment.name),
+              tier: Value(environment.tier),
+              type: Value(environment.type),
+              description: Value(environment.description),
+              impulses: Value(environment.impulses),
+              difficulty: Value(environment.difficulty),
+              potentialAdversaries: Value(environment.potentialAdversaries),
+              featsJson: Value(Feat.encodeList(environment.feats)),
+              source: const Value(db.AdversarySource.builtin),
+              sourceBook: Value(environment.sourceBook),
+              defaultLocale: Value(environment.defaultLocale),
+            ),
+          );
     } else if (isDefaultLocale) {
-      await (_db.update(_db.environments)..where((t) => t.id.equals(targetId))).write(
+      await (_db.update(
+        _db.environments,
+      )..where((t) => t.id.equals(targetId))).write(
         db.EnvironmentsCompanion(
           name: Value(environment.name),
           tier: Value(environment.tier),
@@ -245,19 +274,25 @@ class EnvironmentRepositoryDrift implements EnvironmentRepository {
     }
 
     // Upsert translation row for this locale
-    await _db.into(_db.environmentTranslations).insertOnConflictUpdate(
-      db.EnvironmentTranslationsCompanion(
-        environmentId: Value(targetId),
-        locale: Value(locale),
-        name: Value(environment.name),
-        originalName: Value(environment.originalName.isNotEmpty ? environment.originalName : environment.name),
-        type: Value(environment.type),
-        description: Value(environment.description),
-        impulses: Value(environment.impulses),
-        potentialAdversaries: Value(environment.potentialAdversaries),
-        featsJson: Value(Feat.encodeList(environment.feats)),
-      ),
-    );
+    await _db
+        .into(_db.environmentTranslations)
+        .insertOnConflictUpdate(
+          db.EnvironmentTranslationsCompanion(
+            environmentId: Value(targetId),
+            locale: Value(locale),
+            name: Value(environment.name),
+            originalName: Value(
+              environment.originalName.isNotEmpty
+                  ? environment.originalName
+                  : environment.name,
+            ),
+            type: Value(environment.type),
+            description: Value(environment.description),
+            impulses: Value(environment.impulses),
+            potentialAdversaries: Value(environment.potentialAdversaries),
+            featsJson: Value(Feat.encodeList(environment.feats)),
+          ),
+        );
   }
 
   Environment _toDomain(

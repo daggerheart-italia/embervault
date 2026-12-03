@@ -12,6 +12,7 @@ import 'backups_settings_card.dart';
 import 'locale_controller.dart';
 import 'shortcuts_settings_card.dart';
 import 'sync_settings_card.dart';
+import '../../../shared/hotkeys/app_shortcut_id.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -25,7 +26,10 @@ class SettingsScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
-            tooltip: l10n.commandPaletteTooltip,
+            tooltip: withShortcutHint(
+              l10n.commandPaletteTooltip,
+              AppShortcutId.commandPalette,
+            ),
             onPressed: () => showCommandPalette(context),
           ),
           const SizedBox(width: 8),
@@ -56,13 +60,15 @@ class SettingsScreen extends ConsumerWidget {
           else
             const _WindowSettingsCard(),
           const SizedBox(height: 24),
-          Text(
-            l10n.shortcutsSectionTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          const ShortcutsSettingsCard(),
-          const SizedBox(height: 24),
+          if (shortcutsSupported) ...[
+            Text(
+              l10n.shortcutsSectionTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            const ShortcutsSettingsCard(),
+            const SizedBox(height: 24),
+          ],
           Text(
             l10n.dataSectionTitle,
             style: Theme.of(context).textTheme.titleMedium,
@@ -324,7 +330,12 @@ class _WindowSettingsCard extends ConsumerWidget {
                 Text(l10n.fullscreenWindowedLabel),
                 FilledButton.tonal(
                   onPressed: windowManager.toggleFullscreen,
-                  child: Text(l10n.toggleFullscreenButton),
+                  child: Text(
+                    withShortcutHint(
+                      l10n.toggleFullscreenButton,
+                      AppShortcutId.toggleFullscreen,
+                    ),
+                  ),
                 ),
               ],
             ),

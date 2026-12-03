@@ -78,7 +78,7 @@
   "windowSectionTitle": "Window",
   "windowNotSupported": "Window management is only available on desktop.",
   "fullscreenWindowedLabel": "Fullscreen / windowed",
-  "toggleFullscreenButton": "Toggle fullscreen (F11)",
+  "toggleFullscreenButton": "Toggle fullscreen",
   "windowSizePresetLabel": "Window size preset",
   "presetCompact": "Compact",
   "presetMedium": "Medium",
@@ -267,7 +267,7 @@
   "removeAction": "Remove",
   "defeatedLabel": "Defeated",
 
-  "commandPaletteTooltip": "Command palette (Ctrl+K)",
+  "commandPaletteTooltip": "Command palette",
   "commandPaletteHint": "Search or type a command...",
   "commandGoToCampaigns": "Go to Campaigns",
   "commandGoToLibrary": "Go to Library",

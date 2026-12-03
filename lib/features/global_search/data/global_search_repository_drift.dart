@@ -102,7 +102,8 @@ class GlobalSearchRepositoryDrift implements GlobalSearchRepository {
                                     ),
                               ),
                           )) &
-                      (t.campaignId.isNull() | t.campaignId.equals(campaignId)) &
+                      (t.campaignId.isNull() |
+                          t.campaignId.equals(campaignId)) &
                       t.isArchived.equals(false),
                 )
                 ..limit(limitPerType))
@@ -121,12 +122,12 @@ class GlobalSearchRepositoryDrift implements GlobalSearchRepository {
                               ])
                               ..where(
                                 _db.environmentTranslations.name.like(pattern) |
-                                    _db.environmentTranslations.originalName.like(
-                                      pattern,
-                                    ),
+                                    _db.environmentTranslations.originalName
+                                        .like(pattern),
                               ),
                           )) &
-                      (t.campaignId.isNull() | t.campaignId.equals(campaignId)) &
+                      (t.campaignId.isNull() |
+                          t.campaignId.equals(campaignId)) &
                       t.isArchived.equals(false),
                 )
                 ..limit(limitPerType))

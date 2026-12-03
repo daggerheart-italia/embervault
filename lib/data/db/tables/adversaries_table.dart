@@ -59,11 +59,8 @@ class Adversaries extends Table {
 
 @DataClassName('AdversaryTranslation')
 class AdversaryTranslations extends Table {
-  TextColumn get adversaryId => text().references(
-    Adversaries,
-    #id,
-    onDelete: KeyAction.cascade,
-  )();
+  TextColumn get adversaryId =>
+      text().references(Adversaries, #id, onDelete: KeyAction.cascade)();
   TextColumn get locale => text()();
   TextColumn get name => text().withLength(min: 1, max: 200)();
   TextColumn get originalName => text().withDefault(const Constant(''))();

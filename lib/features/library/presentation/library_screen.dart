@@ -10,6 +10,7 @@ import '../../srd_reference/domain/srd_reference_entry.dart';
 import '../../srd_reference/presentation/srd_category_label.dart';
 import '../../srd_reference/presentation/srd_category_tab.dart';
 import 'library_about_tab.dart';
+import '../../../shared/hotkeys/app_shortcut_id.dart';
 
 /// Global library: SRD (builtin) content plus homebrew for whichever
 /// campaign is currently active — not scoped to a specific campaign route,
@@ -81,7 +82,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
-            tooltip: l10n.commandPaletteTooltip,
+            tooltip: withShortcutHint(
+              l10n.commandPaletteTooltip,
+              AppShortcutId.commandPalette,
+            ),
             onPressed: () => showCommandPalette(context),
           ),
           const SizedBox(width: 8),

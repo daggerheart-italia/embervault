@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullscreenWindowedLabel => 'Fullscreen / windowed';
 
   @override
-  String get toggleFullscreenButton => 'Toggle fullscreen (F11)';
+  String get toggleFullscreenButton => 'Toggle fullscreen';
 
   @override
   String get windowSizePresetLabel => 'Window size preset';
@@ -758,7 +758,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get defeatedLabel => 'Defeated';
 
   @override
-  String get commandPaletteTooltip => 'Command palette (Ctrl+K)';
+  String get commandPaletteTooltip => 'Command palette';
 
   @override
   String get commandPaletteHint => 'Search or type a command...';

@@ -110,8 +110,8 @@ class SrdReferenceRepositoryDrift implements SrdReferenceRepository {
         (t) => names.isEmpty
             ? t.category.equals(category) & t.locale.equals(locale)
             : t.category.equals(category) &
-                t.locale.equals(locale) &
-                t.name.isNotIn(names),
+                  t.locale.equals(locale) &
+                  t.name.isNotIn(names),
       );
     await query.go();
   }

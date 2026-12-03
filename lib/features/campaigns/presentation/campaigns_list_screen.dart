@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/command_palette/command_palette.dart';
 import '../../data_portability/data/campaign_portability_providers.dart';
@@ -14,6 +15,7 @@ import '../domain/campaign.dart';
 import 'active_campaign_controller.dart';
 import 'campaign_card.dart';
 import 'campaign_form_dialog.dart';
+import '../../../shared/hotkeys/app_shortcut_id.dart';
 
 class CampaignsListScreen extends ConsumerWidget {
   const CampaignsListScreen({super.key});
@@ -30,7 +32,10 @@ class CampaignsListScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
-            tooltip: l10n.commandPaletteTooltip,
+            tooltip: withShortcutHint(
+              l10n.commandPaletteTooltip,
+              AppShortcutId.commandPalette,
+            ),
             onPressed: () => showCommandPalette(context),
           ),
           IconButton(
@@ -65,14 +70,21 @@ class CampaignsListScreen extends ConsumerWidget {
             itemCount: summaries.length,
             itemBuilder: (context, index) {
               final summary = summaries[index];
-              return CampaignCard(
-                summary: summary,
-                isActive: summary.campaign.id == activeCampaignId,
-                onOpen: () => _open(context, ref, summary.campaign),
-                onEdit: () =>
-                    showCampaignFormDialog(context, campaign: summary.campaign),
-                onDelete: () => _confirmDelete(context, ref, summary.campaign),
-                onExport: () => _exportCampaign(context, ref, summary.campaign),
+              return FadeSlideIn(
+                index: index,
+                child: CampaignCard(
+                  summary: summary,
+                  isActive: summary.campaign.id == activeCampaignId,
+                  onOpen: () => _open(context, ref, summary.campaign),
+                  onEdit: () => showCampaignFormDialog(
+                    context,
+                    campaign: summary.campaign,
+                  ),
+                  onDelete: () =>
+                      _confirmDelete(context, ref, summary.campaign),
+                  onExport: () =>
+                      _exportCampaign(context, ref, summary.campaign),
+                ),
               );
             },
           );

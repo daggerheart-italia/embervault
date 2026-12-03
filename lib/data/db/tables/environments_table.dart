@@ -43,11 +43,8 @@ class Environments extends Table {
 
 @DataClassName('EnvironmentTranslation')
 class EnvironmentTranslations extends Table {
-  TextColumn get environmentId => text().references(
-    Environments,
-    #id,
-    onDelete: KeyAction.cascade,
-  )();
+  TextColumn get environmentId =>
+      text().references(Environments, #id, onDelete: KeyAction.cascade)();
   TextColumn get locale => text()();
   TextColumn get name => text().withLength(min: 1, max: 200)();
   TextColumn get originalName => text().withDefault(const Constant(''))();

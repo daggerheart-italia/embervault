@@ -1,4 +1,4 @@
-package com.svsitalia.embervault
+package com.daggerheartitalia.it.embervault
 
 import io.flutter.embedding.android.FlutterActivity
 
