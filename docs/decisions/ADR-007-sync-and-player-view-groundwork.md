@@ -1,3 +1,5 @@
+**English** | [Italiano](ADR-007-sync-and-player-view-groundwork.it.md)
+
 # ADR-007: Sync architecture and Player View — groundwork only
 
 ## Status

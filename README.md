@@ -1,19 +1,67 @@
+**English** | [Italiano](README.it.md)
+
 # Embervault
 
 A fast GM companion for **Daggerheart** campaigns — session prep, live
 session tooling, and campaign knowledge management. Not a virtual tabletop.
 
-Embervault bundles the Daggerheart System Reference Document (Adversaries,
-Environments, classes, domains, ancestries, and more) under the Darrington
-Press Community Gaming License — see `docs/decisions/ADR-006-bundling-daggerheart-srd.md`
-and Library > About in the app for the required attribution. Anything
-beyond the SRD (the full rulebook, official art, third-party homebrew) is
-never bundled; add your own homebrew Adversaries/Environments per campaign
-instead.
+Embervault is a Flutter app for Windows, macOS, Android, iOS (and Linux on a
+best-effort basis). It is offline-first: everything lives in a local SQLite
+database and works without a network connection.
 
-See `ARCHITECTURE.md` for how the codebase is organized, `ROADMAP.md` for
-what ships in which milestone, and `docs/decisions/` for the reasoning
-behind the major technical choices.
+## Contents
+
+- [Features](#features)
+- [SRD content and credits](#srd-content-and-credits)
+- [Getting started](#getting-started)
+- [Development](#development)
+- [Architecture](#architecture)
+- [Design decisions](#design-decisions)
+- [Roadmap and known gaps](#roadmap-and-known-gaps)
+- [Supported platforms and downloads](#supported-platforms-and-downloads)
+- [Documentation index](#documentation-index)
+- [License](#license)
+
+## Features
+
+- **Campaigns** — create, switch and manage multiple campaigns, each with a
+  dashboard.
+- **Notes** — Markdown notes with `[[internal links]]`, tags and search.
+- **GM Session mode** — Fear tracker, per-player HP/Stress/Hope tracker,
+  session scratchpad, countdowns.
+- **Library and Encounters** — Adversary and Environment libraries (bundled SRD
+  content plus your own homebrew), an Encounter builder and an Active Encounter
+  dashboard. Browse the rest of the SRD (classes, domains, ancestries,
+  weapons, armor, …) in the Library.
+- **Productivity** — command palette, customizable hotkeys, drag & drop,
+  context menus, global search.
+- **Knowledge system** — backlinks, Graph View (global and local) and Story
+  Canvas on top of a polymorphic entity-link graph.
+- **World entries** — NPCs, Places and Factions per campaign (basic CRUD).
+- **Data portability** — campaign export/import (`.dhcampaign` zip) and
+  automatic local database backups.
+- **Player View** — a read-only view of a campaign's characters, meant for a
+  second screen.
+- **English and Italian UI**, switchable at any time from Settings > Language.
+
+## SRD content and credits
+
+Embervault bundles the **Daggerheart System Reference Document** (Adversaries,
+Environments, Classes, Subclasses, Domains, Ancestries, Communities,
+Abilities, Weapons, Armor, Items, Consumables, Transformations, Motherboard
+Augments), in English and Italian, under the **Darrington Press Community
+Gaming License (DPCGL)**.
+
+Required attribution (also shown in-app under Library > About):
+
+> This product includes materials from the Daggerheart System Reference
+> Document, © Critical Role, LLC, under the terms of the Darrington Press
+> Community Gaming License. More information at www.daggerheart.com.
+
+Anything beyond the SRD (the full rulebook, official art, third-party
+homebrew) is never bundled; add your own homebrew Adversaries/Environments per
+campaign instead. Embervault is not affiliated with or endorsed by Darrington
+Press or Critical Role.
 
 ## Getting started
 
@@ -33,22 +81,101 @@ flutter test
 ```
 
 Run `dart run build_runner watch -d` while editing `lib/data/db/**` or any
-`@riverpod`-annotated file, so generated code stays in sync.
+`@riverpod`-annotated file, so generated code stays in sync. After editing
+`lib/l10n/*.arb`, run `flutter gen-l10n`.
 
-## Supported platforms
+## Architecture
+
+Full detail: [`ARCHITECTURE.md`](ARCHITECTURE.md). In short:
+
+- **Layers**: Presentation (Flutter widgets, per feature) → Application/Domain
+  (entities, repository interfaces) → Data (repository implementations, Drift
+  DAOs, file storage) → Infrastructure (window_manager, path_provider,
+  logging). Code is organized feature-first: `lib/app`, `lib/core`,
+  `lib/shared`, `lib/features/<feature>/{domain,data,presentation}`.
+- **State**: Riverpod. Plain hand-written providers for simple DI; `@riverpod`
+  codegen for feature notifiers with real behavior.
+- **Navigation**: go_router (`StatefulShellRoute.indexedStack`) with a
+  hand-rolled `AdaptiveShell` (rail on desktop/tablet, bottom navigation on
+  phones).
+- **Persistence**: one Drift/SQLite database, schema versioned with
+  migrations and migration tests (`drift_schemas/`).
+- **Entity graph**: generic `EntityLink` and `EntityTag` tables connect any
+  entity to any other; they power backlinks and the Graph View.
+- **Search**: plain SQL `LIKE`, scoped per feature (global search covers
+  Campaigns, Notes, Characters and Encounters).
+
+## Design decisions
+
+The reasoning behind the major technical choices is recorded as Architecture
+Decision Records in [`docs/decisions/`](docs/decisions/). A summary of each:
+
+| ADR | Decision | Why |
+| --- | --- | --- |
+| [001](docs/decisions/ADR-001-persistence.md) | **Drift (SQLite)** for persistence. | Offline-first relational storage on all five platforms with first-class migrations. Isar (stable release stale for 3 years), ObjectBox (weak fit for relational graph queries) and raw sqflite (no migration tooling) were rejected. Needs `build_runner` codegen. |
+| [002](docs/decisions/ADR-002-single-shared-database.md) | **One shared database**, every campaign-scoped table carries a `campaignId`. | One file to back up, trivial cross-campaign search, normal foreign keys and cascades. Per-campaign export is a filter on `campaignId`. Cost: future sync must work at row level, and every new campaign table must remember `campaignId`. |
+| [003](docs/decisions/ADR-003-polymorphic-entity-graph.md) | **Polymorphic `EntityLink`/`EntityTag`** instead of per-pair join tables. | Any entity can reference any other without a combinatorial explosion of tables; backbone for backlinks and Graph View. Cost: no database-level foreign key across types (integrity is enforced in repositories and tests); `entity_types.dart` is effectively append-only. |
+| [004](docs/decisions/ADR-004-state-management-and-window.md) | **Riverpod, go_router, window_manager**; hand-rolled adaptive shell. | Compile-safe DI that fits Drift streams; first-party routing that fits persistent multi-section navigation; desktop window state and multi-monitor support. Bloc/GetX and `flutter_adaptive_scaffold` (discontinued) were rejected. Lesson: verify every dependency's maintenance status on pub.dev before adding it. |
+| [005](docs/decisions/ADR-005-internationalization.md) | **Flutter `gen-l10n`** with ARB files (`app_en.arb` template, `app_it.arb`). | First-party, no extra dependency; adding a language is one ARB file. First launch gates on a language picker at the root widget (no wrong-language flash). Every user-facing string must go through `AppLocalizations`; layouts must tolerate longer translations. |
+| [006](docs/decisions/ADR-006-bundling-daggerheart-srd.md) | **Bundle the SRD JSON dataset** as assets under `assets/srd/`, imported at first run. | The DPCGL explicitly permits reproducing SRD mechanics/stat blocks in third-party tools, with attribution and no "Daggerheart" in the app's title (hence "Embervault"). Adversaries/Environments get real tables (`source = builtin`/`homebrew`); everything else goes into one generic `SrdReferenceEntries` table. The importer is idempotent and never overwrites homebrew. Paid rulebooks, official art and third-party homebrew are never used. |
+| [007](docs/decisions/ADR-007-sync-and-player-view-groundwork.md) | **Sync groundwork only**: a `SyncService` seam with a `LocalOnlySyncService`, plus a read-only Player View. | Honest status in Settings > Sync instead of a throwaway toy backend. Deliberately *not* done: no `updatedAt` columns on every table, no network sync, no separate OS window for the Player View. |
+| [008](docs/decisions/ADR-008-i18n-adversaries-environments.md) | **Separate mechanics from localized text** for SRD data, Adversaries, Environments and homebrew. | Switching language must never touch a prepared or running encounter (HP, Stress, conditions, custom names survive). Deterministic canonical SRD IDs, an idempotent two-pass ETL import with versioning, garbage collection that protects saved encounters, bilingual search with English aliases, and campaign export format v2 that re-links built-in content by canonical ID. Implemented as schema v6 + v7. |
+
+## Roadmap and known gaps
+
+See [`ROADMAP.md`](ROADMAP.md). The original milestones (0–8) are complete,
+but that does not mean the app is feature-complete. Known gaps:
+
+- **World entries (NPCs, Places, Factions)** have basic CRUD only: no
+  links/tags/graph integration, no global search, not included in campaign
+  export/import, and no entity-picker lookup.
+- **Card images** (domain cards, subclasses, origins, communities,
+  transformations) are not available yet; open questions are bundle vs.
+  download and Darrington Press redistribution terms.
+- **No cloud sync.** Only a `SyncService` seam exists; data never leaves the
+  device. A real backend also needs `updatedAt` columns on most tables and a
+  conflict-resolution design.
+- **Player View** is read-only, shows characters only, and lives in the same
+  window (no separate OS window, no networking).
+- **No images/attachments**: `Campaigns.bannerImagePath` and
+  `Characters.portraitPath` exist in the schema but no feature sets them, so
+  campaign export bundles no attachments.
+- **Global search** does not cover the Library (Adversaries, Environments,
+  SRD reference), which only has per-tab search; search is `LIKE`, not FTS.
+- **SRD coverage** reflects SRD 1.x; SRD 2.0 is not bundled.
+
+## Supported platforms and downloads
 
 Windows, macOS, Android, iOS as first-class targets. Linux is supported on a
 best-effort basis, matching the current maturity of Flutter's Linux desktop
 tooling.
 
-## Downloads
-
 Pre-built binaries for each platform are attached to
 [GitHub Releases](../../releases).
+
+## Documentation index
+
+Every document is available in English and Italian.
+
+| Document | English | Italiano |
+| --- | --- | --- |
+| Readme | [README.md](README.md) | [README.it.md](README.it.md) |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | [ARCHITECTURE.it.md](ARCHITECTURE.it.md) |
+| Roadmap | [ROADMAP.md](ROADMAP.md) | [ROADMAP.it.md](ROADMAP.it.md) |
+| Changelog | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.it.md](CHANGELOG.it.md) |
+| Third-party notices | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | [THIRD_PARTY_NOTICES.it.md](THIRD_PARTY_NOTICES.it.md) |
+| ADR-001 Persistence | [en](docs/decisions/ADR-001-persistence.md) | [it](docs/decisions/ADR-001-persistence.it.md) |
+| ADR-002 Single shared database | [en](docs/decisions/ADR-002-single-shared-database.md) | [it](docs/decisions/ADR-002-single-shared-database.it.md) |
+| ADR-003 Polymorphic entity graph | [en](docs/decisions/ADR-003-polymorphic-entity-graph.md) | [it](docs/decisions/ADR-003-polymorphic-entity-graph.it.md) |
+| ADR-004 State management and window | [en](docs/decisions/ADR-004-state-management-and-window.md) | [it](docs/decisions/ADR-004-state-management-and-window.it.md) |
+| ADR-005 Internationalization | [en](docs/decisions/ADR-005-internationalization.md) | [it](docs/decisions/ADR-005-internationalization.it.md) |
+| ADR-006 Bundling the SRD | [en](docs/decisions/ADR-006-bundling-daggerheart-srd.md) | [it](docs/decisions/ADR-006-bundling-daggerheart-srd.it.md) |
+| ADR-007 Sync and Player View | [en](docs/decisions/ADR-007-sync-and-player-view-groundwork.md) | [it](docs/decisions/ADR-007-sync-and-player-view-groundwork.it.md) |
+| ADR-008 i18n of SRD data | [en](docs/decisions/ADR-008-i18n-adversaries-environments.md) | [it](docs/decisions/ADR-008-i18n-adversaries-environments.it.md) |
 
 ## License
 
 Embervault's own source code is [MIT-licensed](LICENSE). The bundled
-Daggerheart SRD content, the Embervault name/logo, and third-party
-dependencies are covered separately — see
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Daggerheart SRD content (DPCGL), the
+Embervault name/logo, and third-party dependencies are covered separately —
+see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

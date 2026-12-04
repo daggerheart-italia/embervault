@@ -1,3 +1,5 @@
+**English** | [Italiano](CHANGELOG.it.md)
+
 # Changelog
 
 ## 1.0.2
@@ -122,8 +124,7 @@
 
 ## Milestone 4 (part 1) — SRD Library
 
-- Bundled the Daggerheart System Reference Document (from the
-  `daggerheart-italia/hod-italy` community JSON dataset) under the
+- Bundled the Daggerheart System Reference Document under the
   Darrington Press Community Gaming License — see ADR-006 for the legal
   basis and the required in-app attribution (Library > About).
 - Schema v2 → v3: first-class `Adversaries`/`Environments` tables

@@ -1,3 +1,5 @@
+**English** | [Italiano](ADR-001-persistence.it.md)
+
 # ADR-001: Drift (SQLite) for persistence
 
 ## Status

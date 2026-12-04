@@ -1,3 +1,5 @@
+**English** | [Italiano](ADR-003-polymorphic-entity-graph.it.md)
+
 # ADR-003: Polymorphic EntityLink/EntityTag instead of per-pair join tables
 
 ## Status

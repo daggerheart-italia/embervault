@@ -1,3 +1,5 @@
+**English** | [Italiano](ADR-002-single-shared-database.it.md)
+
 # ADR-002: One shared database, partitioned by campaignId
 
 ## Status

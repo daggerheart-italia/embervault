@@ -1,3 +1,5 @@
+**English** | [Italiano](ADR-004-state-management-and-window.it.md)
+
 # ADR-004: Riverpod, go_router and window_manager
 
 ## Status

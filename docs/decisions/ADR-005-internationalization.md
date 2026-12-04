@@ -1,3 +1,5 @@
+**English** | [Italiano](ADR-005-internationalization.it.md)
+
 # ADR-005: Internationalization via Flutter's built-in `gen-l10n`
 
 ## Status

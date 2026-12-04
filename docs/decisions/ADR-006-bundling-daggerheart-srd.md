@@ -1,8 +1,12 @@
+**English** | [Italiano](ADR-006-bundling-daggerheart-srd.it.md)
+
 # ADR-006: Bundling the Daggerheart SRD as default content
 
 ## Status
 Accepted (supersedes the "never bundle Daggerheart content" default from the
-original brief, by explicit user decision — see below)
+original brief, by explicit user decision — see below).
+The localization of Adversaries/Environments and the import pipeline were
+later reworked by ADR-008; where the two differ, ADR-008 prevails.
 
 ## Context
 Milestones 0-3 deliberately shipped with *no* Daggerheart content: the brief
@@ -15,7 +19,7 @@ Daggerheart materials (`Documents/GDR/Daggerheart` — full paid core
 rulebook PDFs, third-party homebrew of unclear individual licensing, private
 credentials unrelated to this project) and a structured, community-maintained
 JSON dataset of the Daggerheart **System Reference Document** at
-`hod-italy` (public GitHub repo `daggerheart-italia/hod-italy`), covering
+a public GitHub repo, covering
 adversaries, environments, classes, subclasses, domains, ancestries,
 communities, abilities, weapons, armor, items, consumables, transformations —
 in English and (partially) Italian.
@@ -27,7 +31,7 @@ the user chose **(b)**, after the tradeoff and its tension with the original
 brief were flagged directly.
 
 ## Decision
-Bundle the **SRD JSON dataset only** (from `hod-italy`) as Flutter assets
+Bundle the **SRD JSON dataset only** as Flutter assets
 under `assets/srd/`, imported into the local database at first run. Nothing
 from `Documents/GDR/Daggerheart` (paid rulebook PDFs, third-party homebrew,
 credentials) is used — that folder was reference context, not a source for
@@ -49,7 +53,7 @@ Press Community Gaming License. More information at www.daggerheart.com."
 ## Consequences
 - `Adversaries` and `Environments` get first-class Drift tables (they need
   runtime state — HP/Stress tracking in encounters), seeded from the bundled
-  JSON with `source = builtin`. User-created entries use `source = homebrew`
+  JSON with `source = builtin` (with deterministic canonical IDs since ADR-008). User-created entries use `source = homebrew`
   and are never overwritten by re-seeding.
 - Every other category (classes, subclasses, domains, ancestries,
   communities, abilities, weapons, armor, items, consumables,
@@ -61,10 +65,12 @@ Press Community Gaming License. More information at www.daggerheart.com."
 - The importer is idempotent (upsert keyed by category+locale+name) so
   re-running it (e.g. after updating the bundled JSON in a future release)
   never duplicates rows or clobbers homebrew content.
-- The Italian dataset is incomplete (no `-it` file yet for adversaries,
-  environments, items, consumables, motherboard, subclasses,
-  transformations) — the Library UI falls back to English for any category
-  missing a translation for the current locale.
+- The dataset ships in English and Italian (`assets/srd/*.json` and
+  `*-it.json`, every category). Since ADR-008, Adversaries and Environments
+  store their localized text in `AdversaryTranslations`/`EnvironmentTranslations`
+  and the other categories keep one `SrdReferenceEntries` row per locale; the
+  Library falls back to English for any entry missing a translation for the
+  current locale.
 - SRD 2.0 was also provided as a PDF, but only as a document (no
   machine-readable structure, and this session had no PDF text-extraction
   tooling available). The bundled dataset reflects SRD 1.x. Revisit if/when

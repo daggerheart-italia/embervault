@@ -1,3 +1,5 @@
+**English** | [Italiano](ARCHITECTURE.it.md)
+
 # Architecture
 
 Embervault is a Flutter app for Windows/macOS/Linux/Android/iOS. This document

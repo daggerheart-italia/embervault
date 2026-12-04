@@ -1,3 +1,5 @@
+**English** | [Italiano](THIRD_PARTY_NOTICES.it.md)
+
 # Third-party notices
 
 Embervault's own source code is MIT-licensed (see `LICENSE`). This file
@@ -8,9 +10,7 @@ covers everything else the app bundles or depends on.
 `assets/srd/` bundles game content (Adversaries, Environments, Classes,
 Subclasses, Domains, Ancestries, Communities, Abilities, Weapons, Armor,
 Items, Consumables, Transformations, Motherboard Augments) from the
-**Daggerheart System Reference Document**, sourced from the
-community-maintained dataset at
-[`daggerheart-italia/hod-italy`](https://github.com/daggerheart-italia/hod-italy).
+**Daggerheart System Reference Document**, in English and Italian.
 
 This content is used under the **Darrington Press Community Gaming
 License (DPCGL)**, not the MIT license above. Full terms:

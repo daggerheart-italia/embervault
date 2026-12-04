@@ -1,70 +1,72 @@
-# ADR-008: Architettura di Internazionalizzazione per Dati SRD, Avversari, Ambienti e Homebrew
+**English** | [Italiano](ADR-008-i18n-adversaries-environments.it.md)
 
-## Stato
-Implementato (schema v6 + v7, import a due passaggi, GC, portabilità v2).
+# ADR-008: Internationalization Architecture for SRD Data, Adversaries, Environments and Homebrew
 
----
-
-## Contesto
-Con l'introduzione dei dati del System Reference Document (SRD) di Daggerheart (ADR-006) e del supporto i18n per la UI (ADR-005), l'applicazione gestisce attualmente i dati in due modalità disgiunte:
-
-1. **Voci di consultazione generiche (`SrdReferenceEntries`)**:
-   Utilizzano una tabella con colonna `locale` (`category`, `locale`, `name`, `dataJson`). L'importatore carica separatamente `classes.json` (locale `en`) e `classes-it.json` (locale `it`), creando righe duplicate con ID differenti per ciascuna lingua.
-2. **Avversari ed Ambienti (`Adversaries`, `Environments`)**:
-   Hanno tabelle dedicate per gestire lo stato di gioco e le istanze negli incontri (`Encounters`, `EncounterAdversaries`). Tuttavia, queste tabelle **non possiedono una colonna `locale`** e l'importatore carica esclusivamente i file in lingua inglese (`adversaries.json` ed `environments.json`), ignorando completamente i file tradotti già presenti nel repository (`adversaries-it.json` ed `environments-it.json`).
-3. **Integrità degli Incontri e Portabilità**:
-   Ogni istanza in un incontro (`EncounterAdversary`) possiede una foreign key obbligatoria verso `Adversaries.id` (`onDelete: KeyAction.cascade`). Allo stesso modo, `Encounter.environmentId` punta a `Environments.id`. Inoltre, gli ID dei record builtin vengono generati casualmente come UUID al primo import; di conseguenza, l'esportazione delle campagne (`CampaignPortabilityService`) deve ricorrere al salvataggio del nome dell'avversario in chiaro (`builtinAdversaryName`) per tentare di riassociarlo per stringa all'importazione.
-
-### Obiettivi del Ripensamento
-- **Trasparenza del cambio lingua per l'utente**: Il cambio di lingua nelle impostazioni non deve modificare né corrompere gli incontri preparati o attivi (HP correnti, Stress segnato, condizioni, ordinamento e nomi personalizzati rimangono intatti, mentre le schede informative si mostrano istantaneamente nella lingua attiva).
-- **Supporto Homebrew localizzabile**: I contenuti creati dall'utente devono poter funzionare senza attrito (creazione rapida in una singola lingua) e opzionalmente supportare traduzioni multiple.
-- **Indipendenza dal formato raw dei JSON**: L'elaborazione di importazione (ETL) deve digerire i JSON attuali senza costringere a modifiche manuali invasive degli asset.
-- **Future-proofing & Sezionamento per Fonte**: Predisposizione per distinguere la provenienza dei contenuti (`core`, `hope_and_fear`, `homebrew`, `third_party`).
+## Status
+Implemented (schema v6 + v7, two-pass import, GC, portability v2).
 
 ---
 
-## Analisi dell'Impatto sulla User Experience (UX)
+## Context
+With the introduction of the Daggerheart System Reference Document (SRD) data (ADR-006) and UI i18n support (ADR-005), the application currently handles data in two disjoint ways:
 
-### 1. Cambio Lingua Fluido e "Zero-Surprise"
-Nel flusso reale di gioco di un Game Master (GM):
-- Un GM prepara un incontro la sera prima con l'app in inglese o in italiano.
-- Se il giorno della sessione cambia la lingua dell'interfaccia (o se un GM bilingue alterna le lingue):
-  - **Cosa NON deve accadere**: Gli incontri si svuotano, gli avversari si scollegano, o le statistiche segnate (PF rimasti, caselle armatura, tag di status) vengono resettate.
-  - **Cosa DEVE accadere**: L'incontro rimane identico al 100%. Il titolo dell'avversario ("Sciogliterra" vs "Acid Burrower"), la descrizione, le mosse e le reazioni si adattano automaticamente alla lingua scelta. Se il GM aveva assegnato un nome personalizzato (es. "Capobranco dei Lupi"), quel nome prevale come alias mantenendo le statistiche tradotte del template sottostante.
+1. **Generic reference entries (`SrdReferenceEntries`)**:
+   They use a table with a `locale` column (`category`, `locale`, `name`, `dataJson`). The importer loads `classes.json` (locale `en`) and `classes-it.json` (locale `it`) separately, creating duplicate rows with different IDs for each language.
+2. **Adversaries and Environments (`Adversaries`, `Environments`)**:
+   They have dedicated tables to manage game state and instances inside encounters (`Encounters`, `EncounterAdversaries`). However, these tables **have no `locale` column**, and the importer loads only the English files (`adversaries.json` and `environments.json`), completely ignoring the translated files already present in the repository (`adversaries-it.json` and `environments-it.json`).
+3. **Encounter Integrity and Portability**:
+   Every instance in an encounter (`EncounterAdversary`) has a mandatory foreign key to `Adversaries.id` (`onDelete: KeyAction.cascade`). Likewise, `Encounter.environmentId` points to `Environments.id`. Moreover, builtin record IDs are generated randomly as UUIDs on first import; as a consequence, campaign export (`CampaignPortabilityService`) has to store the adversary name in plain text (`builtinAdversaryName`) in order to try to re-link it by string on import.
 
-### 2. Ricerca Bilingue e Alias Inglese
-Nelle community italiane dei giochi di ruolo è estremamente frequente che i GM conoscano i termini o i nomi dei mostri sia in inglese che nella traduzione italiana della community.
-- Quando l'app è in italiano, cercare nel selettore avversari "Acid Burrower" o "Sciogliterra" deve restituire lo stesso risultato.
-- La scheda dell'avversario può visualizzare discretamente il nome originale inglese accanto al nome tradotto (es. *Sciogliterra — ing. Acid Burrower*), facilitando la consultazione per chi ha manuali fisici o appunti misti.
-
-### 3. Creazione e Gestione Homebrew senza Attriti
-- Un GM che improvvisa un mostro durante la sessione non vuole essere forzato a compilare dizionari o configurazioni multilingua.
-- **UX di creazione**: Il GM inserisce i dati nella sua lingua abituale (`defaultLocale`). Il sistema salva l'entità associandole tale lingua.
-- **UX di visualizzazione in altra lingua**: Se l'app viene impostata su una lingua per cui l'homebrew non ha una traduzione (fallback), l'elemento viene mostrato con i dati della lingua originale anziché scomparire o generare errori.
-- **UX avanzata per creatori di moduli**: Nell'editor homebrew viene fornito un selettore facoltativo di lingua/traduzione, permettendo ai creatori che condividono campagne di offrire sia il testo italiano che quello inglese.
-
-### 4. Condivisione Campagne tra Utenti con Lingue Diverse
-- Un GM italiano esporta un file `.embervault` di una campagna.
-- Un GM straniero (o un giocatore con lingua inglese) importa la campagna.
-- Poiché l'incontro fa riferimento all'identità canonica dell'avversario e non alla stringa del nome localizzato, l'incontro caricherà perfettamente lo stesso avversario mostrandolo nella lingua del client di chi lo importa.
+### Goals of the Rethink
+- **Language switch transparent to the user**: Changing the language in settings must neither alter nor corrupt prepared or active encounters (current HP, marked Stress, conditions, ordering and custom names remain intact, while the information sheets instantly appear in the active language).
+- **Localizable Homebrew support**: User-created content must work without friction (quick creation in a single language) and optionally support multiple translations.
+- **Independence from the raw JSON format**: The import processing (ETL) must digest the current JSON files without forcing invasive manual changes to the assets.
+- **Future-proofing and per-source slicing**: Groundwork to distinguish the provenance of content (`core`, `hope_and_fear`, `homebrew`, `third_party`).
 
 ---
 
-## Decisione Architetturale
+## User Experience (UX) Impact Analysis
 
-Si adotta il pattern relazionale **Canonical Entity + Dedicated Translations (Parent-Child Normalization)** con **ID Canonici Deterministici**.
+### 1. Smooth, "Zero-Surprise" Language Switching
+In a Game Master's (GM) real play flow:
+- A GM prepares an encounter the evening before, with the app in English or Italian.
+- If the interface language changes on the day of the session (or if a bilingual GM alternates languages):
+  - **What must NOT happen**: Encounters empty out, adversaries get unlinked, or the recorded stats (remaining HP, armor slots, status tags) are reset.
+  - **What MUST happen**: The encounter stays 100% identical. The adversary's title ("Sciogliterra" vs "Acid Burrower"), description, moves and reactions adapt automatically to the chosen language. If the GM had assigned a custom name (e.g. "Wolf Pack Leader"), that name takes precedence as an alias while keeping the translated stats of the underlying template.
+
+### 2. Bilingual Search and English Alias
+In Italian roleplaying communities it is extremely common for GMs to know monster terms or names both in English and in the community's Italian translation.
+- When the app is in Italian, searching "Acid Burrower" or "Sciogliterra" in the adversary picker must return the same result.
+- The adversary sheet can discreetly show the original English name next to the translated name (e.g. *Sciogliterra — ing. Acid Burrower*), making consultation easier for people with physical manuals or mixed notes.
+
+### 3. Frictionless Homebrew Creation and Management
+- A GM improvising a monster during the session does not want to be forced to fill in dictionaries or multilingual configurations.
+- **Creation UX**: The GM enters data in their usual language (`defaultLocale`). The system saves the entity associating that language with it.
+- **Viewing UX in another language**: If the app is set to a language for which the homebrew has no translation (fallback), the item is shown with the data of its original language instead of disappearing or raising errors.
+- **Advanced UX for module creators**: The homebrew editor provides an optional language/translation selector, allowing creators who share campaigns to offer both the Italian and the English text.
+
+### 4. Sharing Campaigns Between Users with Different Languages
+- An Italian GM exports a campaign `.dhcampaign` file.
+- A foreign GM (or a player using English) imports the campaign.
+- Since the encounter refers to the adversary's canonical identity and not to the localized name string, the encounter will load exactly the same adversary, displaying it in the language of the importing user's client.
+
+---
+
+## Architectural Decision
+
+The relational pattern **Canonical Entity + Dedicated Translations (Parent-Child Normalization)** is adopted, with **Deterministic Canonical IDs**.
 
 ```mermaid
 erDiagram
-    ADVERSARIES ||--o{ ADVERSARY_TRANSLATIONS : "possiede traduzioni"
-    ADVERSARIES ||--o{ ENCOUNTER_ADVERSARIES : "istanziato in"
-    ENCOUNTERS ||--o{ ENCOUNTER_ADVERSARIES : "contiene"
-    ENVIRONMENTS ||--o{ ENVIRONMENT_TRANSLATIONS : "possiede traduzioni"
-    ENVIRONMENTS ||--o{ ENCOUNTERS : "ambiente attivo"
+    ADVERSARIES ||--o{ ADVERSARY_TRANSLATIONS : "has translations"
+    ADVERSARIES ||--o{ ENCOUNTER_ADVERSARIES : "instantiated in"
+    ENCOUNTERS ||--o{ ENCOUNTER_ADVERSARIES : "contains"
+    ENVIRONMENTS ||--o{ ENVIRONMENT_TRANSLATIONS : "has translations"
+    ENVIRONMENTS ||--o{ ENCOUNTERS : "active environment"
 
     ADVERSARIES {
-        string id PK "srd:adv:acid-burrower o UUID"
-        string campaignId FK "null se globale/srd"
+        string id PK "srd:adv:acid-burrower or UUID"
+        string campaignId FK "null if global/srd"
         enum source "builtin | homebrew"
         string sourceBook "core | hope_and_fear | homebrew"
         int tier
@@ -74,7 +76,7 @@ erDiagram
         int stressMax
         string attackModifier
         string damage
-        string defaultLocale "es. en"
+        string defaultLocale "e.g. en"
         bool isFavorite
     }
 
@@ -89,11 +91,11 @@ erDiagram
         string attackName "Claws / Artigli"
         string attackRange "Very Close / Prossima"
         string experience
-        text featsJson "Mosse e reazioni tradotte"
+        text featsJson "Translated moves and reactions"
     }
 
     ENVIRONMENTS {
-        string id PK "srd:env:abandoned-grove o UUID"
+        string id PK "srd:env:abandoned-grove or UUID"
         string campaignId FK
         enum source "builtin | homebrew"
         string sourceBook "core | hope_and_fear | homebrew"
@@ -116,83 +118,83 @@ erDiagram
     }
 ```
 
-### 1. Separazione tra Meccanica e Presentazione Testuale
-- **Entità Genitore (`Adversaries`, `Environments`)**:
-  Contiene tutti i dati matematici, di gioco e di relazione che **non cambiano con la lingua**:
-  - Punti Ferita massimi (`hpMax`), Stress massimo (`stressMax`), Soglie ferita (`thresholds`), Difficoltà (`difficulty`), Tier (`tier`), Modificatore d'attacco (`attackModifier`), Danno base (`damage`).
-  - Flag di sistema: `source` (`builtin` o `homebrew`), `campaignId` (null per SRD, valorizzato per homebrew di campagna), `sourceBook` (es. `core`, `hope_and_fear`, `homebrew`).
-  - `defaultLocale`: indica la lingua nativa dell'entità (fondamentale per il fallback degli homebrew).
-- **Entità Figlio (`AdversaryTranslations`, `EnvironmentTranslations`)**:
-  Contiene i campi testuali specifici per ogni lingua:
-  - Chiave primaria composita: `(adversaryId, locale)` e `(environmentId, locale)`.
-  - Campi: `name`, `originalName`, `role`/`type`, `description`, `motivesAndTactics`, `attackName`, `attackRange`, `experience`, `featsJson`.
+### 1. Separation Between Mechanics and Textual Presentation
+- **Parent Entity (`Adversaries`, `Environments`)**:
+  Holds all mathematical, game and relational data that **does not change with the language**:
+  - Maximum Hit Points (`hpMax`), maximum Stress (`stressMax`), damage thresholds (`thresholds`), Difficulty (`difficulty`), Tier (`tier`), attack modifier (`attackModifier`), base damage (`damage`).
+  - System flags: `source` (`builtin` or `homebrew`), `campaignId` (null for SRD, set for campaign homebrew), `sourceBook` (e.g. `core`, `hope_and_fear`, `homebrew`).
+  - `defaultLocale`: indicates the entity's native language (essential for homebrew fallback).
+- **Child Entity (`AdversaryTranslations`, `EnvironmentTranslations`)**:
+  Holds the language-specific text fields:
+  - Composite primary key: `(adversaryId, locale)` and `(environmentId, locale)`.
+  - Fields: `name`, `originalName`, `role`/`type`, `description`, `motivesAndTactics`, `attackName`, `attackRange`, `experience`, `featsJson`.
 
-### 2. ID Canonici Deterministici per l'SRD
-Per risolvere definitivamente la volatilità degli UUID casuali generati al primo avvio:
-- I contenuti builtin dell'SRD ricevono un ID fisso calcolato dallo slug del nome originale inglese:
-  - Esempio Avversario: `srd:adversary:acid-burrower`
-  - Esempio Ambiente: `srd:environment:abandoned-grove`
-- Gli Homebrew creati dagli utenti continuano a generare un UUID standard v4 (`uuid.v4()`).
-- **Conseguenza**: Qualsiasi installazione di Embervault su qualsiasi dispositivo (desktop, mobile, sync futuro) riconosce l'ID `srd:adversary:acid-burrower`. L'esportazione/importazione di campagne non richiede più lookup per nome stringa.
+### 2. Deterministic Canonical IDs for the SRD
+To definitively solve the volatility of the random UUIDs generated on first launch:
+- Builtin SRD content receives a fixed ID computed from the slug of the original English name:
+  - Adversary example: `srd:adversary:acid-burrower`
+  - Environment example: `srd:environment:abandoned-grove`
+- Homebrew created by users keeps generating a standard v4 UUID (`uuid.v4()`).
+- **Consequence**: Any Embervault installation on any device (desktop, mobile, future sync) recognizes the ID `srd:adversary:acid-burrower`. Campaign export/import no longer requires lookups by name string.
 
-### 3. Pipeline di Ingestion ETL (Idempotenza, Versioning e Mappatura)
-I JSON attuali in `assets/srd/` rimangono intatti e vengono processati in due passaggi ordinati:
-1. **Passo 1 (Inglese - Sorgente di Verità e Struttura Meccanica)**:
-   - Legge `adversaries.json` ed `environments.json`.
-   - Genera l'ID canonico deterministico dallo slug del campo `name` (es. `srd:adversary:acid-burrower`).
-   - Esegue l'upsert (`insertOnConflictUpdate`) nella tabella genitore (`Adversaries` / `Environments`) impostando `sourceBook = 'core'`, `defaultLocale = 'en'`, e aggiornando le statistiche numeriche.
-   - Esegue l'upsert nella tabella traduzioni (`AdversaryTranslations`) con `locale = 'en'`, `originalName = name`.
-2. **Passo 2 (Italiano - Traduzioni)**:
-   - Legge `adversaries-it.json` ed `environments-it.json`.
-   - Per ogni record, recupera l'ID canonico ricavato dal campo `"original"` (che in `adversaries-it.json` riporta il nome inglese originale).
-   - Esegue l'upsert nella tabella traduzioni con `locale = 'it'`, associando `adversaryId` corrispondente, `name = "Sciogliterra"`, `originalName = "Acid Burrower"`.
-3. **Idempotenza Garantita**:
-   L'intero processo di importazione è idempotente: lanciarlo una o cento volte produce il medesimo stato finale. Gli aggiornamenti agiscono unicamente sui record `source = builtin`, garantendo che i contenuti `source = homebrew` non vengano mai sovrascritti o alterati.
+### 3. ETL Ingestion Pipeline (Idempotence, Versioning and Mapping)
+The current JSON files in `assets/srd/` stay untouched and are processed in two ordered passes:
+1. **Pass 1 (English - Source of Truth and Mechanical Structure)**:
+   - Reads `adversaries.json` and `environments.json`.
+   - Generates the deterministic canonical ID from the slug of the `name` field (e.g. `srd:adversary:acid-burrower`).
+   - Upserts (`insertOnConflictUpdate`) into the parent table (`Adversaries` / `Environments`), setting `sourceBook = 'core'`, `defaultLocale = 'en'`, and updating the numeric stats.
+   - Upserts into the translations table (`AdversaryTranslations`) with `locale = 'en'`, `originalName = name`.
+2. **Pass 2 (Italian - Translations)**:
+   - Reads `adversaries-it.json` and `environments-it.json`.
+   - For each record, retrieves the canonical ID derived from the `"original"` field (which in `adversaries-it.json` holds the original English name).
+   - Upserts into the translations table with `locale = 'it'`, linking the matching `adversaryId`, `name = "Sciogliterra"`, `originalName = "Acid Burrower"`.
+3. **Guaranteed Idempotence**:
+   The whole import process is idempotent: running it once or a hundred times produces the same final state. Updates act only on `source = builtin` records, guaranteeing that `source = homebrew` content is never overwritten or altered.
 
-### 4. Garbage Collection (GC) e Impatto sugli Incontri Salvati
-Quando il dataset SRD viene aggiornato nel bundle dell'app, possono verificarsi due casistiche critiche:
-- Uno slug viene **modificato/rinominato** (ad es. per correzione di un refuso nel JSON o errata ufficiale Darrington Press, es. `srd:adversary:dire-wolf-typo` -> `srd:adversary:dire-wolf`).
-- Un'entità viene **rimossa** dal dataset SRD.
+### 4. Garbage Collection (GC) and Impact on Saved Encounters
+When the SRD dataset is updated in the app bundle, two critical cases can occur:
+- A slug is **changed/renamed** (e.g. to fix a typo in the JSON or an official Darrington Press erratum, e.g. `srd:adversary:dire-wolf-typo` -> `srd:adversary:dire-wolf`).
+- An entity is **removed** from the SRD dataset.
 
-Se il database eseguisse una rimozione a cascata cieca (`DELETE FROM adversaries WHERE id NOT IN (...)`), il vincolo `onDelete: KeyAction.cascade` sulla tabella `encounter_adversaries` **cancellerebbe all'istante l'avversario da tutti gli incontri preparati o attivi del GM**, causando una grave perdita di dati e disorientamento in sessione.
+If the database performed a blind cascading removal (`DELETE FROM adversaries WHERE id NOT IN (...)`), the `onDelete: KeyAction.cascade` constraint on the `encounter_adversaries` table **would instantly delete the adversary from all of the GM's prepared or active encounters**, causing serious data loss and disorientation during the session.
 
-Per evitare qualsiasi rottura della UX, la Garbage Collection adotta una strategia differenziata in 3 livelli:
+To avoid any UX breakage, the Garbage Collection adopts a differentiated 3-level strategy:
 
 ```mermaid
 flowchart TD
-    Start["Rilevamento record obsoleti<br/>(Nel DB locale ma non nei nuovi JSON)"] --> CheckAlias{"È presente in una<br/>Mappa di Alias/Rinonima?"}
-    CheckAlias -- Sì --> MigrateRefs["Migra foreign keys verso il nuovo slug<br/>(EncounterAdversaries, EntityLinks, CanvasNodes)"]
-    MigrateRefs --> SafeDeleteOld["Elimina il vecchio record orfano"]
-    CheckAlias -- No --> CheckUsage{"L'entità è referenziata<br/>in Incontri, Note o Canvas?"}
-    CheckUsage -- No --> HardDelete["Hard Delete Immediato<br/>(Pulizia sicura del DB)"]
-    CheckUsage -- Sì --> Freeze["Congelamento / Soft Retirement:<br/>- isArchived = true<br/>- Nascosto dalla Library per nuovi incontri<br/>- Preservato negli incontri esistenti"]
+    Start["Detection of obsolete records<br/>(In the local DB but not in the new JSON files)"] --> CheckAlias{"Is it present in an<br/>Alias/Rename Map?"}
+    CheckAlias -- Yes --> MigrateRefs["Migrate foreign keys to the new slug<br/>(EncounterAdversaries, EntityLinks, CanvasNodes)"]
+    MigrateRefs --> SafeDeleteOld["Delete the old orphan record"]
+    CheckAlias -- No --> CheckUsage{"Is the entity referenced<br/>in Encounters, Notes or Canvas?"}
+    CheckUsage -- No --> HardDelete["Immediate Hard Delete<br/>(Safe DB cleanup)"]
+    CheckUsage -- Yes --> Freeze["Freeze / Soft Retirement:<br/>- isArchived = true<br/>- Hidden from the Library for new encounters<br/>- Preserved in existing encounters"]
 ```
 
-1. **Livello 1: Rinomina di Slug gestita tramite Mappa di Alias (`_slugAliases`)**:
-   - Per gestire correzioni di refusi o cambi di denominazione ufficiali, il servizio di importazione include un dizionario statico di reindirizzamento:
+1. **Level 1: Slug Rename handled through an Alias Map (`_slugAliases`)**:
+   - To handle typo fixes or official renames, the import service includes a static redirect dictionary:
      ```dart
      static const Map<String, String> _slugAliases = {
        'srd:adversary:acid-burrower-errata': 'srd:adversary:acid-burrower',
      };
      ```
-   - Prima della cancellazione, le istanze negli incontri (`EncounterAdversary.adversaryId`), i nodi del canvas (`CanvasNode.entityId`) e i link polimorfici (`EntityLink`) che puntano al vecchio slug vengono aggiornati verso il nuovo slug.
-   - Il vecchio record viene quindi rimosso in piena sicurezza: l'incontro del GM rimane integro e aggiornato al nuovo mostro.
+   - Before deletion, the instances in encounters (`EncounterAdversary.adversaryId`), the canvas nodes (`CanvasNode.entityId`) and the polymorphic links (`EntityLink`) pointing to the old slug are updated to the new slug.
+   - The old record is then removed safely: the GM's encounter stays intact and updated to the new monster.
 
-2. **Livello 2: Pulizia Sicura (Hard Delete per entità non referenziate)**:
-   - Se un'entità obsoleta non è presente nella mappa degli alias, il GC verifica se il suo ID compare in `encounter_adversaries`, `encounters.environment_id`, `canvas_nodes` o `entity_links`.
-   - Se l'entità **non è mai stata utilizzata** in nessuna campagna o incontro, viene eliminata definitivamente dal DB (con cascata sulle relative traduzioni). Questo evita l'accumulo di record "zombie".
+2. **Level 2: Safe Cleanup (Hard Delete for unreferenced entities)**:
+   - If an obsolete entity is not in the alias map, the GC checks whether its ID appears in `encounter_adversaries`, `encounters.environment_id`, `canvas_nodes` or `entity_links`.
+   - If the entity **has never been used** in any campaign or encounter, it is permanently deleted from the DB (cascading to its translations). This avoids the accumulation of "zombie" records.
 
-3. **Livello 3: Protezione degli Incontri Esistenti ("Soft Retirement")**:
-   - Se un'entità rimossa dall'SRD **è attualmente impiegata** in un incontro o in una nota:
-     - **Non viene eliminata fisicamente**, impedendo la distruzione a cascata dello stato di gioco.
-     - Viene marcata `is_archived = true` (colonna aggiunta in schema v7), senza cambiare `source` né `campaignId`.
-     - **Impatto UX**:
-       - L'entità cessa di apparire nella Library pubblica SRD e nei selettori per *nuovi* incontri (le query di libreria filtrano `is_archived = 0`).
-       - Negli incontri esistenti, la scheda continua a funzionare perfettamente (PF, stress, attacchi e descrizioni rimangono consultabili) perché `watchById` non filtra gli archiviati.
-       - Nota: il chip "SRD deprecato / Archiviato" in UI non è ancora implementato; l'entità resta semplicemente nascosta dalla libreria e operativa negli incontri.
+3. **Level 3: Protection of Existing Encounters ("Soft Retirement")**:
+   - If an entity removed from the SRD **is currently used** in an encounter or a note:
+     - It is **not physically deleted**, preventing the cascading destruction of game state.
+     - It is marked `is_archived = true` (column added in schema v7), without changing `source` or `campaignId`.
+     - **UX impact**:
+       - The entity stops appearing in the public SRD Library and in the pickers for *new* encounters (library queries filter `is_archived = 0`).
+       - In existing encounters, the sheet keeps working perfectly (HP, stress, attacks and descriptions remain viewable) because `watchById` does not filter archived rows.
+       - Note: the "SRD deprecated / Archived" chip in the UI is not yet implemented; the entity is simply hidden from the library and stays operational in encounters.
 
-### 5. Query e Risoluzione a Livello Repository
-A livello di codice Dart/Drift, i repository (`AdversaryRepositoryDrift`, `EnvironmentRepositoryDrift`) offrono un modello unificato di dominio `Adversary` arricchito con la lingua attiva:
+### 5. Repository-Level Queries and Resolution
+At the Dart/Drift code level, the repositories (`AdversaryRepositoryDrift`, `EnvironmentRepositoryDrift`) expose a unified `Adversary` domain model enriched with the active language:
 ```sql
 SELECT a.*, 
        COALESCE(t_active.name, t_def.name) AS resolved_name,
@@ -209,87 +211,86 @@ LEFT JOIN adversary_translations t_active
 LEFT JOIN adversary_translations t_def 
        ON t_def.adversary_id = a.id AND t_def.locale = a.default_locale
 ```
-- Se la traduzione per la lingua corrente (`:currentLocale`) esiste, viene usata direttamente.
-- Se manca (es. un homebrew scritto solo in italiano visualizzato mentre l'app è in inglese, o una nuova lingua aggiunta), il `COALESCE` garantisce il fallback trasparente su `default_locale`.
-- L'oggetto di dominio esposto alla UI rimane pulito (`Adversary`), evitando di complicare i widget di presentazione con logiche di fallback o dizionari.
+- If the translation for the current language (`:currentLocale`) exists, it is used directly.
+- If it is missing (e.g. a homebrew written only in Italian and viewed while the app is in English, or a newly added language), `COALESCE` guarantees a transparent fallback to `default_locale`.
+- The domain object exposed to the UI stays clean (`Adversary`), avoiding complicating presentation widgets with fallback logic or dictionaries.
 
 ---
 
-## Alternative Considerate
+## Alternatives Considered
 
-### Alternativa 1: Duplicazione di righe per ogni lingua (Stato attuale di `SrdReferenceEntries`)
-- **Descrizione**: Aggiungere semplicemente `locale` su `Adversaries`, salvando una riga completa per "Acid Burrower" e una riga separata per "Sciogliterra".
-- **Motivo del rifiuto**:
-  - Rompe il vincolo di integrità con `EncounterAdversaries`. Un incontro creato in inglese punta a `id_en`. Se l'utente passa in italiano, l'incontro o mostra la scheda inglese o, peggio, perde il collegamento.
-  - Duplica dati numerici (PF, Stress, difficoltà) che non dovrebbero mai essere dissociati.
-  - Comporta problemi con l'eventuale modifica o bilanciamento delle statistiche.
+### Alternative 1: Row duplication for each language (current state of `SrdReferenceEntries`)
+- **Description**: Simply add `locale` to `Adversaries`, saving one full row for "Acid Burrower" and a separate row for "Sciogliterra".
+- **Reason for rejection**:
+  - It breaks the integrity constraint with `EncounterAdversaries`. An encounter created in English points to `id_en`. If the user switches to Italian, the encounter either shows the English sheet or, worse, loses the link.
+  - It duplicates numeric data (HP, Stress, difficulty) that should never be decoupled.
+  - It causes problems when stats are later edited or rebalanced.
 
-### Alternativa 2: Mappe JSON / Document Embedded (`i18n_json`)
-- **Descrizione**: Mantenere un'unica tabella con colonne JSON tipo `name_i18n: {"en": "Acid Burrower", "it": "Sciogliterra"}`.
-- **Motivo del rifiuto**:
-  - Ricerche testuali (`LIKE '%sciogliterra%'`) e ordinamenti alfabetici (`ORDER BY name ASC`) diventano complessi e poco efficienti in SQLite standard senza estensioni json_extract complesse o indici virtuali FTS.
-  - Perdita di type-safety sulle colonne relazionali di Drift.
+### Alternative 2: JSON maps / Embedded Document (`i18n_json`)
+- **Description**: Keep a single table with JSON columns such as `name_i18n: {"en": "Acid Burrower", "it": "Sciogliterra"}`.
+- **Reason for rejection**:
+  - Text searches (`LIKE '%sciogliterra%'`) and alphabetical ordering (`ORDER BY name ASC`) become complex and inefficient in standard SQLite without complex json_extract extensions or FTS virtual indexes.
+  - Loss of type-safety on Drift's relational columns.
 
-### Alternativa 3: Tabella polimorfica generica `EntityTranslations`
-- **Descrizione**: Un'unica tabella globale `(entityType, entityId, locale, field, value)`.
-- **Motivo del rifiuto**:
-  - Eccessiva frammentazione relazionale (Entity-Attribute-Value pattern) che rallenta drasticamente query di lista e necessita di decine di join per ricostruire un singolo blocco statistiche di un avversario.
+### Alternative 3: Generic polymorphic `EntityTranslations` table
+- **Description**: A single global table `(entityType, entityId, locale, field, value)`.
+- **Reason for rejection**:
+  - Excessive relational fragmentation (Entity-Attribute-Value pattern) that drastically slows list queries and requires dozens of joins to rebuild a single adversary stat block.
 
 ---
 
-## Piano di Migrazione e Dettagli di Implementazione
+## Migration Plan and Implementation Details
 
-1. **Migrazione Schema SQLite (Drift)**:
-   - Bump di `schemaVersion` in `AppDatabase` (da 5 a 6, poi a 7 per la GC).
-   - Creazione tabelle `adversary_translations` e `environment_translations`.
-   - Aggiunta colonna `source_book` (`default 'core'`) e `default_locale` (`default 'en'`) su `adversaries` ed `environments` (v6).
-   - Aggiunta colonna `is_archived` (`default 0`) su `adversaries` ed `environments` per il soft-retirement (v7).
-   - Script di migrazione dati: per ogni avversario/ambiente esistente nel DB locale, migra i testi correnti nella rispettiva riga di traduzione (con `locale = 'en'`).
-2. **Aggiornamento Ingestion (`SrdImportService`)**:
-   - Riscrivere `_importAdversaries()` ed `_importEnvironments()` per eseguire la pipeline a due passaggi (caricamento `en` con ID canonico deterministico, seguito dal merge di `it` tramite matching del campo `"original"`).
-   - Bump di `bundledDataVersion = 2` per forzare la rigenerazione pulita dei dati all'avvio.
-3. **Estensione della Ricerca Globale e Picker**:
-   - Adattare la ricerca in `global_search` e nei dialog degli incontri per effettuare la ricerca matchando sia `name` che `original_name`.
-4. **Retrocompatibilità Campagne (`CampaignPortabilityService`)**:
-   - Gli export usano il campo `manifest.formatVersion` (attuale: 2) per versionare il file dati; i file più vecchi sono accettati, quelli più recenti rifiutati con `UnsupportedCampaignFormatException`.
-   - I builtin references vengono esportati anche come nome in chiaro (`builtinAdversaryName`/`builtinEnvironmentName`) e risolti per nome all'import, così i file v1 (UUID casuali) restano importabili su install con ID canonici.
-   - Quando più righe condividono lo stesso nome (duplicato UUID legacy + canonico `srd:...`), il resolver preferisce l'ID canonico invece di fallire sulla corrispondenza ambigua.
+1. **SQLite Schema Migration (Drift)**:
+   - Bump `schemaVersion` in `AppDatabase` (from 5 to 6, then to 7 for the GC).
+   - Create the `adversary_translations` and `environment_translations` tables.
+   - Add the `source_book` (`default 'core'`) and `default_locale` (`default 'en'`) columns to `adversaries` and `environments` (v6).
+   - Add the `is_archived` column (`default 0`) to `adversaries` and `environments` for soft-retirement (v7).
+   - Data migration script: for every adversary/environment already in the local DB, migrate the current texts into the respective translation row (with `locale = 'en'`).
+2. **Ingestion Update (`SrdImportService`)**:
+   - Rewrite `_importAdversaries()` and `_importEnvironments()` to run the two-pass pipeline (load `en` with deterministic canonical ID, followed by merging `it` by matching the `"original"` field).
+   - Bump `bundledDataVersion = 2` to force a clean regeneration of the data at startup.
+3. **Extension of Global Search and Pickers**:
+   - Adapt the search in `global_search` and in the encounter dialogs to match both `name` and `original_name`.
+4. **Campaign Backward Compatibility (`CampaignPortabilityService`)**:
+   - Exports use the `manifest.formatVersion` field (current: 2) to version the data file; older files are accepted, newer ones are rejected with `UnsupportedCampaignFormatException`.
+   - Builtin references are also exported as plain-text names (`builtinAdversaryName`/`builtinEnvironmentName`) and resolved by name on import, so v1 files (random UUIDs) remain importable on installs with canonical IDs.
+   - When several rows share the same name (legacy UUID duplicate + canonical `srd:...`), the resolver prefers the canonical ID instead of failing on the ambiguous match.
 5. **Garbage Collection (`SrdImportService._garbageCollectBuiltinAdversariesAndEnvironments`)**:
-   - Eseguita dentro la transazione di import, dopo la scrittura del dataset, con strategia a 3 livelli (vedi §4): alias slug con migrazione dei riferimenti + hard delete; hard delete degli orfani non referenziati; soft retirement (`is_archived = 1`) degli orfani ancora referenziati.
-   - Le righe di nuovo presenti nel dataset vengono "un-retired" (`is_archived = 0`).
-   - Le query di libreria, i picker e la ricerca globale filtrano `is_archived = 0`; `watchById` resta non filtrato così gli incontri salvati continuano a risolvere un avversario ritirato. Il pulsante "SRD cleanup" nelle impostazioni mantiene la migrazione dei duplicati UUID legacy.
+   - Run inside the import transaction, after the dataset is written, with the 3-level strategy (see §4): slug aliases with reference migration + hard delete; hard delete of unreferenced orphans; soft retirement (`is_archived = 1`) of orphans that are still referenced.
+   - Rows that are present in the dataset again are "un-retired" (`is_archived = 0`).
+   - Library queries, pickers and global search filter `is_archived = 0`; `watchById` stays unfiltered so saved encounters keep resolving a retired adversary. The "SRD cleanup" button in settings keeps the legacy UUID duplicate migration.
 
 ---
 
-## Conseguenze
+## Consequences
 
 ### Positive
-- **Esperienza Utente impeccabile**: Gli incontri salvati o attivi rimangono sempre validi e si mostrano automaticamente nella lingua scelta senza interventi manuali.
-- **Zero rotture nei JSON originali**: Non è necessario alterare i file di asset della community; l'accoppiamento avviene sfruttando il campo `"original"` già presente.
-- **Portabilità robusta**: Esportare e importare campagne tra utenti con lingue diverse funziona nativamente e senza ambiguità.
-- **Pronto per espansioni future**: Il campo `sourceBook` permette di aggiungere agevolmente manuali futuri (*Hope and Fear*, espansioni terze parti) e filtrarli nella Library.
+- **Impeccable User Experience**: Saved or active encounters always stay valid and automatically display in the chosen language with no manual intervention.
+- **Zero breakage in the original JSON files**: There is no need to alter the community asset files; pairing relies on the `"original"` field that is already present.
+- **Robust portability**: Exporting and importing campaigns between users with different languages works natively and without ambiguity.
+- **Ready for future expansions**: The `sourceBook` field makes it easy to add future manuals (*Hope and Fear*, third-party expansions) and filter them in the Library.
 
-### Da Considerare
-- Migrazioni Drift v6 (traduzioni + `source_book`/`default_locale`) e v7 (`is_archived`), con snapshot in `drift_schemas/`.
-- I test unitari e di integrazione esistenti per `AdversaryRepositoryDrift`, `EnvironmentRepositoryDrift` ed `EncounterRepositoryDrift` verificano il funzionamento con il parametro di lingua attiva.
-- La GC non renderizza ancora un badge "Legacy" in UI: la riga ritirata resta nascosta dalla libreria e continua a funzionare negli incontri salvati.
+### To Consider
+- Drift migrations v6 (translations + `source_book`/`default_locale`) and v7 (`is_archived`), with snapshots in `drift_schemas/`.
+- The existing unit and integration tests for `AdversaryRepositoryDrift`, `EnvironmentRepositoryDrift` and `EncounterRepositoryDrift` verify behavior with the active-language parameter.
+- The GC does not yet render a "Legacy" badge in the UI: the retired row stays hidden from the library and keeps working in saved encounters.
 
 ---
 
-## Estensioni Future: Classi, Domini e Scheda del Personaggio (Milestone Successive)
+## Future Extensions: Classes, Domains and Character Sheet (Later Milestones)
 
-Sebbene questo ADR si concentri prioritariamente su **Avversari ed Ambienti** (in quanto entità già collegate allo stato operativo degli incontri in Milestone 4), l'architettura a **Identità Canonica Deterministica + Tabella Traduzioni** è progettata per essere estesa uniformemente anche a:
+Although this ADR focuses primarily on **Adversaries and Environments** (as they are entities already tied to the operational state of encounters in Milestone 4), the **Deterministic Canonical Identity + Translations Table** architecture is designed to be extended uniformly to:
 
-1. **Classi e Sottoclassi (`srd:class:*`, `srd:subclass:*`)**:
-   - Attualmente la tabella `characters` memorizza `className` come stringa libera.
-   - Nelle milestone dedicate alla creazione e gestione del Personaggio (scheda PG, avanzamento di livello), il personaggio punterà a un `classId` canonico (es. `srd:class:bard`).
-   - Con questo modello, cambiare lingua dell'app adatterà istantaneamente il nome della classe del PG ("Bardo" / "Bard"), le caratteristiche consigliate e i tratti sul foglio del personaggio senza riscritture.
-2. **Domini e Carte Abilità (`srd:domain:*`, `srd:ability:*`)**:
-   - I due domini di una classe (es. *Grace* / *Grazia* e *Codex* / *Codice*) e il mazzo di abilità/incantesimi preparati dal giocatore conterranno riferimenti a ID canonici deterministici.
-   - Gli slot abilità e l'equipaggiamento assegnati ai personaggi (armi, armature) saranno completamente indipendenti dalla lingua del client: un giocatore che gioca con l'app in italiano e il master con l'app in inglese faranno riferimento alla stessa identica entità logica sottostante.
-3. **Evoluzione di `SrdReferenceEntries`**:
-   - Nella milestone successiva, `SrdReferenceEntries` potrà essere convertito dalla forma attuale (`category`, `locale`, `name`, `dataJson` duplicato per lingua) alla struttura unificata:
+1. **Classes and Subclasses (`srd:class:*`, `srd:subclass:*`)**:
+   - Currently the `characters` table stores `className` as a free string.
+   - In the milestones dedicated to Character creation and management (character sheet, level-up), the character will point to a canonical `classId` (e.g. `srd:class:bard`).
+   - With this model, changing the app language will instantly adapt the PC's class name ("Bardo" / "Bard"), the suggested traits and the features on the character sheet with no rewrites.
+2. **Domains and Ability Cards (`srd:domain:*`, `srd:ability:*`)**:
+   - A class's two domains (e.g. *Grace* / *Grazia* and *Codex* / *Codice*) and the deck of abilities/spells prepared by the player will hold references to deterministic canonical IDs.
+   - The ability slots and equipment assigned to characters (weapons, armor) will be completely independent of the client language: a player using the app in Italian and the GM using the app in English will refer to the exact same underlying logical entity.
+3. **Evolution of `SrdReferenceEntries`**:
+   - In the next milestone, `SrdReferenceEntries` may be converted from its current shape (`category`, `locale`, `name`, `dataJson` duplicated per language) to the unified structure:
      - `srd_reference_entities`: `(id, category, sourceBook, tier)`
      - `srd_reference_translations`: `(entryId, locale, name, originalName, dataJson)`
-   - Questo renderà l'intero ecosistema di dati SRD e Homebrew perfettamente coerente, solido e pronto per qualsiasi funzionalità di sincronizzazione e condivisione.
-
+   - This will make the whole SRD and Homebrew data ecosystem perfectly consistent, solid and ready for any sync and sharing feature.
