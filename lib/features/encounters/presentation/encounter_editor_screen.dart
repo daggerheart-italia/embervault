@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../entity_links/presentation/entity_links_section.dart';
@@ -86,9 +87,9 @@ class _EncounterEditorScreenState extends ConsumerState<EncounterEditorScreen> {
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) _save();
       },
-      child: Scaffold(
+      child: AppScaffold(
         body: encounterAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => AppLoadingState(label: l10n.loadingEllipsis),
           error: (error, stackTrace) => Center(child: Text('$error')),
           data: (encounter) {
             if (encounter == null) {
@@ -199,7 +200,7 @@ class _EncounterEditorScreenState extends ConsumerState<EncounterEditorScreen> {
                 ],
               ),
               adversariesAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => AppLoadingState(label: l10n.loadingEllipsis),
                 error: (error, stackTrace) => Text('$error'),
                 data: (adversaryList) {
                   if (adversaryList.isEmpty) {
@@ -347,7 +348,7 @@ class _EnvironmentCard extends ConsumerWidget {
 
     final environment = environmentAsync?.value;
 
-    return Card(
+    return AppCard(
       child: Column(
         children: [
           ListTile(

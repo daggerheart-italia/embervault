@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/numeric_stepper.dart';
 import '../data/campaign_providers.dart';
@@ -22,10 +23,8 @@ class FearTrackerCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final repository = ref.read(campaignRepositoryProvider);
 
-    return Card(
-      color: Theme.of(
-        context,
-      ).colorScheme.errorContainer.withValues(alpha: 0.25),
+    return AppCard(
+      color: Theme.of(context).colorScheme.errorContainer,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

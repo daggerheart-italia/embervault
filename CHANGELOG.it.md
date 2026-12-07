@@ -2,6 +2,19 @@
 
 # Changelog
 
+## Non rilasciato — redesign R0/R1
+
+- Temi pergamena chiaro e inchiostro scuro, titoli serif, colori semantici,
+  controlli, card, ricerca e stati vuoti/caricamento condivisi.
+- Scelta Sistema/Chiaro/Scuro salvata, riduzione delle trasparenze, galleria
+  componenti e transizioni che rispettano il movimento ridotto.
+- Navigazione e viste campagne, note, sessione, incontri, SRD, impostazioni,
+  grafo e canvas rinnovate; dashboard campagna adattiva.
+- Archi del grafo aggiornati al cambio tema, inquadratura iniziale dei nodi e
+  collegamenti del canvas che seguono il trascinamento.
+- Nome visibile Embervault uniformato nei runner desktop/mobile.
+- Nessuna modifica allo schema o all'export, nessuna nuova dipendenza runtime.
+
 ## 1.0.2
 
 - NPC, Luoghi e Fazioni per campagna (schema v8).

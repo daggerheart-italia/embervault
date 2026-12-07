@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../campaigns/data/campaign_providers.dart';
 import '../../campaigns/presentation/fear_tracker_card.dart';
@@ -94,9 +95,9 @@ class _SessionModeScreenState extends ConsumerState<SessionModeScreen> {
     final sessionAsync = ref.watch(activeSessionProvider(widget.campaignId));
     final campaignAsync = ref.watch(campaignByIdProvider(widget.campaignId));
 
-    return Scaffold(
+    return AppScaffold(
       body: sessionAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, stackTrace) => Center(child: Text(error.toString())),
         data: (session) {
           if (session == null) {
@@ -202,7 +203,7 @@ class _CharacterTrackers extends ConsumerWidget {
       charactersForCampaignProvider(campaignId),
     );
     return charactersAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => AppLoadingState(label: l10n.loadingEllipsis),
       error: (error, stackTrace) => Text(error.toString()),
       data: (characters) {
         if (characters.isEmpty) {
@@ -234,7 +235,7 @@ class _CountdownList extends ConsumerWidget {
       countdownsForCampaignProvider(campaignId),
     );
     return countdownsAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => AppLoadingState(label: l10n.loadingEllipsis),
       error: (error, stackTrace) => Text(error.toString()),
       data: (countdowns) {
         if (countdowns.isEmpty) {

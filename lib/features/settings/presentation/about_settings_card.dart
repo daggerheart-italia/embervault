@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../../shared/widgets/design_system.dart';
+
 /// The full logo lockup (icon + wordmark + tagline) plus the running app
 /// version — read from `pubspec.yaml`'s `version:` field via
 /// `package_info_plus`, so bumping that one line is the only thing needed
@@ -10,7 +12,7 @@ class AboutSettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return AppCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

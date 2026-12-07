@@ -336,5 +336,16 @@
   "srdCleanupConfirmMessage": "Verranno rimosse {count} voci SRD duplicate. I riferimenti in incontri, canvas e tag vengono migrati automaticamente. I tuoi contenuti homebrew non vengono toccati.",
   "@srdCleanupConfirmMessage": {"placeholders": {"count": {"type": "int"}}},
   "srdCleanupDone": "Rimosse {count} voci SRD duplicate.",
-  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}}
+  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}},
+  "decreaseValue": "Diminuisci valore",
+  "increaseValue": "Aumenta valore",
+  "appearanceTitle": "Aspetto",
+  "appearanceSubtitle": "Scegli il tema pergamena chiaro, inchiostro scuro oppure segui il sistema.",
+  "themeSystem": "Sistema",
+  "themeLight": "Chiaro",
+  "themeDark": "Scuro",
+  "reduceTransparencyTitle": "Riduci trasparenze",
+  "reduceTransparencySubtitle": "Usa pannelli opachi. Sempre attivo su schermi piccoli, con movimento ridotto o contrasto elevato.",
+  "componentGalleryTitle": "Galleria componenti",
+  "componentGallerySubtitle": "Colori, tipografia, controlli e superfici condivisi nel tema attuale."
 }

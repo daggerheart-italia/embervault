@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/feats_list.dart';
@@ -28,7 +29,7 @@ class EncounterAdversaryCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final repository = ref.read(encounterRepositoryProvider);
 
-    return Card(
+    return AppCard(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Padding(
         padding: const EdgeInsets.all(12),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../environments/data/environment_providers.dart';
 import '../data/encounter_providers.dart';
@@ -67,7 +68,7 @@ class _EnvironmentPickerDialogState
             const SizedBox(height: 12),
             Expanded(
               child: libraryAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => AppLoadingState(label: l10n.loadingEllipsis),
                 error: (error, stackTrace) => Center(child: Text('$error')),
                 data: (environments) {
                   final filtered = _query.isEmpty

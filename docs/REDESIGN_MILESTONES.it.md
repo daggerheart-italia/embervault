@@ -2,7 +2,8 @@
 
 # Embervault — Piano: nuove funzionalità e restyling grafico
 
-> Documento di progettazione. **Nessun codice è stato sviluppato.**
+> Documento di progettazione e avanzamento. **R0 implementata e verificata;
+> R1 implementata, verifiche finali di accettazione in corso (2026-12-07).**
 > Data: 2026-12-04. Fonti esplorate in sola lettura: vvd.world (editor demo "Camelot"),
 > campaign-book.maxnegro.net (vista pubblica + area GM), repo `daggerheart-italia/campaign-book`,
 > e i riferimenti grafici anime.js, Motion, Kokonut UI, Bklit UI.

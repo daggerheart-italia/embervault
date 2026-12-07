@@ -43,6 +43,8 @@ database and works without a network connection.
 - **Player View** — a read-only view of a campaign's characters, meant for a
   second screen.
 - **English and Italian UI**, switchable at any time from Settings > Language.
+- **Light and dark themes** with a saved System/Light/Dark choice in Settings >
+  Appearance, reduced transparency and a built-in component gallery.
 
 ## SRD content and credits
 

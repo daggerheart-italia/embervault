@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../core/core_providers.dart';
 import '../../../core/window/app_window_manager.dart';
 import '../../../core/window/window_size_preset.dart';
@@ -8,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/command_palette/command_palette.dart';
 import '../../srd_import/srd_import_providers.dart';
 import 'about_settings_card.dart';
+import 'appearance_settings_card.dart';
 import 'backups_settings_card.dart';
 import 'locale_controller.dart';
 import 'shortcuts_settings_card.dart';
@@ -20,7 +22,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         title: Text(l10n.settingsTitle),
         actions: [
@@ -46,12 +48,19 @@ class SettingsScreen extends ConsumerWidget {
           const _LanguageSettingsCard(),
           const SizedBox(height: 24),
           Text(
+            l10n.appearanceTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          const AppearanceSettingsCard(),
+          const SizedBox(height: 24),
+          Text(
             l10n.windowSectionTitle,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 8),
           if (!AppWindowManager.isSupported)
-            Card(
+            AppCard(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(l10n.windowNotSupported),
@@ -137,7 +146,7 @@ class _DataSettingsCardState extends ConsumerState<_DataSettingsCard> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Card(
+    return AppCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -228,7 +237,7 @@ class _SrdCleanupCardState extends ConsumerState<_SrdCleanupCard> {
       data: (duplicates) {
         if (duplicates.isEmpty) return const SizedBox.shrink();
         final count = duplicates.length;
-        return Card(
+        return AppCard(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -272,7 +281,7 @@ class _LanguageSettingsCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final currentLocale = ref.watch(localeControllerProvider);
 
-    return Card(
+    return AppCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -316,7 +325,7 @@ class _WindowSettingsCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final windowManager = ref.read(appWindowManagerProvider);
 
-    return Card(
+    return AppCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

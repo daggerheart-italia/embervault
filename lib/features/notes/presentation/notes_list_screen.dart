@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../data/note_providers.dart';
@@ -45,7 +46,7 @@ class _NotesListScreenState extends ConsumerState<NotesListScreen> {
         ? ref.watch(notesForCampaignProvider(widget.campaignId))
         : ref.watch(noteSearchProvider((widget.campaignId, _query)));
 
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         title: Text(l10n.notesTitle),
         actions: [
@@ -61,36 +62,31 @@ class _NotesListScreenState extends ConsumerState<NotesListScreen> {
         children: [
           Padding(
             padding: const EdgeInsets.all(12),
-            child: TextField(
+            child: AppSearchField(
               controller: _searchController,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.searchNotesHint,
-                isDense: true,
-              ),
+              label: l10n.searchNotesHint,
               onChanged: (value) => setState(() => _query = value.trim()),
             ),
           ),
           Expanded(
             child: notesAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => AppLoadingState(label: l10n.loadingEllipsis),
               error: (error, stackTrace) =>
                   Center(child: Text(l10n.failedToLoadNotes(error.toString()))),
               data: (notes) {
                 if (notes.isEmpty) {
-                  return Center(
-                    child: Text(
-                      _query.isEmpty
-                          ? l10n.noNotesYet
-                          : l10n.noNotesMatch(_query),
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
+                  return AppEmptyState(
+                    icon: Icons.description_outlined,
+                    title: _query.isEmpty
+                        ? l10n.noNotesYet
+                        : l10n.noNotesMatch(_query),
                   );
                 }
                 return ListView.separated(
+                  padding: const EdgeInsets.all(16),
                   itemCount: notes.length,
                   separatorBuilder: (context, index) =>
-                      const Divider(height: 1),
+                      const SizedBox(height: 8),
                   itemBuilder: (context, index) => _NoteTile(
                     note: notes[index],
                     onOpen: () => context.push(
@@ -141,7 +137,7 @@ class _NoteTile extends ConsumerWidget {
           onSelected: () => repository.delete(note.id),
         ),
       ],
-      child: ListTile(
+      child: AppListTile(
         onTap: onOpen,
         leading: Icon(
           note.isPinned ? Icons.push_pin : Icons.description_outlined,

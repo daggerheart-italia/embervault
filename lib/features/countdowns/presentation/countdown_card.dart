@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/countdown_providers.dart';
 import '../domain/countdown.dart';
@@ -16,7 +17,8 @@ class CountdownCard extends ConsumerWidget {
     final repository = ref.read(countdownRepositoryProvider);
     final theme = Theme.of(context);
 
-    return Card(
+    return AppCard(
+      margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(

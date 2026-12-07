@@ -1,154 +1,215 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 
-/// Design tokens: near-black ink surfaces with a warm tint, hairline borders,
-/// a single ember accent and generous radii — a calm, animated, modern
-/// dark UI (inspired by motion.dev / anime.js / kokonut-ui style docs sites).
-abstract final class AppColors {
-  static const background = Color(0xFF0B0A0E);
-  static const surface = Color(0xFF131117);
-  static const surfaceRaised = Color(0xFF1A171F);
-  static const border = Color(0xFF2A2631);
+export 'app_motion.dart';
+export 'app_tokens.dart';
 
-  static const accentEmber = Color(0xFFFF8A3D);
-  static const accentArcane = Color(0xFF8B7CFF);
+import 'app_motion.dart';
+import 'app_tokens.dart';
 
-  static const fear = Color(0xFFB04A4A);
-  static const hope = Color(0xFF3FB58A);
-
-  static const textPrimary = Color(0xFFF3EFF7);
-  static const textMuted = Color(0xFF8E889C);
-
-  static const emberGradient = LinearGradient(
-    colors: [Color(0xFFFFB347), Color(0xFFFF6B3D)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-}
-
-/// Shared motion constants so every transition feels the same.
-abstract final class AppMotion {
-  static const fast = Duration(milliseconds: 160);
-  static const medium = Duration(milliseconds: 320);
-  static const curve = Curves.easeOutCubic;
-}
-
-/// Fade + rise entrance; wrap list items with an increasing [index] for a
-/// staggered reveal.
-class FadeSlideIn extends StatelessWidget {
-  const FadeSlideIn({super.key, required this.child, this.index = 0});
-
-  final Widget child;
-  final int index;
-
-  @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(begin: 0, end: 1),
-    duration: AppMotion.medium + Duration(milliseconds: 40 * index.clamp(0, 8)),
-    curve: AppMotion.curve,
-    builder: (_, t, child) => Opacity(
-      opacity: t,
-      child: Transform.translate(offset: Offset(0, 14 * (1 - t)), child: child),
-    ),
-    child: child,
-  );
-}
-
+/// Both modes share component specifications; only semantic colors change.
 abstract final class AppTheme {
-  static ThemeData dark() {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.accentEmber,
-      brightness: Brightness.dark,
-      surface: AppColors.surface,
-    );
+  static final _light = _build(Brightness.light);
+  static final _dark = _build(Brightness.dark);
+  static ThemeData light() => _light;
+  static ThemeData dark() => _dark;
 
-    return ThemeData(
+  static ThemeData _build(Brightness brightness) {
+    final palette = brightness == Brightness.dark
+        ? AppPalette.dark
+        : AppPalette.light;
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: palette.ember,
+          brightness: brightness,
+        ).copyWith(
+          primary: palette.ember,
+          onPrimary: palette.onEmber,
+          primaryContainer: palette.emberContainer,
+          onPrimaryContainer: palette.onEmberContainer,
+          secondary: palette.arcane,
+          secondaryContainer: palette.arcaneContainer,
+          onSecondaryContainer: palette.text,
+          tertiary: palette.hope,
+          tertiaryContainer: palette.hopeContainer,
+          onTertiaryContainer: palette.text,
+          error: palette.fear,
+          onError: palette.onFear,
+          errorContainer: palette.fearContainer,
+          onErrorContainer: palette.text,
+          surface: palette.panel,
+          onSurface: palette.text,
+          onSurfaceVariant: palette.muted,
+          surfaceContainerLowest: palette.background,
+          surfaceContainerLow: palette.panel,
+          surfaceContainer: palette.panel,
+          surfaceContainerHigh: palette.raised,
+          surfaceContainerHighest: palette.raised,
+          outline: palette.border,
+          outlineVariant: palette.divider,
+        );
+    final base = ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.background,
+      brightness: brightness,
+      colorScheme: scheme,
+      fontFamily: 'Segoe UI',
+      fontFamilyFallback: const ['Roboto', 'Noto Sans', 'sans-serif'],
+    );
+    final text = base.textTheme.apply(
+      bodyColor: palette.text,
+      displayColor: palette.text,
+    );
+    TextStyle heading(TextStyle? style) => style!.copyWith(
+      fontFamily: 'Georgia',
+      fontFamilyFallback: const ['Noto Serif', 'Times New Roman', 'serif'],
+      fontWeight: FontWeight.w600,
+      letterSpacing: -0.3,
+    );
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppRadii.control),
+      borderSide: BorderSide(color: palette.border),
+    );
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadii.panel),
+      side: BorderSide(color: palette.divider),
+    );
+    return base.copyWith(
+      extensions: [palette],
+      scaffoldBackgroundColor: palette.background,
+      dividerColor: palette.divider,
+      disabledColor: palette.muted,
       visualDensity: VisualDensity.standard,
-      splashFactory: InkSparkle.splashFactory,
-      textTheme: _textTheme,
+      splashFactory: InkRipple.splashFactory,
+      textTheme: text.copyWith(
+        displaySmall: heading(text.displaySmall),
+        headlineLarge: heading(text.headlineLarge),
+        headlineMedium: heading(text.headlineMedium),
+        headlineSmall: heading(text.headlineSmall),
+        titleLarge: heading(text.titleLarge),
+        titleMedium: text.titleMedium!.copyWith(fontWeight: FontWeight.w600),
+        bodySmall: text.bodySmall!.copyWith(color: palette.muted),
+      ),
       cardTheme: CardThemeData(
-        color: AppColors.surfaceRaised,
+        color: palette.panel,
+        surfaceTintColor: palette.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.border),
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        shape: shape,
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: palette.background,
+        foregroundColor: palette.text,
+        surfaceTintColor: palette.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: heading(text.titleLarge),
+      ),
+      dividerTheme: DividerThemeData(color: palette.divider, thickness: 1),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: palette.panel,
+        indicatorColor: palette.emberContainer,
+        selectedIconTheme: IconThemeData(color: palette.onEmberContainer),
+        selectedLabelTextStyle: text.labelLarge!.copyWith(color: palette.ember),
+        unselectedLabelTextStyle: text.labelLarge!.copyWith(
+          color: palette.muted,
         ),
       ),
-      dividerTheme: const DividerThemeData(
-        color: AppColors.border,
-        thickness: 1,
-        space: 1,
-      ),
-      navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: AppColors.background,
-        indicatorColor: colorScheme.primary.withValues(alpha: 0.16),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: palette.panel,
+        surfaceTintColor: palette.transparent,
+        indicatorColor: palette.emberContainer,
+        height: 72,
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          shape: const StadiumBorder(),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          minimumSize: const Size(48, 48),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.control),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          shape: const StadiumBorder(),
-          side: const BorderSide(color: AppColors.border),
+          minimumSize: const Size(48, 48),
+          foregroundColor: palette.text,
+          side: BorderSide(color: palette.border),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.control),
+          ),
         ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
       ),
       chipTheme: ChipThemeData(
-        shape: const StadiumBorder(side: BorderSide(color: AppColors.border)),
-        backgroundColor: AppColors.surfaceRaised,
+        shape: StadiumBorder(side: BorderSide(color: palette.border)),
+        backgroundColor: palette.panel,
+        selectedColor: palette.emberContainer,
+        labelStyle: text.labelLarge,
+        side: BorderSide(color: palette.border),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.surfaceRaised,
+        backgroundColor: palette.panel,
+        surfaceTintColor: palette.transparent,
+        shape: shape,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: palette.panel,
+        surfaceTintColor: palette.transparent,
+        showDragHandle: true,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: palette.raised,
+        surfaceTintColor: palette.transparent,
+        shape: shape,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          borderRadius: BorderRadius.circular(AppRadii.control),
         ),
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: false,
+      listTileTheme: ListTileThemeData(
+        iconColor: palette.ember,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.control),
+        ),
+      ),
+      tabBarTheme: TabBarThemeData(
+        labelColor: palette.ember,
+        unselectedLabelColor: palette.muted,
+        indicatorColor: palette.ember,
+        dividerColor: palette.divider,
+        labelStyle: text.labelLarge,
+        indicatorSize: TabBarIndicatorSize.label,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceRaised,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+        fillColor: palette.raised,
+        hintStyle: text.bodyMedium!.copyWith(color: palette.muted),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border.copyWith(
+          borderSide: BorderSide(color: palette.ember, width: 2),
         ),
       ),
-      pageTransitionsTheme: const PageTransitionsTheme(
+      pageTransitionsTheme: PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+          for (final platform in TargetPlatform.values)
+            platform: const AppPageTransitionsBuilder(),
         },
       ),
     );
   }
-
-  static const _textTheme = TextTheme(
-    titleLarge: TextStyle(
-      fontWeight: FontWeight.w700,
-      letterSpacing: -0.5,
-      color: AppColors.textPrimary,
-    ),
-    titleMedium: TextStyle(
-      fontWeight: FontWeight.w600,
-      color: AppColors.textPrimary,
-    ),
-    bodyLarge: TextStyle(color: AppColors.textPrimary),
-    bodyMedium: TextStyle(color: AppColors.textPrimary),
-    bodySmall: TextStyle(color: AppColors.textMuted),
-    labelLarge: TextStyle(fontWeight: FontWeight.w600),
-  );
 }

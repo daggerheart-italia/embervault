@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../data/encounter_providers.dart';
@@ -19,7 +20,7 @@ class EncountersListScreen extends ConsumerWidget {
       encountersForCampaignProvider(campaignId),
     );
 
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         title: Text(l10n.encountersTitle),
         actions: [
@@ -32,15 +33,19 @@ class EncountersListScreen extends ConsumerWidget {
         ],
       ),
       body: encountersAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, stackTrace) => Center(child: Text('$error')),
         data: (encounterList) {
           if (encounterList.isEmpty) {
-            return Center(child: Text(l10n.noEncountersYet));
+            return AppEmptyState(
+              icon: Icons.local_fire_department_outlined,
+              title: l10n.noEncountersYet,
+            );
           }
           return ListView.separated(
+            padding: const EdgeInsets.all(16),
             itemCount: encounterList.length,
-            separatorBuilder: (context, index) => const Divider(height: 1),
+            separatorBuilder: (context, index) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
               final encounter = encounterList[index];
               return ContextMenuRegion(
@@ -54,7 +59,7 @@ class EncountersListScreen extends ConsumerWidget {
                         .delete(encounter.id),
                   ),
                 ],
-                child: ListTile(
+                child: AppListTile(
                   leading: Icon(_statusIcon(encounter.status)),
                   title: Text(encounter.name),
                   subtitle: Text(_statusLabel(l10n, encounter.status)),

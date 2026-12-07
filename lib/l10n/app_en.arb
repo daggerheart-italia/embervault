@@ -361,5 +361,16 @@
   "srdCleanupConfirmMessage": "This will remove {count} duplicate SRD entries. References in encounters, the canvas, and tags are migrated automatically. Your homebrew content is not affected.",
   "@srdCleanupConfirmMessage": {"placeholders": {"count": {"type": "int"}}},
   "srdCleanupDone": "Removed {count} duplicate SRD entries.",
-  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}}
+  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}},
+  "decreaseValue": "Decrease value",
+  "increaseValue": "Increase value",
+  "appearanceTitle": "Appearance",
+  "appearanceSubtitle": "Choose the light parchment or dark ink theme, or follow your system.",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "reduceTransparencyTitle": "Reduce transparency",
+  "reduceTransparencySubtitle": "Use opaque panels. Always enabled on small screens and with reduced motion or high contrast.",
+  "componentGalleryTitle": "Component gallery",
+  "componentGallerySubtitle": "Shared colors, typography, controls and surfaces in your current theme."
 }

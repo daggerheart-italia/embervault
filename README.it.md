@@ -45,6 +45,8 @@ database SQLite locale e non serve alcuna connessione di rete.
   pensata per un secondo schermo.
 - **Interfaccia in inglese e italiano**, modificabile in qualsiasi momento da
   Impostazioni > Lingua.
+- **Temi chiaro e scuro**, con scelta Sistema/Chiaro/Scuro salvata in
+  Impostazioni > Aspetto, riduzione delle trasparenze e galleria dei componenti.
 
 ## Contenuti SRD e crediti
 

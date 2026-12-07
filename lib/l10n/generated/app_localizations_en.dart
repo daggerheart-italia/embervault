@@ -1031,4 +1031,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String srdCleanupDone(int count) {
     return 'Removed $count duplicate SRD entries.';
   }
+
+  @override
+  String get decreaseValue => 'Decrease value';
+
+  @override
+  String get increaseValue => 'Increase value';
+
+  @override
+  String get appearanceTitle => 'Appearance';
+
+  @override
+  String get appearanceSubtitle =>
+      'Choose the light parchment or dark ink theme, or follow your system.';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get reduceTransparencyTitle => 'Reduce transparency';
+
+  @override
+  String get reduceTransparencySubtitle =>
+      'Use opaque panels. Always enabled on small screens and with reduced motion or high contrast.';
+
+  @override
+  String get componentGalleryTitle => 'Component gallery';
+
+  @override
+  String get componentGallerySubtitle =>
+      'Shared colors, typography, controls and surfaces in your current theme.';
 }

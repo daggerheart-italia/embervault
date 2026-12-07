@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
 /// Required attribution for the bundled Daggerheart SRD content (ADR-006,
@@ -19,7 +20,7 @@ class LibraryAboutTab extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return AppScaffold(
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
@@ -27,7 +28,7 @@ class LibraryAboutTab extends StatelessWidget {
           const SizedBox(height: 12),
           Text(l10n.aboutSrdBody, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 24),
-          Card(
+          AppCard(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(_attributionText, style: theme.textTheme.bodySmall),

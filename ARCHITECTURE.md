@@ -23,6 +23,26 @@ provider; the provider (a `Notifier`/`AsyncNotifier` for anything with
 behavior, a plain `Provider` for simple DI) calls a repository; the
 repository is the only thing that imports `data/db`.
 
+## Appearance and presentation
+
+The light parchment and dark ink themes share `AppPalette` semantic colors,
+spacing/radius tokens and finite motion in `core/theme`. `AppearanceController`
+stores mode and transparency preferences in the existing settings store.
+`shared/widgets/design_system.dart` supplies bounded workspaces, cards, glass
+panels, search, empty/loading states and canvas backgrounds. Only spatial views
+opt out of the maximum reading width. Blur is limited to desktop glass panels;
+mobile, high contrast and reduced motion use opaque surfaces. See
+[ADR-009](docs/decisions/ADR-009-design-system-and-appearance.md).
+
+Visual regression coverage visits the existing routes at 375 and 1280 logical
+pixels in both modes. `EMBERVAULT_SCREENSHOTS=1 flutter test` saves review images
+under `build/redesign` (PowerShell: set the environment variable separately).
+`flutter run --profile -d windows -t tool/redesign_profile.dart` exercises warm
+route transitions using an isolated in-memory workspace and saves engine frame
+timings in `build/redesign/profile-desktop.json`. Add
+`--dart-define=COMPACT_PREVIEW=true` for a phone-sized desktop window. This does
+not replace profiling on a physical mobile GPU.
+
 ## Storage model
 
 A single SQLite database (via Drift) backs the whole app — not one file per

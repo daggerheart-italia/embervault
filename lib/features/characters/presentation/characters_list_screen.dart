@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../data/character_providers.dart';
@@ -19,7 +20,7 @@ class CharactersListScreen extends ConsumerWidget {
       charactersForCampaignProvider(campaignId),
     );
 
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         title: Text(l10n.charactersTitle),
         actions: [
@@ -33,7 +34,7 @@ class CharactersListScreen extends ConsumerWidget {
         ],
       ),
       body: charactersAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, stackTrace) =>
             Center(child: Text(l10n.failedToLoadCharacters(error.toString()))),
         data: (characters) {

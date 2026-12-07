@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import '../../../shared/widgets/design_system.dart';
+import '../../../core/theme/app_theme.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../world/data/world_providers.dart';
@@ -45,9 +47,9 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
     final l10n = AppLocalizations.of(context)!;
     final campaignAsync = ref.watch(campaignByIdProvider(widget.campaignId));
 
-    return Scaffold(
+    return AppScaffold(
       body: campaignAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, stackTrace) =>
             Center(child: Text(l10n.failedToLoadCampaign(error.toString()))),
         data: (campaign) {
@@ -72,14 +74,16 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                 padding: const EdgeInsets.all(16),
                 sliver: SliverList.list(
                   children: [
-                    Text(
-                      campaign.description.isEmpty
-                          ? l10n.noDescriptionYet
-                          : campaign.description,
-                      style: Theme.of(context).textTheme.bodyLarge,
+                    GlassPanel(
+                      child: Text(
+                        campaign.description.isEmpty
+                            ? l10n.noDescriptionYet
+                            : campaign.description,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
                     ),
                     const SizedBox(height: 24),
-                    Card(
+                    AppCard(
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
@@ -107,24 +111,19 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    _SessionEntryCard(campaignId: campaign.id),
-                    const SizedBox(height: 16),
-                    _CharactersEntryCard(campaignId: campaign.id),
-                    const SizedBox(height: 16),
-                    _NotesEntryCard(campaignId: campaign.id),
-                    const SizedBox(height: 16),
-                    _EncountersEntryCard(campaignId: campaign.id),
-                    const SizedBox(height: 16),
-                    _GraphViewEntryCard(campaignId: campaign.id),
-                    const SizedBox(height: 16),
-                    _StoryCanvasEntryCard(campaignId: campaign.id),
-                    const SizedBox(height: 16),
-                    _PlayerViewEntryCard(campaignId: campaign.id),
-                    const SizedBox(height: 16),
-                    for (final kind in WorldEntryKind.values) ...[
-                      _WorldEntryCard(campaignId: campaign.id, kind: kind),
-                      const SizedBox(height: 16),
-                    ],
+                    _DashboardGrid(
+                      children: [
+                        _SessionEntryCard(campaignId: campaign.id),
+                        _CharactersEntryCard(campaignId: campaign.id),
+                        _NotesEntryCard(campaignId: campaign.id),
+                        _EncountersEntryCard(campaignId: campaign.id),
+                        _GraphViewEntryCard(campaignId: campaign.id),
+                        _StoryCanvasEntryCard(campaignId: campaign.id),
+                        _PlayerViewEntryCard(campaignId: campaign.id),
+                        for (final kind in WorldEntryKind.values)
+                          _WorldEntryCard(campaignId: campaign.id, kind: kind),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -134,6 +133,33 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
       ),
     );
   }
+}
+
+class _DashboardGrid extends StatelessWidget {
+  const _DashboardGrid({required this.children});
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columns = constraints.maxWidth >= 840 ? 2 : 1;
+      final width =
+          (constraints.maxWidth - AppSpacing.lg * (columns - 1)) / columns;
+      return Wrap(
+        spacing: AppSpacing.lg,
+        runSpacing: AppSpacing.lg,
+        children: [
+          for (final child in children)
+            SizedBox(
+              width: width,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 104),
+                child: child,
+              ),
+            ),
+        ],
+      );
+    },
+  );
 }
 
 class _SessionEntryCard extends ConsumerWidget {
@@ -146,30 +172,41 @@ class _SessionEntryCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final activeSessionAsync = ref.watch(activeSessionProvider(campaignId));
     final activeSession = activeSessionAsync.value;
-
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.play_circle_outline),
-        title: Text(l10n.sessionCardTitle),
-        subtitle: Text(
-          activeSession == null
-              ? l10n.noActiveSession
-              : l10n.sessionInProgress(activeSession.number),
-        ),
-        trailing: FilledButton(
-          onPressed: () async {
-            if (activeSession == null) {
-              await ref.read(sessionRepositoryProvider).start(campaignId);
-            }
-            if (context.mounted) context.push('/campaigns/$campaignId/session');
-          },
-          child: Text(
-            activeSession == null
-                ? l10n.startSessionAction
-                : l10n.resumeSessionAction,
-          ),
-        ),
+    final stackedAction = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final action = FilledButton(
+      onPressed: () async {
+        if (activeSession == null) {
+          await ref.read(sessionRepositoryProvider).start(campaignId);
+        }
+        if (context.mounted) context.push('/campaigns/$campaignId/session');
+      },
+      child: Text(
+        activeSession == null
+            ? l10n.startSessionAction
+            : l10n.resumeSessionAction,
       ),
+    );
+
+    final details = ListTile(
+      leading: const Icon(Icons.play_circle_outline),
+      title: Text(l10n.sessionCardTitle),
+      subtitle: Text(
+        activeSession == null
+            ? l10n.noActiveSession
+            : l10n.sessionInProgress(activeSession.number),
+      ),
+      trailing: stackedAction ? null : action,
+    );
+    return AppCard(
+      child: stackedAction
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                details,
+                Padding(padding: const EdgeInsets.all(16), child: action),
+              ],
+            )
+          : details,
     );
   }
 }
@@ -187,7 +224,7 @@ class _CharactersEntryCard extends ConsumerWidget {
     );
     final count = charactersAsync.value?.length;
 
-    return Card(
+    return AppCard(
       child: ListTile(
         leading: const Icon(Icons.groups_outlined),
         title: Text(l10n.charactersTitle),
@@ -212,7 +249,7 @@ class _NotesEntryCard extends ConsumerWidget {
     final notesAsync = ref.watch(notesForCampaignProvider(campaignId));
     final count = notesAsync.value?.length;
 
-    return Card(
+    return AppCard(
       child: ListTile(
         leading: const Icon(Icons.description_outlined),
         title: Text(l10n.notesTitle),
@@ -239,7 +276,7 @@ class _EncountersEntryCard extends ConsumerWidget {
     );
     final count = encountersAsync.value?.length;
 
-    return Card(
+    return AppCard(
       child: ListTile(
         leading: const Icon(Icons.local_fire_department_outlined),
         title: Text(l10n.encountersTitle),
@@ -264,7 +301,7 @@ class _GraphViewEntryCard extends ConsumerWidget {
     final linksAsync = ref.watch(allLinksForCampaignProvider(campaignId));
     final count = linksAsync.value?.length;
 
-    return Card(
+    return AppCard(
       child: ListTile(
         leading: const Icon(Icons.hub_outlined),
         title: Text(l10n.graphViewTitle),
@@ -289,7 +326,7 @@ class _StoryCanvasEntryCard extends ConsumerWidget {
     final nodesAsync = ref.watch(canvasNodesProvider(campaignId));
     final count = nodesAsync.value?.length;
 
-    return Card(
+    return AppCard(
       child: ListTile(
         leading: const Icon(Icons.dashboard_customize_outlined),
         title: Text(l10n.storyCanvasTitle),
@@ -311,7 +348,7 @@ class _PlayerViewEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Card(
+    return AppCard(
       child: ListTile(
         leading: const Icon(Icons.visibility_outlined),
         title: Text(l10n.playerViewEntryTitle),
@@ -338,7 +375,7 @@ class _InfoRow extends StatelessWidget {
             width: 120,
             child: Text(label, style: Theme.of(context).textTheme.bodySmall),
           ),
-          Text(value, style: Theme.of(context).textTheme.bodyMedium),
+          Expanded(child: Text(value, style: Theme.of(context).textTheme.bodyMedium)),
         ],
       ),
     );
@@ -359,7 +396,7 @@ class _WorldEntryCard extends ConsumerWidget {
         .value
         ?.length;
 
-    return Card(
+    return AppCard(
       child: ListTile(
         leading: Icon(kind.icon),
         title: Text(kind.title(l10n)),

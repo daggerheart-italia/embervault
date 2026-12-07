@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import '../../../shared/widgets/design_system.dart';
+import '../../../core/theme/app_theme.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
@@ -48,9 +50,9 @@ class CampaignCard extends StatelessWidget {
           onSelected: onDelete,
         ),
       ],
-      child: Card(
+      child: AppCard(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadii.panel),
           side: BorderSide(
             color: isActive ? theme.colorScheme.primary : theme.dividerColor,
             width: isActive ? 1.5 : 1,
@@ -58,7 +60,7 @@ class CampaignCard extends StatelessWidget {
         ),
         child: InkWell(
           onTap: onOpen,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadii.panel),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -69,7 +71,7 @@ class CampaignCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         campaign.name,
-                        style: theme.textTheme.titleMedium,
+                        style: theme.textTheme.headlineSmall,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),

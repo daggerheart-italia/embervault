@@ -2,6 +2,19 @@
 
 # Changelog
 
+## Unreleased — redesign R0/R1
+
+- Shared light parchment and dark ink themes, serif headings, semantic color
+  tokens, unified controls, cards, search and empty/loading states.
+- Saved System/Light/Dark appearance choice, reduced transparency, component
+  gallery and reduced-motion-aware transitions.
+- Refreshed navigation and existing campaign, notes, session, encounter, SRD,
+  settings, graph and canvas views; adaptive campaign dashboard.
+- Graph edges repaint when switching themes; the initial graph is framed in
+  the viewport, and canvas edges follow in-progress drags.
+- Consistent Embervault display naming across desktop/mobile runners.
+- No schema or campaign export format changes; no new runtime dependencies.
+
 ## 1.0.2
 
 - NPCs, Places and Factions per campaign (schema v8).

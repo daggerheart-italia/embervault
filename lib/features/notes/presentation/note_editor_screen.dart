@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../entity_links/data/entity_link_providers.dart';
@@ -14,6 +15,8 @@ import '../domain/note.dart';
 import '../domain/wikilink.dart';
 import 'entity_tags_editor.dart';
 import 'note_preview.dart';
+
+enum _NoteAction { pin, favorite, delete }
 
 class NoteEditorScreen extends ConsumerStatefulWidget {
   const NoteEditorScreen({
@@ -129,9 +132,9 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) _save();
       },
-      child: Scaffold(
+      child: AppScaffold(
         body: noteAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => AppLoadingState(label: l10n.loadingEllipsis),
           error: (error, stackTrace) =>
               Center(child: Text(l10n.failedToLoadNote(error.toString()))),
           data: (note) {
@@ -152,105 +155,164 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
 
   Widget _buildEditor(BuildContext context, AppLocalizations l10n, Note note) {
     final theme = Theme.of(context);
+    final compact = MediaQuery.sizeOf(context).width < 600;
 
-    return Column(
-      children: [
-        AppBar(
-          title: TextField(
-            key: const Key('noteTitleField'),
-            controller: _titleController,
-            style: theme.textTheme.titleMedium,
-            decoration: InputDecoration(
-              border: InputBorder.none,
-              hintText: l10n.untitledNote,
-            ),
-            onChanged: (_) => _scheduleSave(),
-          ),
-          actions: [
-            IconButton(
-              icon: Icon(
-                note.isPinned ? Icons.push_pin : Icons.push_pin_outlined,
-              ),
-              tooltip: note.isPinned ? l10n.unpinTooltip : l10n.pinTooltip,
-              onPressed: () => ref
-                  .read(noteRepositoryProvider)
-                  .update(widget.noteId, isPinned: !note.isPinned),
-            ),
-            IconButton(
-              icon: Icon(note.isFavorite ? Icons.star : Icons.star_border),
-              tooltip: note.isFavorite
-                  ? l10n.unfavoriteTooltip
-                  : l10n.favoriteTooltip,
-              onPressed: () => ref
-                  .read(noteRepositoryProvider)
-                  .update(widget.noteId, isFavorite: !note.isFavorite),
-            ),
-            IconButton(
-              icon: Icon(
-                _isPreview ? Icons.edit_outlined : Icons.visibility_outlined,
-              ),
-              tooltip: _isPreview ? l10n.editTooltip : l10n.previewTooltip,
-              onPressed: () => setState(() => _isPreview = !_isPreview),
-            ),
-            IconButton(
-              icon: const Icon(Icons.delete_outline),
-              tooltip: l10n.deleteNoteTooltip,
-              onPressed: _confirmDelete,
-            ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        Expanded(
-          child: _isPreview
-              ? NotePreview(
-                  content: _contentController.text,
-                  onWikilinkTap: _openWikilink,
-                )
-              : Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: TextField(
-                    key: const Key('noteContentField'),
-                    controller: _contentController,
-                    focusNode: _contentFocusNode,
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: l10n.writeMarkdownHint,
-                    ),
-                    maxLines: null,
-                    expands: true,
-                    textAlignVertical: TextAlignVertical.top,
-                    onChanged: _onContentChanged,
-                  ),
+    return LayoutBuilder(
+      builder: (context, constraints) => Column(
+        children: [
+          AppBar(
+            title: TextField(
+              key: const Key('noteTitleField'),
+              controller: _titleController,
+              style: theme.textTheme.titleMedium,
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: theme.colorScheme.primary),
                 ),
-        ),
-        if (_wikilinkQuery != null)
-          _WikilinkSuggestions(
-            campaignId: widget.campaignId,
-            query: _wikilinkQuery!,
-            excludeNoteId: widget.noteId,
-            onSelected: _insertWikilinkCompletion,
-          ),
-        const Divider(height: 1),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              EntityTagsEditor(
-                campaignId: widget.campaignId,
-                entityType: EntityTypes.note,
-                entityId: widget.noteId,
+                fillColor: theme.scaffoldBackgroundColor,
+                isDense: true,
+                hintText: l10n.untitledNote,
               ),
-              const SizedBox(height: 16),
-              EntityLinksSection(
-                campaignId: widget.campaignId,
-                entityType: EntityTypes.note,
-                entityId: widget.noteId,
+              onChanged: (_) => _scheduleSave(),
+            ),
+            actions: [
+              if (!compact) ...[
+                IconButton(
+                  icon: Icon(
+                    note.isPinned ? Icons.push_pin : Icons.push_pin_outlined,
+                  ),
+                  tooltip: note.isPinned ? l10n.unpinTooltip : l10n.pinTooltip,
+                  onPressed: () => ref
+                      .read(noteRepositoryProvider)
+                      .update(widget.noteId, isPinned: !note.isPinned),
+                ),
+                IconButton(
+                  icon: Icon(note.isFavorite ? Icons.star : Icons.star_border),
+                  tooltip: note.isFavorite
+                      ? l10n.unfavoriteTooltip
+                      : l10n.favoriteTooltip,
+                  onPressed: () => ref
+                      .read(noteRepositoryProvider)
+                      .update(widget.noteId, isFavorite: !note.isFavorite),
+                ),
+              ],
+              IconButton(
+                icon: Icon(
+                  _isPreview ? Icons.edit_outlined : Icons.visibility_outlined,
+                ),
+                tooltip: _isPreview ? l10n.editTooltip : l10n.previewTooltip,
+                onPressed: () => setState(() => _isPreview = !_isPreview),
               ),
+              if (compact)
+                PopupMenuButton<_NoteAction>(
+                  onSelected: (action) {
+                    switch (action) {
+                      case _NoteAction.pin:
+                        ref
+                            .read(noteRepositoryProvider)
+                            .update(widget.noteId, isPinned: !note.isPinned);
+                      case _NoteAction.favorite:
+                        ref
+                            .read(noteRepositoryProvider)
+                            .update(
+                              widget.noteId,
+                              isFavorite: !note.isFavorite,
+                            );
+                      case _NoteAction.delete:
+                        _confirmDelete();
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: _NoteAction.pin,
+                      child: Text(
+                        note.isPinned ? l10n.unpinTooltip : l10n.pinTooltip,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: _NoteAction.favorite,
+                      child: Text(
+                        note.isFavorite
+                            ? l10n.unfavoriteTooltip
+                            : l10n.favoriteTooltip,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: _NoteAction.delete,
+                      child: Text(l10n.deleteNoteTooltip),
+                    ),
+                  ],
+                )
+              else
+                IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  tooltip: l10n.deleteNoteTooltip,
+                  onPressed: _confirmDelete,
+                ),
+              const SizedBox(width: 8),
             ],
           ),
-        ),
-      ],
+          Expanded(
+            child: _isPreview
+                ? NotePreview(
+                    content: _contentController.text,
+                    onWikilinkTap: _openWikilink,
+                  )
+                : Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: TextField(
+                      key: const Key('noteContentField'),
+                      controller: _contentController,
+                      focusNode: _contentFocusNode,
+                      decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: l10n.writeMarkdownHint,
+                      ),
+                      maxLines: null,
+                      expands: true,
+                      textAlignVertical: TextAlignVertical.top,
+                      onChanged: _onContentChanged,
+                    ),
+                  ),
+          ),
+          if (_wikilinkQuery != null)
+            _WikilinkSuggestions(
+              campaignId: widget.campaignId,
+              query: _wikilinkQuery!,
+              excludeNoteId: widget.noteId,
+              onSelected: _insertWikilinkCompletion,
+            ),
+          const Divider(height: 1),
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: constraints.maxHeight * 0.45,
+            ),
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    EntityTagsEditor(
+                      campaignId: widget.campaignId,
+                      entityType: EntityTypes.note,
+                      entityId: widget.noteId,
+                    ),
+                    const SizedBox(height: 16),
+                    EntityLinksSection(
+                      campaignId: widget.campaignId,
+                      entityType: EntityTypes.note,
+                      entityId: widget.noteId,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

@@ -24,6 +24,25 @@ provider Riverpod; il provider (un `Notifier`/`AsyncNotifier` per tutto ciò che
 ha un comportamento, un semplice `Provider` per la DI semplice) chiama un
 repository; il repository è l'unico componente che importa `data/db`.
 
+## Aspetto e presentazione
+
+I temi pergamena chiaro e inchiostro scuro condividono i colori semantici di
+`AppPalette`, spaziature, raggi e animazioni finite in `core/theme`.
+`AppearanceController` salva tema e trasparenze nello store esistente.
+`shared/widgets/design_system.dart` fornisce workspace, card, pannelli glass,
+ricerca, stati vuoti/caricamento e sfondi dei canvas. Solo le viste spaziali
+usano tutta la larghezza. Blur limitato ai pannelli desktop; mobile, contrasto
+elevato e movimento ridotto usano superfici opache. Vedi
+[ADR-009](docs/decisions/ADR-009-design-system-and-appearance.it.md).
+
+I test visivi visitano le route a 375 e 1280 pixel logici in entrambi i temi.
+Impostando `EMBERVAULT_SCREENSHOTS=1` prima di `flutter test` si salvano immagini
+in `build/redesign`. `flutter run --profile -d windows -t
+tool/redesign_profile.dart` misura le transizioni a caldo con un workspace
+isolato in memoria e salva i tempi del motore in `build/redesign/profile-desktop.json`.
+Con `--dart-define=COMPACT_PREVIEW=true` usa una finestra di dimensione telefono;
+non sostituisce una misura su GPU mobile fisica.
+
 ## Modello di archiviazione
 
 Un singolo database SQLite (tramite Drift) sostiene l'intera app — non un file

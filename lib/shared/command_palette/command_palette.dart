@@ -5,10 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/core_providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../features/campaigns/presentation/active_campaign_controller.dart';
 import '../../features/global_search/data/global_search_providers.dart';
 import '../../features/global_search/domain/search_result.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../widgets/design_system.dart';
 
 /// Ctrl+K (Cmd+K on macOS) overlay: empty query shows a short list of
 /// global commands, typing searches Campaigns/Notes/Characters/Encounters
@@ -20,7 +22,7 @@ import '../../l10n/generated/app_localizations.dart';
 Future<void> showCommandPalette(BuildContext context) {
   return showDialog(
     context: context,
-    barrierColor: Colors.black54,
+    barrierColor: AppPalette.of(context).scrim,
     builder: (context) => const _CommandPaletteDialog(),
   );
 }
@@ -166,14 +168,10 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
           children: [
             Padding(
               padding: const EdgeInsets.all(12),
-              child: TextField(
+              child: AppSearchField(
                 controller: _controller,
                 autofocus: true,
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: l10n.commandPaletteHint,
-                  isDense: true,
-                ),
+                label: l10n.commandPaletteHint,
                 onChanged: _onChanged,
               ),
             ),

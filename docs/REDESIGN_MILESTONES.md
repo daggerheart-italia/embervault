@@ -2,7 +2,8 @@
 
 # Embervault — Plan: new features and visual restyling
 
-> Design document. **No code has been developed.**
+> Design document, with implementation tracking. **R0 implemented and verified;
+> R1 implemented, final acceptance checks in progress (2026-12-07).**
 > Date: 2026-12-04. Sources explored read-only: vvd.world ("Camelot" demo editor),
 > campaign-book.maxnegro.net (public view + GM area), the `daggerheart-italia/campaign-book` repo,
 > and the visual references anime.js, Motion, Kokonut UI, Bklit UI.

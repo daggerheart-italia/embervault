@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/command_palette/command_palette.dart';
@@ -26,7 +27,7 @@ class CampaignsListScreen extends ConsumerWidget {
     final summariesAsync = ref.watch(campaignSummariesProvider);
     final activeCampaignId = ref.watch(activeCampaignControllerProvider);
 
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         title: Text(l10n.campaignsTitle),
         actions: [
@@ -52,7 +53,7 @@ class CampaignsListScreen extends ConsumerWidget {
         ],
       ),
       body: summariesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, stackTrace) =>
             Center(child: Text(l10n.failedToLoadCampaigns(error.toString()))),
         data: (summaries) {
@@ -61,11 +62,12 @@ class CampaignsListScreen extends ConsumerWidget {
           }
           return GridView.builder(
             padding: const EdgeInsets.all(16),
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 360,
-              mainAxisExtent: 150,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
+            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 420,
+              mainAxisExtent:
+                  184 + 64 * (MediaQuery.textScalerOf(context).scale(1) - 1),
+              crossAxisSpacing: AppSpacing.lg,
+              mainAxisSpacing: AppSpacing.lg,
             ),
             itemCount: summaries.length,
             itemBuilder: (context, index) {
@@ -206,32 +208,14 @@ class _EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.auto_stories_outlined,
-            size: 48,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.noCampaignsYetTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.noCampaignsYetSubtitle,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: onCreate,
-            icon: const Icon(Icons.add),
-            label: Text(l10n.newCampaignTooltip),
-          ),
-        ],
+    return AppEmptyState(
+      icon: Icons.auto_stories_outlined,
+      title: l10n.noCampaignsYetTitle,
+      message: l10n.noCampaignsYetSubtitle,
+      action: FilledButton.icon(
+        onPressed: onCreate,
+        icon: const Icon(Icons.add),
+        label: Text(l10n.newCampaignTooltip),
       ),
     );
   }

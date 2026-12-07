@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../data/environment_providers.dart';
@@ -27,7 +28,7 @@ class _EnvironmentTabState extends ConsumerState<EnvironmentTab> {
       environmentLibraryProvider(widget.campaignId),
     );
 
-    return Scaffold(
+    return AppScaffold(
       floatingActionButton: widget.campaignId.isEmpty
           ? null
           : FloatingActionButton(
@@ -42,19 +43,15 @@ class _EnvironmentTabState extends ConsumerState<EnvironmentTab> {
         children: [
           Padding(
             padding: const EdgeInsets.all(12),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.searchEnvironmentsHint,
-                isDense: true,
-              ),
+            child: AppSearchField(
+              label: l10n.searchEnvironmentsHint,
               onChanged: (value) =>
                   setState(() => _query = value.trim().toLowerCase()),
             ),
           ),
           Expanded(
             child: libraryAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => AppLoadingState(label: l10n.loadingEllipsis),
               error: (error, stackTrace) => Center(child: Text('$error')),
               data: (environments) {
                 final filtered = _query.isEmpty
@@ -67,7 +64,10 @@ class _EnvironmentTabState extends ConsumerState<EnvironmentTab> {
                           )
                           .toList();
                 if (filtered.isEmpty) {
-                  return Center(child: Text(l10n.noEnvironmentsFound));
+                  return AppEmptyState(
+                    icon: Icons.terrain_outlined,
+                    title: l10n.noEnvironmentsFound,
+                  );
                 }
                 return ListView.builder(
                   itemCount: filtered.length,
@@ -114,7 +114,7 @@ class _EnvironmentCard extends ConsumerWidget {
                     .delete(environment.id),
               ),
             ],
-      child: Card(
+      child: AppCard(
         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: ExpansionTile(
           expandedAlignment: Alignment.centerLeft,

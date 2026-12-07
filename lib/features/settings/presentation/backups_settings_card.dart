@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../core/backup/backup_service.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
@@ -99,7 +100,7 @@ class _BackupsSettingsCardState extends ConsumerState<BackupsSettingsCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Card(
+    return AppCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

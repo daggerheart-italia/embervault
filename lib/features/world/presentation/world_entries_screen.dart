@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/world_providers.dart';
 import '../domain/world_entry.dart';
@@ -36,7 +37,7 @@ class WorldEntriesScreen extends ConsumerWidget {
       worldEntriesProvider((campaignId: campaignId, kind: kind)),
     );
 
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         title: Text(kind.title(l10n)),
         actions: [
@@ -49,14 +50,15 @@ class WorldEntriesScreen extends ConsumerWidget {
         ],
       ),
       body: entries.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, _) => Center(child: Text('$error')),
         data: (list) => list.isEmpty
-            ? Center(child: Text(l10n.noWorldEntriesYet))
+            ? AppEmptyState(icon: kind.icon, title: l10n.noWorldEntriesYet)
             : ListView.separated(
+                padding: const EdgeInsets.all(16),
                 itemCount: list.length,
-                separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (context, i) => ListTile(
+                separatorBuilder: (_, _) => const SizedBox(height: 8),
+                itemBuilder: (context, i) => AppListTile(
                   leading: Icon(kind.icon),
                   title: Text(list[i].name),
                   subtitle: list[i].description.isEmpty

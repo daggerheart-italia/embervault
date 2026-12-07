@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/hotkeys/app_shortcut_id.dart';
 import '../../../shared/hotkeys/shortcut_codec.dart';
@@ -15,7 +16,7 @@ class ShortcutsSettingsCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final bindings = ref.watch(shortcutSettingsControllerProvider);
 
-    return Card(
+    return AppCard(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

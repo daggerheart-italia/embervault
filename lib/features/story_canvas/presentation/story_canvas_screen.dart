@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../../shared/widgets/design_system.dart';
+import '../../../core/theme/app_theme.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../campaigns/presentation/active_campaign_controller.dart';
@@ -43,7 +45,8 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
       allLinksForCampaignProvider(widget.campaignId),
     );
 
-    return Scaffold(
+    return AppScaffold(
+      fullBleed: true,
       appBar: AppBar(
         title: Text(l10n.storyCanvasTitle),
         actions: [
@@ -61,35 +64,40 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
         ],
       ),
       body: nodesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, stackTrace) => Center(child: Text('$error')),
         data: (nodes) {
           if (nodes.isEmpty) {
-            return Center(child: Text(l10n.emptyCanvasHint));
+            return AppEmptyState(
+              icon: Icons.dashboard_customize_outlined,
+              title: l10n.emptyCanvasHint,
+            );
           }
           final links = linksAsync.value ?? const [];
-          return InteractiveViewer(
-            constrained: false,
-            minScale: 0.2,
-            maxScale: 3,
-            boundaryMargin: const EdgeInsets.all(300),
-            child: SizedBox(
-              width: _canvasSize.width,
-              height: _canvasSize.height,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: _CanvasEdgesPainter(
-                        nodes: nodes,
-                        links: links,
-                        overrides: _dragOverrides,
-                        color: Theme.of(context).dividerColor,
+          return CanvasBackdrop(
+            child: InteractiveViewer(
+              constrained: false,
+              minScale: 0.2,
+              maxScale: 3,
+              boundaryMargin: const EdgeInsets.all(300),
+              child: SizedBox(
+                width: _canvasSize.width,
+                height: _canvasSize.height,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: CustomPaint(
+                        painter: _CanvasEdgesPainter(
+                          nodes: nodes,
+                          links: links,
+                          overrides: Map.of(_dragOverrides),
+                          color: AppPalette.of(context).border,
+                        ),
                       ),
                     ),
-                  ),
-                  for (final node in nodes) _buildNode(context, node),
-                ],
+                    for (final node in nodes) _buildNode(context, node),
+                  ],
+                ),
               ),
             ),
           );
@@ -178,7 +186,7 @@ class _StickyCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    return Card(
+    return AppCard(
       color: theme.colorScheme.tertiaryContainer,
       child: Padding(
         padding: const EdgeInsets.all(8),
@@ -229,25 +237,41 @@ class _EntityCard extends ConsumerWidget {
         .value;
     final theme = Theme.of(context);
 
-    return Card(
-      child: ListTile(
-        dense: true,
-        leading: Icon(entityTypeIcon(node.entityType!)),
-        title: Text(
-          lookup?.name ?? l10n.loadingEllipsis,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: IconButton(
-          icon: const Icon(Icons.close, size: 16),
-          tooltip: l10n.removeFromCanvasAction,
-          visualDensity: VisualDensity.compact,
-          onPressed: () =>
-              ref.read(canvasRepositoryProvider).removeNode(node.id),
-        ),
+    return AppCard(
+      child: InkWell(
         onTap: () => _open(context, ref),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: BorderSide(color: theme.dividerColor),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    entityTypeIcon(node.entityType!),
+                    color: entityTypeColor(context, node.entityType!),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.close, size: 16),
+                    tooltip: l10n.removeFromCanvasAction,
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () =>
+                        ref.read(canvasRepositoryProvider).removeNode(node.id),
+                  ),
+                ],
+              ),
+              Tooltip(
+                message: lookup?.name ?? l10n.loadingEllipsis,
+                child: Text(
+                  lookup?.name ?? l10n.loadingEllipsis,
+                  style: theme.textTheme.titleSmall,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -312,5 +336,6 @@ class _CanvasEdgesPainter extends CustomPainter {
   bool shouldRepaint(_CanvasEdgesPainter oldDelegate) =>
       oldDelegate.nodes != nodes ||
       oldDelegate.links != links ||
-      oldDelegate.overrides != overrides;
+      oldDelegate.overrides != overrides ||
+      oldDelegate.color != color;
 }

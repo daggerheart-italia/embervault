@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/breakpoints.dart';
+import '../../core/theme/app_theme.dart';
 
 class AdaptiveDestination {
   const AdaptiveDestination({
@@ -87,7 +88,29 @@ class _RailShell extends StatelessWidget {
         children: [
           NavigationRail(
             extended: extended,
-            minExtendedWidth: 220,
+            minWidth: 96,
+            minExtendedWidth: 240,
+            leading: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    'assets/branding/embervault_icon.png',
+                    width: 36,
+                    height: 36,
+                    excludeFromSemantics: true,
+                  ),
+                  if (extended) ...[
+                    const SizedBox(width: 12),
+                    Text(
+                      'Embervault',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ],
+                ],
+              ),
+            ),
             selectedIndex: selectedIndex,
             onDestinationSelected: onDestinationSelected,
             labelType: extended
@@ -127,17 +150,24 @@ class _PhoneShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: body,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selectedIndex,
-        onDestinationSelected: onDestinationSelected,
-        destinations: [
-          for (final destination in destinations)
-            NavigationDestination(
-              icon: Icon(destination.icon),
-              selectedIcon: Icon(destination.selectedIcon),
-              label: destination.label,
-            ),
-        ],
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: AppPalette.of(context).divider),
+          ),
+        ),
+        child: NavigationBar(
+          selectedIndex: selectedIndex,
+          onDestinationSelected: onDestinationSelected,
+          destinations: [
+            for (final destination in destinations)
+              NavigationDestination(
+                icon: Icon(destination.icon),
+                selectedIcon: Icon(destination.selectedIcon),
+                label: destination.label,
+              ),
+          ],
+        ),
       ),
     );
   }

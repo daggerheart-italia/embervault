@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../characters/data/character_providers.dart';
 import '../../characters/domain/character.dart';
@@ -26,10 +27,10 @@ class PlayerViewScreen extends ConsumerWidget {
       charactersForCampaignProvider(campaignId),
     );
 
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(title: Text(l10n.playerViewTitle)),
       body: charactersAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
         error: (error, stackTrace) => Center(child: Text('$error')),
         data: (characters) {
           if (characters.isEmpty) {
@@ -63,7 +64,7 @@ class _PlayerCharacterCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
-    return Card(
+    return AppCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

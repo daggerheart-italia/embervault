@@ -1032,4 +1032,40 @@ class AppLocalizationsIt extends AppLocalizations {
   String srdCleanupDone(int count) {
     return 'Rimosse $count voci SRD duplicate.';
   }
+
+  @override
+  String get decreaseValue => 'Diminuisci valore';
+
+  @override
+  String get increaseValue => 'Aumenta valore';
+
+  @override
+  String get appearanceTitle => 'Aspetto';
+
+  @override
+  String get appearanceSubtitle =>
+      'Scegli il tema pergamena chiaro, inchiostro scuro oppure segui il sistema.';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Chiaro';
+
+  @override
+  String get themeDark => 'Scuro';
+
+  @override
+  String get reduceTransparencyTitle => 'Riduci trasparenze';
+
+  @override
+  String get reduceTransparencySubtitle =>
+      'Usa pannelli opachi. Sempre attivo su schermi piccoli, con movimento ridotto o contrasto elevato.';
+
+  @override
+  String get componentGalleryTitle => 'Galleria componenti';
+
+  @override
+  String get componentGallerySubtitle =>
+      'Colori, tipografia, controlli e superfici condivisi nel tema attuale.';
 }

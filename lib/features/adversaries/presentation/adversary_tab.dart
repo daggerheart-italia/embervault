@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../data/adversary_providers.dart';
@@ -26,7 +27,7 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
     final l10n = AppLocalizations.of(context)!;
     final libraryAsync = ref.watch(adversaryLibraryProvider(widget.campaignId));
 
-    return Scaffold(
+    return AppScaffold(
       floatingActionButton: widget.campaignId.isEmpty
           ? null
           : FloatingActionButton(
@@ -41,19 +42,15 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
         children: [
           Padding(
             padding: const EdgeInsets.all(12),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.searchAdversariesHint,
-                isDense: true,
-              ),
+            child: AppSearchField(
+              label: l10n.searchAdversariesHint,
               onChanged: (value) =>
                   setState(() => _query = value.trim().toLowerCase()),
             ),
           ),
           Expanded(
             child: libraryAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => AppLoadingState(label: l10n.loadingEllipsis),
               error: (error, stackTrace) => Center(child: Text('$error')),
               data: (adversaries) {
                 final filtered = _query.isEmpty
@@ -66,7 +63,10 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
                           )
                           .toList();
                 if (filtered.isEmpty) {
-                  return Center(child: Text(l10n.noAdversariesFound));
+                  return AppEmptyState(
+                    icon: Icons.shield_outlined,
+                    title: l10n.noAdversariesFound,
+                  );
                 }
                 return ListView.builder(
                   itemCount: filtered.length,
@@ -110,7 +110,7 @@ class _AdversaryCard extends ConsumerWidget {
                     ref.read(adversaryRepositoryProvider).delete(adversary.id),
               ),
             ],
-      child: Card(
+      child: AppCard(
         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: ExpansionTile(
           // ExpansionTile centers its expanded children by default — without

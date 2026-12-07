@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// Compact "label  [-]  current/max  [+]" row used everywhere a GM needs to
 /// adjust a live number with one tap: Fear, HP/Stress/Armor/Hope, countdowns.
@@ -25,16 +26,19 @@ class NumericStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
         Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
         IconButton(
           icon: const Icon(Icons.remove_circle_outline),
-          visualDensity: VisualDensity.compact,
+          tooltip: label.isEmpty
+              ? l10n.decreaseValue
+              : '${l10n.decreaseValue}: $label',
           onPressed: onDecrement,
         ),
-        SizedBox(
-          width: 48,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 48),
           child: Text(
             max == null ? '$value' : '$value/$max',
             textAlign: TextAlign.center,
@@ -43,7 +47,9 @@ class NumericStepper extends StatelessWidget {
         ),
         IconButton(
           icon: const Icon(Icons.add_circle_outline),
-          visualDensity: VisualDensity.compact,
+          tooltip: label.isEmpty
+              ? l10n.increaseValue
+              : '${l10n.increaseValue}: $label',
           onPressed: onIncrement,
         ),
       ],

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/command_palette/command_palette.dart';
 import '../../adversaries/presentation/adversary_tab.dart';
@@ -76,7 +77,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       (l10n.aboutTabLabel, (_) => const LibraryAboutTab()),
     ];
 
-    return Scaffold(
+    return AppScaffold(
       appBar: AppBar(
         title: Text(l10n.libraryTitle),
         actions: [

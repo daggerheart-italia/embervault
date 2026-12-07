@@ -1,6 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/entity_types.dart';
+import '../../../core/theme/app_theme.dart';
+
+Color entityTypeColor(BuildContext context, String type) {
+  final palette = AppPalette.of(context);
+  return switch (type) {
+    EntityTypes.character => palette.hope,
+    EntityTypes.encounter || EntityTypes.adversary => palette.fear,
+    EntityTypes.environment => palette.arcane,
+    _ => palette.ember,
+  };
+}
 
 /// Icon for an entity type — reused across the backlinks list, Graph View
 /// and Story Canvas so a node always looks the same everywhere. Mirrors the

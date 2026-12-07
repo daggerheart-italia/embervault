@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/numeric_stepper.dart';
@@ -26,7 +27,8 @@ class CharacterTrackerCard extends ConsumerWidget {
     void adjust(CharacterStat stat, int delta) =>
         repository.adjustStat(character.id, stat, delta);
 
-    return Card(
+    return AppCard(
+      margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(

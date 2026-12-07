@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../sync/data/sync_providers.dart';
 import '../../sync/domain/sync_status.dart';
@@ -18,7 +19,7 @@ class SyncSettingsCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final status = ref.watch(syncStatusProvider).value ?? SyncStatus.localOnly;
 
-    return Card(
+    return AppCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

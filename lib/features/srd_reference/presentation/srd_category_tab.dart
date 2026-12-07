@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../settings/presentation/locale_controller.dart';
 import '../data/srd_reference_providers.dart';
@@ -39,31 +40,30 @@ class _SrdCategoryTabState extends ConsumerState<SrdCategoryTab> {
       srdReferenceByCategoryProvider((widget.category, locale)),
     );
 
-    return Scaffold(
+    return AppScaffold(
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(12),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: l10n.searchReferenceHint,
-                isDense: true,
-              ),
+            child: AppSearchField(
+              label: l10n.searchReferenceHint,
               onChanged: (value) =>
                   setState(() => _query = value.trim().toLowerCase()),
             ),
           ),
           Expanded(
             child: entriesAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => AppLoadingState(label: l10n.loadingEllipsis),
               error: (error, stackTrace) => Center(child: Text('$error')),
               data: (entries) {
                 final filtered = _query.isEmpty
                     ? entries
                     : entries.where(_matches).toList();
                 if (filtered.isEmpty) {
-                  return Center(child: Text(l10n.noReferenceResults));
+                  return AppEmptyState(
+                    icon: Icons.menu_book_outlined,
+                    title: l10n.noReferenceResults,
+                  );
                 }
                 return ListView.builder(
                   itemCount: filtered.length,
@@ -90,7 +90,7 @@ class _ReferenceCard extends StatelessWidget {
     final showOriginal =
         original is String && original.isNotEmpty && original != entry.name;
 
-    return Card(
+    return AppCard(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: ExpansionTile(
         expandedAlignment: Alignment.centerLeft,
