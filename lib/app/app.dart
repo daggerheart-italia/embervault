@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/theme/app_theme.dart';
 import '../features/settings/presentation/language_picker_screen.dart';
 import '../features/settings/presentation/locale_controller.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../l10n/app_localization_delegates.dart';
 import '../shared/hotkeys/app_shortcuts.dart';
 import 'router/app_router.dart';
 
@@ -31,7 +32,7 @@ class EmbervaultApp extends ConsumerWidget {
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.dark,
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
       builder: (context, child) => AppShortcuts(child: child!),

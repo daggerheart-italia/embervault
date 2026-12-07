@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One entry in a [ContextMenuRegion]'s menu — mirrors an action already
 /// reachable some other way (a trailing button, a screen inside the item),

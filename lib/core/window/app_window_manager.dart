@@ -1,7 +1,8 @@
+import 'dart:ffi';
 import 'dart:io';
 
-import 'package:flutter/painting.dart';
-import 'package:window_manager/legacy.dart';
+import 'package:flutter/services.dart';
+import 'package:window_manager/window_manager.dart';
 
 import '../storage/settings_store.dart';
 import 'window_size_preset.dart';
@@ -9,7 +10,7 @@ import 'window_size_preset.dart';
 /// Thin wrapper around `window_manager`, scoped to the desktop platforms it
 /// actually supports (Windows/macOS/Linux). Owns startup mode, size presets
 /// and persistence of the last known bounds/mode across launches.
-class AppWindowManager with WindowListener {
+class AppWindowManager {
   AppWindowManager(this._settings);
 
   static bool get isSupported =>
@@ -20,44 +21,63 @@ class AppWindowManager with WindowListener {
   static const _kPresetKey = 'window.preset';
 
   final SettingsStore _settings;
+  Window? _window;
+  ListenerId? _listenerId;
 
   Future<void> init() async {
     if (!isSupported) return;
 
-    await windowManager.ensureInitialized();
-    windowManager.addListener(this);
+    final Window? window;
+    if (Platform.isWindows) {
+      // The runner window is still hidden, so getCurrent() may return null.
+      final handle = await const MethodChannel(
+        'embervault/window',
+      ).invokeMethod<int>('getNativeHandle');
+      if (handle == null || handle == 0) {
+        throw StateError('The Flutter runner did not provide a window handle.');
+      }
+      window = Window.createWithNativeWindow(Pointer<Void>.fromAddress(handle));
+    } else {
+      window = WindowManager.instance.getCurrent();
+    }
+    if (window == null) {
+      throw StateError('The application window is unavailable.');
+    }
+    _window = window;
 
     final startupMode = _readStartupMode();
     final savedBounds = _readSavedBounds();
 
-    final options = WindowOptions(
-      size: savedBounds?.size ?? WindowSizePreset.medium.size,
-      center: savedBounds == null,
-      backgroundColor: const Color(0x00000000),
-      titleBarStyle: TitleBarStyle.normal,
-    );
-
-    await windowManager.waitUntilReadyToShow(options, () async {
-      if (savedBounds != null) {
-        await windowManager.setBounds(savedBounds);
+    window.backgroundColor = const Color(0x00000000).toNative();
+    window.titleBarStyle = TitleBarStyle.normal;
+    if (savedBounds != null) {
+      window.bounds = savedBounds.toNative();
+    } else {
+      window.setSize(WindowSizePreset.medium.size!.toNative(), false);
+      window.center();
+    }
+    switch (startupMode) {
+      case WindowStartupMode.fullscreen:
+        window.isFullScreen = true;
+      case WindowStartupMode.maximized:
+        window.maximize();
+      case WindowStartupMode.windowed:
+        break;
+    }
+    _listenerId = window.addListener((event) async {
+      if (event is WindowResizedEvent || event is WindowMovedEvent) {
+        await _saveBounds();
       }
-      switch (startupMode) {
-        case WindowStartupMode.fullscreen:
-          await windowManager.setFullScreen(true);
-        case WindowStartupMode.maximized:
-          await windowManager.maximize();
-        case WindowStartupMode.windowed:
-          break;
-      }
-      await windowManager.show();
-      await windowManager.focus();
     });
+    window.show();
+    window.focus();
   }
 
   Future<void> toggleFullscreen() async {
-    if (!isSupported) return;
-    final isFullscreen = await windowManager.isFullScreen();
-    await windowManager.setFullScreen(!isFullscreen);
+    final window = _window;
+    if (window == null) return;
+    final isFullscreen = window.isFullScreen;
+    window.isFullScreen = !isFullscreen;
     await _settings.set(
       _kStartupModeKey,
       (!isFullscreen
@@ -68,23 +88,25 @@ class AppWindowManager with WindowListener {
   }
 
   Future<void> applyPreset(WindowSizePreset preset) async {
-    if (!isSupported) return;
-    if (await windowManager.isFullScreen()) {
-      await windowManager.setFullScreen(false);
+    final window = _window;
+    if (window == null) return;
+    if (window.isFullScreen) {
+      window.isFullScreen = false;
     }
-    if (await windowManager.isMaximized()) {
-      await windowManager.unmaximize();
+    if (window.isMaximized) {
+      window.unmaximize();
     }
     await _settings.set(_kPresetKey, preset.name);
     if (preset.size != null) {
-      await windowManager.setSize(preset.size!);
-      await windowManager.center();
+      window.setSize(preset.size!.toNative(), false);
+      window.center();
     }
   }
 
   Future<void> maximize() async {
-    if (!isSupported) return;
-    await windowManager.maximize();
+    final window = _window;
+    if (window == null) return;
+    window.maximize();
     await _settings.set(_kStartupModeKey, WindowStartupMode.maximized.name);
   }
 
@@ -107,14 +129,10 @@ class AppWindowManager with WindowListener {
     );
   }
 
-  @override
-  void onWindowResize() => _saveBounds();
-
-  @override
-  void onWindowMove() => _saveBounds();
-
   Future<void> _saveBounds() async {
-    final bounds = await windowManager.getBounds();
+    final window = _window;
+    if (window == null) return;
+    final bounds = window.bounds.toRect();
     await _settings.set(_kBoundsKey, [
       bounds.left,
       bounds.top,
@@ -124,7 +142,9 @@ class AppWindowManager with WindowListener {
   }
 
   void dispose() {
-    if (!isSupported) return;
-    windowManager.removeListener(this);
+    final listenerId = _listenerId;
+    if (listenerId != null) _window?.removeListener(listenerId);
+    _listenerId = null;
+    _window = null;
   }
 }

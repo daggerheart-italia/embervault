@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Compact "label  [-]  current/max  [+]" row used everywhere a GM needs to
 /// adjust a live number with one tap: Fear, HP/Stress/Armor/Hope, countdowns.

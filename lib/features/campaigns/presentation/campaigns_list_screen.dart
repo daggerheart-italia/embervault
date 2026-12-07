@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -144,7 +144,6 @@ class CampaignsListScreen extends ConsumerWidget {
       final savedUri = await FilePicker.saveFile(
         dialogTitle: l10n.exportCampaignAction,
         fileName: '${campaign.name}.dhcampaign',
-        type: FileType.custom,
         allowedExtensions: ['dhcampaign'],
         bytes: bytes,
       );

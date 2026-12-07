@@ -11,7 +11,7 @@ import 'package:embervault/features/environments/data/environment_repository_dri
 import 'package:embervault/features/environments/domain/environment.dart';
 import 'package:embervault/features/srd_reference/data/srd_reference_repository_drift.dart';
 import 'package:embervault/features/srd_reference/domain/srd_reference_entry.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

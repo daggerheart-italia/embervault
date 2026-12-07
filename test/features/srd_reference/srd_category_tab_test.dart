@@ -6,7 +6,8 @@ import 'package:embervault/features/srd_reference/data/srd_reference_repository_
 import 'package:embervault/features/srd_reference/domain/srd_reference_entry.dart';
 import 'package:embervault/features/srd_reference/presentation/srd_category_tab.dart';
 import 'package:embervault/l10n/generated/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:embervault/l10n/app_localization_delegates.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -51,7 +52,7 @@ void main() {
         ],
         child: MaterialApp(
           locale: const Locale('it'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: SrdCategoryTab(category: 'weapon')),
         ),

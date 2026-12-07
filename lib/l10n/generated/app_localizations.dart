@@ -1,3 +1,7 @@
+// Flutter's gen-l10n still emits the deprecated SDK localization delegates.
+// Remove this workaround when the generator supports material_ui/cupertino_ui.
+// ignore_for_file: deprecated_member_use
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';

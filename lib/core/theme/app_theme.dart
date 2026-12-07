@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 
 /// Design tokens: near-black ink surfaces with a warm tint, hairline borders,
 /// a single ember accent and generous radii — a calm, animated, modern

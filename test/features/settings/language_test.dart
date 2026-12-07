@@ -5,7 +5,7 @@ import 'package:embervault/core/core_providers.dart';
 import 'package:embervault/core/window/app_window_manager.dart';
 import 'package:embervault/data/db/app_database.dart';
 import 'package:embervault/data/db/database_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
