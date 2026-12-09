@@ -72,7 +72,7 @@ class _EnvironmentTabState extends ConsumerState<EnvironmentTab> {
                 return ListView.builder(
                   itemCount: filtered.length,
                   itemBuilder: (context, index) =>
-                      _EnvironmentCard(environment: filtered[index]),
+                      EnvironmentLibraryCard(environment: filtered[index]),
                 );
               },
             ),
@@ -83,10 +83,11 @@ class _EnvironmentTabState extends ConsumerState<EnvironmentTab> {
   }
 }
 
-class _EnvironmentCard extends ConsumerWidget {
-  const _EnvironmentCard({required this.environment});
+class EnvironmentLibraryCard extends ConsumerWidget {
+  const EnvironmentLibraryCard({super.key, required this.environment, this.initiallyExpanded = false});
 
   final Environment environment;
+  final bool initiallyExpanded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -117,6 +118,7 @@ class _EnvironmentCard extends ConsumerWidget {
       child: AppCard(
         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: ExpansionTile(
+          initiallyExpanded: initiallyExpanded,
           expandedAlignment: Alignment.centerLeft,
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           title: Text(environment.name),

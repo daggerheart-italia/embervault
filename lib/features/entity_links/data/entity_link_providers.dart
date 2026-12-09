@@ -6,6 +6,7 @@ import '../domain/entity_link_repository.dart';
 import '../domain/entity_lookup.dart';
 import 'entity_link_repository_drift.dart';
 import 'entity_lookup_repository_drift.dart';
+import '../../settings/presentation/locale_controller.dart';
 
 final entityLinkRepositoryProvider = Provider<EntityLinkRepository>((ref) {
   return EntityLinkRepositoryDrift(ref.watch(appDatabaseProvider));
@@ -14,7 +15,7 @@ final entityLinkRepositoryProvider = Provider<EntityLinkRepository>((ref) {
 final entityLookupRepositoryProvider = Provider<EntityLookupRepositoryDrift>((
   ref,
 ) {
-  return EntityLookupRepositoryDrift(ref.watch(appDatabaseProvider));
+  return EntityLookupRepositoryDrift(ref.watch(appDatabaseProvider), locale: ref.watch(activeLocaleCodeProvider));
 });
 
 /// Keyed by (targetType, targetId).
@@ -43,8 +44,8 @@ final allLinksForCampaignProvider =
 /// Keyed by (entityType, entityId). One-shot — a label in a list doesn't
 /// need to stay subscribed for the entity's whole lifetime.
 final entityLookupProvider =
-    FutureProvider.family<EntityLookup?, (String, String)>((ref, entity) {
+    StreamProvider.family<EntityLookup?, (String, String)>((ref, entity) {
       return ref
           .watch(entityLookupRepositoryProvider)
-          .lookup(entity.$1, entity.$2);
+          .watch(entity.$1, entity.$2);
     });

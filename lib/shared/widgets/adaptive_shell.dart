@@ -30,12 +30,14 @@ class AdaptiveShell extends StatelessWidget {
     required this.selectedIndex,
     required this.onDestinationSelected,
     required this.body,
+    this.compactNavigation = false,
   });
 
   final List<AdaptiveDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
   final Widget body;
+  final bool compactNavigation;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +62,7 @@ class AdaptiveShell extends StatelessWidget {
         selectedIndex: selectedIndex,
         onDestinationSelected: onDestinationSelected,
         body: body,
-        extended: true,
+        extended: !compactNavigation,
       ),
     };
   }

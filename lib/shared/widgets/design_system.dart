@@ -174,13 +174,14 @@ class _AppCardState extends State<AppCard> {
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: Card(
-          color: widget.color,
-          shape: _hovered && shape is OutlinedBorder
-              ? shape.copyWith(side: BorderSide(color: palette.ember)) : shape,
-          margin: widget.margin,
-          elevation: widget.elevation,
-          clipBehavior: widget.clipBehavior,
-          child: widget.child,
+        color: widget.color,
+        shape: _hovered && shape is OutlinedBorder
+            ? shape.copyWith(side: BorderSide(color: palette.ember))
+            : shape,
+        margin: widget.margin,
+        elevation: widget.elevation,
+        clipBehavior: widget.clipBehavior,
+        child: widget.child,
       ),
     );
   }
@@ -317,9 +318,14 @@ class CanvasBackdrop extends StatelessWidget {
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      Positioned.fill(child: RepaintBoundary(child: CustomPaint(
-        painter: _GridPainter(AppPalette.of(context).grid), isComplex: true,
-      ))),
+      Positioned.fill(
+        child: RepaintBoundary(
+          child: CustomPaint(
+            painter: _GridPainter(AppPalette.of(context).grid),
+            isComplex: true,
+          ),
+        ),
+      ),
       child,
     ],
   );
@@ -347,8 +353,14 @@ class _GridPainter extends CustomPainter {
       _lastSize = size;
       _points = points;
     }
-    canvas.drawRawPoints(PointMode.points, _points!, Paint()
-      ..color = color ..strokeWidth = 2 ..strokeCap = StrokeCap.round);
+    canvas.drawRawPoints(
+      PointMode.points,
+      _points!,
+      Paint()
+        ..color = color
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override

@@ -7,6 +7,10 @@ enum SearchResultType {
   encounter,
   adversary,
   environment,
+  npc,
+  location,
+  faction,
+  srdReference,
 }
 
 class SearchResult {

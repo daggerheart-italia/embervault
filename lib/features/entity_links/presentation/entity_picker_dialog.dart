@@ -16,6 +16,10 @@ String entityTypeOfSearchResult(SearchResultType type) => switch (type) {
   SearchResultType.encounter => EntityTypes.encounter,
   SearchResultType.adversary => EntityTypes.adversary,
   SearchResultType.environment => EntityTypes.environment,
+  SearchResultType.npc => EntityTypes.npc,
+  SearchResultType.location => EntityTypes.location,
+  SearchResultType.faction => EntityTypes.faction,
+  SearchResultType.srdReference => EntityTypes.srdReference,
 };
 
 /// Generic "search this campaign's entities and pick one" dialog — the

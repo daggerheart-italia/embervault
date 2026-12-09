@@ -42,7 +42,8 @@ class CharacterTrackerCard extends ConsumerWidget {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                Text(
+                const SizedBox(width: 8),
+                Flexible(child: Text(
                   character.className.isEmpty
                       ? l10n.levelLine(character.level)
                       : l10n.classAndLevelLine(
@@ -50,7 +51,8 @@ class CharacterTrackerCard extends ConsumerWidget {
                           character.level,
                         ),
                   style: Theme.of(context).textTheme.bodySmall,
-                ),
+                  textAlign: TextAlign.end,
+                )),
               ],
             ),
             const SizedBox(height: 4),

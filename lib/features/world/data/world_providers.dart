@@ -10,6 +10,8 @@ final worldEntryRepositoryProvider = Provider<WorldEntryRepository>(
 );
 
 typedef WorldEntriesArgs = ({String campaignId, WorldEntryKind kind});
+final worldEntryProvider = StreamProvider.autoDispose.family<WorldEntry?, String>((ref, id) =>
+  ref.watch(worldEntryRepositoryProvider).watchById(id));
 
 final worldEntriesProvider =
     StreamProvider.family<List<WorldEntry>, WorldEntriesArgs>(

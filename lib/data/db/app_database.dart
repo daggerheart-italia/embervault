@@ -17,6 +17,7 @@ import 'tables/sessions_table.dart';
 import 'tables/srd_reference_entries_table.dart';
 import 'tables/tags_table.dart';
 import 'tables/world_entries_table.dart';
+import 'search_index.dart';
 
 part 'app_database.g.dart';
 
@@ -51,12 +52,13 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
       await m.createAll();
+      await SearchIndex.install(this);
     },
     onUpgrade: (Migrator m, int from, int to) async {
       if (from < 2) {
@@ -129,6 +131,13 @@ class AppDatabase extends _$AppDatabase {
       if (from < 8) {
         // NPCs, places and factions.
         await m.createTable(worldEntries);
+      }
+      if (from < 9) {
+        if (from >= 8) {
+          await m.addColumn(worldEntries, worldEntries.propertiesJson);
+          await m.addColumn(worldEntries, worldEntries.blocksJson);
+        }
+        await SearchIndex.install(this);
       }
     },
     beforeOpen: (details) async {

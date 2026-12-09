@@ -28,10 +28,7 @@ class FadeSlideIn extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: AppMotion.entrance,
       curve: Interval(index.clamp(0, 6) * 0.04, 1, curve: AppMotion.curve),
-      builder: (_, t, child) => Opacity(
-        opacity: t,
-        child: child,
-      ),
+      builder: (_, t, child) => Opacity(opacity: t, child: child),
       child: RepaintBoundary(child: child),
     );
   }

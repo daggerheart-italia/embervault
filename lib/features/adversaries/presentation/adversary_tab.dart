@@ -71,7 +71,7 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
                 return ListView.builder(
                   itemCount: filtered.length,
                   itemBuilder: (context, index) =>
-                      _AdversaryCard(adversary: filtered[index]),
+                      AdversaryLibraryCard(adversary: filtered[index]),
                 );
               },
             ),
@@ -82,10 +82,11 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
   }
 }
 
-class _AdversaryCard extends ConsumerWidget {
-  const _AdversaryCard({required this.adversary});
+class AdversaryLibraryCard extends ConsumerWidget {
+  const AdversaryLibraryCard({super.key, required this.adversary, this.initiallyExpanded = false});
 
   final Adversary adversary;
+  final bool initiallyExpanded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -113,6 +114,7 @@ class _AdversaryCard extends ConsumerWidget {
       child: AppCard(
         margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: ExpansionTile(
+          initiallyExpanded: initiallyExpanded,
           // ExpansionTile centers its expanded children by default — without
           // these two, every line below (stats, motives, feats) renders
           // centered instead of left-aligned like a real stat block.

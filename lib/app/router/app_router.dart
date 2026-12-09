@@ -12,6 +12,7 @@ import '../../features/encounters/presentation/encounter_editor_screen.dart';
 import '../../features/encounters/presentation/encounters_list_screen.dart';
 import '../../features/graph_view/presentation/graph_screen.dart';
 import '../../features/library/presentation/library_screen.dart';
+import '../../features/library/presentation/library_entry_screen.dart';
 import '../../features/notes/presentation/note_editor_screen.dart';
 import '../../features/notes/presentation/notes_list_screen.dart';
 import '../../features/player_view/presentation/player_view_screen.dart';
@@ -20,6 +21,9 @@ import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/story_canvas/presentation/story_canvas_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../shared/widgets/adaptive_shell.dart';
+import '../../features/workspace/presentation/workspace_screen.dart';
+import '../../features/workspace/presentation/character_card_screen.dart';
+import '../../features/world/presentation/world_card_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -30,6 +34,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state, navigationShell) {
           final l10n = AppLocalizations.of(context)!;
           return AdaptiveShell(
+            compactNavigation: state.uri.path.endsWith('/workspace'),
             destinations: [
               AdaptiveDestination(
                 icon: Icons.auto_stories_outlined,
@@ -66,6 +71,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     ),
                     routes: [
                       GoRoute(
+                        path: 'workspace',
+                        builder: (_, state) => WorkspaceScreen(
+                          key: ValueKey(
+                            'workspace-${state.pathParameters['id']}',
+                          ),
+                          campaignId: state.pathParameters['id']!,
+                        ),
+                      ),
+                      GoRoute(
                         path: 'notes',
                         builder: (context, state) => NotesListScreen(
                           campaignId: state.pathParameters['id']!,
@@ -87,12 +101,31 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             campaignId: state.pathParameters['id']!,
                             kind: kind,
                           ),
+                          routes: [
+                            GoRoute(
+                              path: ':entryId',
+                              builder: (_, state) => WorldCardScreen(
+                                campaignId: state.pathParameters['id']!,
+                                kind: kind,
+                                entryId: state.pathParameters['entryId']!,
+                              ),
+                            ),
+                          ],
                         ),
                       GoRoute(
                         path: 'characters',
                         builder: (context, state) => CharactersListScreen(
                           campaignId: state.pathParameters['id']!,
                         ),
+                        routes: [
+                          GoRoute(
+                            path: ':characterId',
+                            builder: (_, state) => CharacterCardScreen(
+                              campaignId: state.pathParameters['id']!,
+                              characterId: state.pathParameters['characterId']!,
+                            ),
+                          ),
+                        ],
                       ),
                       GoRoute(
                         path: 'session',
@@ -146,6 +179,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/library',
                 builder: (context, state) => const LibraryScreen(),
+                routes: [for (final entry in [('adversaries', 'adversary'), ('environments', 'environment'), ('reference', 'srdReference')])
+                  GoRoute(path: '${entry.$1}/:entryId', builder: (_, state) => LibraryEntryScreen(type: entry.$2, entryId: state.pathParameters['entryId']!))],
               ),
             ],
           ),

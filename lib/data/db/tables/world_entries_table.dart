@@ -13,6 +13,8 @@ class WorldEntries extends Table {
   TextColumn get kind => text()();
   TextColumn get name => text().withLength(min: 1, max: 200)();
   TextColumn get description => text().withDefault(const Constant(''))();
+  TextColumn get propertiesJson => text().withDefault(const Constant('[]'))();
+  TextColumn get blocksJson => text().withDefault(const Constant('[]'))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 

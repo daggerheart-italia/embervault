@@ -1929,6 +1929,300 @@ abstract class AppLocalizations {
   /// **'Increase value'**
   String get increaseValue;
 
+  /// No description provided for @workspaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace'**
+  String get workspaceTitle;
+
+  /// No description provided for @workspaceOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open workspace'**
+  String get workspaceOpen;
+
+  /// No description provided for @workspaceNewCard.
+  ///
+  /// In en, this message translates to:
+  /// **'New card'**
+  String get workspaceNewCard;
+
+  /// No description provided for @workspaceOpenBeside.
+  ///
+  /// In en, this message translates to:
+  /// **'Open beside'**
+  String get workspaceOpenBeside;
+
+  /// No description provided for @workspaceCloseTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Close tab'**
+  String get workspaceCloseTab;
+
+  /// No description provided for @workspaceMaximize.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus pane'**
+  String get workspaceMaximize;
+
+  /// No description provided for @workspaceRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore panes'**
+  String get workspaceRestore;
+
+  /// No description provided for @workspaceSidebar.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse cards'**
+  String get workspaceSidebar;
+
+  /// No description provided for @workspaceSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cards'**
+  String get workspaceSearchHint;
+
+  /// No description provided for @workspaceAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get workspaceAllTypes;
+
+  /// No description provided for @workspaceSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get workspaceSortName;
+
+  /// No description provided for @workspaceSortRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently updated'**
+  String get workspaceSortRecent;
+
+  /// No description provided for @workspaceNewFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'New folder'**
+  String get workspaceNewFolder;
+
+  /// No description provided for @workspaceFolderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name'**
+  String get workspaceFolderName;
+
+  /// No description provided for @workspaceParentFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent folder'**
+  String get workspaceParentFolder;
+
+  /// No description provided for @workspaceRootFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfiled'**
+  String get workspaceRootFolder;
+
+  /// No description provided for @workspaceMoveSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Move selected'**
+  String get workspaceMoveSelection;
+
+  /// No description provided for @workspaceSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String workspaceSelectedCount(int count);
+
+  /// No description provided for @workspaceResizePane.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize panes'**
+  String get workspaceResizePane;
+
+  /// No description provided for @workspaceNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards match this search.'**
+  String get workspaceNoResults;
+
+  /// No description provided for @workspaceRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get workspaceRecent;
+
+  /// No description provided for @workspaceCreateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the card. Try again.'**
+  String get workspaceCreateError;
+
+  /// No description provided for @workspaceLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Close a tab before opening another.'**
+  String get workspaceLimit;
+
+  /// No description provided for @workspaceDeleteFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove folder, keep cards'**
+  String get workspaceDeleteFolder;
+
+  /// No description provided for @workspaceOpenSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Open selected'**
+  String get workspaceOpenSelection;
+
+  /// No description provided for @workspaceClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get workspaceClearSelection;
+
+  /// No description provided for @workspaceNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This card is no longer available.'**
+  String get workspaceNotFound;
+
+  /// No description provided for @workspaceFolderInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different parent folder.'**
+  String get workspaceFolderInvalid;
+
+  /// No description provided for @worldPropertiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties'**
+  String get worldPropertiesTitle;
+
+  /// No description provided for @worldAddProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add property'**
+  String get worldAddProperty;
+
+  /// No description provided for @worldPropertyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Property name'**
+  String get worldPropertyName;
+
+  /// No description provided for @worldPropertyType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get worldPropertyType;
+
+  /// No description provided for @worldPropertyValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get worldPropertyValue;
+
+  /// No description provided for @worldInvalidValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid value for this type.'**
+  String get worldInvalidValue;
+
+  /// No description provided for @worldPropertyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get worldPropertyText;
+
+  /// No description provided for @worldPropertyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get worldPropertyNumber;
+
+  /// No description provided for @worldPropertyFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes / No'**
+  String get worldPropertyFlag;
+
+  /// No description provided for @worldPropertyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get worldPropertyDate;
+
+  /// No description provided for @worldValueYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get worldValueYes;
+
+  /// No description provided for @worldValueNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get worldValueNo;
+
+  /// No description provided for @worldBlocksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections'**
+  String get worldBlocksTitle;
+
+  /// No description provided for @worldAddBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add section'**
+  String get worldAddBlock;
+
+  /// No description provided for @worldBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Section title'**
+  String get worldBlockTitle;
+
+  /// No description provided for @worldBlockContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get worldBlockContent;
+
+  /// No description provided for @worldMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get worldMoveUp;
+
+  /// No description provided for @worldMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get worldMoveDown;
+
+  /// No description provided for @worldDeleteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String worldDeleteField(String name);
+
+  /// No description provided for @peekOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open card'**
+  String get peekOpen;
+
+  /// No description provided for @peekPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Card preview'**
+  String get peekPreview;
+
   /// No description provided for @appearanceTitle.
   ///
   /// In en, this message translates to:

@@ -1,3 +1,6 @@
+import 'world_metadata.dart';
+export 'world_metadata.dart';
+
 enum WorldEntryKind { npc, place, faction }
 
 class WorldEntry {
@@ -7,6 +10,8 @@ class WorldEntry {
     required this.kind,
     required this.name,
     required this.description,
+    this.properties = const [],
+    this.blocks = const [],
   });
 
   final String id;
@@ -14,4 +19,7 @@ class WorldEntry {
   final WorldEntryKind kind;
   final String name;
   final String description;
+  final List<WorldProperty> properties;
+  final List<WorldBlock> blocks;
+  String get entityType => kind == WorldEntryKind.place ? 'location' : kind.name;
 }

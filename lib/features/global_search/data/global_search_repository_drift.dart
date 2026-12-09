@@ -1,187 +1,53 @@
 import 'package:drift/drift.dart';
-
 import '../../../data/db/app_database.dart';
+import '../../../data/db/search_index.dart';
 import '../domain/global_search_repository.dart';
 import '../domain/search_result.dart';
 
 class GlobalSearchRepositoryDrift implements GlobalSearchRepository {
-  GlobalSearchRepositoryDrift(this._db);
-
+  GlobalSearchRepositoryDrift(this._db, {this.locale = 'en'});
   final AppDatabase _db;
-
+  final String locale;
   @override
-  Future<List<SearchResult>> search(
-    String query, {
-    int limitPerType = 5,
-    String? campaignId,
-  }) async {
-    final trimmed = query.trim();
-    if (trimmed.isEmpty) return const [];
-    final pattern = '%$trimmed%';
-
-    final campaigns =
-        await (_db.select(_db.campaigns)
-              ..where(
-                (t) =>
-                    t.name.like(pattern) &
-                    (campaignId == null
-                        ? const Constant(true)
-                        : t.id.equals(campaignId)),
-              )
-              ..limit(limitPerType))
-            .get();
-
-    final notes =
-        await (_db.select(_db.notes).join([
-                innerJoin(
-                  _db.campaigns,
-                  _db.campaigns.id.equalsExp(_db.notes.campaignId),
-                ),
-              ])
-              ..where(
-                _db.notes.title.like(pattern) &
-                    (campaignId == null
-                        ? const Constant(true)
-                        : _db.notes.campaignId.equals(campaignId)),
-              )
-              ..limit(limitPerType))
-            .get();
-
-    final characters =
-        await (_db.select(_db.characters).join([
-                innerJoin(
-                  _db.campaigns,
-                  _db.campaigns.id.equalsExp(_db.characters.campaignId),
-                ),
-              ])
-              ..where(
-                _db.characters.name.like(pattern) &
-                    (campaignId == null
-                        ? const Constant(true)
-                        : _db.characters.campaignId.equals(campaignId)),
-              )
-              ..limit(limitPerType))
-            .get();
-
-    final encounters =
-        await (_db.select(_db.encounters).join([
-                innerJoin(
-                  _db.campaigns,
-                  _db.campaigns.id.equalsExp(_db.encounters.campaignId),
-                ),
-              ])
-              ..where(
-                _db.encounters.name.like(pattern) &
-                    (campaignId == null
-                        ? const Constant(true)
-                        : _db.encounters.campaignId.equals(campaignId)),
-              )
-              ..limit(limitPerType))
-            .get();
-
-    // The Library (Adversaries/Environments) already has its own per-tab
-    // search — cross-campaign searches (command palette, campaignId null)
-    // deliberately don't duplicate it here. Only the campaign-scoped "Link
-    // to..." picker needs these, so they're only queried when campaignId is
-    // given.
-    final adversaries = campaignId == null
-        ? const <Adversary>[]
-        : await (_db.select(_db.adversaries)
-                ..where(
-                  (t) =>
-                      (t.name.like(pattern) |
-                          t.id.isInQuery(
-                            _db.selectOnly(_db.adversaryTranslations)
-                              ..addColumns([
-                                _db.adversaryTranslations.adversaryId,
-                              ])
-                              ..where(
-                                _db.adversaryTranslations.name.like(pattern) |
-                                    _db.adversaryTranslations.originalName.like(
-                                      pattern,
-                                    ),
-                              ),
-                          )) &
-                      (t.campaignId.isNull() |
-                          t.campaignId.equals(campaignId)) &
-                      t.isArchived.equals(false),
-                )
-                ..limit(limitPerType))
-              .get();
-
-    final environments = campaignId == null
-        ? const <Environment>[]
-        : await (_db.select(_db.environments)
-                ..where(
-                  (t) =>
-                      (t.name.like(pattern) |
-                          t.id.isInQuery(
-                            _db.selectOnly(_db.environmentTranslations)
-                              ..addColumns([
-                                _db.environmentTranslations.environmentId,
-                              ])
-                              ..where(
-                                _db.environmentTranslations.name.like(pattern) |
-                                    _db.environmentTranslations.originalName
-                                        .like(pattern),
-                              ),
-                          )) &
-                      (t.campaignId.isNull() |
-                          t.campaignId.equals(campaignId)) &
-                      t.isArchived.equals(false),
-                )
-                ..limit(limitPerType))
-              .get();
-
-    return [
-      for (final c in campaigns)
-        SearchResult(
-          type: SearchResultType.campaign,
-          id: c.id,
-          campaignId: c.id,
-          title: c.name,
-          subtitle: '',
-        ),
-      for (final row in notes)
-        SearchResult(
-          type: SearchResultType.note,
-          id: row.readTable(_db.notes).id,
-          campaignId: row.readTable(_db.notes).campaignId,
-          title: row.readTable(_db.notes).title,
-          subtitle: row.readTable(_db.campaigns).name,
-        ),
-      for (final row in characters)
-        SearchResult(
-          type: SearchResultType.character,
-          id: row.readTable(_db.characters).id,
-          campaignId: row.readTable(_db.characters).campaignId,
-          title: row.readTable(_db.characters).name,
-          subtitle: row.readTable(_db.campaigns).name,
-        ),
-      for (final row in encounters)
-        SearchResult(
-          type: SearchResultType.encounter,
-          id: row.readTable(_db.encounters).id,
-          campaignId: row.readTable(_db.encounters).campaignId,
-          title: row.readTable(_db.encounters).name,
-          subtitle: row.readTable(_db.campaigns).name,
-        ),
-      for (final a in adversaries)
-        SearchResult(
-          type: SearchResultType.adversary,
-          id: a.id,
-          campaignId: a.campaignId ?? campaignId!,
-          title: a.name,
-          subtitle: a.role,
-        ),
-      for (final e in environments)
-        SearchResult(
-          type: SearchResultType.environment,
-          id: e.id,
-          campaignId: e.campaignId ?? campaignId!,
-          title: e.name,
-          subtitle: e.type,
-        ),
-    ];
+  Future<List<SearchResult>> search(String query, {int limitPerType = 5, String? campaignId}) async {
+    final expression = SearchIndex.expression(query);
+    if (expression == null || limitPerType <= 0) return [];
+    final types = SearchResultType.values.map((type) => "'${type.name}'").join(',');
+    final rows = await _db.customSelect('''
+      WITH matches AS MATERIALIZED (
+        SELECT search_documents.entity_type, search_documents.entity_id,
+          search_documents.campaign_id, search_documents.locale, search_documents.title, search_documents.canonical_key,
+          CASE WHEN search_documents.entity_type = 'campaign' THEN ''
+            ELSE coalesce(c.name, search_documents.subtitle) END AS display_subtitle,
+          bm25(search_documents, 0, 0, 0, 0, 8.0, 1.0, 0, 0) AS score
+        FROM search_documents LEFT JOIN campaigns c ON c.id = search_documents.campaign_id
+        WHERE search_documents MATCH ? AND search_documents.entity_type IN ($types)
+          AND (? IS NULL OR search_documents.campaign_id = ? OR search_documents.campaign_id = '')
+          AND (search_documents.entity_type <> 'adversary' OR EXISTS
+            (SELECT 1 FROM adversaries a WHERE a.id = search_documents.entity_id AND a.is_archived = 0))
+          AND (search_documents.entity_type <> 'environment' OR EXISTS
+            (SELECT 1 FROM environments e WHERE e.id = search_documents.entity_id AND e.is_archived = 0))
+      ), preferred AS (
+        SELECT *, min(score) OVER (PARTITION BY entity_type, canonical_key) AS best_score,
+          row_number() OVER (PARTITION BY entity_type, canonical_key
+          ORDER BY CASE WHEN locale = ? THEN 0 WHEN locale = '' THEN 1 ELSE 2 END, score) AS translation_rank
+        FROM matches
+      ), limited AS (
+        SELECT *, row_number() OVER (PARTITION BY entity_type ORDER BY best_score, title, entity_id) AS type_rank
+        FROM preferred WHERE translation_rank = 1
+      ) SELECT limited.*, coalesce(atr.name, etr.name, a.name, e.name, limited.title) AS result_title,
+          CASE WHEN limited.campaign_id = '' THEN coalesce(atr.role, etr.type, a.role, e.type, limited.display_subtitle)
+            ELSE limited.display_subtitle END AS result_subtitle
+        FROM limited
+        LEFT JOIN adversaries a ON limited.entity_type = 'adversary' AND a.id = limited.entity_id
+        LEFT JOIN adversary_translations atr ON atr.adversary_id = a.id AND atr.locale = ?
+        LEFT JOIN environments e ON limited.entity_type = 'environment' AND e.id = limited.entity_id
+        LEFT JOIN environment_translations etr ON etr.environment_id = e.id AND etr.locale = ?
+        WHERE type_rank <= ? ORDER BY best_score, result_title, limited.entity_id
+    ''', variables: [Variable.withString(expression), Variable<String>(campaignId), Variable<String>(campaignId),
+      Variable.withString(locale), Variable.withString(locale), Variable.withString(locale), Variable.withInt(limitPerType)]).get();
+    return [for (final row in rows) SearchResult(type: SearchResultType.values.byName(row.read<String>('entity_type')),
+      id: row.read<String>('entity_id'), campaignId: row.read<String>('campaign_id'),
+      title: row.read<String>('result_title'), subtitle: row.read<String>('result_subtitle'))];
   }
 }

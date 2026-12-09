@@ -23,6 +23,10 @@ IconData entityTypeIcon(String type) => switch (type) {
   EntityTypes.encounter => Icons.local_fire_department_outlined,
   EntityTypes.adversary => Icons.shield_outlined,
   EntityTypes.environment => Icons.terrain_outlined,
+  EntityTypes.npc => Icons.person_pin_outlined,
+  EntityTypes.location => Icons.place_outlined,
+  EntityTypes.faction => Icons.flag_outlined,
+  EntityTypes.srdReference => Icons.menu_book_outlined,
   _ => Icons.circle_outlined,
 };
 
@@ -37,14 +41,22 @@ String? entityTypeRoute(String type, String id, String? campaignId) {
     case EntityTypes.note:
       return campaignId == null ? null : '/campaigns/$campaignId/notes/$id';
     case EntityTypes.character:
-      return campaignId == null ? null : '/campaigns/$campaignId/characters';
+      return campaignId == null ? null : '/campaigns/$campaignId/characters/${Uri.encodeComponent(id)}';
     case EntityTypes.encounter:
       return campaignId == null
           ? null
           : '/campaigns/$campaignId/encounters/$id';
     case EntityTypes.adversary:
+      return '/library/adversaries/${Uri.encodeComponent(id)}';
     case EntityTypes.environment:
-      return '/library';
+      return '/library/environments/${Uri.encodeComponent(id)}';
+    case EntityTypes.srdReference:
+      return '/library/reference/${Uri.encodeComponent(id)}';
+    case EntityTypes.npc:
+    case EntityTypes.location:
+    case EntityTypes.faction:
+      final kind = type == EntityTypes.location ? 'place' : type;
+      return campaignId == null ? null : '/campaigns/$campaignId/world/$kind/${Uri.encodeComponent(id)}';
     default:
       return null;
   }

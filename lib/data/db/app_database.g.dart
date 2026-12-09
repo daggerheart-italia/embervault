@@ -10099,6 +10099,30 @@ class $WorldEntriesTable extends WorldEntries
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _propertiesJsonMeta = const VerificationMeta(
+    'propertiesJson',
+  );
+  @override
+  late final GeneratedColumn<String> propertiesJson = GeneratedColumn<String>(
+    'properties_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _blocksJsonMeta = const VerificationMeta(
+    'blocksJson',
+  );
+  @override
+  late final GeneratedColumn<String> blocksJson = GeneratedColumn<String>(
+    'blocks_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -10130,6 +10154,8 @@ class $WorldEntriesTable extends WorldEntries
     kind,
     name,
     description,
+    propertiesJson,
+    blocksJson,
     createdAt,
     updatedAt,
   ];
@@ -10181,6 +10207,21 @@ class $WorldEntriesTable extends WorldEntries
         ),
       );
     }
+    if (data.containsKey('properties_json')) {
+      context.handle(
+        _propertiesJsonMeta,
+        propertiesJson.isAcceptableOrUnknown(
+          data['properties_json']!,
+          _propertiesJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('blocks_json')) {
+      context.handle(
+        _blocksJsonMeta,
+        blocksJson.isAcceptableOrUnknown(data['blocks_json']!, _blocksJsonMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -10222,6 +10263,14 @@ class $WorldEntriesTable extends WorldEntries
         DriftSqlType.string,
         data['${effectivePrefix}description'],
       )!,
+      propertiesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}properties_json'],
+      )!,
+      blocksJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}blocks_json'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -10245,6 +10294,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
   final String kind;
   final String name;
   final String description;
+  final String propertiesJson;
+  final String blocksJson;
   final DateTime createdAt;
   final DateTime updatedAt;
   const WorldEntryRow({
@@ -10253,6 +10304,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     required this.kind,
     required this.name,
     required this.description,
+    required this.propertiesJson,
+    required this.blocksJson,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -10264,6 +10317,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     map['kind'] = Variable<String>(kind);
     map['name'] = Variable<String>(name);
     map['description'] = Variable<String>(description);
+    map['properties_json'] = Variable<String>(propertiesJson);
+    map['blocks_json'] = Variable<String>(blocksJson);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -10276,6 +10331,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       kind: Value(kind),
       name: Value(name),
       description: Value(description),
+      propertiesJson: Value(propertiesJson),
+      blocksJson: Value(blocksJson),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -10292,6 +10349,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       kind: serializer.fromJson<String>(json['kind']),
       name: serializer.fromJson<String>(json['name']),
       description: serializer.fromJson<String>(json['description']),
+      propertiesJson: serializer.fromJson<String>(json['propertiesJson']),
+      blocksJson: serializer.fromJson<String>(json['blocksJson']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -10305,6 +10364,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       'kind': serializer.toJson<String>(kind),
       'name': serializer.toJson<String>(name),
       'description': serializer.toJson<String>(description),
+      'propertiesJson': serializer.toJson<String>(propertiesJson),
+      'blocksJson': serializer.toJson<String>(blocksJson),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -10316,6 +10377,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     String? kind,
     String? name,
     String? description,
+    String? propertiesJson,
+    String? blocksJson,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => WorldEntryRow(
@@ -10324,6 +10387,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     kind: kind ?? this.kind,
     name: name ?? this.name,
     description: description ?? this.description,
+    propertiesJson: propertiesJson ?? this.propertiesJson,
+    blocksJson: blocksJson ?? this.blocksJson,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -10338,6 +10403,12 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       description: data.description.present
           ? data.description.value
           : this.description,
+      propertiesJson: data.propertiesJson.present
+          ? data.propertiesJson.value
+          : this.propertiesJson,
+      blocksJson: data.blocksJson.present
+          ? data.blocksJson.value
+          : this.blocksJson,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -10351,6 +10422,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
           ..write('kind: $kind, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
+          ..write('propertiesJson: $propertiesJson, ')
+          ..write('blocksJson: $blocksJson, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -10364,6 +10437,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     kind,
     name,
     description,
+    propertiesJson,
+    blocksJson,
     createdAt,
     updatedAt,
   );
@@ -10376,6 +10451,8 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
           other.kind == this.kind &&
           other.name == this.name &&
           other.description == this.description &&
+          other.propertiesJson == this.propertiesJson &&
+          other.blocksJson == this.blocksJson &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -10386,6 +10463,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
   final Value<String> kind;
   final Value<String> name;
   final Value<String> description;
+  final Value<String> propertiesJson;
+  final Value<String> blocksJson;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -10395,6 +10474,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     this.kind = const Value.absent(),
     this.name = const Value.absent(),
     this.description = const Value.absent(),
+    this.propertiesJson = const Value.absent(),
+    this.blocksJson = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -10405,6 +10486,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     required String kind,
     required String name,
     this.description = const Value.absent(),
+    this.propertiesJson = const Value.absent(),
+    this.blocksJson = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -10417,6 +10500,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     Expression<String>? kind,
     Expression<String>? name,
     Expression<String>? description,
+    Expression<String>? propertiesJson,
+    Expression<String>? blocksJson,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -10427,6 +10512,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
       if (kind != null) 'kind': kind,
       if (name != null) 'name': name,
       if (description != null) 'description': description,
+      if (propertiesJson != null) 'properties_json': propertiesJson,
+      if (blocksJson != null) 'blocks_json': blocksJson,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -10439,6 +10526,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     Value<String>? kind,
     Value<String>? name,
     Value<String>? description,
+    Value<String>? propertiesJson,
+    Value<String>? blocksJson,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -10449,6 +10538,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
       kind: kind ?? this.kind,
       name: name ?? this.name,
       description: description ?? this.description,
+      propertiesJson: propertiesJson ?? this.propertiesJson,
+      blocksJson: blocksJson ?? this.blocksJson,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -10473,6 +10564,12 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     if (description.present) {
       map['description'] = Variable<String>(description.value);
     }
+    if (propertiesJson.present) {
+      map['properties_json'] = Variable<String>(propertiesJson.value);
+    }
+    if (blocksJson.present) {
+      map['blocks_json'] = Variable<String>(blocksJson.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -10493,6 +10590,8 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
           ..write('kind: $kind, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
+          ..write('propertiesJson: $propertiesJson, ')
+          ..write('blocksJson: $blocksJson, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -20156,6 +20255,8 @@ typedef $$WorldEntriesTableCreateCompanionBuilder =
       required String kind,
       required String name,
       Value<String> description,
+      Value<String> propertiesJson,
+      Value<String> blocksJson,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -20167,6 +20268,8 @@ typedef $$WorldEntriesTableUpdateCompanionBuilder =
       Value<String> kind,
       Value<String> name,
       Value<String> description,
+      Value<String> propertiesJson,
+      Value<String> blocksJson,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -20220,6 +20323,16 @@ class $$WorldEntriesTableFilterComposer
 
   ColumnFilters<String> get description => $composableBuilder(
     column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get propertiesJson => $composableBuilder(
+    column: $table.propertiesJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get blocksJson => $composableBuilder(
+    column: $table.blocksJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -20286,6 +20399,16 @@ class $$WorldEntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get propertiesJson => $composableBuilder(
+    column: $table.propertiesJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get blocksJson => $composableBuilder(
+    column: $table.blocksJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -20340,6 +20463,16 @@ class $$WorldEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get description => $composableBuilder(
     column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get propertiesJson => $composableBuilder(
+    column: $table.propertiesJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get blocksJson => $composableBuilder(
+    column: $table.blocksJson,
     builder: (column) => column,
   );
 
@@ -20406,6 +20539,8 @@ class $$WorldEntriesTableTableManager
                 Value<String> kind = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> description = const Value.absent(),
+                Value<String> propertiesJson = const Value.absent(),
+                Value<String> blocksJson = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -20415,6 +20550,8 @@ class $$WorldEntriesTableTableManager
                 kind: kind,
                 name: name,
                 description: description,
+                propertiesJson: propertiesJson,
+                blocksJson: blocksJson,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -20426,6 +20563,8 @@ class $$WorldEntriesTableTableManager
                 required String kind,
                 required String name,
                 Value<String> description = const Value.absent(),
+                Value<String> propertiesJson = const Value.absent(),
+                Value<String> blocksJson = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -20435,6 +20574,8 @@ class $$WorldEntriesTableTableManager
                 kind: kind,
                 name: name,
                 description: description,
+                propertiesJson: propertiesJson,
+                blocksJson: blocksJson,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,

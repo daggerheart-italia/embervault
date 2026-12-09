@@ -16,6 +16,7 @@ class EntityTypes {
   static const String encounter = 'encounter';
   static const String adversary = 'adversary';
   static const String environment = 'environment';
+  static const String srdReference = 'srdReference';
   static const String countdown = 'countdown';
 
   /// A single adversary *instance* inside an encounter (`EncounterAdversary`)
@@ -35,6 +36,7 @@ class EntityTypes {
     encounter,
     adversary,
     environment,
+    srdReference,
     countdown,
     encounterAdversary,
   ];

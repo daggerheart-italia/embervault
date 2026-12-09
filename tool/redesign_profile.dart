@@ -107,8 +107,12 @@ Future<void> main() async {
 
   SchedulerBinding.instance.addTimingsCallback(record);
   for (final mode in [ThemeMode.light, ThemeMode.dark]) {
-    await measure('${mode.name}/theme-switch', () => fixture.container
-        .read(appearanceControllerProvider.notifier).setMode(mode));
+    await measure(
+      '${mode.name}/theme-switch',
+      () => fixture.container
+          .read(appearanceControllerProvider.notifier)
+          .setMode(mode),
+    );
     for (final entry in fixture.routes.entries) {
       await measure('${mode.name}/${entry.key}', () async {
         router.go(entry.value);
@@ -155,11 +159,15 @@ Future<void> main() async {
     'formFactor': compact ? 'phone-sized desktop window' : 'desktop',
     'viewportAtStart': initialViewport,
     'viewportAtEnd': _viewportMetrics(),
-    'disableAnimations': WidgetsBinding.instance.platformDispatcher
-        .accessibilityFeatures.disableAnimations,
+    'disableAnimations': WidgetsBinding
+        .instance
+        .platformDispatcher
+        .accessibilityFeatures
+        .disableAnimations,
     'note':
         'Engine FrameTiming, warm routes. This is not a physical mobile GPU measurement.',
-    'attribution': 'Frame buildStart falls within a Timeline.now monotonic measurement window; callback arrival time is ignored.',
+    'attribution':
+        'Frame buildStart falls within a Timeline.now monotonic measurement window; callback arrival time is ignored.',
     'budgetMs': 16,
     'collectedFrames': collectedFrames.length,
     'unassignedFrames': unassignedFrames.length,
@@ -171,20 +179,32 @@ Future<void> main() async {
           'endMicros': window.endMicros,
           'viewport': window.viewport,
           'frames': frames[window.label]!.length,
-          'worstBuildMs': worst(frames[window.label]!.map((t) => t.buildDuration)),
-          'worstRasterMs': worst(frames[window.label]!.map((t) => t.rasterDuration)),
-          'worstVsyncOverheadMs': worst(frames[window.label]!.map((t) => t.vsyncOverhead)),
+          'worstBuildMs': worst(
+            frames[window.label]!.map((t) => t.buildDuration),
+          ),
+          'worstRasterMs': worst(
+            frames[window.label]!.map((t) => t.rasterDuration),
+          ),
+          'worstVsyncOverheadMs': worst(
+            frames[window.label]!.map((t) => t.vsyncOverhead),
+          ),
           'worstTotalMs': worst(frames[window.label]!.map((t) => t.totalSpan)),
           'overBudget': frames[window.label]!
               .where((t) => t.totalSpan.inMicroseconds > 16000)
               .length,
           'buildOverBudget': frames[window.label]!
-              .where((t) => t.buildDuration.inMicroseconds > 16000).length,
+              .where((t) => t.buildDuration.inMicroseconds > 16000)
+              .length,
           'rasterOverBudget': frames[window.label]!
-              .where((t) => t.rasterDuration.inMicroseconds > 16000).length,
+              .where((t) => t.rasterDuration.inMicroseconds > 16000)
+              .length,
           'stageOverBudget': frames[window.label]!
-              .where((t) => t.buildDuration.inMicroseconds > 16000 ||
-                  t.rasterDuration.inMicroseconds > 16000).length,
+              .where(
+                (t) =>
+                    t.buildDuration.inMicroseconds > 16000 ||
+                    t.rasterDuration.inMicroseconds > 16000,
+              )
+              .length,
           'frameData': frames[window.label]!.map(_frameData).toList(),
         },
     },

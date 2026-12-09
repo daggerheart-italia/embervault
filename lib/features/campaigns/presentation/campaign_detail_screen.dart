@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../../../shared/widgets/design_system.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/navigation/workspace_scope.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../world/data/world_providers.dart';
@@ -62,6 +63,13 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                 title: Text(campaign.name),
                 pinned: true,
                 actions: [
+                  if (WorkspacePaneScope.maybeOf(context) == null)
+                    IconButton(
+                      icon: const Icon(Icons.view_quilt_outlined),
+                      tooltip: l10n.workspaceOpen,
+                      onPressed: () =>
+                          context.push('/campaigns/${campaign.id}/workspace'),
+                    ),
                   IconButton(
                     icon: const Icon(Icons.edit_outlined),
                     tooltip: l10n.editCampaignTooltip,
@@ -375,7 +383,9 @@ class _InfoRow extends StatelessWidget {
             width: 120,
             child: Text(label, style: Theme.of(context).textTheme.bodySmall),
           ),
-          Expanded(child: Text(value, style: Theme.of(context).textTheme.bodyMedium)),
+          Expanded(
+            child: Text(value, style: Theme.of(context).textTheme.bodyMedium),
+          ),
         ],
       ),
     );

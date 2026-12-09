@@ -34,7 +34,7 @@ class SyncSettingsCard extends ConsumerWidget {
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 8),
-                Text(_statusLabel(l10n, status)),
+                Expanded(child: Text(_statusLabel(l10n, status))),
               ],
             ),
             const SizedBox(height: 8),

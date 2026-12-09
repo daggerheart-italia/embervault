@@ -10,6 +10,7 @@ import '../../features/campaigns/presentation/active_campaign_controller.dart';
 import '../../features/global_search/data/global_search_providers.dart';
 import '../../features/global_search/domain/search_result.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../features/entity_links/presentation/entity_type_display.dart';
 import '../widgets/design_system.dart';
 
 /// Ctrl+K (Cmd+K on macOS) overlay: empty query shows a short list of
@@ -113,39 +114,16 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
 
   void _openResult(SearchResult result) {
     final router = GoRouter.of(context);
-    ref
-        .read(activeCampaignControllerProvider.notifier)
-        .setActive(result.campaignId);
-    Navigator.of(context).pop();
-    switch (result.type) {
-      case SearchResultType.campaign:
-        router.go('/campaigns/${result.id}');
-      case SearchResultType.note:
-        router.go('/campaigns/${result.campaignId}/notes/${result.id}');
-      case SearchResultType.character:
-        router.go('/campaigns/${result.campaignId}/characters');
-      case SearchResultType.encounter:
-        router.go('/campaigns/${result.campaignId}/encounters/${result.id}');
-      case SearchResultType.adversary:
-      case SearchResultType.environment:
-        // Not reachable today: the command palette's cross-campaign search
-        // (campaignId: null) deliberately doesn't query the Library — see
-        // GlobalSearchRepositoryDrift. Kept for exhaustiveness since
-        // SearchResultType is shared with the campaign-scoped "Link to..."
-        // picker, which does return these.
-        router.go('/library');
+    if (result.campaignId.isNotEmpty) {
+      ref.read(activeCampaignControllerProvider.notifier).setActive(result.campaignId);
     }
+    final route = entityTypeRoute(result.type.name, result.id,
+      result.campaignId.isEmpty ? null : result.campaignId);
+    Navigator.of(context).pop();
+    if (route != null) router.go(route);
   }
 
-  IconData _iconFor(SearchResultType type) => switch (type) {
-    SearchResultType.campaign => Icons.auto_stories_outlined,
-    SearchResultType.note => Icons.description_outlined,
-    SearchResultType.character => Icons.person_outline,
-    SearchResultType.encounter => Icons.local_fire_department_outlined,
-    SearchResultType.adversary => Icons.shield_outlined,
-    SearchResultType.environment => Icons.terrain_outlined,
-  };
-
+  IconData _iconFor(SearchResultType type) => entityTypeIcon(type.name);
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;

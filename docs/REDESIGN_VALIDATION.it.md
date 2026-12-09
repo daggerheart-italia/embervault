@@ -23,9 +23,9 @@ Data: 2026-12-07. Ambiente: Windows, Flutter 3.50.2 stable / Dart 3.14.2.
 
 ## Verifiche automatiche e visive
 
-Questi risultati si riferiscono all'implementazione precedente alle ultime
-ottimizzazioni delle prestazioni. I controlli di regressione verranno ripetuti
-dopo tali modifiche.
+Verifica di regressione ripetuta il 2026-12-09 dopo cache dei temi, disegno
+raggruppato della griglia, hover leggero e correzioni dei layout con testo grande:
+tutti i 195 test sono superati.
 
 | Verifica | Risultato |
 |---|---|
@@ -75,9 +75,18 @@ rasterizzazione 75,709 ms e l'intervallo totale massimo 144,566 ms; 199 interval
 totali hanno superato 16 ms. Il risultato non soddisfa il criterio di
 accettazione delle prestazioni di R1.
 
-La cache dei temi, il disegno raggruppato della griglia e la rimozione delle
-ombre fisiche animate sono in verifica con una seconda esecuzione. Il criterio
-rigoroso dei 16 ms resta aperto.
+Le prove ottimizzate sono terminate il 2026-12-09, con attribuzione tramite timestamp:
+
+| Finestra | Frame | Build massimo | Raster massimo | Intervallo totale massimo | Intervalli >16 ms |
+|---|---:|---:|---:|---:|---:|
+| Desktop, 1265,6 × 862,4 pixel logici | 439 | 51,006 ms | 41,124 ms | 93,553 ms | 107 |
+| Compatta, 376 × 806,4 pixel logici | 537 | 55,364 ms | 251,916 ms | 291,321 ms | 144 |
+
+La verifica funzionale e dei layout è conclusa. Il criterio rigoroso dei 16 ms
+non è soddisfatto su questa macchina (Impeller OpenGLESSDF) e non viene segnato
+come accettato. Lo sviluppo R2/R3 prosegue su richiesta esplicita del proprietario
+del 2026-12-09, mantenendo aperta questa lacuna di prestazioni. Nessuna delle due
+prove misura una GPU mobile.
 
 Il programma di verifica riproducibile usa una campagna isolata in memoria con
 note, personaggio, sessione, conto alla rovescia, incontro, avversario,

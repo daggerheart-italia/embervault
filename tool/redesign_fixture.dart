@@ -68,10 +68,14 @@ class RedesignFixture {
 
   static Future<RedesignFixture> create({
     ThemeMode mode = ThemeMode.light,
+    List<ProviderObserver> observers = const [],
+    Duration? Function(int, Object)? retry,
   }) async {
     final db = AppDatabase(NativeDatabase.memory());
     final settings = PreviewSettingsStore(mode);
     final container = ProviderContainer(
+      observers: observers,
+      retry: retry ?? ProviderContainer.defaultRetry,
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         localSettingsStoreProvider.overrideWithValue(settings),

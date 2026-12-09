@@ -8,6 +8,8 @@ import 'srd_reference_repository_drift.dart';
 final srdReferenceRepositoryProvider = Provider<SrdReferenceRepository>((ref) {
   return SrdReferenceRepositoryDrift(ref.watch(appDatabaseProvider));
 });
+final srdReferenceByIdProvider = StreamProvider.autoDispose.family<SrdReferenceEntry?, String>((ref, id) =>
+    ref.watch(srdReferenceRepositoryProvider).watchById(id));
 
 /// Keyed by (category, locale).
 final srdReferenceByCategoryProvider =

@@ -1039,6 +1039,157 @@ class AppLocalizationsEn extends AppLocalizations {
   String get increaseValue => 'Increase value';
 
   @override
+  String get workspaceTitle => 'Workspace';
+
+  @override
+  String get workspaceOpen => 'Open workspace';
+
+  @override
+  String get workspaceNewCard => 'New card';
+
+  @override
+  String get workspaceOpenBeside => 'Open beside';
+
+  @override
+  String get workspaceCloseTab => 'Close tab';
+
+  @override
+  String get workspaceMaximize => 'Focus pane';
+
+  @override
+  String get workspaceRestore => 'Restore panes';
+
+  @override
+  String get workspaceSidebar => 'Browse cards';
+
+  @override
+  String get workspaceSearchHint => 'Search cards';
+
+  @override
+  String get workspaceAllTypes => 'All types';
+
+  @override
+  String get workspaceSortName => 'Name';
+
+  @override
+  String get workspaceSortRecent => 'Recently updated';
+
+  @override
+  String get workspaceNewFolder => 'New folder';
+
+  @override
+  String get workspaceFolderName => 'Folder name';
+
+  @override
+  String get workspaceParentFolder => 'Parent folder';
+
+  @override
+  String get workspaceRootFolder => 'Unfiled';
+
+  @override
+  String get workspaceMoveSelection => 'Move selected';
+
+  @override
+  String workspaceSelectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get workspaceResizePane => 'Resize panes';
+
+  @override
+  String get workspaceNoResults => 'No cards match this search.';
+
+  @override
+  String get workspaceRecent => 'Recent';
+
+  @override
+  String get workspaceCreateError => 'Could not create the card. Try again.';
+
+  @override
+  String get workspaceLimit => 'Close a tab before opening another.';
+
+  @override
+  String get workspaceDeleteFolder => 'Remove folder, keep cards';
+
+  @override
+  String get workspaceOpenSelection => 'Open selected';
+
+  @override
+  String get workspaceClearSelection => 'Clear selection';
+
+  @override
+  String get workspaceNotFound => 'This card is no longer available.';
+
+  @override
+  String get workspaceFolderInvalid => 'Choose a different parent folder.';
+
+  @override
+  String get worldPropertiesTitle => 'Properties';
+
+  @override
+  String get worldAddProperty => 'Add property';
+
+  @override
+  String get worldPropertyName => 'Property name';
+
+  @override
+  String get worldPropertyType => 'Type';
+
+  @override
+  String get worldPropertyValue => 'Value';
+
+  @override
+  String get worldInvalidValue => 'Enter a valid value for this type.';
+
+  @override
+  String get worldPropertyText => 'Text';
+
+  @override
+  String get worldPropertyNumber => 'Number';
+
+  @override
+  String get worldPropertyFlag => 'Yes / No';
+
+  @override
+  String get worldPropertyDate => 'Date';
+
+  @override
+  String get worldValueYes => 'Yes';
+
+  @override
+  String get worldValueNo => 'No';
+
+  @override
+  String get worldBlocksTitle => 'Sections';
+
+  @override
+  String get worldAddBlock => 'Add section';
+
+  @override
+  String get worldBlockTitle => 'Section title';
+
+  @override
+  String get worldBlockContent => 'Content';
+
+  @override
+  String get worldMoveUp => 'Move up';
+
+  @override
+  String get worldMoveDown => 'Move down';
+
+  @override
+  String worldDeleteField(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get peekOpen => 'Open card';
+
+  @override
+  String get peekPreview => 'Card preview';
+
+  @override
   String get appearanceTitle => 'Appearance';
 
   @override

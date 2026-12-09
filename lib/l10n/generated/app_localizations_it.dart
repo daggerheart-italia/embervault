@@ -1040,6 +1040,157 @@ class AppLocalizationsIt extends AppLocalizations {
   String get increaseValue => 'Aumenta valore';
 
   @override
+  String get workspaceTitle => 'Workspace';
+
+  @override
+  String get workspaceOpen => 'Apri workspace';
+
+  @override
+  String get workspaceNewCard => 'Nuova scheda';
+
+  @override
+  String get workspaceOpenBeside => 'Apri affiancato';
+
+  @override
+  String get workspaceCloseTab => 'Chiudi tab';
+
+  @override
+  String get workspaceMaximize => 'Concentra sul pannello';
+
+  @override
+  String get workspaceRestore => 'Ripristina pannelli';
+
+  @override
+  String get workspaceSidebar => 'Esplora schede';
+
+  @override
+  String get workspaceSearchHint => 'Cerca schede';
+
+  @override
+  String get workspaceAllTypes => 'Tutti i tipi';
+
+  @override
+  String get workspaceSortName => 'Nome';
+
+  @override
+  String get workspaceSortRecent => 'Ultima modifica';
+
+  @override
+  String get workspaceNewFolder => 'Nuova cartella';
+
+  @override
+  String get workspaceFolderName => 'Nome cartella';
+
+  @override
+  String get workspaceParentFolder => 'Cartella superiore';
+
+  @override
+  String get workspaceRootFolder => 'Senza cartella';
+
+  @override
+  String get workspaceMoveSelection => 'Sposta selezione';
+
+  @override
+  String workspaceSelectedCount(int count) {
+    return '$count selezionati';
+  }
+
+  @override
+  String get workspaceResizePane => 'Ridimensiona pannelli';
+
+  @override
+  String get workspaceNoResults => 'Nessuna scheda corrisponde alla ricerca.';
+
+  @override
+  String get workspaceRecent => 'Recenti';
+
+  @override
+  String get workspaceCreateError => 'Impossibile creare la scheda. Riprova.';
+
+  @override
+  String get workspaceLimit => 'Chiudi un tab prima di aprirne un altro.';
+
+  @override
+  String get workspaceDeleteFolder => 'Rimuovi cartella, conserva schede';
+
+  @override
+  String get workspaceOpenSelection => 'Apri selezionati';
+
+  @override
+  String get workspaceClearSelection => 'Annulla selezione';
+
+  @override
+  String get workspaceNotFound => 'Questa scheda non è più disponibile.';
+
+  @override
+  String get workspaceFolderInvalid => 'Scegli una cartella superiore diversa.';
+
+  @override
+  String get worldPropertiesTitle => 'Proprietà';
+
+  @override
+  String get worldAddProperty => 'Aggiungi proprietà';
+
+  @override
+  String get worldPropertyName => 'Nome proprietà';
+
+  @override
+  String get worldPropertyType => 'Tipo';
+
+  @override
+  String get worldPropertyValue => 'Valore';
+
+  @override
+  String get worldInvalidValue => 'Inserisci un valore valido per questo tipo.';
+
+  @override
+  String get worldPropertyText => 'Testo';
+
+  @override
+  String get worldPropertyNumber => 'Numero';
+
+  @override
+  String get worldPropertyFlag => 'Sì / No';
+
+  @override
+  String get worldPropertyDate => 'Data';
+
+  @override
+  String get worldValueYes => 'Sì';
+
+  @override
+  String get worldValueNo => 'No';
+
+  @override
+  String get worldBlocksTitle => 'Sezioni';
+
+  @override
+  String get worldAddBlock => 'Aggiungi sezione';
+
+  @override
+  String get worldBlockTitle => 'Titolo sezione';
+
+  @override
+  String get worldBlockContent => 'Contenuto';
+
+  @override
+  String get worldMoveUp => 'Sposta in alto';
+
+  @override
+  String get worldMoveDown => 'Sposta in basso';
+
+  @override
+  String worldDeleteField(String name) {
+    return 'Eliminare $name?';
+  }
+
+  @override
+  String get peekOpen => 'Apri scheda';
+
+  @override
+  String get peekPreview => 'Anteprima scheda';
+
+  @override
   String get appearanceTitle => 'Aspetto';
 
   @override

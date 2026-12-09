@@ -66,7 +66,7 @@ class CampaignCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                LayoutBuilder(builder: (context, constraints) => Row(
                   children: [
                     Expanded(
                       child: Text(
@@ -79,7 +79,9 @@ class CampaignCard extends StatelessWidget {
                     if (isActive)
                       Padding(
                         padding: const EdgeInsets.only(left: 8),
-                        child: Chip(
+                        child: (MediaQuery.textScalerOf(context).scale(1) > 1.3 || constraints.maxWidth < 240)
+                            ? Tooltip(message: l10n.activeBadge, child: Icon(Icons.check_circle_outline, color: theme.colorScheme.primary))
+                            : Chip(
                           label: Text(l10n.activeBadge),
                           visualDensity: VisualDensity.compact,
                           labelStyle: theme.textTheme.labelLarge,
@@ -108,7 +110,7 @@ class CampaignCard extends StatelessWidget {
                       ],
                     ),
                   ],
-                ),
+                )),
                 const SizedBox(height: 4),
                 Text(
                   campaign.description.isEmpty
@@ -132,6 +134,7 @@ class CampaignCard extends StatelessWidget {
                       child: Text(
                         l10n.sessionCount(summary.sessionCount),
                         style: theme.textTheme.bodySmall,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -143,6 +146,7 @@ class CampaignCard extends StatelessWidget {
                         ),
                         style: theme.textTheme.bodySmall,
                         textAlign: TextAlign.end,
+                        maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),

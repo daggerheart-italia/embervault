@@ -18,10 +18,17 @@ class LocalSettingsStore implements SettingsStore {
 
   final File _file;
   final Map<String, dynamic> _values;
+  Future<void> _writeQueue = Future.value();
 
-  static Future<LocalSettingsStore> load() async {
-    final supportDir = await getApplicationSupportDirectory();
-    final file = File(p.join(supportDir.path, 'settings.json'));
+  static Future<LocalSettingsStore> load({File? settingsFile}) async {
+    final file =
+        settingsFile ??
+        File(
+          p.join(
+            (await getApplicationSupportDirectory()).path,
+            'settings.json',
+          ),
+        );
 
     Map<String, dynamic> values = {};
     if (await file.exists()) {
@@ -48,8 +55,15 @@ class LocalSettingsStore implements SettingsStore {
     await _persist();
   }
 
-  Future<void> _persist() async {
-    await _file.parent.create(recursive: true);
-    await _file.writeAsString(jsonEncode(_values));
+  Future<void> _persist() {
+    final contents = jsonEncode(_values);
+    final operation = _writeQueue.then((_) async {
+      await _file.parent.create(recursive: true);
+      final temporary = File('${_file.path}.tmp');
+      await temporary.writeAsString(contents, flush: true);
+      await temporary.rename(_file.path);
+    });
+    _writeQueue = operation.catchError((Object _) {});
+    return operation;
   }
 }

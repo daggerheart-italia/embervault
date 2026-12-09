@@ -20,8 +20,8 @@ Date: 2026-12-07. Environment: Windows, Flutter 3.50.2 stable / Dart 3.14.2.
 
 ## Automated and visual checks
 
-These results refer to the implementation before the latest performance
-optimizations. The regression checks will be repeated after those changes.
+Regression verification repeated on 2026-12-09 after theme caching, batched grid
+drawing, lighter card hover and large-text layout fixes: all 195 tests passed.
 
 | Check | Result |
 |---|---|
@@ -68,8 +68,17 @@ Maximum build time was 58.438 ms, maximum raster time 75.709 ms, and maximum
 total span 144.566 ms; 199 total spans exceeded 16 ms. This does not satisfy
 R1's performance acceptance criterion.
 
-Theme caching, batched grid drawing and removal of animated physical shadows
-are being verified in a second run. The strict 16 ms criterion remains open.
+Optimized runs completed on 2026-12-09 with timestamp-based attribution:
+
+| Window | Frames | Max build | Max raster | Max total span | Total spans >16 ms |
+|---|---:|---:|---:|---:|---:|
+| Desktop, 1265.6 × 862.4 logical pixels | 439 | 51.006 ms | 41.124 ms | 93.553 ms | 107 |
+| Compact, 376 × 806.4 logical pixels | 537 | 55.364 ms | 251.916 ms | 291.321 ms | 144 |
+
+Functional and responsive verification is complete. The strict 16 ms criterion
+remains unmet on this host (Impeller OpenGLESSDF); it is not marked accepted.
+R2/R3 development proceeds at the owner's explicit request of 2026-12-09, with
+this performance gap retained as open work. Neither run measures a mobile GPU.
 
 The reproducible harness uses an isolated in-memory campaign with notes,
 character, session, countdown, encounter, adversary, graph links and canvas
