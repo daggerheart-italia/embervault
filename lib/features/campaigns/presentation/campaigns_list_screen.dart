@@ -146,7 +146,9 @@ class CampaignsListScreen extends ConsumerWidget {
       final savedUri = await FilePicker.saveFile(
         dialogTitle: l10n.exportCampaignAction,
         fileName: '${campaign.name}.dhcampaign',
-        allowedExtensions: ['dhcampaign'],
+        darwinOptions: const DarwinOptions(saveExtensions: ['dhcampaign']),
+        windowsOptions: const WindowsOptions(saveExtensions: ['dhcampaign']),
+        linuxOptions: const LinuxOptions(saveExtensions: ['dhcampaign']),
         bytes: bytes,
       );
       if (savedUri == null) return;

@@ -84,7 +84,11 @@ class _EnvironmentTabState extends ConsumerState<EnvironmentTab> {
 }
 
 class EnvironmentLibraryCard extends ConsumerWidget {
-  const EnvironmentLibraryCard({super.key, required this.environment, this.initiallyExpanded = false});
+  const EnvironmentLibraryCard({
+    super.key,
+    required this.environment,
+    this.initiallyExpanded = false,
+  });
 
   final Environment environment;
   final bool initiallyExpanded;

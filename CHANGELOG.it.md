@@ -2,6 +2,18 @@
 
 # Changelog
 
+## Non rilasciato — redesign R2/R3
+
+- Workspace per campagna con schede persistenti, fino a tre pannelli
+  ridimensionabili, cartelle, filtri, selezione multipla e launcher con ricerca.
+- Anteprime in sola lettura al passaggio del mouse o pressione prolungata;
+  rotte individuali per mondo, personaggi e libreria.
+- Proprietà tipizzate e sezioni Markdown per il mondo, integrate con tag,
+  relazioni, wikilink, grafo, canvas ed esportazione.
+- Schema v9 additivo; formato campagna v3 con import dei formati precedenti.
+- Ricerca FTS5 su campagna e SRD, aggiornata tramite trigger e con traduzioni
+  deduplicate. Nessuna nuova dipendenza runtime.
+
 ## Non rilasciato — redesign R0/R1
 
 - Temi pergamena chiaro e inchiostro scuro, titoli serif, colori semantici,

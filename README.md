@@ -24,6 +24,12 @@ database and works without a network connection.
 
 ## Features
 
+- **Campaign workspace** — saved tabs, up to three resizable panes, folders,
+  sidebar filters and a searchable creation launcher. Compact windows show the
+  active pane. Open it from the campaign overview toolbar.
+- **World knowledge** — typed properties, Markdown sections, tags, relations,
+  hover/touch previews and FTS5 search including the SRD. Campaign exports include
+  world entries and metadata; workspace organization stays local to the device.
 - **Campaigns** — create, switch and manage multiple campaigns, each with a
   dashboard.
 - **Notes** — Markdown notes with `[[internal links]]`, tags and search.
@@ -37,7 +43,7 @@ database and works without a network connection.
   context menus, global search.
 - **Knowledge system** — backlinks, Graph View (global and local) and Story
   Canvas on top of a polymorphic entity-link graph.
-- **World entries** — NPCs, Places and Factions per campaign (basic CRUD).
+- **World entries** — NPCs, Places and Factions per campaign.
 - **Data portability** — campaign export/import (`.dhcampaign` zip) and
   automatic local database backups.
 - **Player View** — a read-only view of a campaign's characters, meant for a
@@ -128,9 +134,6 @@ Decision Records in [`docs/decisions/`](docs/decisions/). A summary of each:
 See [`ROADMAP.md`](ROADMAP.md). The original milestones (0–8) are complete,
 but that does not mean the app is feature-complete. Known gaps:
 
-- **World entries (NPCs, Places, Factions)** have basic CRUD only: no
-  links/tags/graph integration, no global search, not included in campaign
-  export/import, and no entity-picker lookup.
 - **Card images** (domain cards, subclasses, origins, communities,
   transformations) are not available yet; open questions are bundle vs.
   download and Darrington Press redistribution terms.
@@ -142,8 +145,6 @@ but that does not mean the app is feature-complete. Known gaps:
 - **No images/attachments**: `Campaigns.bannerImagePath` and
   `Characters.portraitPath` exist in the schema but no feature sets them, so
   campaign export bundles no attachments.
-- **Global search** does not cover the Library (Adversaries, Environments,
-  SRD reference), which only has per-tab search; search is `LIKE`, not FTS.
 - **SRD coverage** reflects SRD 1.x; SRD 2.0 is not bundled.
 
 ## Supported platforms and downloads

@@ -226,21 +226,26 @@ class _WorkspacePanelsState extends ConsumerState<_WorkspacePanels> {
           if (index < visible.length - 1) {
             final dividerIndex = layout.panels.indexOf(id);
             final rightIndex = layout.panels.indexOf(visible[index + 1]);
-              dividers.add(
-                Positioned(
-                  left: left,
-                  top: 0,
-                  bottom: 0,
-                  width: 8,
-                  child: _PaneDivider(
+            dividers.add(
+              Positioned(
+                left: left,
+                top: 0,
+                bottom: 0,
+                width: 8,
+                child: _PaneDivider(
                   key: ValueKey('workspaceDivider-$dividerIndex'),
-                    label: l10n.workspaceResizePane,
-                    onResize: (delta) =>
-                        controller.resizePair(dividerIndex, rightIndex, delta, contentWidth, sum),
-                    onEnd: () => unawaited(controller.save()),
+                  label: l10n.workspaceResizePane,
+                  onResize: (delta) => controller.resizePair(
+                    dividerIndex,
+                    rightIndex,
+                    delta,
+                    contentWidth,
+                    sum,
                   ),
+                  onEnd: () => unawaited(controller.save()),
                 ),
-              );
+              ),
+            );
             left += 8;
           }
         }
@@ -282,8 +287,15 @@ class _WorkspacePanelsState extends ConsumerState<_WorkspacePanels> {
                       onOpenBeside: (location, title) =>
                           controller.open(location, title, beside: true),
                       activateExisting: (location) {
-                        final other = ref.read(workspaceControllerProvider(widget.campaignId)).tabs
-                            .where((t) => t.id != tab.id && t.location == location).firstOrNull;
+                        final other = ref
+                            .read(
+                              workspaceControllerProvider(widget.campaignId),
+                            )
+                            .tabs
+                            .where(
+                              (t) => t.id != tab.id && t.location == location,
+                            )
+                            .firstOrNull;
                         if (other == null) return false;
                         unawaited(controller.activate(other.id));
                         return true;
@@ -341,7 +353,9 @@ class _PaneDividerState extends State<_PaneDivider> {
       onFocusChange: (value) => setState(() => _focused = value),
       onKeyEvent: (_, event) {
         if (event is KeyDownEvent &&
-            !HardwareKeyboard.instance.isAltPressed && !HardwareKeyboard.instance.isControlPressed && !HardwareKeyboard.instance.isMetaPressed &&
+            !HardwareKeyboard.instance.isAltPressed &&
+            !HardwareKeyboard.instance.isControlPressed &&
+            !HardwareKeyboard.instance.isMetaPressed &&
             [
               LogicalKeyboardKey.arrowLeft,
               LogicalKeyboardKey.arrowRight,

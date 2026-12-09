@@ -90,12 +90,26 @@ class _WorkspacePaneState extends State<WorkspacePane> {
       overridePlatformDefaultLocation: true,
       requestFocus: false,
       onEnter: (_, current, next, router) {
-        if (mounted && current.uri != next.uri && widget.activateExisting(next.uri.toString())) return const Block.stop();
+        if (mounted &&
+            current.uri != next.uri &&
+            widget.activateExisting(next.uri.toString())) {
+          return const Block.stop();
+        }
         return const Allow();
       },
       routes: [
-        for (final entry in [('adversaries', 'adversary'), ('environments', 'environment'), ('reference', 'srdReference')])
-          GoRoute(path: '/library/${entry.$1}/:entryId', builder: (_, state) => LibraryEntryScreen(type: entry.$2, entryId: state.pathParameters['entryId']!)),
+        for (final entry in [
+          ('adversaries', 'adversary'),
+          ('environments', 'environment'),
+          ('reference', 'srdReference'),
+        ])
+          GoRoute(
+            path: '/library/${entry.$1}/:entryId',
+            builder: (_, state) => LibraryEntryScreen(
+              type: entry.$2,
+              entryId: state.pathParameters['entryId']!,
+            ),
+          ),
         GoRoute(
           path: '/campaigns/:id',
           builder: (_, s) =>
@@ -179,7 +193,10 @@ class _WorkspacePaneState extends State<WorkspacePane> {
         ),
       ],
       redirect: (_, state) {
-        if (state.pathParameters['id'] != null && state.pathParameters['id'] != id) return '/campaigns/$id';
+        if (state.pathParameters['id'] != null &&
+            state.pathParameters['id'] != id) {
+          return '/campaigns/$id';
+        }
         return null;
       },
       errorBuilder: (context, _) => AppScaffold(

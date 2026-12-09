@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/widgets/design_system.dart';
+import '../../../shared/widgets/entity_peek.dart';
 import '../../../core/theme/app_theme.dart';
 
 import '../../entity_links/data/entity_link_providers.dart';
@@ -174,35 +175,39 @@ class _GraphNodeChip extends ConsumerWidget {
         .value;
     final theme = Theme.of(context);
 
-    return Material(
-      color: theme.colorScheme.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: theme.dividerColor),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                entityTypeIcon(ref.type),
-                size: 18,
-                color: entityTypeColor(context, ref.type),
-              ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  lookup?.name ?? l10n.loadingEllipsis,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall,
+    return EntityPeek(
+      type: ref.type,
+      id: ref.id,
+      child: Material(
+        color: theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: theme.dividerColor),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  entityTypeIcon(ref.type),
+                  size: 18,
+                  color: entityTypeColor(context, ref.type),
                 ),
-              ),
-            ],
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    lookup?.name ?? l10n.loadingEllipsis,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

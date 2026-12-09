@@ -14,9 +14,18 @@ Future<void> syncNoteWikilinks({
   required String campaignId,
   required String noteId,
   required String content,
+  Future<EntityRef?> Function(String)? resolveTitle,
 }) async {
   final targets = <EntityRef>[];
   for (final title in extractWikilinkTitles(content)) {
+    if (resolveTitle != null) {
+      final target = await resolveTitle(title);
+      if (target != null &&
+          !(target.type == EntityTypes.note && target.id == noteId)) {
+        targets.add(target);
+      }
+      continue;
+    }
     final match = await noteRepository.findByTitle(campaignId, title);
     if (match != null && match.id != noteId) {
       targets.add(EntityRef(EntityTypes.note, match.id));

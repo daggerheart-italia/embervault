@@ -106,3 +106,51 @@ I risultati vengono salvati in `build/redesign/profile-desktop.json` e
 `build/redesign/profile-phone.json`. Anche la prova compatta usa la GPU desktop.
 I tempi di debug e dei widget test non vengono mai usati come prova delle
 prestazioni.
+
+## Implementazione e verifica R2/R3 — 2026-12-09
+
+| Controllo | Esito |
+|---|---|
+| Suite completa, `flutter test --no-pub --concurrency=1` | 209 superati |
+| `flutter analyze --no-pub` | Nessun problema rilevato |
+| FTS, 10.000 note, sette campioni dopo riscaldamento | 64,868–93,383 ms; p95 prudenziale 93,383 ms, sotto 100 ms |
+| Build Windows debug, `lib/main.dart` | Riuscita; `build/windows/x64/runner/Debug/embervault.exe` |
+| Conservazione dati v8→v9, migrazioni precedenti, export/import | Superati |
+| Layout logici desktop/telefono R2/R3, chiaro/scuro | Superati; otto screenshot ispezionati |
+| Dispositivo fisico Android/iOS e GPU mobile | Non misurati |
+
+Log dell'esecuzione finale: `build/redesign/full-tests.log`,
+`build/redesign/analyze.log`, `build/redesign/fts-benchmark.json`,
+`build/redesign/windows-build.log`.
+
+Il workspace si apre dalla panoramica della campagna tramite una nuova rotta.
+I test coprono tre pannelli, ridimensionamento, conservazione degli editor,
+attivazione delle schede già aperte, vecchi deep link, cartelle, tipi recenti
+nel launcher, isolamento delle campagne e ripristino delle impostazioni.
+Nelle finestre compatte compare un pannello, mantenendo il layout affiancato
+salvato. Cartelle e organizzazione restano locali al dispositivo e non entrano
+nell'export delle campagne.
+
+Le schede del mondo supportano proprietà tipizzate e sezioni Markdown, link,
+tag, lookup per grafo/canvas e round-trip nel formato campagna v3. La migrazione
+da v8 conserva ID, testo e date e popola l'indice derivato FTS5. Restano
+supportate migrazioni e formati di export precedenti. Metadati importati non
+validi vengono rifiutati prima di inserire la campagna.
+
+Il benchmark inserisce 10.000 note, cerca un prefisso comune presente in tutte,
+esegue un riscaldamento e misura sette chiamate al repository con filtro per
+campagna, inclusi ranking SQLite e conversione dei risultati. Il massimo è
+la stima prudenziale del p95 per sette campioni; il test mantiene il limite
+di 100 ms. Eseguire senza rendering o compilazioni concorrenti:
+
+```powershell
+flutter test --no-pub --concurrency=1 test/features/global_search/fts_search_test.dart
+```
+
+`test/features/world/world_ui_test.dart` verifica validazione numerica,
+salvataggio di proprietà e sezioni, wikilink ripetuti, anteprime mouse,
+pressione prolungata e composizione del workspace in entrambi i temi a
+1600 × 1000 e 375 × 812. Con `EMBERVAULT_SCREENSHOTS=1` produce otto immagini
+R2/R3 in `build/redesign/`. Sono formati logici su Windows, non prove su
+dispositivi fisici Android/iOS o GPU mobile. Il limite sui frame di R1
+descritto sopra rimane aperto.

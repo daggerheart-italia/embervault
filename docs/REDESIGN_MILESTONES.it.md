@@ -3,7 +3,8 @@
 # Embervault — Piano: nuove funzionalità e restyling grafico
 
 > Documento di progettazione e avanzamento. **R0 implementata e verificata;
-> R1 implementata, verifiche finali di accettazione in corso (2026-12-07).**
+> R1 implementata, criterio rigido dei 16 ms ancora aperto; R2/R3 implementate
+> e verificate su Windows e layout logici telefono (2026-12-09).**
 > Data: 2026-12-04. Fonti esplorate in sola lettura: vvd.world (editor demo "Camelot"),
 > campaign-book.maxnegro.net (vista pubblica + area GM), repo `daggerheart-italia/campaign-book`,
 > e i riferimenti grafici anime.js, Motion, Kokonut UI, Bklit UI.
@@ -118,10 +119,21 @@ F1, F2, F3. Tab persistenti, pannelli affiancati ridimensionabili con layout sal
 su mobile stack/bottom-sheet. Le route esistenti restano valide (deep link).
 **Accettazione:** 3 pannelli affiancati fluidi; stato ripristinato al riavvio.
 
+Implementati: cronologia indipendente per scheda, tre pannelli ridimensionabili,
+pannello attivo nelle finestre compatte, layout salvato per campagna, cartelle
+locali, filtri, selezione multipla, launcher e tipi creati di recente. Vedi
+[ADR-010](decisions/ADR-010-campaign-workspace.it.md).
+
 ### R3 — Peek card, world completo, ricerca (M)
 F4, F5, F6, F15. Anteprime sui link, proprietà e blocchi sulle schede world (migrazione additiva), integrazione di world in link/tag/grafo/
 ricerca/export, FTS5 con libreria SRD.
 **Accettazione:** nessuna perdita dati in migrazione; ricerca < 100 ms su 10k record.
+
+Implementati: anteprime mouse/touch in sola lettura, proprietà tipizzate e
+sezioni, migrazione schema v9, tag/link/grafo/canvas per il mondo, formato
+campagna v3, FTS5 incluso SRD e deduplicazione delle traduzioni. Vedi
+[ADR-011](decisions/ADR-011-world-knowledge-and-search.it.md) e il
+[registro di verifica](REDESIGN_VALIDATION.it.md).
 
 ### R4 — Immagini e allegati (M)
 F7. Picker, copia gestita nello storage, miniature, ritaglio, sfondo banner, export/import con allegati, pulizia orfani.

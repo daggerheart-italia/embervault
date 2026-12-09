@@ -6,6 +6,18 @@ Embervault is a Flutter app for Windows/macOS/Linux/Android/iOS. This document
 describes the shape of the codebase; see `docs/decisions/` for the reasoning
 behind individual choices and `ROADMAP.md` for what ships when.
 
+## Workspace and knowledge
+
+The additive campaign workspace gives each visited tab an independent navigator
+and preserves editors offstage. Device-local settings persist layout and folders
+per campaign; small windows retain one active pane. See [ADR-010](docs/decisions/ADR-010-campaign-workspace.md).
+
+Schema v9 adds typed properties and sections to world entries. SQLite triggers
+maintain a rebuildable FTS5 index across campaign content and the SRD. Campaign
+format v3 exports world metadata, excluding the derived search index. Live entity
+lookups supply links, graph/canvas labels and read-only previews. See
+[ADR-011](docs/decisions/ADR-011-world-knowledge-and-search.md).
+
 ## Layers
 
 ```
@@ -139,11 +151,9 @@ a new feature; import these instead.
 
 ## Notes: search and rendering trade-offs
 
-- **Search** is a plain SQL `LIKE` over title/content (see
-  `NoteRepositoryDrift.watchSearch`), not FTS5. Fine at GM-campaign scale
-  (hundreds, not millions, of notes); revisit with a Drift FTS5 virtual
-  table only if profiling shows it's actually needed — adding it later is a
-  new virtual table alongside the existing one, not a breaking migration.
+- **Note-list search** retains SQL `LIKE` over title/content in
+  `NoteRepositoryDrift.watchSearch`. Global search uses the separate FTS5 index
+  introduced in R3, including world entries and the SRD library.
 - **Preview rendering** (`features/notes/presentation/note_preview.dart`)
   is a small hand-rolled line-by-line renderer (headings, bullets,
   checkboxes, bold/italic, tappable `[[wikilinks]]`), not a full Markdown

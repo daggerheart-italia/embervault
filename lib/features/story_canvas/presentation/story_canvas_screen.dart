@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../shared/widgets/design_system.dart';
+import '../../../shared/widgets/entity_peek.dart';
 import '../../../core/theme/app_theme.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
@@ -237,40 +238,45 @@ class _EntityCard extends ConsumerWidget {
         .value;
     final theme = Theme.of(context);
 
-    return AppCard(
-      child: InkWell(
-        onTap: () => _open(context, ref),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    entityTypeIcon(node.entityType!),
-                    color: entityTypeColor(context, node.entityType!),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: const Icon(Icons.close, size: 16),
-                    tooltip: l10n.removeFromCanvasAction,
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () =>
-                        ref.read(canvasRepositoryProvider).removeNode(node.id),
-                  ),
-                ],
-              ),
-              Tooltip(
-                message: lookup?.name ?? l10n.loadingEllipsis,
-                child: Text(
-                  lookup?.name ?? l10n.loadingEllipsis,
-                  style: theme.textTheme.titleSmall,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
+    return EntityPeek(
+      type: node.entityType!,
+      id: node.entityId!,
+      child: AppCard(
+        child: InkWell(
+          onTap: () => _open(context, ref),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      entityTypeIcon(node.entityType!),
+                      color: entityTypeColor(context, node.entityType!),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 16),
+                      tooltip: l10n.removeFromCanvasAction,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => ref
+                          .read(canvasRepositoryProvider)
+                          .removeNode(node.id),
+                    ),
+                  ],
                 ),
-              ),
-            ],
+                Tooltip(
+                  message: lookup?.name ?? l10n.loadingEllipsis,
+                  child: Text(
+                    lookup?.name ?? l10n.loadingEllipsis,
+                    style: theme.textTheme.titleSmall,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

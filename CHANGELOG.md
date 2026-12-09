@@ -2,6 +2,17 @@
 
 # Changelog
 
+## Unreleased — redesign R2/R3
+
+- Per-campaign workspace with persistent tabs, up to three resizable panes,
+  folders, sidebar filtering/multiple selection and a searchable creation launcher.
+- Read-only hover/long-press previews and individual world/character/library routes.
+- Typed world properties and Markdown sections, integrated tags, relations,
+  wikilinks, graph/canvas lookup and campaign export.
+- Additive schema v9; campaign format v3 with backward-compatible import.
+- Trigger-maintained FTS5 search across campaign content and the SRD, with
+  translation deduplication. No new runtime dependencies.
+
 ## Unreleased — redesign R0/R1
 
 - Shared light parchment and dark ink themes, serif headings, semantic color

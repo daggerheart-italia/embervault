@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/widgets/design_system.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -60,7 +61,11 @@ class WorldEntriesScreen extends ConsumerWidget {
                 separatorBuilder: (_, _) => const SizedBox(height: 8),
                 itemBuilder: (context, i) => AppListTile(
                   leading: Icon(kind.icon),
-                  title: Text(list[i].name),
+                  title: Text(
+                    list[i].name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   subtitle: list[i].description.isEmpty
                       ? null
                       : Text(
@@ -68,11 +73,21 @@ class WorldEntriesScreen extends ConsumerWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
-                  onTap: () => _edit(context, ref, list[i]),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline),
-                    tooltip: l10n.delete,
-                    onPressed: () => _confirmDelete(context, ref, list[i]),
+                  onTap: () => context.push(
+                    '/campaigns/$campaignId/world/${kind.name}/${Uri.encodeComponent(list[i].id)}',
+                  ),
+                  trailing: PopupMenuButton<String>(
+                    onSelected: (action) {
+                      if (action == 'edit') {
+                        _edit(context, ref, list[i]);
+                      } else {
+                        _confirmDelete(context, ref, list[i]);
+                      }
+                    },
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
+                      PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
+                    ],
                   ),
                 ),
               ),

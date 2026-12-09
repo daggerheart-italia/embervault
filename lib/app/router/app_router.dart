@@ -179,8 +179,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/library',
                 builder: (context, state) => const LibraryScreen(),
-                routes: [for (final entry in [('adversaries', 'adversary'), ('environments', 'environment'), ('reference', 'srdReference')])
-                  GoRoute(path: '${entry.$1}/:entryId', builder: (_, state) => LibraryEntryScreen(type: entry.$2, entryId: state.pathParameters['entryId']!))],
+                routes: [
+                  for (final entry in [
+                    ('adversaries', 'adversary'),
+                    ('environments', 'environment'),
+                    ('reference', 'srdReference'),
+                  ])
+                    GoRoute(
+                      path: '${entry.$1}/:entryId',
+                      builder: (_, state) => LibraryEntryScreen(
+                        type: entry.$2,
+                        entryId: state.pathParameters['entryId']!,
+                      ),
+                    ),
+                ],
               ),
             ],
           ),

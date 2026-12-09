@@ -5,6 +5,7 @@ import '../../../shared/widgets/design_system.dart';
 import '../domain/world_entry.dart';
 import '../data/world_providers.dart';
 import 'world_entries_screen.dart';
+import 'world_card_body.dart';
 
 class WorldCardScreen extends ConsumerWidget {
   const WorldCardScreen({
@@ -19,13 +20,18 @@ class WorldCardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     return ref
-        .watch(worldEntriesProvider((campaignId: campaignId, kind: kind)))
+        .watch(worldEntryProvider(entryId))
         .when(
           loading: () =>
               AppScaffold(body: AppLoadingState(label: l10n.loadingEllipsis)),
           error: (error, _) => AppScaffold(body: Center(child: Text('$error'))),
-          data: (items) {
-            final entry = items.where((e) => e.id == entryId).firstOrNull;
+          data: (value) {
+            final entry =
+                value != null &&
+                    value.campaignId == campaignId &&
+                    value.kind == kind
+                ? value
+                : null;
             return AppScaffold(
               appBar: AppBar(
                 title: Text(entry?.name ?? kind.title(l10n)),
@@ -46,20 +52,9 @@ class WorldCardScreen extends ConsumerWidget {
               body: entry == null
                   ? AppEmptyState(
                       icon: kind.icon,
-                      title: l10n.noWorldEntriesYet,
+                      title: l10n.workspaceNotFound,
                     )
-                  : ListView(
-                      padding: const EdgeInsets.all(16),
-                      children: [
-                        GlassPanel(
-                          child: Text(
-                            entry.description.isEmpty
-                                ? l10n.noDescription
-                                : entry.description,
-                          ),
-                        ),
-                      ],
-                    ),
+                  : WorldCardBody(entry: entry),
             );
           },
         );
@@ -171,6 +166,8 @@ class _WorldCardFormState extends ConsumerState<_WorldCardForm> {
                         kind: widget.kind,
                         name: _name.text.trim(),
                         description: _description.text,
+                        properties: widget.entry!.properties,
+                        blocks: widget.entry!.blocks,
                       );
                     }
                     if (context.mounted) Navigator.pop(context, result);

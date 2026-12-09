@@ -2,6 +2,7 @@ import 'srd_reference_entry.dart';
 
 abstract class SrdReferenceRepository {
   Stream<SrdReferenceEntry?> watchById(String id);
+
   /// All entries in [category] for [locale], falling back to English for
   /// any [category] the current locale has no translation for yet (see
   /// ADR-006).

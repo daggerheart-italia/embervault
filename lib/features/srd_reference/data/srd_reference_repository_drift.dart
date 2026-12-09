@@ -11,8 +11,10 @@ class SrdReferenceRepositoryDrift implements SrdReferenceRepository {
 
   final db.AppDatabase _db;
   @override
-  Stream<SrdReferenceEntry?> watchById(String id) => (_db.select(_db.srdReferenceEntries)..where((t) => t.id.equals(id)))
-      .watchSingleOrNull().map((row) => row == null ? null : _toDomain(row));
+  Stream<SrdReferenceEntry?> watchById(String id) =>
+      (_db.select(_db.srdReferenceEntries)..where((t) => t.id.equals(id)))
+          .watchSingleOrNull()
+          .map((row) => row == null ? null : _toDomain(row));
 
   @override
   Stream<List<SrdReferenceEntry>> watchByCategory(

@@ -83,7 +83,11 @@ class _AdversaryTabState extends ConsumerState<AdversaryTab> {
 }
 
 class AdversaryLibraryCard extends ConsumerWidget {
-  const AdversaryLibraryCard({super.key, required this.adversary, this.initiallyExpanded = false});
+  const AdversaryLibraryCard({
+    super.key,
+    required this.adversary,
+    this.initiallyExpanded = false,
+  });
 
   final Adversary adversary;
   final bool initiallyExpanded;

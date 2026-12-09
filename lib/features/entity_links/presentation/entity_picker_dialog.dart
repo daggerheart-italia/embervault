@@ -151,7 +151,13 @@ class _EntityPickerDialogState extends ConsumerState<_EntityPickerDialog> {
                           title: Text(result.title),
                           subtitle: result.subtitle.isEmpty
                               ? null
-                              : Text(result.subtitle),
+                              : Text(
+                                  entitySearchSubtitle(
+                                    l10n,
+                                    result.type.name,
+                                    result.subtitle,
+                                  ),
+                                ),
                           onTap: () => _select(result),
                         );
                       },

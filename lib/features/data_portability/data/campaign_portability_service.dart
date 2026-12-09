@@ -7,8 +7,9 @@ import '../../../data/db/app_database.dart' as db;
 import '../../../data/db/tables/adversaries_table.dart' as db;
 import '../domain/campaign_import_result.dart';
 import '../domain/campaign_portability_exceptions.dart';
+import '../../world/domain/world_entry.dart';
 
-const _formatVersion = 2;
+const _formatVersion = 3;
 const _dataFileName = 'data.json';
 
 /// Exports/imports a single campaign as a `.dhcampaign` file — a zip
@@ -65,6 +66,9 @@ class CampaignPortabilityService {
     final fearHistory = await (_db.select(
       _db.fearHistory,
     )..where((t) => t.campaignId.equals(campaignId))).get();
+    final worldEntries = await (_db.select(
+      _db.worldEntries,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
 
     final tagIds = tags.map((t) => t.id).toSet();
     final entityTags = tagIds.isEmpty
@@ -108,6 +112,7 @@ class CampaignPortabilityService {
       },
       'campaign': campaign.toJson(),
       'notes': notes.map((e) => e.toJson()).toList(),
+      'worldEntries': worldEntries.map((e) => e.toJson()).toList(),
       'sessions': sessions.map((e) => e.toJson()).toList(),
       'tags': tags.map((e) => e.toJson()).toList(),
       'characters': characters.map((e) => e.toJson()).toList(),
@@ -208,6 +213,26 @@ class CampaignPortabilityService {
       throw CampaignAlreadyExistsException(campaignName);
     }
 
+    final worldRows = <Map<String, dynamic>>[];
+    try {
+      for (final row in _rows(data, 'worldEntries')) {
+        if (row['campaignId'] != campaignId) {
+          throw const FormatException('Foreign world entry');
+        }
+        WorldEntryKind.values.byName(row['kind'] as String);
+        final properties = row['propertiesJson'] as String? ?? '[]';
+        final blocks = row['blocksJson'] as String? ?? '[]';
+        decodeWorldProperties(properties);
+        decodeWorldBlocks(blocks);
+        worldRows.add({
+          ...row,
+          'propertiesJson': properties,
+          'blocksJson': blocks,
+        });
+      }
+    } catch (_) {
+      throw const InvalidCampaignFileException('Invalid world metadata.');
+    }
     await _db.transaction(() async {
       await _db
           .into(_db.campaigns)
@@ -217,6 +242,11 @@ class CampaignPortabilityService {
         await _db
             .into(_db.notes)
             .insert(db.Note.fromJson(row).toCompanion(false));
+      }
+      for (final row in worldRows) {
+        await _db
+            .into(_db.worldEntries)
+            .insert(db.WorldEntryRow.fromJson(row).toCompanion(false));
       }
       for (final row in _rows(data, 'sessions')) {
         await _db

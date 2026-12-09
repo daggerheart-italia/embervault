@@ -21,5 +21,6 @@ class WorldEntry {
   final String description;
   final List<WorldProperty> properties;
   final List<WorldBlock> blocks;
-  String get entityType => kind == WorldEntryKind.place ? 'location' : kind.name;
+  String get entityType =>
+      kind == WorldEntryKind.place ? 'location' : kind.name;
 }

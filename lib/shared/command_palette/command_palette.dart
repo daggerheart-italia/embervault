@@ -115,10 +115,15 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
   void _openResult(SearchResult result) {
     final router = GoRouter.of(context);
     if (result.campaignId.isNotEmpty) {
-      ref.read(activeCampaignControllerProvider.notifier).setActive(result.campaignId);
+      ref
+          .read(activeCampaignControllerProvider.notifier)
+          .setActive(result.campaignId);
     }
-    final route = entityTypeRoute(result.type.name, result.id,
-      result.campaignId.isEmpty ? null : result.campaignId);
+    final route = entityTypeRoute(
+      result.type.name,
+      result.id,
+      result.campaignId.isEmpty ? null : result.campaignId,
+    );
     Navigator.of(context).pop();
     if (route != null) router.go(route);
   }
@@ -171,7 +176,13 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
                         title: Text(result.title),
                         subtitle: result.subtitle.isEmpty
                             ? null
-                            : Text(result.subtitle),
+                            : Text(
+                                entitySearchSubtitle(
+                                  l10n,
+                                  result.type.name,
+                                  result.subtitle,
+                                ),
+                              ),
                         onTap: () => _openResult(result),
                       ),
                     if (!_isSearching && _results.isEmpty && commands.isEmpty)

@@ -165,7 +165,12 @@ class _LauncherState extends ConsumerState<_Launcher> {
         ).showSnackBar(SnackBar(content: Text(l10n.workspaceCreateError)));
       }
     } finally {
-      if (mounted) setState(() { _creating = false; _working = false; });
+      if (mounted) {
+        setState(() {
+          _creating = false;
+          _working = false;
+        });
+      }
     }
   }
 

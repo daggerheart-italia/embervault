@@ -99,7 +99,11 @@ class WorkspaceLayout {
             !uri.path.startsWith('$prefix/workspace') ||
         (!uri.hasScheme &&
             !uri.hasAuthority &&
-            ['/library/reference/', '/library/adversaries/', '/library/environments/'].any(uri.path.startsWith));
+            [
+              '/library/reference/',
+              '/library/adversaries/',
+              '/library/environments/',
+            ].any(uri.path.startsWith));
   }
 
   static WorkspaceLayout restore(String campaignId, Object? raw) {

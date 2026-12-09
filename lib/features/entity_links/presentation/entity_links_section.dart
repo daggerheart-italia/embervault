@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../shared/widgets/design_system.dart';
+import '../../../shared/widgets/entity_peek.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/entity_link_providers.dart';
 import 'entity_link_picker_dialog.dart';
@@ -168,19 +169,28 @@ class _LinkTile extends ConsumerWidget {
         ? null
         : entityTypeRoute(type, id, lookup.campaignId);
 
-    return ListTile(
-      dense: true,
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(entityTypeIcon(type)),
-      title: Text(lookup?.name ?? l10n.loadingEllipsis),
-      onTap: route == null ? null : () => context.push(route),
-      trailing: onRemove == null
-          ? null
-          : IconButton(
-              icon: const Icon(Icons.close),
-              tooltip: l10n.removeLinkTooltip,
-              onPressed: onRemove,
-            ),
+    return EntityPeek(
+      type: type,
+      id: id,
+      child: ListTile(
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(entityTypeIcon(type)),
+        title: Text(
+          lookup?.name ??
+              (lookupAsync.isLoading
+                  ? l10n.loadingEllipsis
+                  : l10n.workspaceNotFound),
+        ),
+        onTap: route == null ? null : () => context.push(route),
+        trailing: onRemove == null
+            ? null
+            : IconButton(
+                icon: const Icon(Icons.close),
+                tooltip: l10n.removeLinkTooltip,
+                onPressed: onRemove,
+              ),
+      ),
     );
   }
 }

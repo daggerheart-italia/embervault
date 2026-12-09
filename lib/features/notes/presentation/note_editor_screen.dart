@@ -9,6 +9,7 @@ import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../entity_links/data/entity_link_providers.dart';
 import '../../entity_links/presentation/entity_links_section.dart';
+import '../../entity_links/presentation/entity_wikilink.dart';
 import '../data/note_link_sync.dart';
 import '../data/note_providers.dart';
 import '../domain/note.dart';
@@ -64,6 +65,8 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
   Future<void> _save() async {
     _debounce?.cancel();
     final repository = ref.read(noteRepositoryProvider);
+    final links = ref.read(entityLinkRepositoryProvider);
+    final lookup = ref.read(entityLookupRepositoryProvider);
     final title = _titleController.text.trim();
     final content = _contentController.text;
 
@@ -74,10 +77,11 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
     );
     await syncNoteWikilinks(
       noteRepository: repository,
-      entityLinkRepository: ref.read(entityLinkRepositoryProvider),
+      entityLinkRepository: links,
       campaignId: widget.campaignId,
       noteId: widget.noteId,
       content: content,
+      resolveTitle: (value) => lookup.findByTitle(widget.campaignId, value),
     );
   }
 
@@ -111,15 +115,16 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
 
   Future<void> _openWikilink(String title) async {
     await _save();
-    final repository = ref.read(noteRepositoryProvider);
-    var target = await repository.findByTitle(widget.campaignId, title);
-    target ??= await repository.create(
-      campaignId: widget.campaignId,
-      title: title,
+    if (!mounted) return;
+    await openCampaignWikilink(
+      context,
+      ref,
+      widget.campaignId,
+      title,
+      beforeOpen: () async {
+        if (mounted) await _save();
+      },
     );
-    if (mounted) {
-      context.push('/campaigns/${widget.campaignId}/notes/${target.id}');
-    }
   }
 
   @override
@@ -257,6 +262,7 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
           Expanded(
             child: _isPreview
                 ? NotePreview(
+                    campaignId: widget.campaignId,
                     content: _contentController.text,
                     onWikilinkTap: _openWikilink,
                   )

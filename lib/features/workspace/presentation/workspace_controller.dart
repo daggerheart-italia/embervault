@@ -145,9 +145,22 @@ class WorkspaceController extends Notifier<WorkspaceLayout> {
   void resize(int divider, double delta, double availableWidth) {
     resizePair(divider, divider + 1, delta, availableWidth, 1);
   }
-  void resizePair(int leftIndex, int rightIndex, double delta, double availableWidth, double visibleWeight) {
-    if (leftIndex < 0 || rightIndex >= state.panels.length || leftIndex >= rightIndex ||
-        availableWidth <= 0 || !availableWidth.isFinite || !delta.isFinite || !visibleWeight.isFinite || visibleWeight <= 0) {
+
+  void resizePair(
+    int leftIndex,
+    int rightIndex,
+    double delta,
+    double availableWidth,
+    double visibleWeight,
+  ) {
+    if (leftIndex < 0 ||
+        rightIndex >= state.panels.length ||
+        leftIndex >= rightIndex ||
+        availableWidth <= 0 ||
+        !availableWidth.isFinite ||
+        !delta.isFinite ||
+        !visibleWeight.isFinite ||
+        visibleWeight <= 0) {
       return;
     }
     final fractions = [...state.fractions];
@@ -155,10 +168,8 @@ class WorkspaceController extends Notifier<WorkspaceLayout> {
     final minimum = (180 / availableWidth * visibleWeight)
         .clamp(0.05 * visibleWeight, 0.3 * visibleWeight)
         .clamp(0.0, pair / 2);
-    final left = (fractions[leftIndex] + delta / availableWidth * visibleWeight).clamp(
-      minimum,
-      pair - minimum,
-    );
+    final left = (fractions[leftIndex] + delta / availableWidth * visibleWeight)
+        .clamp(minimum, pair - minimum);
     fractions[leftIndex] = left;
     fractions[rightIndex] = pair - left;
     state = state.copyWith(fractions: fractions);

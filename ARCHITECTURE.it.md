@@ -7,6 +7,19 @@ documento descrive la struttura del codice; vedi `docs/decisions/` per le
 motivazioni dietro le singole scelte e `ROADMAP.it.md` per cosa viene rilasciato
 e quando.
 
+## Workspace e conoscenza
+
+Il workspace aggiuntivo assegna un navigatore indipendente a ogni scheda visitata
+e conserva gli editor nascosti. Le impostazioni locali salvano layout e cartelle
+per campagna; nelle finestre compatte rimane un pannello attivo. Vedi
+[ADR-010](docs/decisions/ADR-010-campaign-workspace.it.md).
+
+Lo schema v9 aggiunge proprietà tipizzate e sezioni alle schede del mondo.
+I trigger SQLite aggiornano un indice FTS5 ricostruibile su campagna e SRD.
+Il formato campagna v3 esporta i metadati del mondo, escludendo l'indice derivato.
+Lookup reattivi alimentano link, etichette di grafo/canvas e anteprime in sola
+lettura. Vedi [ADR-011](docs/decisions/ADR-011-world-knowledge-and-search.it.md).
+
 ## Livelli
 
 ```
@@ -141,12 +154,9 @@ dentro una nuova feature; importa invece questi repository.
 
 ## Note: compromessi su ricerca e rendering
 
-- La **ricerca** è una semplice `LIKE` SQL su titolo/contenuto (vedi
-  `NoteRepositoryDrift.watchSearch`), non FTS5. Va bene alla scala di una
-  campagna da GM (centinaia, non milioni, di note); da rivedere con una tabella
-  virtuale FTS5 di Drift solo se il profiling mostra che serve davvero —
-  aggiungerla in seguito significa una nuova tabella virtuale accanto a quella
-  esistente, non una migrazione che rompe la compatibilità.
+- La **ricerca nell'elenco note** mantiene `LIKE` SQL su titolo/contenuto in
+  `NoteRepositoryDrift.watchSearch`. La ricerca globale usa l'indice FTS5
+  introdotto in R3, incluse voci del mondo e libreria SRD.
 - Il **rendering dell'anteprima** (`features/notes/presentation/note_preview.dart`)
   è un piccolo renderer artigianale riga per riga (titoli, elenchi puntati,
   caselle di controllo, grassetto/corsivo, `[[wikilinks]]` cliccabili), non un

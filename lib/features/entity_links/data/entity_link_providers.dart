@@ -15,7 +15,10 @@ final entityLinkRepositoryProvider = Provider<EntityLinkRepository>((ref) {
 final entityLookupRepositoryProvider = Provider<EntityLookupRepositoryDrift>((
   ref,
 ) {
-  return EntityLookupRepositoryDrift(ref.watch(appDatabaseProvider), locale: ref.watch(activeLocaleCodeProvider));
+  return EntityLookupRepositoryDrift(
+    ref.watch(appDatabaseProvider),
+    locale: ref.watch(activeLocaleCodeProvider),
+  );
 });
 
 /// Keyed by (targetType, targetId).
@@ -41,10 +44,10 @@ final allLinksForCampaignProvider =
           .watchAllForCampaign(campaignId);
     });
 
-/// Keyed by (entityType, entityId). One-shot — a label in a list doesn't
-/// need to stay subscribed for the entity's whole lifetime.
-final entityLookupProvider =
-    StreamProvider.family<EntityLookup?, (String, String)>((ref, entity) {
+/// Keyed by (entityType, entityId). Live titles and previews while mounted;
+/// the subscription is released when its last consumer disappears.
+final entityLookupProvider = StreamProvider.autoDispose
+    .family<EntityLookup?, (String, String)>((ref, entity) {
       return ref
           .watch(entityLookupRepositoryProvider)
           .watch(entity.$1, entity.$2);

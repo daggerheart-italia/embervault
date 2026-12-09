@@ -2,6 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/entity_types.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../srd_reference/presentation/srd_category_label.dart';
+
+String entityTypeLabel(AppLocalizations l, String type) => switch (type) {
+  'campaign' => l.campaignsTitle,
+  'note' => l.notesTitle,
+  'character' => l.charactersTitle,
+  'encounter' => l.encountersTitle,
+  'npc' => l.npcsTitle,
+  'location' => l.placesTitle,
+  'faction' => l.factionsTitle,
+  'adversary' => l.adversariesTabLabel,
+  'environment' => l.environmentsTabLabel,
+  _ => l.libraryTitle,
+};
+String entitySearchSubtitle(AppLocalizations l, String type, String value) =>
+    type == 'srdReference' ? srdCategoryLabel(l, value) : value;
 
 Color entityTypeColor(BuildContext context, String type) {
   final palette = AppPalette.of(context);
@@ -41,7 +58,9 @@ String? entityTypeRoute(String type, String id, String? campaignId) {
     case EntityTypes.note:
       return campaignId == null ? null : '/campaigns/$campaignId/notes/$id';
     case EntityTypes.character:
-      return campaignId == null ? null : '/campaigns/$campaignId/characters/${Uri.encodeComponent(id)}';
+      return campaignId == null
+          ? null
+          : '/campaigns/$campaignId/characters/${Uri.encodeComponent(id)}';
     case EntityTypes.encounter:
       return campaignId == null
           ? null
@@ -56,7 +75,9 @@ String? entityTypeRoute(String type, String id, String? campaignId) {
     case EntityTypes.location:
     case EntityTypes.faction:
       final kind = type == EntityTypes.location ? 'place' : type;
-      return campaignId == null ? null : '/campaigns/$campaignId/world/$kind/${Uri.encodeComponent(id)}';
+      return campaignId == null
+          ? null
+          : '/campaigns/$campaignId/world/$kind/${Uri.encodeComponent(id)}';
     default:
       return null;
   }

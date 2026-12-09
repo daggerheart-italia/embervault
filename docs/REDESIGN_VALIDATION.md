@@ -2,6 +2,9 @@
 
 # R0/R1 validation record
 
+R2/R3 verification is recorded at the end of this document. The results in
+this R0/R1 section describe that earlier scope.
+
 Date: 2026-12-07. Environment: Windows, Flutter 3.50.2 stable / Dart 3.14.2.
 
 ## Implementation
@@ -95,3 +98,49 @@ flutter run --profile -d windows -t tool/redesign_profile.dart --dart-define=COM
 Results are written to `build/redesign/profile-desktop.json` and
 `build/redesign/profile-phone.json`. The compact run is still a desktop GPU
 measurement. Debug/widget-test durations are never used as performance proof.
+
+## R2/R3 implementation and verification — 2026-12-09
+
+| Check | Result |
+|---|---|
+| Full suite, `flutter test --no-pub --concurrency=1` | 209 passed |
+| `flutter analyze --no-pub` | No issues found |
+| FTS, 10,000 notes, seven warm samples | 64.868–93.383 ms; conservative p95 93.383 ms, below 100 ms |
+| Windows debug build, `lib/main.dart` | Passed; `build/windows/x64/runner/Debug/embervault.exe` |
+| v8→v9 preservation, earlier migrations, export/import | Passed |
+| R2/R3 desktop/phone logical layouts, light/dark | Passed; eight screenshots inspected |
+| Physical Android/iOS device and mobile GPU | Not measured |
+
+Raw final-run logs: `build/redesign/full-tests.log`,
+`build/redesign/analyze.log`, `build/redesign/fts-benchmark.json`,
+`build/redesign/windows-build.log`.
+
+The campaign overview opens the additive workspace route. Tests cover three
+panes, resizing, editor retention, focusing existing tabs, legacy deep links,
+folders, launcher recents, campaign isolation and persistence reload. Compact
+windows show one pane and retain the saved split layout. Folders and filing
+are device-local organization, excluded from campaign exports.
+
+World entries now support typed properties and titled Markdown sections,
+including links, tags, graph/canvas lookup and campaign format v3 round trips.
+Migration tests preserve v8 IDs, text and timestamps and backfill the derived
+FTS5 index. Earlier migration and export formats remain supported. Invalid
+imported metadata is rejected before campaign insertion.
+
+The search benchmark inserts 10,000 notes, queries a common prefix matching
+all records, warms once and records seven repository calls with campaign scope.
+It includes SQLite ranking and result mapping. The maximum sample is the
+conservative p95 estimate for seven samples; the test keeps the 100 ms limit.
+Run without concurrent rendering or builds:
+
+```powershell
+flutter test --no-pub --concurrency=1 test/features/global_search/fts_search_test.dart
+```
+
+`test/features/world/world_ui_test.dart` exercises numeric validation, property
+and section persistence, repeated inline links, mouse previews, long-press
+sheets and workspace composition in both themes at 1600 × 1000 and 375 × 812.
+With `EMBERVAULT_SCREENSHOTS=1`, it writes eight R2/R3 images to
+`build/redesign/`. These are logical form factors on Windows, not physical
+Android/iOS device or mobile GPU verification. The R1 frame-time gap above
+remains open.

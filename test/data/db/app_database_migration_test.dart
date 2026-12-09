@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -165,6 +166,7 @@ void main() {
         VALUES ('env-1', 'Ancient Woods', 'Exploration', 'Dark forest', 'Lurk, trap', 'Bears, Wolves', '[]');
       ''');
 
+      completeLegacyTables(legacyDb, 5);
       legacyDb.execute('PRAGMA user_version = 5;');
       legacyDb.close();
 
@@ -272,6 +274,7 @@ void main() {
         INSERT INTO environments (id, name, type, source)
         VALUES ('srd:environment:abandoned-grove', 'Abandoned Grove', 'Exploration', 'builtin');
       ''');
+      completeLegacyTables(legacyDb, 6);
       legacyDb.execute('PRAGMA user_version = 6;');
       legacyDb.close();
 
@@ -292,4 +295,26 @@ void main() {
       expect(env.name, 'Abandoned Grove');
     },
   );
+}
+
+// The original focused fixtures only declared adversaries/environments. The
+// real v5/v6 database also had the campaign/note/character/SRD tables, which the
+// v9 full-text backfill must inspect. Retain the old table definitions above;
+// fill only absent tables from the committed v7 snapshot (unchanged in v7).
+void completeLegacyTables(sqlite3.Database database, int version) {
+  final snapshot =
+      jsonDecode(File('drift_schemas/drift_schema_v7.json').readAsStringSync())
+          as Map;
+  for (final entity in snapshot['fixed_sql'] as List) {
+    final name = entity['name'] as String;
+    if (version < 6 &&
+        ['adversary_translations', 'environment_translations'].contains(name)) {
+      continue;
+    }
+    for (final statement in entity['sql'] as List) {
+      if (statement['dialect'] == 'sqlite') {
+        database.execute(statement['sql'] as String);
+      }
+    }
+  }
 }

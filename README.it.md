@@ -25,6 +25,12 @@ database SQLite locale e non serve alcuna connessione di rete.
 
 ## Funzionalità
 
+- **Workspace campagna**: schede salvate, fino a tre pannelli ridimensionabili,
+  cartelle, filtri e launcher con ricerca. Nelle finestre compatte compare il
+  pannello attivo. Si apre dalla barra della panoramica campagna.
+- **Conoscenza del mondo**: proprietà tipizzate, sezioni Markdown, tag, relazioni,
+  anteprime mouse/touch e ricerca FTS5 anche nell'SRD. L'export comprende schede
+  e metadati del mondo; l'organizzazione del workspace resta sul dispositivo.
 - **Campagne**: crea, cambia e gestisci più campagne, ciascuna con la propria
   dashboard.
 - **Note**: note in Markdown con `[[link interni]]`, tag e ricerca.
@@ -38,7 +44,7 @@ database SQLite locale e non serve alcuna connessione di rete.
   drag & drop, menu contestuali, ricerca globale.
 - **Sistema di conoscenza**: backlink, Vista a grafo (globale e locale) e
   Story Canvas, costruiti su un grafo polimorfico di collegamenti tra entità.
-- **Voci del mondo**: PNG, Luoghi e Fazioni per campagna (CRUD di base).
+- **Voci del mondo**: PNG, Luoghi e Fazioni per campagna.
 - **Portabilità dei dati**: esportazione/importazione delle campagne (zip
   `.dhcampaign`) e backup locali automatici del database.
 - **Vista Giocatori**: vista in sola lettura dei personaggi di una campagna,
@@ -136,9 +142,6 @@ di ciascuna:
 Vedi [`ROADMAP.it.md`](ROADMAP.it.md). Le milestone originali (0–8) sono
 completate, ma questo non significa che l'app sia completa. Lacune note:
 
-- **Voci del mondo (PNG, Luoghi, Fazioni)**: solo CRUD di base. Mancano
-  collegamenti/tag/grafo, ricerca globale, inclusione nell'export/import delle
-  campagne e il selettore di entità.
 - **Immagini delle carte** (carte dominio, sottoclassi, origini, comunità,
   trasformazioni): non ancora disponibili. Restano aperte le questioni
   "incluse nell'app o scaricate" e i termini di ridistribuzione di Darrington
@@ -152,8 +155,6 @@ completate, ma questo non significa che l'app sia completa. Lacune note:
 - **Nessuna immagine/allegato**: `Campaigns.bannerImagePath` e
   `Characters.portraitPath` esistono nello schema ma nessuna funzione li
   imposta, quindi l'export delle campagne non include allegati.
-- **Ricerca globale**: non copre la Libreria (Avversari, Ambienti, riferimento
-  SRD), che ha solo la ricerca per scheda; la ricerca è `LIKE`, non FTS.
 - **Copertura SRD**: riflette l'SRD 1.x; l'SRD 2.0 non è incluso.
 
 ## Piattaforme supportate e download

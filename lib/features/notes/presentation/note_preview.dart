@@ -12,10 +12,14 @@ class NotePreview extends StatelessWidget {
     super.key,
     required this.content,
     required this.onWikilinkTap,
+    this.campaignId,
+    this.scrollable = true,
   });
 
   final String content;
   final ValueChanged<String> onWikilinkTap;
+  final String? campaignId;
+  final bool scrollable;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +35,12 @@ class NotePreview extends StatelessWidget {
       );
     }
 
+    if (!scrollable) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [for (final line in lines) _buildLine(context, line, theme)],
+      );
+    }
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [for (final line in lines) _buildLine(context, line, theme)],
@@ -110,13 +120,17 @@ class NotePreview extends StatelessWidget {
   }
 
   Widget _richText(BuildContext context, String text, TextStyle? style) {
-    return Text.rich(
-      TextSpan(
-        children: buildInlineSpans(
-          context: context,
-          text: text,
-          baseStyle: style,
-          onWikilinkTap: onWikilinkTap,
+    return LayoutBuilder(
+      builder: (context, constraints) => Text.rich(
+        TextSpan(
+          children: buildInlineSpans(
+            context: context,
+            text: text,
+            baseStyle: style,
+            onWikilinkTap: onWikilinkTap,
+            campaignId: campaignId,
+            maxLinkWidth: constraints.maxWidth,
+          ),
         ),
       ),
     );

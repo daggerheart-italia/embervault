@@ -3,7 +3,13 @@
 /// Canvas without each of those needing to know about every feature's
 /// domain model.
 class EntityLookup {
-  const EntityLookup({required this.name, required this.campaignId, this.description = '', this.thumbnailPath, this.category});
+  const EntityLookup({
+    required this.name,
+    required this.campaignId,
+    this.description = '',
+    this.thumbnailPath,
+    this.category,
+  });
 
   final String name;
   final String description;

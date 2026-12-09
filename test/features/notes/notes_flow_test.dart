@@ -4,7 +4,7 @@ import 'package:embervault/core/core_providers.dart';
 import 'package:embervault/core/window/app_window_manager.dart';
 import 'package:embervault/data/db/app_database.dart';
 import 'package:embervault/data/db/database_provider.dart';
-import 'package:flutter/gestures.dart';
+import 'package:embervault/features/notes/presentation/note_preview.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,38 +39,22 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
   }
 
-  // Tapping a `[[wikilink]]` span can't be done via `tester.tap(find.text(...))`:
-  // the whole line is one Text.rich widget, so `find.text` only matches the
-  // full concatenated line, and a tap at its center won't reliably land on
-  // one specific inline span. Invoke the span's recognizer directly instead.
-  void tapWikilink(WidgetTester tester, String title) {
-    TapGestureRecognizer? recognizer;
-    void visit(InlineSpan span) {
-      if (span is TextSpan) {
-        if (span.text == title && span.recognizer is TapGestureRecognizer) {
-          recognizer = span.recognizer as TapGestureRecognizer;
-        }
-        span.children?.forEach(visit);
-      }
-    }
-
-    for (final element in find.byType(Text).evaluate()) {
-      final widget = element.widget as Text;
-      final textSpan = widget.textSpan;
-      if (textSpan != null && textSpan.toPlainText().contains(title)) {
-        visit(textSpan);
-      }
-    }
-
-    expect(
-      recognizer,
-      isNotNull,
-      reason: 'no wikilink span found for "$title"',
+  // Campaign wikilinks are interactive inline widgets with peek support.
+  // Tap the real target, scoped away from the separate outgoing-links list.
+  Future<void> tapWikilink(WidgetTester tester, String title) async {
+    final link = find.descendant(
+      of: find.byType(NotePreview),
+      matching: find.text(title),
     );
-    recognizer!.onTap!();
+    expect(link, findsOneWidget);
+    await tester.tap(link);
   }
 
   testWidgets('link, tag and search notes end to end', (tester) async {
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 1));
+    });
     await pumpApp(tester);
 
     // Create a campaign and enter it.
@@ -109,7 +93,7 @@ void main() {
     // Switch to preview and follow the link to Silas.
     await tester.tap(find.byIcon(Icons.visibility_outlined));
     await tester.pumpAndSettle();
-    tapWikilink(tester, 'Silas');
+    await tapWikilink(tester, 'Silas');
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('noteTitleField')), findsOneWidget);
