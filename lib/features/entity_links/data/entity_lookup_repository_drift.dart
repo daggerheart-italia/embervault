@@ -13,7 +13,7 @@ class EntityLookupRepositoryDrift {
       {_db.campaigns},
     ),
     'note' => _LookupSource(
-      'SELECT r.title AS name, r.campaign_id, r.content_markdown AS description, NULL AS thumbnail FROM notes r WHERE r.id = ?',
+      'SELECT r.title AS name, r.campaign_id, r.content_markdown AS description, NULL AS thumbnail FROM notes r WHERE r.id = ? AND r.deleted_at IS NULL',
       {_db.notes},
     ),
     'character' => _LookupSource(
@@ -25,7 +25,7 @@ class EntityLookupRepositoryDrift {
       {_db.encounters},
     ),
     'npc' || 'location' || 'faction' => _LookupSource(
-      "SELECT r.name, r.campaign_id, r.description, NULL AS thumbnail FROM world_entries r WHERE r.id = ? AND r.kind = '${type == 'location' ? 'place' : type}'",
+      "SELECT r.name, r.campaign_id, r.description, NULL AS thumbnail FROM world_entries r WHERE r.id = ? AND r.deleted_at IS NULL AND r.kind = '${type == 'location' ? 'place' : type}'",
       {_db.worldEntries},
     ),
     'srdReference' => _LookupSource(
@@ -99,8 +99,8 @@ class EntityLookupRepositoryDrift {
     final rows = await _db
         .customSelect(
           '''
-      SELECT id, 'note' AS type, 0 AS priority FROM notes WHERE campaign_id = ? AND title = ? COLLATE NOCASE
-      UNION ALL SELECT id, CASE kind WHEN 'place' THEN 'location' ELSE kind END, 1 FROM world_entries WHERE campaign_id = ? AND name = ? COLLATE NOCASE
+      SELECT id, 'note' AS type, 0 AS priority FROM notes WHERE campaign_id = ? AND deleted_at IS NULL AND title = ? COLLATE NOCASE
+      UNION ALL SELECT id, CASE kind WHEN 'place' THEN 'location' ELSE kind END, 1 FROM world_entries WHERE campaign_id = ? AND deleted_at IS NULL AND name = ? COLLATE NOCASE
       UNION ALL SELECT id, 'character', 2 FROM characters WHERE campaign_id = ? AND name = ? COLLATE NOCASE
       UNION ALL SELECT id, 'encounter', 3 FROM encounters WHERE campaign_id = ? AND name = ? COLLATE NOCASE
       ORDER BY priority, id LIMIT 1

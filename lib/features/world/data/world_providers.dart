@@ -21,3 +21,9 @@ final worldEntriesProvider =
           .watch(worldEntryRepositoryProvider)
           .watch(args.campaignId, args.kind),
     );
+
+final trashedWorldEntriesProvider = StreamProvider.autoDispose
+    .family<List<WorldEntry>, String>(
+      (ref, campaignId) =>
+          ref.watch(worldEntryRepositoryProvider).watchTrashed(campaignId),
+    );

@@ -161,8 +161,12 @@ void main() {
       );
       expect((await other.select(other.entityTags).get()).length, 1);
       expect((await other.select(other.entityLinks).get()).length, 3);
-      await world.delete(npc.id);
+      await world.delete(npc.id); // soft delete: out of search, data kept
       expect(await search.search('Dawnward'), isEmpty);
+      await world.restore(npc.id);
+      expect(await search.search('Dawnward'), isNotEmpty);
+      await world.delete(npc.id);
+      await world.purge(npc.id);
       expect(await links.watchBacklinks('npc', npc.id).first, isEmpty);
       expect(await database.select(database.entityTags).get(), isEmpty);
       expect(await database.select(database.canvasNodes).get(), isEmpty);

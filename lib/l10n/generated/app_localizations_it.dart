@@ -208,7 +208,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deleteNoteTitle => 'Eliminare la nota?';
 
   @override
-  String get deleteNoteContent => 'L\'operazione non può essere annullata.';
+  String get deleteNoteContent =>
+      'Va nel cestino e viene eliminata definitivamente dopo 30 giorni.';
 
   @override
   String get noteNoLongerExists => 'Questa nota non esiste più.';
@@ -1328,4 +1329,71 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get timelineHint =>
       'Tieni premuto (o clic destro) su una riga per aggiungere un evento.';
+
+  @override
+  String get trashTitle => 'Cestino';
+
+  @override
+  String get trashEmpty => 'Il cestino è vuoto.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restano $count giorni',
+      one: 'Resta 1 giorno',
+      zero: 'Eliminato oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreFromTrash => 'Ripristina';
+
+  @override
+  String get deleteForever => 'Elimina definitivamente';
+
+  @override
+  String get deleteForeverTitle => 'Eliminare definitivamente?';
+
+  @override
+  String deleteForeverContent(String title) {
+    return '\"$title\" verrà rimosso in modo permanente, con i suoi collegamenti e la cronologia.';
+  }
+
+  @override
+  String get historyTitle => 'Cronologia';
+
+  @override
+  String get historyEmpty => 'Nessuna versione precedente.';
+
+  @override
+  String get historyRestore => 'Ripristina questa versione';
+
+  @override
+  String get historyRestored => 'Versione ripristinata.';
+
+  @override
+  String get historyIdentical => 'Identica al testo attuale.';
+
+  @override
+  String get subpageAdd => 'Nuova sottopagina';
+
+  @override
+  String get subpagesTitle => 'Sottopagine';
+
+  @override
+  String get noteMove => 'Sposta sotto…';
+
+  @override
+  String get noteMoveToTop => 'Primo livello';
+
+  @override
+  String get noteMoveInvalid =>
+      'Una nota non può essere spostata sotto sé stessa né oltre 5 livelli.';
+
+  @override
+  String get revisionDiffHint =>
+      'Le righe verdi tornano se ripristini, quelle rosse vengono rimosse.';
 }

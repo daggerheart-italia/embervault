@@ -22,6 +22,7 @@ class WorldEntry {
     required this.description,
     this.properties = const [],
     this.blocks = const [],
+    this.deletedAt,
   });
 
   final String id;
@@ -31,6 +32,9 @@ class WorldEntry {
   final String description;
   final List<WorldProperty> properties;
   final List<WorldBlock> blocks;
+
+  /// Set while the entry is in the trash.
+  final DateTime? deletedAt;
   String get entityType =>
       kind == WorldEntryKind.place ? 'location' : kind.name;
 }

@@ -12,6 +12,13 @@ class Notes extends Table {
   TextColumn get contentMarkdown => text().withDefault(const Constant(''))();
   BoolColumn get isPinned => boolean().withDefault(const Constant(false))();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
+
+  /// Set when the note is in the trash; null means active (ADR-015).
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  /// Parent note for subpages. No foreign key: the repository enforces depth,
+  /// cycles and re-parenting on delete.
+  TextColumn get parentId => text().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 

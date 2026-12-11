@@ -10,10 +10,10 @@ final workspaceCatalogProvider = StreamProvider.autoDispose
           .customSelect(
             '''
     SELECT id, 'campaign' AS type, name AS title, description, updated_at FROM campaigns WHERE id = ?
-    UNION ALL SELECT id, 'note', title, substr(content_markdown, 1, 160), updated_at FROM notes WHERE campaign_id = ?
+    UNION ALL SELECT id, 'note', title, substr(content_markdown, 1, 160), updated_at FROM notes WHERE campaign_id = ? AND deleted_at IS NULL
     UNION ALL SELECT id, 'character', name, class_name, updated_at FROM characters WHERE campaign_id = ?
     UNION ALL SELECT id, 'encounter', name, substr(description, 1, 160), created_at FROM encounters WHERE campaign_id = ?
-    UNION ALL SELECT id, CASE kind WHEN 'place' THEN 'location' ELSE kind END, name, substr(description, 1, 160), updated_at FROM world_entries WHERE campaign_id = ?
+    UNION ALL SELECT id, CASE kind WHEN 'place' THEN 'location' ELSE kind END, name, substr(description, 1, 160), updated_at FROM world_entries WHERE campaign_id = ? AND deleted_at IS NULL
     ORDER BY title COLLATE NOCASE
   ''',
             variables: [

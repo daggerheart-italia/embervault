@@ -196,6 +196,7 @@ Ogni documento è disponibile in inglese e in italiano.
 | ADR-012 Allegati gestiti | [en](docs/decisions/ADR-012-managed-attachments.md) | [it](docs/decisions/ADR-012-managed-attachments.it.md) |
 | ADR-013 Mappe con pin | [en](docs/decisions/ADR-013-maps-with-pins.md) | [it](docs/decisions/ADR-013-maps-with-pins.it.md) |
 | ADR-014 Cronologia e canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
+| ADR-015 Revisioni, cestino, sottopagine | [en](docs/decisions/ADR-015-revisions-trash-subpages.md) | [it](docs/decisions/ADR-015-revisions-trash-subpages.it.md) |
 | ADR-014 Cronologia e canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
 
 ## Licenza

@@ -11,7 +11,7 @@ import '../domain/campaign_import_result.dart';
 import '../domain/campaign_portability_exceptions.dart';
 import '../../world/domain/world_entry.dart';
 
-const _formatVersion = 6;
+const _formatVersion = 7;
 const _attachmentsDir = 'attachments/';
 const _dataFileName = 'data.json';
 
@@ -316,10 +316,31 @@ class CampaignPortabilityService {
             .into(_db.campaigns)
             .insert(db.Campaign.fromJson(campaignJson).toCompanion(false));
 
-        for (final row in _rows(data, 'notes')) {
+        // A note's parent must be in the same file; a dangling or cyclic
+        // parentId from a hand-edited file is dropped rather than imported.
+        final noteRows = [
+          for (final row in _rows(data, 'notes')) db.Note.fromJson(row),
+        ];
+        final noteIds = {for (final n in noteRows) n.id};
+        final parentOf = {for (final n in noteRows) n.id: n.parentId};
+        bool inCycle(String id) {
+          final seen = <String>{};
+          for (String? c = id; c != null; c = parentOf[c]) {
+            if (!seen.add(c)) return true;
+          }
+          return false;
+        }
+
+        for (final note in noteRows) {
+          final valid =
+              note.parentId == null ||
+              (noteIds.contains(note.parentId) && !inCycle(note.id));
           await _db
               .into(_db.notes)
-              .insert(db.Note.fromJson(row).toCompanion(false));
+              .insert(
+                (valid ? note : note.copyWith(parentId: const Value(null)))
+                    .toCompanion(false),
+              );
         }
         for (final row in worldRows) {
           await _db

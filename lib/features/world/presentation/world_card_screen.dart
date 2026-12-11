@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/design_system.dart';
 import '../domain/world_entry.dart';
@@ -36,6 +37,14 @@ class WorldCardScreen extends ConsumerWidget {
               appBar: AppBar(
                 title: Text(entry?.name ?? kind.title(l10n)),
                 actions: [
+                  if (entry != null)
+                    IconButton(
+                      tooltip: l10n.historyTitle,
+                      icon: const Icon(Icons.history),
+                      onPressed: () => context.push(
+                        '/campaigns/$campaignId/history/${entry.entityType}/${entry.id}',
+                      ),
+                    ),
                   if (entry != null)
                     IconButton(
                       tooltip: l10n.edit,

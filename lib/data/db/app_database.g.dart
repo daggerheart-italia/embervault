@@ -554,6 +554,28 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _parentIdMeta = const VerificationMeta(
+    'parentId',
+  );
+  @override
+  late final GeneratedColumn<String> parentId = GeneratedColumn<String>(
+    'parent_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -586,6 +608,8 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     contentMarkdown,
     isPinned,
     isFavorite,
+    deletedAt,
+    parentId,
     createdAt,
     updatedAt,
   ];
@@ -641,6 +665,18 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta),
       );
     }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('parent_id')) {
+      context.handle(
+        _parentIdMeta,
+        parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -686,6 +722,14 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         DriftSqlType.bool,
         data['${effectivePrefix}is_favorite'],
       )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      parentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_id'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -710,6 +754,13 @@ class Note extends DataClass implements Insertable<Note> {
   final String contentMarkdown;
   final bool isPinned;
   final bool isFavorite;
+
+  /// Set when the note is in the trash; null means active (ADR-015).
+  final DateTime? deletedAt;
+
+  /// Parent note for subpages. No foreign key: the repository enforces depth,
+  /// cycles and re-parenting on delete.
+  final String? parentId;
   final DateTime createdAt;
   final DateTime updatedAt;
   const Note({
@@ -719,6 +770,8 @@ class Note extends DataClass implements Insertable<Note> {
     required this.contentMarkdown,
     required this.isPinned,
     required this.isFavorite,
+    this.deletedAt,
+    this.parentId,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -731,6 +784,12 @@ class Note extends DataClass implements Insertable<Note> {
     map['content_markdown'] = Variable<String>(contentMarkdown);
     map['is_pinned'] = Variable<bool>(isPinned);
     map['is_favorite'] = Variable<bool>(isFavorite);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || parentId != null) {
+      map['parent_id'] = Variable<String>(parentId);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -744,6 +803,12 @@ class Note extends DataClass implements Insertable<Note> {
       contentMarkdown: Value(contentMarkdown),
       isPinned: Value(isPinned),
       isFavorite: Value(isFavorite),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      parentId: parentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentId),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -761,6 +826,8 @@ class Note extends DataClass implements Insertable<Note> {
       contentMarkdown: serializer.fromJson<String>(json['contentMarkdown']),
       isPinned: serializer.fromJson<bool>(json['isPinned']),
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      parentId: serializer.fromJson<String?>(json['parentId']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -775,6 +842,8 @@ class Note extends DataClass implements Insertable<Note> {
       'contentMarkdown': serializer.toJson<String>(contentMarkdown),
       'isPinned': serializer.toJson<bool>(isPinned),
       'isFavorite': serializer.toJson<bool>(isFavorite),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'parentId': serializer.toJson<String?>(parentId),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -787,6 +856,8 @@ class Note extends DataClass implements Insertable<Note> {
     String? contentMarkdown,
     bool? isPinned,
     bool? isFavorite,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<String?> parentId = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => Note(
@@ -796,6 +867,8 @@ class Note extends DataClass implements Insertable<Note> {
     contentMarkdown: contentMarkdown ?? this.contentMarkdown,
     isPinned: isPinned ?? this.isPinned,
     isFavorite: isFavorite ?? this.isFavorite,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    parentId: parentId.present ? parentId.value : this.parentId,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -813,6 +886,8 @@ class Note extends DataClass implements Insertable<Note> {
       isFavorite: data.isFavorite.present
           ? data.isFavorite.value
           : this.isFavorite,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      parentId: data.parentId.present ? data.parentId.value : this.parentId,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -827,6 +902,8 @@ class Note extends DataClass implements Insertable<Note> {
           ..write('contentMarkdown: $contentMarkdown, ')
           ..write('isPinned: $isPinned, ')
           ..write('isFavorite: $isFavorite, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('parentId: $parentId, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -841,6 +918,8 @@ class Note extends DataClass implements Insertable<Note> {
     contentMarkdown,
     isPinned,
     isFavorite,
+    deletedAt,
+    parentId,
     createdAt,
     updatedAt,
   );
@@ -854,6 +933,8 @@ class Note extends DataClass implements Insertable<Note> {
           other.contentMarkdown == this.contentMarkdown &&
           other.isPinned == this.isPinned &&
           other.isFavorite == this.isFavorite &&
+          other.deletedAt == this.deletedAt &&
+          other.parentId == this.parentId &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -865,6 +946,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
   final Value<String> contentMarkdown;
   final Value<bool> isPinned;
   final Value<bool> isFavorite;
+  final Value<DateTime?> deletedAt;
+  final Value<String?> parentId;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -875,6 +958,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.contentMarkdown = const Value.absent(),
     this.isPinned = const Value.absent(),
     this.isFavorite = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.parentId = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -886,6 +971,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.contentMarkdown = const Value.absent(),
     this.isPinned = const Value.absent(),
     this.isFavorite = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.parentId = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -898,6 +985,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Expression<String>? contentMarkdown,
     Expression<bool>? isPinned,
     Expression<bool>? isFavorite,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? parentId,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -909,6 +998,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
       if (contentMarkdown != null) 'content_markdown': contentMarkdown,
       if (isPinned != null) 'is_pinned': isPinned,
       if (isFavorite != null) 'is_favorite': isFavorite,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (parentId != null) 'parent_id': parentId,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -922,6 +1013,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Value<String>? contentMarkdown,
     Value<bool>? isPinned,
     Value<bool>? isFavorite,
+    Value<DateTime?>? deletedAt,
+    Value<String?>? parentId,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -933,6 +1026,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
       contentMarkdown: contentMarkdown ?? this.contentMarkdown,
       isPinned: isPinned ?? this.isPinned,
       isFavorite: isFavorite ?? this.isFavorite,
+      deletedAt: deletedAt ?? this.deletedAt,
+      parentId: parentId ?? this.parentId,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -960,6 +1055,12 @@ class NotesCompanion extends UpdateCompanion<Note> {
     if (isFavorite.present) {
       map['is_favorite'] = Variable<bool>(isFavorite.value);
     }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (parentId.present) {
+      map['parent_id'] = Variable<String>(parentId.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -981,6 +1082,8 @@ class NotesCompanion extends UpdateCompanion<Note> {
           ..write('contentMarkdown: $contentMarkdown, ')
           ..write('isPinned: $isPinned, ')
           ..write('isFavorite: $isFavorite, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('parentId: $parentId, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -10311,6 +10414,17 @@ class $WorldEntriesTable extends WorldEntries
     requiredDuringInsert: false,
     defaultValue: const Constant('[]'),
   );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -10344,6 +10458,7 @@ class $WorldEntriesTable extends WorldEntries
     description,
     propertiesJson,
     blocksJson,
+    deletedAt,
     createdAt,
     updatedAt,
   ];
@@ -10410,6 +10525,12 @@ class $WorldEntriesTable extends WorldEntries
         blocksJson.isAcceptableOrUnknown(data['blocks_json']!, _blocksJsonMeta),
       );
     }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -10459,6 +10580,10 @@ class $WorldEntriesTable extends WorldEntries
         DriftSqlType.string,
         data['${effectivePrefix}blocks_json'],
       )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -10484,6 +10609,9 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
   final String description;
   final String propertiesJson;
   final String blocksJson;
+
+  /// Set when the entry is in the trash; null means active (ADR-015).
+  final DateTime? deletedAt;
   final DateTime createdAt;
   final DateTime updatedAt;
   const WorldEntryRow({
@@ -10494,6 +10622,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     required this.description,
     required this.propertiesJson,
     required this.blocksJson,
+    this.deletedAt,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -10507,6 +10636,9 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     map['description'] = Variable<String>(description);
     map['properties_json'] = Variable<String>(propertiesJson);
     map['blocks_json'] = Variable<String>(blocksJson);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -10521,6 +10653,9 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       description: Value(description),
       propertiesJson: Value(propertiesJson),
       blocksJson: Value(blocksJson),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -10539,6 +10674,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       description: serializer.fromJson<String>(json['description']),
       propertiesJson: serializer.fromJson<String>(json['propertiesJson']),
       blocksJson: serializer.fromJson<String>(json['blocksJson']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -10554,6 +10690,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       'description': serializer.toJson<String>(description),
       'propertiesJson': serializer.toJson<String>(propertiesJson),
       'blocksJson': serializer.toJson<String>(blocksJson),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -10567,6 +10704,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     String? description,
     String? propertiesJson,
     String? blocksJson,
+    Value<DateTime?> deletedAt = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => WorldEntryRow(
@@ -10577,6 +10715,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     description: description ?? this.description,
     propertiesJson: propertiesJson ?? this.propertiesJson,
     blocksJson: blocksJson ?? this.blocksJson,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -10597,6 +10736,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       blocksJson: data.blocksJson.present
           ? data.blocksJson.value
           : this.blocksJson,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -10612,6 +10752,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
           ..write('description: $description, ')
           ..write('propertiesJson: $propertiesJson, ')
           ..write('blocksJson: $blocksJson, ')
+          ..write('deletedAt: $deletedAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -10627,6 +10768,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     description,
     propertiesJson,
     blocksJson,
+    deletedAt,
     createdAt,
     updatedAt,
   );
@@ -10641,6 +10783,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
           other.description == this.description &&
           other.propertiesJson == this.propertiesJson &&
           other.blocksJson == this.blocksJson &&
+          other.deletedAt == this.deletedAt &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -10653,6 +10796,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
   final Value<String> description;
   final Value<String> propertiesJson;
   final Value<String> blocksJson;
+  final Value<DateTime?> deletedAt;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -10664,6 +10808,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     this.description = const Value.absent(),
     this.propertiesJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
+    this.deletedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -10676,6 +10821,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     this.description = const Value.absent(),
     this.propertiesJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
+    this.deletedAt = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -10690,6 +10836,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     Expression<String>? description,
     Expression<String>? propertiesJson,
     Expression<String>? blocksJson,
+    Expression<DateTime>? deletedAt,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -10702,6 +10849,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
       if (description != null) 'description': description,
       if (propertiesJson != null) 'properties_json': propertiesJson,
       if (blocksJson != null) 'blocks_json': blocksJson,
+      if (deletedAt != null) 'deleted_at': deletedAt,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -10716,6 +10864,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     Value<String>? description,
     Value<String>? propertiesJson,
     Value<String>? blocksJson,
+    Value<DateTime?>? deletedAt,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -10728,6 +10877,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
       description: description ?? this.description,
       propertiesJson: propertiesJson ?? this.propertiesJson,
       blocksJson: blocksJson ?? this.blocksJson,
+      deletedAt: deletedAt ?? this.deletedAt,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -10758,6 +10908,9 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     if (blocksJson.present) {
       map['blocks_json'] = Variable<String>(blocksJson.value);
     }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -10780,6 +10933,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
           ..write('description: $description, ')
           ..write('propertiesJson: $propertiesJson, ')
           ..write('blocksJson: $blocksJson, ')
+          ..write('deletedAt: $deletedAt, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -12959,6 +13113,474 @@ class TimelineEventsCompanion extends UpdateCompanion<TimelineEventRow> {
   }
 }
 
+class $RevisionsTable extends Revisions
+    with TableInfo<$RevisionsTable, RevisionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RevisionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES campaigns (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _ownerTypeMeta = const VerificationMeta(
+    'ownerType',
+  );
+  @override
+  late final GeneratedColumn<String> ownerType = GeneratedColumn<String>(
+    'owner_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contentMarkdownMeta = const VerificationMeta(
+    'contentMarkdown',
+  );
+  @override
+  late final GeneratedColumn<String> contentMarkdown = GeneratedColumn<String>(
+    'content_markdown',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    campaignId,
+    ownerType,
+    ownerId,
+    title,
+    contentMarkdown,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'revisions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RevisionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('owner_type')) {
+      context.handle(
+        _ownerTypeMeta,
+        ownerType.isAcceptableOrUnknown(data['owner_type']!, _ownerTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerTypeMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('content_markdown')) {
+      context.handle(
+        _contentMarkdownMeta,
+        contentMarkdown.isAcceptableOrUnknown(
+          data['content_markdown']!,
+          _contentMarkdownMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  RevisionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RevisionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      ownerType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_type'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      contentMarkdown: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content_markdown'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RevisionsTable createAlias(String alias) {
+    return $RevisionsTable(attachedDatabase, alias);
+  }
+}
+
+class RevisionRow extends DataClass implements Insertable<RevisionRow> {
+  final String id;
+  final String campaignId;
+  final String ownerType;
+  final String ownerId;
+  final String title;
+  final String contentMarkdown;
+
+  /// Start of the 5-minute window this revision coalesces edits into.
+  final DateTime createdAt;
+  const RevisionRow({
+    required this.id,
+    required this.campaignId,
+    required this.ownerType,
+    required this.ownerId,
+    required this.title,
+    required this.contentMarkdown,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['campaign_id'] = Variable<String>(campaignId);
+    map['owner_type'] = Variable<String>(ownerType);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['title'] = Variable<String>(title);
+    map['content_markdown'] = Variable<String>(contentMarkdown);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  RevisionsCompanion toCompanion(bool nullToAbsent) {
+    return RevisionsCompanion(
+      id: Value(id),
+      campaignId: Value(campaignId),
+      ownerType: Value(ownerType),
+      ownerId: Value(ownerId),
+      title: Value(title),
+      contentMarkdown: Value(contentMarkdown),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory RevisionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RevisionRow(
+      id: serializer.fromJson<String>(json['id']),
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      ownerType: serializer.fromJson<String>(json['ownerType']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      title: serializer.fromJson<String>(json['title']),
+      contentMarkdown: serializer.fromJson<String>(json['contentMarkdown']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'campaignId': serializer.toJson<String>(campaignId),
+      'ownerType': serializer.toJson<String>(ownerType),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'title': serializer.toJson<String>(title),
+      'contentMarkdown': serializer.toJson<String>(contentMarkdown),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  RevisionRow copyWith({
+    String? id,
+    String? campaignId,
+    String? ownerType,
+    String? ownerId,
+    String? title,
+    String? contentMarkdown,
+    DateTime? createdAt,
+  }) => RevisionRow(
+    id: id ?? this.id,
+    campaignId: campaignId ?? this.campaignId,
+    ownerType: ownerType ?? this.ownerType,
+    ownerId: ownerId ?? this.ownerId,
+    title: title ?? this.title,
+    contentMarkdown: contentMarkdown ?? this.contentMarkdown,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  RevisionRow copyWithCompanion(RevisionsCompanion data) {
+    return RevisionRow(
+      id: data.id.present ? data.id.value : this.id,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      ownerType: data.ownerType.present ? data.ownerType.value : this.ownerType,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      title: data.title.present ? data.title.value : this.title,
+      contentMarkdown: data.contentMarkdown.present
+          ? data.contentMarkdown.value
+          : this.contentMarkdown,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RevisionRow(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('ownerType: $ownerType, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('title: $title, ')
+          ..write('contentMarkdown: $contentMarkdown, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    campaignId,
+    ownerType,
+    ownerId,
+    title,
+    contentMarkdown,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RevisionRow &&
+          other.id == this.id &&
+          other.campaignId == this.campaignId &&
+          other.ownerType == this.ownerType &&
+          other.ownerId == this.ownerId &&
+          other.title == this.title &&
+          other.contentMarkdown == this.contentMarkdown &&
+          other.createdAt == this.createdAt);
+}
+
+class RevisionsCompanion extends UpdateCompanion<RevisionRow> {
+  final Value<String> id;
+  final Value<String> campaignId;
+  final Value<String> ownerType;
+  final Value<String> ownerId;
+  final Value<String> title;
+  final Value<String> contentMarkdown;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const RevisionsCompanion({
+    this.id = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.ownerType = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.contentMarkdown = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RevisionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String campaignId,
+    required String ownerType,
+    required String ownerId,
+    required String title,
+    this.contentMarkdown = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : campaignId = Value(campaignId),
+       ownerType = Value(ownerType),
+       ownerId = Value(ownerId),
+       title = Value(title);
+  static Insertable<RevisionRow> custom({
+    Expression<String>? id,
+    Expression<String>? campaignId,
+    Expression<String>? ownerType,
+    Expression<String>? ownerId,
+    Expression<String>? title,
+    Expression<String>? contentMarkdown,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (ownerType != null) 'owner_type': ownerType,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (title != null) 'title': title,
+      if (contentMarkdown != null) 'content_markdown': contentMarkdown,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RevisionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? campaignId,
+    Value<String>? ownerType,
+    Value<String>? ownerId,
+    Value<String>? title,
+    Value<String>? contentMarkdown,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return RevisionsCompanion(
+      id: id ?? this.id,
+      campaignId: campaignId ?? this.campaignId,
+      ownerType: ownerType ?? this.ownerType,
+      ownerId: ownerId ?? this.ownerId,
+      title: title ?? this.title,
+      contentMarkdown: contentMarkdown ?? this.contentMarkdown,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (ownerType.present) {
+      map['owner_type'] = Variable<String>(ownerType.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (contentMarkdown.present) {
+      map['content_markdown'] = Variable<String>(contentMarkdown.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RevisionsCompanion(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('ownerType: $ownerType, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('title: $title, ')
+          ..write('contentMarkdown: $contentMarkdown, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -12989,6 +13611,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MapPinsTable mapPins = $MapPinsTable(this);
   late final $TimelineTracksTable timelineTracks = $TimelineTracksTable(this);
   late final $TimelineEventsTable timelineEvents = $TimelineEventsTable(this);
+  late final $RevisionsTable revisions = $RevisionsTable(this);
+  late final Index revisionsOwner = Index(
+    'revisions_owner',
+    'CREATE INDEX revisions_owner ON revisions (owner_type, owner_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -13017,6 +13644,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     mapPins,
     timelineTracks,
     timelineEvents,
+    revisions,
+    revisionsOwner,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -13210,6 +13839,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('timeline_events', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'campaigns',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('revisions', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -13509,6 +14145,24 @@ final class $$CampaignsTableReferences
     ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_timelineTracksRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$RevisionsTable, List<RevisionRow>>
+  _revisionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.revisions,
+    aliasName: 'campaigns__id__revisions__campaign_id',
+  );
+
+  $$RevisionsTableProcessedTableManager get revisionsRefs {
+    final manager = $$RevisionsTableTableManager(
+      $_db,
+      $_db.revisions,
+    ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_revisionsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -13925,6 +14579,31 @@ class $$CampaignsTableFilterComposer
           }) => $$TimelineTracksTableFilterComposer(
             $db: $db,
             $table: $db.timelineTracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> revisionsRefs(
+    Expression<bool> Function($$RevisionsTableFilterComposer f) f,
+  ) {
+    final $$RevisionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.revisions,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RevisionsTableFilterComposer(
+            $db: $db,
+            $table: $db.revisions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -14388,6 +15067,31 @@ class $$CampaignsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> revisionsRefs<T extends Object>(
+    Expression<T> Function($$RevisionsTableAnnotationComposer a) f,
+  ) {
+    final $$RevisionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.revisions,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RevisionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.revisions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CampaignsTableTableManager
@@ -14419,6 +15123,7 @@ class $$CampaignsTableTableManager
             bool attachmentsRefs,
             bool campaignMapsRefs,
             bool timelineTracksRefs,
+            bool revisionsRefs,
           })
         > {
   $$CampaignsTableTableManager(_$AppDatabase db, $CampaignsTable table)
@@ -14497,6 +15202,7 @@ class $$CampaignsTableTableManager
                 attachmentsRefs = false,
                 campaignMapsRefs = false,
                 timelineTracksRefs = false,
+                revisionsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -14516,6 +15222,7 @@ class $$CampaignsTableTableManager
                     if (attachmentsRefs) db.attachments,
                     if (campaignMapsRefs) db.campaignMaps,
                     if (timelineTracksRefs) db.timelineTracks,
+                    if (revisionsRefs) db.revisions,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -14820,6 +15527,26 @@ class $$CampaignsTableTableManager
                           referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
+                      if (revisionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Campaign,
+                          $CampaignsTable,
+                          RevisionRow,
+                          $RevisionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CampaignsTableReferences
+                              ._revisionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CampaignsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).revisionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -14856,6 +15583,7 @@ typedef $$CampaignsTableProcessedTableManager =
         bool attachmentsRefs,
         bool campaignMapsRefs,
         bool timelineTracksRefs,
+        bool revisionsRefs,
       })
     >;
 typedef $$NotesTableCreateCompanionBuilder =
@@ -14866,6 +15594,8 @@ typedef $$NotesTableCreateCompanionBuilder =
       Value<String> contentMarkdown,
       Value<bool> isPinned,
       Value<bool> isFavorite,
+      Value<DateTime?> deletedAt,
+      Value<String?> parentId,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -14878,6 +15608,8 @@ typedef $$NotesTableUpdateCompanionBuilder =
       Value<String> contentMarkdown,
       Value<bool> isPinned,
       Value<bool> isFavorite,
+      Value<DateTime?> deletedAt,
+      Value<String?> parentId,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -14954,6 +15686,16 @@ class $$NotesTableFilterComposer extends Composer<_$AppDatabase, $NotesTable> {
 
   ColumnFilters<bool> get isFavorite => $composableBuilder(
     column: $table.isFavorite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get parentId => $composableBuilder(
+    column: $table.parentId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15050,6 +15792,16 @@ class $$NotesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get parentId => $composableBuilder(
+    column: $table.parentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -15111,6 +15863,12 @@ class $$NotesTableAnnotationComposer
     column: $table.isFavorite,
     builder: (column) => column,
   );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get parentId =>
+      $composableBuilder(column: $table.parentId, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -15201,6 +15959,8 @@ class $$NotesTableTableManager
                 Value<String> contentMarkdown = const Value.absent(),
                 Value<bool> isPinned = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -15211,6 +15971,8 @@ class $$NotesTableTableManager
                 contentMarkdown: contentMarkdown,
                 isPinned: isPinned,
                 isFavorite: isFavorite,
+                deletedAt: deletedAt,
+                parentId: parentId,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -15223,6 +15985,8 @@ class $$NotesTableTableManager
                 Value<String> contentMarkdown = const Value.absent(),
                 Value<bool> isPinned = const Value.absent(),
                 Value<bool> isFavorite = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -15233,6 +15997,8 @@ class $$NotesTableTableManager
                 contentMarkdown: contentMarkdown,
                 isPinned: isPinned,
                 isFavorite: isFavorite,
+                deletedAt: deletedAt,
+                parentId: parentId,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -23013,6 +23779,7 @@ typedef $$WorldEntriesTableCreateCompanionBuilder =
       Value<String> description,
       Value<String> propertiesJson,
       Value<String> blocksJson,
+      Value<DateTime?> deletedAt,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -23026,6 +23793,7 @@ typedef $$WorldEntriesTableUpdateCompanionBuilder =
       Value<String> description,
       Value<String> propertiesJson,
       Value<String> blocksJson,
+      Value<DateTime?> deletedAt,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -23089,6 +23857,11 @@ class $$WorldEntriesTableFilterComposer
 
   ColumnFilters<String> get blocksJson => $composableBuilder(
     column: $table.blocksJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -23165,6 +23938,11 @@ class $$WorldEntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -23232,6 +24010,9 @@ class $$WorldEntriesTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
@@ -23297,6 +24078,7 @@ class $$WorldEntriesTableTableManager
                 Value<String> description = const Value.absent(),
                 Value<String> propertiesJson = const Value.absent(),
                 Value<String> blocksJson = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -23308,6 +24090,7 @@ class $$WorldEntriesTableTableManager
                 description: description,
                 propertiesJson: propertiesJson,
                 blocksJson: blocksJson,
+                deletedAt: deletedAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -23321,6 +24104,7 @@ class $$WorldEntriesTableTableManager
                 Value<String> description = const Value.absent(),
                 Value<String> propertiesJson = const Value.absent(),
                 Value<String> blocksJson = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -23332,6 +24116,7 @@ class $$WorldEntriesTableTableManager
                 description: description,
                 propertiesJson: propertiesJson,
                 blocksJson: blocksJson,
+                deletedAt: deletedAt,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -25344,6 +26129,363 @@ typedef $$TimelineEventsTableProcessedTableManager =
       TimelineEventRow,
       PrefetchHooks Function({bool trackId})
     >;
+typedef $$RevisionsTableCreateCompanionBuilder =
+    RevisionsCompanion Function({
+      Value<String> id,
+      required String campaignId,
+      required String ownerType,
+      required String ownerId,
+      required String title,
+      Value<String> contentMarkdown,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$RevisionsTableUpdateCompanionBuilder =
+    RevisionsCompanion Function({
+      Value<String> id,
+      Value<String> campaignId,
+      Value<String> ownerType,
+      Value<String> ownerId,
+      Value<String> title,
+      Value<String> contentMarkdown,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$RevisionsTableReferences
+    extends BaseReferences<_$AppDatabase, $RevisionsTable, RevisionRow> {
+  $$RevisionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CampaignsTable _campaignIdTable(_$AppDatabase db) =>
+      db.campaigns.createAlias('revisions__campaign_id__campaigns__id');
+
+  $$CampaignsTableProcessedTableManager get campaignId {
+    final $_column = $_itemColumn<String>('campaign_id')!;
+
+    final manager = $$CampaignsTableTableManager(
+      $_db,
+      $_db.campaigns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_campaignIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$RevisionsTableFilterComposer
+    extends Composer<_$AppDatabase, $RevisionsTable> {
+  $$RevisionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerType => $composableBuilder(
+    column: $table.ownerType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contentMarkdown => $composableBuilder(
+    column: $table.contentMarkdown,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CampaignsTableFilterComposer get campaignId {
+    final $$CampaignsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableFilterComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RevisionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RevisionsTable> {
+  $$RevisionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerType => $composableBuilder(
+    column: $table.ownerType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get contentMarkdown => $composableBuilder(
+    column: $table.contentMarkdown,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CampaignsTableOrderingComposer get campaignId {
+    final $$CampaignsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableOrderingComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RevisionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RevisionsTable> {
+  $$RevisionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerType =>
+      $composableBuilder(column: $table.ownerType, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get contentMarkdown => $composableBuilder(
+    column: $table.contentMarkdown,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$CampaignsTableAnnotationComposer get campaignId {
+    final $$CampaignsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$RevisionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RevisionsTable,
+          RevisionRow,
+          $$RevisionsTableFilterComposer,
+          $$RevisionsTableOrderingComposer,
+          $$RevisionsTableAnnotationComposer,
+          $$RevisionsTableCreateCompanionBuilder,
+          $$RevisionsTableUpdateCompanionBuilder,
+          (RevisionRow, $$RevisionsTableReferences),
+          RevisionRow,
+          PrefetchHooks Function({bool campaignId})
+        > {
+  $$RevisionsTableTableManager(_$AppDatabase db, $RevisionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RevisionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RevisionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RevisionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> campaignId = const Value.absent(),
+                Value<String> ownerType = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> contentMarkdown = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RevisionsCompanion(
+                id: id,
+                campaignId: campaignId,
+                ownerType: ownerType,
+                ownerId: ownerId,
+                title: title,
+                contentMarkdown: contentMarkdown,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String campaignId,
+                required String ownerType,
+                required String ownerId,
+                required String title,
+                Value<String> contentMarkdown = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RevisionsCompanion.insert(
+                id: id,
+                campaignId: campaignId,
+                ownerType: ownerType,
+                ownerId: ownerId,
+                title: title,
+                contentMarkdown: contentMarkdown,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RevisionsTable, RevisionRow>(table),
+                  $$RevisionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({campaignId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (campaignId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.campaignId,
+                                referencedTable: $$RevisionsTableReferences
+                                    ._campaignIdTable(db),
+                                referencedColumn: $$RevisionsTableReferences
+                                    ._campaignIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$RevisionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RevisionsTable,
+      RevisionRow,
+      $$RevisionsTableFilterComposer,
+      $$RevisionsTableOrderingComposer,
+      $$RevisionsTableAnnotationComposer,
+      $$RevisionsTableCreateCompanionBuilder,
+      $$RevisionsTableUpdateCompanionBuilder,
+      (RevisionRow, $$RevisionsTableReferences),
+      RevisionRow,
+      PrefetchHooks Function({bool campaignId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -25396,4 +26538,6 @@ class $AppDatabaseManager {
       $$TimelineTracksTableTableManager(_db, _db.timelineTracks);
   $$TimelineEventsTableTableManager get timelineEvents =>
       $$TimelineEventsTableTableManager(_db, _db.timelineEvents);
+  $$RevisionsTableTableManager get revisions =>
+      $$RevisionsTableTableManager(_db, _db.revisions);
 }

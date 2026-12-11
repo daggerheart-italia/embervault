@@ -152,6 +152,7 @@ F9, F10. Colored tracks, pill events, "+N" clusters, zoom/fit; canvas with image
 ### R7 — Revisions, trash, subpages (M)
 F11, F12. History with diff and restore, soft-delete, hierarchy with breadcrumbs, per-category counts.
 **Acceptance:** idempotent restore; migration tested.
+**Status (2026-12-11):** implemented: schema v13, revisions with diff and restore, trash with 30-day purge, subpages with breadcrumbs, export v7; tested (folding window, 50-revision cap, idempotent restore, trash in lists and search, purge cascade, depth/cycle rules, migration, round trip, tampered import). Per-category counts exclude trashed items. Revisions cover notes and world entries only; the screens were not tried by hand. See [ADR-015](decisions/ADR-015-revisions-trash-subpages.md).
 
 ### R8 — Sharing and export (M)
 F13, F14. Markdown export and read-only HTML wiki (hero, grid, filters, search), "GM only" flag, Player View in a separate OS window.

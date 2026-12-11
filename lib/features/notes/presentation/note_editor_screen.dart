@@ -12,12 +12,14 @@ import '../../entity_links/presentation/entity_links_section.dart';
 import '../../entity_links/presentation/entity_wikilink.dart';
 import '../data/note_link_sync.dart';
 import '../data/note_providers.dart';
+import 'note_hierarchy_bar.dart';
 import '../domain/note.dart';
+import '../domain/note_repository.dart';
 import '../domain/wikilink.dart';
 import 'entity_tags_editor.dart';
 import 'note_preview.dart';
 
-enum _NoteAction { pin, favorite, delete }
+enum _NoteAction { pin, favorite, subpage, move, history, delete }
 
 class NoteEditorScreen extends ConsumerStatefulWidget {
   const NoteEditorScreen({
@@ -225,6 +227,14 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
                               widget.noteId,
                               isFavorite: !note.isFavorite,
                             );
+                      case _NoteAction.subpage:
+                        _newSubpage(note);
+                      case _NoteAction.move:
+                        _move(note);
+                      case _NoteAction.history:
+                        context.push(
+                          '/campaigns/${widget.campaignId}/history/note/${note.id}',
+                        );
                       case _NoteAction.delete:
                         _confirmDelete();
                     }
@@ -245,6 +255,18 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
                       ),
                     ),
                     PopupMenuItem(
+                      value: _NoteAction.subpage,
+                      child: Text(l10n.subpageAdd),
+                    ),
+                    PopupMenuItem(
+                      value: _NoteAction.move,
+                      child: Text(l10n.noteMove),
+                    ),
+                    PopupMenuItem(
+                      value: _NoteAction.history,
+                      child: Text(l10n.historyTitle),
+                    ),
+                    PopupMenuItem(
                       value: _NoteAction.delete,
                       child: Text(l10n.deleteNoteTooltip),
                     ),
@@ -259,6 +281,7 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
               const SizedBox(width: 8),
             ],
           ),
+          NoteHierarchyBar(campaignId: widget.campaignId, note: note),
           Expanded(
             child: _isPreview
                 ? NotePreview(
@@ -320,6 +343,46 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _newSubpage(Note parent) async {
+    final created = await ref
+        .read(noteRepositoryProvider)
+        .create(campaignId: widget.campaignId, title: '', parentId: parent.id);
+    if (mounted) {
+      context.go('/campaigns/${widget.campaignId}/notes/${created.id}');
+    }
+  }
+
+  Future<void> _move(Note note) async {
+    final l10n = AppLocalizations.of(context)!;
+    final repo = ref.read(noteRepositoryProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    final all =
+        ref.read(notesForCampaignProvider(widget.campaignId)).value ?? const [];
+    final picked = await showDialog<Object?>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(l10n.noteMove),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(context, ''),
+            child: Text(l10n.noteMoveToTop),
+          ),
+          for (final n in all.where((n) => n.id != note.id))
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(context, n.id),
+              child: Text(n.title.isEmpty ? l10n.untitledNote : n.title),
+            ),
+        ],
+      ),
+    );
+    if (picked == null) return;
+    try {
+      await repo.setParent(note.id, (picked as String).isEmpty ? null : picked);
+    } on InvalidNoteParentException {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.noteMoveInvalid)));
+    }
   }
 
   Future<void> _confirmDelete() async {

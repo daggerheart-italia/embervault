@@ -153,6 +153,7 @@ F9, F10. Tracce colorate, eventi a pillola, cluster "+N", zoom/fit; canvas con i
 ### R7 — Revisioni, cestino, sottopagine (M)
 F11, F12. Storico con diff e ripristino, soft-delete, gerarchia con breadcrumb, conteggi per categoria.
 **Accettazione:** ripristino idempotente; migrazione testata.
+**Stato (2026-12-11):** implementata: schema v13, revisioni con diff e ripristino, cestino con eliminazione dopo 30 giorni, sottopagine con breadcrumb, export v7; testata (finestra di fusione, limite di 50 revisioni, ripristino idempotente, cestino in elenchi e ricerca, eliminazione a cascata, regole di profondità e cicli, migrazione, round trip, import manomesso). I conteggi per categoria escludono gli elementi nel cestino. Le revisioni coprono solo note e voci del mondo; le schermate non sono state provate a mano. Vedi [ADR-015](decisions/ADR-015-revisions-trash-subpages.it.md).
 
 ### R8 — Condivisione ed export (M)
 F13, F14. Export Markdown e wiki HTML read-only (hero, griglia, filtri, ricerca), contrassegno "solo GM", Vista Giocatori su finestra OS separata.

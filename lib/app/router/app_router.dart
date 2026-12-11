@@ -17,6 +17,8 @@ import '../../features/graph_view/presentation/graph_screen.dart';
 import '../../features/library/presentation/library_screen.dart';
 import '../../features/library/presentation/library_entry_screen.dart';
 import '../../features/notes/presentation/note_editor_screen.dart';
+import '../../features/revisions/presentation/history_screen.dart';
+import '../../features/trash/presentation/trash_screen.dart';
 import '../../features/notes/presentation/notes_list_screen.dart';
 import '../../features/player_view/presentation/player_view_screen.dart';
 import '../../features/sessions/presentation/session_mode_screen.dart';
@@ -80,6 +82,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             'workspace-${state.pathParameters['id']}',
                           ),
                           campaignId: state.pathParameters['id']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'trash',
+                        builder: (context, state) => TrashScreen(
+                          campaignId: state.pathParameters['id']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'history/:ownerType/:ownerId',
+                        builder: (context, state) => HistoryScreen(
+                          ownerType: state.pathParameters['ownerType']!,
+                          ownerId: state.pathParameters['ownerId']!,
                         ),
                       ),
                       GoRoute(

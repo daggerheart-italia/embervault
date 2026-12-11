@@ -32,7 +32,15 @@ abstract final class SearchIndex {
           "SELECT sql FROM sqlite_master WHERE name = 'search_documents'",
         )
         .get();
+    final notesTrigger = await db
+        .customSelect(
+          "SELECT sql FROM sqlite_master WHERE name = 'search_notes_update'",
+        )
+        .get();
     if (!columns.any((row) => row.read<String>('name') == 'canonical_key') ||
+        notesTrigger.any(
+          (r) => !r.read<String>('sql').contains('deleted_at'),
+        ) ||
         definition.any(
           (row) => row.read<String>('sql').contains('entity_type UNINDEXED'),
         )) {
@@ -71,21 +79,26 @@ abstract final class SearchIndex {
     for (var index = 0; index < _sources.length; index++) {
       final source = _sources[index];
       final offset = (index + 1) * stride;
+      // Trashed rows are not indexed, so a soft delete is an UPDATE that drops
+      // the document and a restore re-adds it (ADR-015).
+      final active = source.filter == null ? '' : ' AND ${source.filter}';
       final columns =
           'rowid, entity_type, entity_id, campaign_id, locale, title, body, subtitle, canonical_key';
       final select =
           '''SELECT $offset + r.rowid, ${source.type}, ${source.id},
         ${source.campaign}, ${source.locale}, ${source.title}, ${source.body}, ${source.subtitle}, ${source.canonical ?? source.id}
         FROM ${source.table} r''';
-      await db.customStatement('INSERT INTO $table ($columns) $select');
+      await db.customStatement(
+        'INSERT INTO $table ($columns) $select${source.filter == null ? '' : ' WHERE ${source.filter}'}',
+      );
       await db.customStatement(
         '''CREATE TRIGGER search_${source.table}_insert AFTER INSERT ON ${source.table}
-        BEGIN INSERT INTO $table ($columns) $select WHERE r.rowid = NEW.rowid; END''',
+        BEGIN INSERT INTO $table ($columns) $select WHERE r.rowid = NEW.rowid$active; END''',
       );
       await db.customStatement(
         '''CREATE TRIGGER search_${source.table}_update AFTER UPDATE ON ${source.table}
         BEGIN DELETE FROM $table WHERE rowid = $offset + OLD.rowid;
-          INSERT INTO $table ($columns) $select WHERE r.rowid = NEW.rowid; END''',
+          INSERT INTO $table ($columns) $select WHERE r.rowid = NEW.rowid$active; END''',
       );
       await db.customStatement(
         '''CREATE TRIGGER search_${source.table}_delete AFTER DELETE ON ${source.table}
@@ -112,6 +125,7 @@ abstract final class SearchIndex {
       "''",
       'r.title',
       'r.content_markdown',
+      filter: 'r.deleted_at IS NULL',
     ),
     const _Source(
       'characters',
@@ -140,6 +154,7 @@ abstract final class SearchIndex {
       'r.name',
       "r.description || ' ' || r.properties_json || ' ' || r.blocks_json",
       subtitle: 'r.kind',
+      filter: 'r.deleted_at IS NULL',
     ),
     const _Source(
       'srd_reference_entries',
@@ -213,7 +228,11 @@ class _Source {
     this.body, {
     this.subtitle = "''",
     this.canonical,
+    this.filter,
   });
   final String table, type, id, campaign, locale, title, body, subtitle;
   final String? canonical;
+
+  /// SQL condition a row must meet to be indexed (e.g. not in the trash).
+  final String? filter;
 }

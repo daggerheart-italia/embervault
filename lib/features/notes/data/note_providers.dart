@@ -29,3 +29,9 @@ final noteSearchProvider = StreamProvider.family<List<Note>, (String, String)>((
   final (campaignId, query) = args;
   return ref.watch(noteRepositoryProvider).watchSearch(campaignId, query);
 });
+
+final trashedNotesProvider = StreamProvider.autoDispose
+    .family<List<Note>, String>(
+      (ref, campaignId) =>
+          ref.watch(noteRepositoryProvider).watchTrashed(campaignId),
+    );

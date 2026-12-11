@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 import 'tables/adversaries_table.dart';
 import 'tables/attachments_table.dart';
 import 'tables/maps_table.dart';
+import 'tables/revisions_table.dart';
 import 'tables/timeline_table.dart';
 import 'tables/campaigns_table.dart';
 import 'tables/canvas_nodes_table.dart';
@@ -21,6 +22,7 @@ import 'tables/srd_reference_entries_table.dart';
 import 'tables/tags_table.dart';
 import 'tables/world_entries_table.dart';
 import 'search_index.dart';
+import 'trash.dart';
 
 part 'app_database.g.dart';
 
@@ -54,13 +56,14 @@ part 'app_database.g.dart';
     MapPins,
     TimelineTracks,
     TimelineEvents,
+    Revisions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -145,6 +148,9 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(worldEntries, worldEntries.propertiesJson);
           await m.addColumn(worldEntries, worldEntries.blocksJson);
         }
+        // install() filters on the trash column, which a chained upgrade has
+        // not reached yet.
+        await _addTrashColumns(m);
         await SearchIndex.install(this);
       }
       if (from < 10) await m.createTable(attachments);
@@ -180,12 +186,37 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(timelineTracks);
         await m.createTable(timelineEvents);
       }
+      if (from < 13) {
+        await _addTrashColumns(m);
+        await m.createTable(revisions);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
       await SearchIndex.ensure(this);
+      await Trash.purgeExpired(this);
     },
   );
+
+  /// Adds `deleted_at` (notes, world entries) and `parent_id` (notes) where the
+  /// table exists without them; safe to call repeatedly in a chained upgrade.
+  Future<void> _addTrashColumns(Migrator m) async {
+    Future<Set<String>> columns(String table) async => {
+      for (final r in await customSelect('PRAGMA table_info($table)').get())
+        r.read<String>('name'),
+    };
+    final notesColumns = await columns('notes');
+    if (notesColumns.isNotEmpty && !notesColumns.contains('deleted_at')) {
+      await m.addColumn(notes, notes.deletedAt);
+    }
+    if (notesColumns.isNotEmpty && !notesColumns.contains('parent_id')) {
+      await m.addColumn(notes, notes.parentId);
+    }
+    final worldColumns = await columns('world_entries');
+    if (worldColumns.isNotEmpty && !worldColumns.contains('deleted_at')) {
+      await m.addColumn(worldEntries, worldEntries.deletedAt);
+    }
+  }
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'embervault');

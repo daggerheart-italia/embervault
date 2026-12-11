@@ -186,6 +186,7 @@ Every document is available in English and Italian.
 | ADR-012 Managed attachments | [en](docs/decisions/ADR-012-managed-attachments.md) | [it](docs/decisions/ADR-012-managed-attachments.it.md) |
 | ADR-013 Maps with pins | [en](docs/decisions/ADR-013-maps-with-pins.md) | [it](docs/decisions/ADR-013-maps-with-pins.it.md) |
 | ADR-014 Timeline and canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
+| ADR-015 Revisions, trash, subpages | [en](docs/decisions/ADR-015-revisions-trash-subpages.md) | [it](docs/decisions/ADR-015-revisions-trash-subpages.it.md) |
 | ADR-014 Timeline and canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
 
 ## License

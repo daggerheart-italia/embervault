@@ -15,6 +15,9 @@ class WorldEntries extends Table {
   TextColumn get description => text().withDefault(const Constant(''))();
   TextColumn get propertiesJson => text().withDefault(const Constant('[]'))();
   TextColumn get blocksJson => text().withDefault(const Constant('[]'))();
+
+  /// Set when the entry is in the trash; null means active (ADR-015).
+  DateTimeColumn get deletedAt => dateTime().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 

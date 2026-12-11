@@ -432,7 +432,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteNoteContent.
   ///
   /// In en, this message translates to:
-  /// **'This cannot be undone.'**
+  /// **'It moves to the trash and is deleted for good after 30 days.'**
   String get deleteNoteContent;
 
   /// No description provided for @noteNoLongerExists.
@@ -2468,6 +2468,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Long-press (or right-click) a row to add an event.'**
   String get timelineHint;
+
+  /// No description provided for @trashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trashTitle;
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The trash is empty.'**
+  String get trashEmpty;
+
+  /// No description provided for @trashDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Deleted today} one{1 day left} other{{count} days left}}'**
+  String trashDaysLeft(int count);
+
+  /// No description provided for @restoreFromTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreFromTrash;
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get deleteForever;
+
+  /// No description provided for @deleteForeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever?'**
+  String get deleteForeverTitle;
+
+  /// No description provided for @deleteForeverContent.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" will be removed permanently, with its links and history.'**
+  String deleteForeverContent(String title);
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier versions yet.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this version'**
+  String get historyRestore;
+
+  /// No description provided for @historyRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Version restored.'**
+  String get historyRestored;
+
+  /// No description provided for @historyIdentical.
+  ///
+  /// In en, this message translates to:
+  /// **'Identical to the current text.'**
+  String get historyIdentical;
+
+  /// No description provided for @subpageAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New subpage'**
+  String get subpageAdd;
+
+  /// No description provided for @subpagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subpages'**
+  String get subpagesTitle;
+
+  /// No description provided for @noteMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move under…'**
+  String get noteMove;
+
+  /// No description provided for @noteMoveToTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top level'**
+  String get noteMoveToTop;
+
+  /// No description provided for @noteMoveInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'A note cannot be moved under itself or deeper than 5 levels.'**
+  String get noteMoveInvalid;
+
+  /// No description provided for @revisionDiffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Green lines come back if you restore, red lines are removed.'**
+  String get revisionDiffHint;
 }
 
 class _AppLocalizationsDelegate

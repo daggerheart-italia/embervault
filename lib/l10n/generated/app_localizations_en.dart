@@ -208,7 +208,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteNoteTitle => 'Delete note?';
 
   @override
-  String get deleteNoteContent => 'This cannot be undone.';
+  String get deleteNoteContent =>
+      'It moves to the trash and is deleted for good after 30 days.';
 
   @override
   String get noteNoLongerExists => 'This note no longer exists.';
@@ -1325,4 +1326,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get timelineHint =>
       'Long-press (or right-click) a row to add an event.';
+
+  @override
+  String get trashTitle => 'Trash';
+
+  @override
+  String get trashEmpty => 'The trash is empty.';
+
+  @override
+  String trashDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Deleted today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreFromTrash => 'Restore';
+
+  @override
+  String get deleteForever => 'Delete forever';
+
+  @override
+  String get deleteForeverTitle => 'Delete forever?';
+
+  @override
+  String deleteForeverContent(String title) {
+    return '\"$title\" will be removed permanently, with its links and history.';
+  }
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyEmpty => 'No earlier versions yet.';
+
+  @override
+  String get historyRestore => 'Restore this version';
+
+  @override
+  String get historyRestored => 'Version restored.';
+
+  @override
+  String get historyIdentical => 'Identical to the current text.';
+
+  @override
+  String get subpageAdd => 'New subpage';
+
+  @override
+  String get subpagesTitle => 'Subpages';
+
+  @override
+  String get noteMove => 'Move under…';
+
+  @override
+  String get noteMoveToTop => 'Top level';
+
+  @override
+  String get noteMoveInvalid =>
+      'A note cannot be moved under itself or deeper than 5 levels.';
+
+  @override
+  String get revisionDiffHint =>
+      'Green lines come back if you restore, red lines are removed.';
 }
