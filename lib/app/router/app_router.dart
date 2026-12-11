@@ -7,6 +7,7 @@ import '../../features/campaigns/presentation/campaign_detail_screen.dart';
 import '../../features/campaigns/presentation/campaigns_list_screen.dart';
 import '../../features/characters/presentation/characters_list_screen.dart';
 import '../../features/maps/presentation/map_view_screen.dart';
+import '../../features/timeline/presentation/timeline_screen.dart';
 import '../../features/maps/presentation/maps_list_screen.dart';
 import '../../features/world/domain/world_entry.dart';
 import '../../features/world/presentation/world_entries_screen.dart';
@@ -95,6 +96,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             ),
                           ),
                         ],
+                      ),
+                      GoRoute(
+                        path: 'timeline',
+                        builder: (context, state) => TimelineScreen(
+                          campaignId: state.pathParameters['id']!,
+                        ),
                       ),
                       GoRoute(
                         path: 'maps',

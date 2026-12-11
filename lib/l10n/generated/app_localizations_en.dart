@@ -1279,4 +1279,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openCard => 'Open card';
+
+  @override
+  String get undoAction => 'Undo';
+
+  @override
+  String get redoAction => 'Redo';
+
+  @override
+  String get fitViewAction => 'Fit to view';
+
+  @override
+  String get addImageNodeAction => 'Add image';
+
+  @override
+  String get addGroupAction => 'Add group';
+
+  @override
+  String get groupDefaultTitle => 'Group';
+
+  @override
+  String get timelineTitle => 'Timeline';
+
+  @override
+  String get addTrackAction => 'Add track';
+
+  @override
+  String get noTracksYet => 'No tracks yet. Add one to start the timeline.';
+
+  @override
+  String get trackTitle => 'Track';
+
+  @override
+  String get eventTitle => 'Event';
+
+  @override
+  String get eventStartDay => 'Start day';
+
+  @override
+  String get eventEndDay => 'End day (optional)';
+
+  @override
+  String get eventInvalid => 'Enter a title and whole-number days.';
+
+  @override
+  String get timelineHint =>
+      'Long-press (or right-click) a row to add an event.';
 }

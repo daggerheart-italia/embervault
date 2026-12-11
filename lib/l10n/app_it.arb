@@ -416,5 +416,20 @@
   "mapHint": "Tieni premuto (o clic destro) sulla mappa per aggiungere un pin.",
   "mapPinsCount": "{count, plural, =0{Nessun pin} one{1 pin} other{{count} pin}}",
   "@mapPinsCount": {"placeholders": {"count": {"type": "int"}}},
-  "openCard": "Apri la card"
+  "openCard": "Apri la card",
+  "undoAction": "Annulla",
+  "redoAction": "Ripristina",
+  "fitViewAction": "Adatta alla vista",
+  "addImageNodeAction": "Aggiungi immagine",
+  "addGroupAction": "Aggiungi gruppo",
+  "groupDefaultTitle": "Gruppo",
+  "timelineTitle": "Cronologia",
+  "addTrackAction": "Aggiungi traccia",
+  "noTracksYet": "Nessuna traccia. Aggiungine una per iniziare la cronologia.",
+  "trackTitle": "Traccia",
+  "eventTitle": "Evento",
+  "eventStartDay": "Giorno di inizio",
+  "eventEndDay": "Giorno di fine (facoltativo)",
+  "eventInvalid": "Inserisci un titolo e giorni interi.",
+  "timelineHint": "Tieni premuto (o clic destro) su una riga per aggiungere un evento."
 }

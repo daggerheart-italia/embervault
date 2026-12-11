@@ -16,6 +16,15 @@ class CanvasNodes extends Table {
   TextColumn get entityType => text().nullable()();
   TextColumn get entityId => text().nullable()();
   TextColumn get stickyText => text().withDefault(const Constant(''))();
+
+  /// `entity`, `sticky`, `image` or `group` (ADR-014). Derived for rows created
+  /// before v12: entity when [entityType] is set, otherwise sticky.
+  TextColumn get kind => text().withDefault(const Constant('sticky'))();
+  TextColumn get title => text().withDefault(const Constant(''))();
+
+  /// Width/height in canvas units; height 0 means "fit content".
+  RealColumn get width => real().withDefault(const Constant(160))();
+  RealColumn get height => real().withDefault(const Constant(0))();
   RealColumn get x => real().withDefault(const Constant(0))();
   RealColumn get y => real().withDefault(const Constant(0))();
 

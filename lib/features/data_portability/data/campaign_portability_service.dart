@@ -11,7 +11,7 @@ import '../domain/campaign_import_result.dart';
 import '../domain/campaign_portability_exceptions.dart';
 import '../../world/domain/world_entry.dart';
 
-const _formatVersion = 5;
+const _formatVersion = 6;
 const _attachmentsDir = 'attachments/';
 const _dataFileName = 'data.json';
 
@@ -75,6 +75,14 @@ class CampaignPortabilityService {
         : await (_db.select(
             _db.mapPins,
           )..where((t) => t.mapId.isIn(maps.map((m) => m.id)))).get();
+    final tracks = await (_db.select(
+      _db.timelineTracks,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final timelineEvents = tracks.isEmpty
+        ? const <db.TimelineEventRow>[]
+        : await (_db.select(
+            _db.timelineEvents,
+          )..where((t) => t.trackId.isIn(tracks.map((x) => x.id)))).get();
     final fearHistory = await (_db.select(
       _db.fearHistory,
     )..where((t) => t.campaignId.equals(campaignId))).get();
@@ -147,6 +155,8 @@ class CampaignPortabilityService {
           },
       ],
       'canvasNodes': canvasNodes.map((e) => e.toJson()).toList(),
+      'timelineTracks': tracks.map((e) => e.toJson()).toList(),
+      'timelineEvents': timelineEvents.map((e) => e.toJson()).toList(),
       'maps': maps.map((e) => e.toJson()).toList(),
       'mapPins': mapPins.map((e) => e.toJson()).toList(),
       'fearHistory': fearHistory.map((e) => e.toJson()).toList(),
@@ -354,6 +364,17 @@ class CampaignPortabilityService {
             companion = companion.copyWith(environmentId: Value(template));
           }
           await _db.into(_db.encounters).insert(companion);
+        }
+        final trackIds = <String>{};
+        for (final row in _rows(data, 'timelineTracks')) {
+          final track = db.TimelineTrackRow.fromJson(row);
+          trackIds.add(track.id);
+          await _db.into(_db.timelineTracks).insert(track.toCompanion(false));
+        }
+        for (final row in _rows(data, 'timelineEvents')) {
+          final event = db.TimelineEventRow.fromJson(row);
+          if (!trackIds.contains(event.trackId)) continue; // foreign track
+          await _db.into(_db.timelineEvents).insert(event.toCompanion(false));
         }
         final mapIds = <String>{};
         for (final row in _rows(data, 'maps')) {

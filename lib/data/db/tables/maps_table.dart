@@ -28,6 +28,7 @@ class MapPins extends Table {
   RealColumn get y => real()();
   TextColumn get label => text().withDefault(const Constant(''))();
   TextColumn get icon => text().withDefault(const Constant('place'))();
+
   /// Index into the palette roles of `mapPinColors` (theme-aware, not ARGB).
   IntColumn get color => integer().withDefault(const Constant(0))();
   TextColumn get targetType => text().nullable()();

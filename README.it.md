@@ -195,6 +195,8 @@ Ogni documento è disponibile in inglese e in italiano.
 | ADR-011 Conoscenza del mondo e ricerca | [en](docs/decisions/ADR-011-world-knowledge-and-search.md) | [it](docs/decisions/ADR-011-world-knowledge-and-search.it.md) |
 | ADR-012 Allegati gestiti | [en](docs/decisions/ADR-012-managed-attachments.md) | [it](docs/decisions/ADR-012-managed-attachments.it.md) |
 | ADR-013 Mappe con pin | [en](docs/decisions/ADR-013-maps-with-pins.md) | [it](docs/decisions/ADR-013-maps-with-pins.it.md) |
+| ADR-014 Cronologia e canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
+| ADR-014 Cronologia e canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
 
 ## Licenza
 

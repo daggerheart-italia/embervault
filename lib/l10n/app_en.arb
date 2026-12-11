@@ -441,5 +441,20 @@
   "mapHint": "Long-press (or right-click) the map to add a pin.",
   "mapPinsCount": "{count, plural, =0{No pins} one{1 pin} other{{count} pins}}",
   "@mapPinsCount": {"placeholders": {"count": {"type": "int"}}},
-  "openCard": "Open card"
+  "openCard": "Open card",
+  "undoAction": "Undo",
+  "redoAction": "Redo",
+  "fitViewAction": "Fit to view",
+  "addImageNodeAction": "Add image",
+  "addGroupAction": "Add group",
+  "groupDefaultTitle": "Group",
+  "timelineTitle": "Timeline",
+  "addTrackAction": "Add track",
+  "noTracksYet": "No tracks yet. Add one to start the timeline.",
+  "trackTitle": "Track",
+  "eventTitle": "Event",
+  "eventStartDay": "Start day",
+  "eventEndDay": "End day (optional)",
+  "eventInvalid": "Enter a title and whole-number days.",
+  "timelineHint": "Long-press (or right-click) a row to add an event."
 }

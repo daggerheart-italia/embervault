@@ -2378,6 +2378,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open card'**
   String get openCard;
+
+  /// No description provided for @undoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoAction;
+
+  /// No description provided for @redoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get redoAction;
+
+  /// No description provided for @fitViewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit to view'**
+  String get fitViewAction;
+
+  /// No description provided for @addImageNodeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add image'**
+  String get addImageNodeAction;
+
+  /// No description provided for @addGroupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add group'**
+  String get addGroupAction;
+
+  /// No description provided for @groupDefaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get groupDefaultTitle;
+
+  /// No description provided for @timelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get timelineTitle;
+
+  /// No description provided for @addTrackAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add track'**
+  String get addTrackAction;
+
+  /// No description provided for @noTracksYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracks yet. Add one to start the timeline.'**
+  String get noTracksYet;
+
+  /// No description provided for @trackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track'**
+  String get trackTitle;
+
+  /// No description provided for @eventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get eventTitle;
+
+  /// No description provided for @eventStartDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start day'**
+  String get eventStartDay;
+
+  /// No description provided for @eventEndDay.
+  ///
+  /// In en, this message translates to:
+  /// **'End day (optional)'**
+  String get eventEndDay;
+
+  /// No description provided for @eventInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title and whole-number days.'**
+  String get eventInvalid;
+
+  /// No description provided for @timelineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press (or right-click) a row to add an event.'**
+  String get timelineHint;
 }
 
 class _AppLocalizationsDelegate

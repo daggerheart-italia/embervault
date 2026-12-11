@@ -9649,6 +9649,46 @@ class $CanvasNodesTable extends CanvasNodes
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('sticky'),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _widthMeta = const VerificationMeta('width');
+  @override
+  late final GeneratedColumn<double> width = GeneratedColumn<double>(
+    'width',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(160),
+  );
+  static const VerificationMeta _heightMeta = const VerificationMeta('height');
+  @override
+  late final GeneratedColumn<double> height = GeneratedColumn<double>(
+    'height',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   static const VerificationMeta _xMeta = const VerificationMeta('x');
   @override
   late final GeneratedColumn<double> x = GeneratedColumn<double>(
@@ -9676,6 +9716,10 @@ class $CanvasNodesTable extends CanvasNodes
     entityType,
     entityId,
     stickyText,
+    kind,
+    title,
+    width,
+    height,
     x,
     y,
   ];
@@ -9720,6 +9764,30 @@ class $CanvasNodesTable extends CanvasNodes
         stickyText.isAcceptableOrUnknown(data['sticky_text']!, _stickyTextMeta),
       );
     }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('width')) {
+      context.handle(
+        _widthMeta,
+        width.isAcceptableOrUnknown(data['width']!, _widthMeta),
+      );
+    }
+    if (data.containsKey('height')) {
+      context.handle(
+        _heightMeta,
+        height.isAcceptableOrUnknown(data['height']!, _heightMeta),
+      );
+    }
     if (data.containsKey('x')) {
       context.handle(_xMeta, x.isAcceptableOrUnknown(data['x']!, _xMeta));
     }
@@ -9755,6 +9823,22 @@ class $CanvasNodesTable extends CanvasNodes
         DriftSqlType.string,
         data['${effectivePrefix}sticky_text'],
       )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      width: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}width'],
+      )!,
+      height: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}height'],
+      )!,
       x: attachedDatabase.typeMapping.read(
         DriftSqlType.double,
         data['${effectivePrefix}x'],
@@ -9778,6 +9862,15 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
   final String? entityType;
   final String? entityId;
   final String stickyText;
+
+  /// `entity`, `sticky`, `image` or `group` (ADR-014). Derived for rows created
+  /// before v12: entity when [entityType] is set, otherwise sticky.
+  final String kind;
+  final String title;
+
+  /// Width/height in canvas units; height 0 means "fit content".
+  final double width;
+  final double height;
   final double x;
   final double y;
   const CanvasNode({
@@ -9786,6 +9879,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     this.entityType,
     this.entityId,
     required this.stickyText,
+    required this.kind,
+    required this.title,
+    required this.width,
+    required this.height,
     required this.x,
     required this.y,
   });
@@ -9801,6 +9898,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
       map['entity_id'] = Variable<String>(entityId);
     }
     map['sticky_text'] = Variable<String>(stickyText);
+    map['kind'] = Variable<String>(kind);
+    map['title'] = Variable<String>(title);
+    map['width'] = Variable<double>(width);
+    map['height'] = Variable<double>(height);
     map['x'] = Variable<double>(x);
     map['y'] = Variable<double>(y);
     return map;
@@ -9817,6 +9918,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
           ? const Value.absent()
           : Value(entityId),
       stickyText: Value(stickyText),
+      kind: Value(kind),
+      title: Value(title),
+      width: Value(width),
+      height: Value(height),
       x: Value(x),
       y: Value(y),
     );
@@ -9833,6 +9938,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
       entityType: serializer.fromJson<String?>(json['entityType']),
       entityId: serializer.fromJson<String?>(json['entityId']),
       stickyText: serializer.fromJson<String>(json['stickyText']),
+      kind: serializer.fromJson<String>(json['kind']),
+      title: serializer.fromJson<String>(json['title']),
+      width: serializer.fromJson<double>(json['width']),
+      height: serializer.fromJson<double>(json['height']),
       x: serializer.fromJson<double>(json['x']),
       y: serializer.fromJson<double>(json['y']),
     );
@@ -9846,6 +9955,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
       'entityType': serializer.toJson<String?>(entityType),
       'entityId': serializer.toJson<String?>(entityId),
       'stickyText': serializer.toJson<String>(stickyText),
+      'kind': serializer.toJson<String>(kind),
+      'title': serializer.toJson<String>(title),
+      'width': serializer.toJson<double>(width),
+      'height': serializer.toJson<double>(height),
       'x': serializer.toJson<double>(x),
       'y': serializer.toJson<double>(y),
     };
@@ -9857,6 +9970,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     Value<String?> entityType = const Value.absent(),
     Value<String?> entityId = const Value.absent(),
     String? stickyText,
+    String? kind,
+    String? title,
+    double? width,
+    double? height,
     double? x,
     double? y,
   }) => CanvasNode(
@@ -9865,6 +9982,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     entityType: entityType.present ? entityType.value : this.entityType,
     entityId: entityId.present ? entityId.value : this.entityId,
     stickyText: stickyText ?? this.stickyText,
+    kind: kind ?? this.kind,
+    title: title ?? this.title,
+    width: width ?? this.width,
+    height: height ?? this.height,
     x: x ?? this.x,
     y: y ?? this.y,
   );
@@ -9881,6 +10002,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
       stickyText: data.stickyText.present
           ? data.stickyText.value
           : this.stickyText,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      title: data.title.present ? data.title.value : this.title,
+      width: data.width.present ? data.width.value : this.width,
+      height: data.height.present ? data.height.value : this.height,
       x: data.x.present ? data.x.value : this.x,
       y: data.y.present ? data.y.value : this.y,
     );
@@ -9894,6 +10019,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
           ..write('entityType: $entityType, ')
           ..write('entityId: $entityId, ')
           ..write('stickyText: $stickyText, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
           ..write('x: $x, ')
           ..write('y: $y')
           ..write(')'))
@@ -9901,8 +10030,19 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, campaignId, entityType, entityId, stickyText, x, y);
+  int get hashCode => Object.hash(
+    id,
+    campaignId,
+    entityType,
+    entityId,
+    stickyText,
+    kind,
+    title,
+    width,
+    height,
+    x,
+    y,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -9912,6 +10052,10 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
           other.entityType == this.entityType &&
           other.entityId == this.entityId &&
           other.stickyText == this.stickyText &&
+          other.kind == this.kind &&
+          other.title == this.title &&
+          other.width == this.width &&
+          other.height == this.height &&
           other.x == this.x &&
           other.y == this.y);
 }
@@ -9922,6 +10066,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
   final Value<String?> entityType;
   final Value<String?> entityId;
   final Value<String> stickyText;
+  final Value<String> kind;
+  final Value<String> title;
+  final Value<double> width;
+  final Value<double> height;
   final Value<double> x;
   final Value<double> y;
   final Value<int> rowid;
@@ -9931,6 +10079,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     this.entityType = const Value.absent(),
     this.entityId = const Value.absent(),
     this.stickyText = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.title = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
     this.x = const Value.absent(),
     this.y = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -9941,6 +10093,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     this.entityType = const Value.absent(),
     this.entityId = const Value.absent(),
     this.stickyText = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.title = const Value.absent(),
+    this.width = const Value.absent(),
+    this.height = const Value.absent(),
     this.x = const Value.absent(),
     this.y = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -9951,6 +10107,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     Expression<String>? entityType,
     Expression<String>? entityId,
     Expression<String>? stickyText,
+    Expression<String>? kind,
+    Expression<String>? title,
+    Expression<double>? width,
+    Expression<double>? height,
     Expression<double>? x,
     Expression<double>? y,
     Expression<int>? rowid,
@@ -9961,6 +10121,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
       if (entityType != null) 'entity_type': entityType,
       if (entityId != null) 'entity_id': entityId,
       if (stickyText != null) 'sticky_text': stickyText,
+      if (kind != null) 'kind': kind,
+      if (title != null) 'title': title,
+      if (width != null) 'width': width,
+      if (height != null) 'height': height,
       if (x != null) 'x': x,
       if (y != null) 'y': y,
       if (rowid != null) 'rowid': rowid,
@@ -9973,6 +10137,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     Value<String?>? entityType,
     Value<String?>? entityId,
     Value<String>? stickyText,
+    Value<String>? kind,
+    Value<String>? title,
+    Value<double>? width,
+    Value<double>? height,
     Value<double>? x,
     Value<double>? y,
     Value<int>? rowid,
@@ -9983,6 +10151,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
       entityType: entityType ?? this.entityType,
       entityId: entityId ?? this.entityId,
       stickyText: stickyText ?? this.stickyText,
+      kind: kind ?? this.kind,
+      title: title ?? this.title,
+      width: width ?? this.width,
+      height: height ?? this.height,
       x: x ?? this.x,
       y: y ?? this.y,
       rowid: rowid ?? this.rowid,
@@ -10007,6 +10179,18 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     if (stickyText.present) {
       map['sticky_text'] = Variable<String>(stickyText.value);
     }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (width.present) {
+      map['width'] = Variable<double>(width.value);
+    }
+    if (height.present) {
+      map['height'] = Variable<double>(height.value);
+    }
     if (x.present) {
       map['x'] = Variable<double>(x.value);
     }
@@ -10027,6 +10211,10 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
           ..write('entityType: $entityType, ')
           ..write('entityId: $entityId, ')
           ..write('stickyText: $stickyText, ')
+          ..write('kind: $kind, ')
+          ..write('title: $title, ')
+          ..write('width: $width, ')
+          ..write('height: $height, ')
           ..write('x: $x, ')
           ..write('y: $y, ')
           ..write('rowid: $rowid')
@@ -11957,6 +12145,820 @@ class MapPinsCompanion extends UpdateCompanion<MapPinRow> {
   }
 }
 
+class $TimelineTracksTable extends TimelineTracks
+    with TableInfo<$TimelineTracksTable, TimelineTrackRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TimelineTracksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES campaigns (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _colorMeta = const VerificationMeta('color');
+  @override
+  late final GeneratedColumn<int> color = GeneratedColumn<int>(
+    'color',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, campaignId, name, color, position];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'timeline_tracks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TimelineTrackRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('color')) {
+      context.handle(
+        _colorMeta,
+        color.isAcceptableOrUnknown(data['color']!, _colorMeta),
+      );
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TimelineTrackRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TimelineTrackRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      color: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+    );
+  }
+
+  @override
+  $TimelineTracksTable createAlias(String alias) {
+    return $TimelineTracksTable(attachedDatabase, alias);
+  }
+}
+
+class TimelineTrackRow extends DataClass
+    implements Insertable<TimelineTrackRow> {
+  final String id;
+  final String campaignId;
+  final String name;
+
+  /// Index into the palette roles of `mapPinColors` (shared with map pins).
+  final int color;
+  final int position;
+  const TimelineTrackRow({
+    required this.id,
+    required this.campaignId,
+    required this.name,
+    required this.color,
+    required this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['campaign_id'] = Variable<String>(campaignId);
+    map['name'] = Variable<String>(name);
+    map['color'] = Variable<int>(color);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  TimelineTracksCompanion toCompanion(bool nullToAbsent) {
+    return TimelineTracksCompanion(
+      id: Value(id),
+      campaignId: Value(campaignId),
+      name: Value(name),
+      color: Value(color),
+      position: Value(position),
+    );
+  }
+
+  factory TimelineTrackRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TimelineTrackRow(
+      id: serializer.fromJson<String>(json['id']),
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      name: serializer.fromJson<String>(json['name']),
+      color: serializer.fromJson<int>(json['color']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'campaignId': serializer.toJson<String>(campaignId),
+      'name': serializer.toJson<String>(name),
+      'color': serializer.toJson<int>(color),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  TimelineTrackRow copyWith({
+    String? id,
+    String? campaignId,
+    String? name,
+    int? color,
+    int? position,
+  }) => TimelineTrackRow(
+    id: id ?? this.id,
+    campaignId: campaignId ?? this.campaignId,
+    name: name ?? this.name,
+    color: color ?? this.color,
+    position: position ?? this.position,
+  );
+  TimelineTrackRow copyWithCompanion(TimelineTracksCompanion data) {
+    return TimelineTrackRow(
+      id: data.id.present ? data.id.value : this.id,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      name: data.name.present ? data.name.value : this.name,
+      color: data.color.present ? data.color.value : this.color,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimelineTrackRow(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('name: $name, ')
+          ..write('color: $color, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, campaignId, name, color, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TimelineTrackRow &&
+          other.id == this.id &&
+          other.campaignId == this.campaignId &&
+          other.name == this.name &&
+          other.color == this.color &&
+          other.position == this.position);
+}
+
+class TimelineTracksCompanion extends UpdateCompanion<TimelineTrackRow> {
+  final Value<String> id;
+  final Value<String> campaignId;
+  final Value<String> name;
+  final Value<int> color;
+  final Value<int> position;
+  final Value<int> rowid;
+  const TimelineTracksCompanion({
+    this.id = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.color = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TimelineTracksCompanion.insert({
+    this.id = const Value.absent(),
+    required String campaignId,
+    required String name,
+    this.color = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : campaignId = Value(campaignId),
+       name = Value(name);
+  static Insertable<TimelineTrackRow> custom({
+    Expression<String>? id,
+    Expression<String>? campaignId,
+    Expression<String>? name,
+    Expression<int>? color,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (name != null) 'name': name,
+      if (color != null) 'color': color,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TimelineTracksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? campaignId,
+    Value<String>? name,
+    Value<int>? color,
+    Value<int>? position,
+    Value<int>? rowid,
+  }) {
+    return TimelineTracksCompanion(
+      id: id ?? this.id,
+      campaignId: campaignId ?? this.campaignId,
+      name: name ?? this.name,
+      color: color ?? this.color,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (color.present) {
+      map['color'] = Variable<int>(color.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimelineTracksCompanion(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('name: $name, ')
+          ..write('color: $color, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TimelineEventsTable extends TimelineEvents
+    with TableInfo<$TimelineEventsTable, TimelineEventRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TimelineEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _trackIdMeta = const VerificationMeta(
+    'trackId',
+  );
+  @override
+  late final GeneratedColumn<String> trackId = GeneratedColumn<String>(
+    'track_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES timeline_tracks (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDayMeta = const VerificationMeta(
+    'startDay',
+  );
+  @override
+  late final GeneratedColumn<int> startDay = GeneratedColumn<int>(
+    'start_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDayMeta = const VerificationMeta('endDay');
+  @override
+  late final GeneratedColumn<int> endDay = GeneratedColumn<int>(
+    'end_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetTypeMeta = const VerificationMeta(
+    'targetType',
+  );
+  @override
+  late final GeneratedColumn<String> targetType = GeneratedColumn<String>(
+    'target_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _targetIdMeta = const VerificationMeta(
+    'targetId',
+  );
+  @override
+  late final GeneratedColumn<String> targetId = GeneratedColumn<String>(
+    'target_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    trackId,
+    title,
+    startDay,
+    endDay,
+    targetType,
+    targetId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'timeline_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TimelineEventRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('track_id')) {
+      context.handle(
+        _trackIdMeta,
+        trackId.isAcceptableOrUnknown(data['track_id']!, _trackIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_trackIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('start_day')) {
+      context.handle(
+        _startDayMeta,
+        startDay.isAcceptableOrUnknown(data['start_day']!, _startDayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDayMeta);
+    }
+    if (data.containsKey('end_day')) {
+      context.handle(
+        _endDayMeta,
+        endDay.isAcceptableOrUnknown(data['end_day']!, _endDayMeta),
+      );
+    }
+    if (data.containsKey('target_type')) {
+      context.handle(
+        _targetTypeMeta,
+        targetType.isAcceptableOrUnknown(data['target_type']!, _targetTypeMeta),
+      );
+    }
+    if (data.containsKey('target_id')) {
+      context.handle(
+        _targetIdMeta,
+        targetId.isAcceptableOrUnknown(data['target_id']!, _targetIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TimelineEventRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TimelineEventRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      trackId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}track_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      startDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_day'],
+      )!,
+      endDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}end_day'],
+      ),
+      targetType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_type'],
+      ),
+      targetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target_id'],
+      ),
+    );
+  }
+
+  @override
+  $TimelineEventsTable createAlias(String alias) {
+    return $TimelineEventsTable(attachedDatabase, alias);
+  }
+}
+
+class TimelineEventRow extends DataClass
+    implements Insertable<TimelineEventRow> {
+  final String id;
+  final String trackId;
+  final String title;
+  final int startDay;
+  final int? endDay;
+  final String? targetType;
+  final String? targetId;
+  const TimelineEventRow({
+    required this.id,
+    required this.trackId,
+    required this.title,
+    required this.startDay,
+    this.endDay,
+    this.targetType,
+    this.targetId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['track_id'] = Variable<String>(trackId);
+    map['title'] = Variable<String>(title);
+    map['start_day'] = Variable<int>(startDay);
+    if (!nullToAbsent || endDay != null) {
+      map['end_day'] = Variable<int>(endDay);
+    }
+    if (!nullToAbsent || targetType != null) {
+      map['target_type'] = Variable<String>(targetType);
+    }
+    if (!nullToAbsent || targetId != null) {
+      map['target_id'] = Variable<String>(targetId);
+    }
+    return map;
+  }
+
+  TimelineEventsCompanion toCompanion(bool nullToAbsent) {
+    return TimelineEventsCompanion(
+      id: Value(id),
+      trackId: Value(trackId),
+      title: Value(title),
+      startDay: Value(startDay),
+      endDay: endDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDay),
+      targetType: targetType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetType),
+      targetId: targetId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(targetId),
+    );
+  }
+
+  factory TimelineEventRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TimelineEventRow(
+      id: serializer.fromJson<String>(json['id']),
+      trackId: serializer.fromJson<String>(json['trackId']),
+      title: serializer.fromJson<String>(json['title']),
+      startDay: serializer.fromJson<int>(json['startDay']),
+      endDay: serializer.fromJson<int?>(json['endDay']),
+      targetType: serializer.fromJson<String?>(json['targetType']),
+      targetId: serializer.fromJson<String?>(json['targetId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'trackId': serializer.toJson<String>(trackId),
+      'title': serializer.toJson<String>(title),
+      'startDay': serializer.toJson<int>(startDay),
+      'endDay': serializer.toJson<int?>(endDay),
+      'targetType': serializer.toJson<String?>(targetType),
+      'targetId': serializer.toJson<String?>(targetId),
+    };
+  }
+
+  TimelineEventRow copyWith({
+    String? id,
+    String? trackId,
+    String? title,
+    int? startDay,
+    Value<int?> endDay = const Value.absent(),
+    Value<String?> targetType = const Value.absent(),
+    Value<String?> targetId = const Value.absent(),
+  }) => TimelineEventRow(
+    id: id ?? this.id,
+    trackId: trackId ?? this.trackId,
+    title: title ?? this.title,
+    startDay: startDay ?? this.startDay,
+    endDay: endDay.present ? endDay.value : this.endDay,
+    targetType: targetType.present ? targetType.value : this.targetType,
+    targetId: targetId.present ? targetId.value : this.targetId,
+  );
+  TimelineEventRow copyWithCompanion(TimelineEventsCompanion data) {
+    return TimelineEventRow(
+      id: data.id.present ? data.id.value : this.id,
+      trackId: data.trackId.present ? data.trackId.value : this.trackId,
+      title: data.title.present ? data.title.value : this.title,
+      startDay: data.startDay.present ? data.startDay.value : this.startDay,
+      endDay: data.endDay.present ? data.endDay.value : this.endDay,
+      targetType: data.targetType.present
+          ? data.targetType.value
+          : this.targetType,
+      targetId: data.targetId.present ? data.targetId.value : this.targetId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimelineEventRow(')
+          ..write('id: $id, ')
+          ..write('trackId: $trackId, ')
+          ..write('title: $title, ')
+          ..write('startDay: $startDay, ')
+          ..write('endDay: $endDay, ')
+          ..write('targetType: $targetType, ')
+          ..write('targetId: $targetId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, trackId, title, startDay, endDay, targetType, targetId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TimelineEventRow &&
+          other.id == this.id &&
+          other.trackId == this.trackId &&
+          other.title == this.title &&
+          other.startDay == this.startDay &&
+          other.endDay == this.endDay &&
+          other.targetType == this.targetType &&
+          other.targetId == this.targetId);
+}
+
+class TimelineEventsCompanion extends UpdateCompanion<TimelineEventRow> {
+  final Value<String> id;
+  final Value<String> trackId;
+  final Value<String> title;
+  final Value<int> startDay;
+  final Value<int?> endDay;
+  final Value<String?> targetType;
+  final Value<String?> targetId;
+  final Value<int> rowid;
+  const TimelineEventsCompanion({
+    this.id = const Value.absent(),
+    this.trackId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.startDay = const Value.absent(),
+    this.endDay = const Value.absent(),
+    this.targetType = const Value.absent(),
+    this.targetId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TimelineEventsCompanion.insert({
+    this.id = const Value.absent(),
+    required String trackId,
+    required String title,
+    required int startDay,
+    this.endDay = const Value.absent(),
+    this.targetType = const Value.absent(),
+    this.targetId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : trackId = Value(trackId),
+       title = Value(title),
+       startDay = Value(startDay);
+  static Insertable<TimelineEventRow> custom({
+    Expression<String>? id,
+    Expression<String>? trackId,
+    Expression<String>? title,
+    Expression<int>? startDay,
+    Expression<int>? endDay,
+    Expression<String>? targetType,
+    Expression<String>? targetId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (trackId != null) 'track_id': trackId,
+      if (title != null) 'title': title,
+      if (startDay != null) 'start_day': startDay,
+      if (endDay != null) 'end_day': endDay,
+      if (targetType != null) 'target_type': targetType,
+      if (targetId != null) 'target_id': targetId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TimelineEventsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? trackId,
+    Value<String>? title,
+    Value<int>? startDay,
+    Value<int?>? endDay,
+    Value<String?>? targetType,
+    Value<String?>? targetId,
+    Value<int>? rowid,
+  }) {
+    return TimelineEventsCompanion(
+      id: id ?? this.id,
+      trackId: trackId ?? this.trackId,
+      title: title ?? this.title,
+      startDay: startDay ?? this.startDay,
+      endDay: endDay ?? this.endDay,
+      targetType: targetType ?? this.targetType,
+      targetId: targetId ?? this.targetId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (trackId.present) {
+      map['track_id'] = Variable<String>(trackId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (startDay.present) {
+      map['start_day'] = Variable<int>(startDay.value);
+    }
+    if (endDay.present) {
+      map['end_day'] = Variable<int>(endDay.value);
+    }
+    if (targetType.present) {
+      map['target_type'] = Variable<String>(targetType.value);
+    }
+    if (targetId.present) {
+      map['target_id'] = Variable<String>(targetId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TimelineEventsCompanion(')
+          ..write('id: $id, ')
+          ..write('trackId: $trackId, ')
+          ..write('title: $title, ')
+          ..write('startDay: $startDay, ')
+          ..write('endDay: $endDay, ')
+          ..write('targetType: $targetType, ')
+          ..write('targetId: $targetId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -11985,6 +12987,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $CampaignMapsTable campaignMaps = $CampaignMapsTable(this);
   late final $MapPinsTable mapPins = $MapPinsTable(this);
+  late final $TimelineTracksTable timelineTracks = $TimelineTracksTable(this);
+  late final $TimelineEventsTable timelineEvents = $TimelineEventsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -12011,6 +13015,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     attachments,
     campaignMaps,
     mapPins,
+    timelineTracks,
+    timelineEvents,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -12190,6 +13196,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('map_pins', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'campaigns',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('timeline_tracks', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'timeline_tracks',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('timeline_events', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -12471,6 +13491,24 @@ final class $$CampaignsTableReferences
     ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_campaignMapsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$TimelineTracksTable, List<TimelineTrackRow>>
+  _timelineTracksRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.timelineTracks,
+    aliasName: 'campaigns__id__timeline_tracks__campaign_id',
+  );
+
+  $$TimelineTracksTableProcessedTableManager get timelineTracksRefs {
+    final manager = $$TimelineTracksTableTableManager(
+      $_db,
+      $_db.timelineTracks,
+    ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_timelineTracksRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -12862,6 +13900,31 @@ class $$CampaignsTableFilterComposer
           }) => $$CampaignMapsTableFilterComposer(
             $db: $db,
             $table: $db.campaignMaps,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> timelineTracksRefs(
+    Expression<bool> Function($$TimelineTracksTableFilterComposer f) f,
+  ) {
+    final $$TimelineTracksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.timelineTracks,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TimelineTracksTableFilterComposer(
+            $db: $db,
+            $table: $db.timelineTracks,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -13300,6 +14363,31 @@ class $$CampaignsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> timelineTracksRefs<T extends Object>(
+    Expression<T> Function($$TimelineTracksTableAnnotationComposer a) f,
+  ) {
+    final $$TimelineTracksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.timelineTracks,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TimelineTracksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.timelineTracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CampaignsTableTableManager
@@ -13330,6 +14418,7 @@ class $$CampaignsTableTableManager
             bool worldEntriesRefs,
             bool attachmentsRefs,
             bool campaignMapsRefs,
+            bool timelineTracksRefs,
           })
         > {
   $$CampaignsTableTableManager(_$AppDatabase db, $CampaignsTable table)
@@ -13407,6 +14496,7 @@ class $$CampaignsTableTableManager
                 worldEntriesRefs = false,
                 attachmentsRefs = false,
                 campaignMapsRefs = false,
+                timelineTracksRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -13425,6 +14515,7 @@ class $$CampaignsTableTableManager
                     if (worldEntriesRefs) db.worldEntries,
                     if (attachmentsRefs) db.attachments,
                     if (campaignMapsRefs) db.campaignMaps,
+                    if (timelineTracksRefs) db.timelineTracks,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -13709,6 +14800,26 @@ class $$CampaignsTableTableManager
                           referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
+                      if (timelineTracksRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Campaign,
+                          $CampaignsTable,
+                          TimelineTrackRow,
+                          $TimelineTracksTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CampaignsTableReferences
+                              ._timelineTracksRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CampaignsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).timelineTracksRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -13744,6 +14855,7 @@ typedef $$CampaignsTableProcessedTableManager =
         bool worldEntriesRefs,
         bool attachmentsRefs,
         bool campaignMapsRefs,
+        bool timelineTracksRefs,
       })
     >;
 typedef $$NotesTableCreateCompanionBuilder =
@@ -21464,6 +22576,10 @@ typedef $$CanvasNodesTableCreateCompanionBuilder =
       Value<String?> entityType,
       Value<String?> entityId,
       Value<String> stickyText,
+      Value<String> kind,
+      Value<String> title,
+      Value<double> width,
+      Value<double> height,
       Value<double> x,
       Value<double> y,
       Value<int> rowid,
@@ -21475,6 +22591,10 @@ typedef $$CanvasNodesTableUpdateCompanionBuilder =
       Value<String?> entityType,
       Value<String?> entityId,
       Value<String> stickyText,
+      Value<String> kind,
+      Value<String> title,
+      Value<double> width,
+      Value<double> height,
       Value<double> x,
       Value<double> y,
       Value<int> rowid,
@@ -21528,6 +22648,26 @@ class $$CanvasNodesTableFilterComposer
 
   ColumnFilters<String> get stickyText => $composableBuilder(
     column: $table.stickyText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get height => $composableBuilder(
+    column: $table.height,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -21594,6 +22734,26 @@ class $$CanvasNodesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get width => $composableBuilder(
+    column: $table.width,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get height => $composableBuilder(
+    column: $table.height,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<double> get x => $composableBuilder(
     column: $table.x,
     builder: (column) => ColumnOrderings(column),
@@ -21652,6 +22812,18 @@ class $$CanvasNodesTableAnnotationComposer
     column: $table.stickyText,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<double> get width =>
+      $composableBuilder(column: $table.width, builder: (column) => column);
+
+  GeneratedColumn<double> get height =>
+      $composableBuilder(column: $table.height, builder: (column) => column);
 
   GeneratedColumn<double> get x =>
       $composableBuilder(column: $table.x, builder: (column) => column);
@@ -21716,6 +22888,10 @@ class $$CanvasNodesTableTableManager
                 Value<String?> entityType = const Value.absent(),
                 Value<String?> entityId = const Value.absent(),
                 Value<String> stickyText = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<double> width = const Value.absent(),
+                Value<double> height = const Value.absent(),
                 Value<double> x = const Value.absent(),
                 Value<double> y = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -21725,6 +22901,10 @@ class $$CanvasNodesTableTableManager
                 entityType: entityType,
                 entityId: entityId,
                 stickyText: stickyText,
+                kind: kind,
+                title: title,
+                width: width,
+                height: height,
                 x: x,
                 y: y,
                 rowid: rowid,
@@ -21736,6 +22916,10 @@ class $$CanvasNodesTableTableManager
                 Value<String?> entityType = const Value.absent(),
                 Value<String?> entityId = const Value.absent(),
                 Value<String> stickyText = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<double> width = const Value.absent(),
+                Value<double> height = const Value.absent(),
                 Value<double> x = const Value.absent(),
                 Value<double> y = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -21745,6 +22929,10 @@ class $$CanvasNodesTableTableManager
                 entityType: entityType,
                 entityId: entityId,
                 stickyText: stickyText,
+                kind: kind,
+                title: title,
+                width: width,
+                height: height,
                 x: x,
                 y: y,
                 rowid: rowid,
@@ -23372,6 +24560,790 @@ typedef $$MapPinsTableProcessedTableManager =
       MapPinRow,
       PrefetchHooks Function({bool mapId})
     >;
+typedef $$TimelineTracksTableCreateCompanionBuilder =
+    TimelineTracksCompanion Function({
+      Value<String> id,
+      required String campaignId,
+      required String name,
+      Value<int> color,
+      Value<int> position,
+      Value<int> rowid,
+    });
+typedef $$TimelineTracksTableUpdateCompanionBuilder =
+    TimelineTracksCompanion Function({
+      Value<String> id,
+      Value<String> campaignId,
+      Value<String> name,
+      Value<int> color,
+      Value<int> position,
+      Value<int> rowid,
+    });
+
+final class $$TimelineTracksTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $TimelineTracksTable, TimelineTrackRow> {
+  $$TimelineTracksTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CampaignsTable _campaignIdTable(_$AppDatabase db) =>
+      db.campaigns.createAlias('timeline_tracks__campaign_id__campaigns__id');
+
+  $$CampaignsTableProcessedTableManager get campaignId {
+    final $_column = $_itemColumn<String>('campaign_id')!;
+
+    final manager = $$CampaignsTableTableManager(
+      $_db,
+      $_db.campaigns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_campaignIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$TimelineEventsTable, List<TimelineEventRow>>
+  _timelineEventsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.timelineEvents,
+    aliasName: 'timeline_tracks__id__timeline_events__track_id',
+  );
+
+  $$TimelineEventsTableProcessedTableManager get timelineEventsRefs {
+    final manager = $$TimelineEventsTableTableManager(
+      $_db,
+      $_db.timelineEvents,
+    ).filter((f) => f.trackId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_timelineEventsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$TimelineTracksTableFilterComposer
+    extends Composer<_$AppDatabase, $TimelineTracksTable> {
+  $$TimelineTracksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CampaignsTableFilterComposer get campaignId {
+    final $$CampaignsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableFilterComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> timelineEventsRefs(
+    Expression<bool> Function($$TimelineEventsTableFilterComposer f) f,
+  ) {
+    final $$TimelineEventsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.timelineEvents,
+      getReferencedColumn: (t) => t.trackId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TimelineEventsTableFilterComposer(
+            $db: $db,
+            $table: $db.timelineEvents,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$TimelineTracksTableOrderingComposer
+    extends Composer<_$AppDatabase, $TimelineTracksTable> {
+  $$TimelineTracksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CampaignsTableOrderingComposer get campaignId {
+    final $$CampaignsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableOrderingComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TimelineTracksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TimelineTracksTable> {
+  $$TimelineTracksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  $$CampaignsTableAnnotationComposer get campaignId {
+    final $$CampaignsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> timelineEventsRefs<T extends Object>(
+    Expression<T> Function($$TimelineEventsTableAnnotationComposer a) f,
+  ) {
+    final $$TimelineEventsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.timelineEvents,
+      getReferencedColumn: (t) => t.trackId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TimelineEventsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.timelineEvents,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$TimelineTracksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TimelineTracksTable,
+          TimelineTrackRow,
+          $$TimelineTracksTableFilterComposer,
+          $$TimelineTracksTableOrderingComposer,
+          $$TimelineTracksTableAnnotationComposer,
+          $$TimelineTracksTableCreateCompanionBuilder,
+          $$TimelineTracksTableUpdateCompanionBuilder,
+          (TimelineTrackRow, $$TimelineTracksTableReferences),
+          TimelineTrackRow,
+          PrefetchHooks Function({bool campaignId, bool timelineEventsRefs})
+        > {
+  $$TimelineTracksTableTableManager(
+    _$AppDatabase db,
+    $TimelineTracksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TimelineTracksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TimelineTracksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TimelineTracksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> campaignId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> color = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TimelineTracksCompanion(
+                id: id,
+                campaignId: campaignId,
+                name: name,
+                color: color,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String campaignId,
+                required String name,
+                Value<int> color = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TimelineTracksCompanion.insert(
+                id: id,
+                campaignId: campaignId,
+                name: name,
+                color: color,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TimelineTracksTable, TimelineTrackRow>(table),
+                  $$TimelineTracksTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({campaignId = false, timelineEventsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (timelineEventsRefs) db.timelineEvents,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (campaignId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.campaignId,
+                                    referencedTable:
+                                        $$TimelineTracksTableReferences
+                                            ._campaignIdTable(db),
+                                    referencedColumn:
+                                        $$TimelineTracksTableReferences
+                                            ._campaignIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (timelineEventsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          TimelineTrackRow,
+                          $TimelineTracksTable,
+                          TimelineEventRow,
+                          $TimelineEventsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$TimelineTracksTableReferences
+                              ._timelineEventsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$TimelineTracksTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).timelineEventsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'track_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$TimelineTracksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TimelineTracksTable,
+      TimelineTrackRow,
+      $$TimelineTracksTableFilterComposer,
+      $$TimelineTracksTableOrderingComposer,
+      $$TimelineTracksTableAnnotationComposer,
+      $$TimelineTracksTableCreateCompanionBuilder,
+      $$TimelineTracksTableUpdateCompanionBuilder,
+      (TimelineTrackRow, $$TimelineTracksTableReferences),
+      TimelineTrackRow,
+      PrefetchHooks Function({bool campaignId, bool timelineEventsRefs})
+    >;
+typedef $$TimelineEventsTableCreateCompanionBuilder =
+    TimelineEventsCompanion Function({
+      Value<String> id,
+      required String trackId,
+      required String title,
+      required int startDay,
+      Value<int?> endDay,
+      Value<String?> targetType,
+      Value<String?> targetId,
+      Value<int> rowid,
+    });
+typedef $$TimelineEventsTableUpdateCompanionBuilder =
+    TimelineEventsCompanion Function({
+      Value<String> id,
+      Value<String> trackId,
+      Value<String> title,
+      Value<int> startDay,
+      Value<int?> endDay,
+      Value<String?> targetType,
+      Value<String?> targetId,
+      Value<int> rowid,
+    });
+
+final class $$TimelineEventsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $TimelineEventsTable, TimelineEventRow> {
+  $$TimelineEventsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $TimelineTracksTable _trackIdTable(_$AppDatabase db) => db
+      .timelineTracks
+      .createAlias('timeline_events__track_id__timeline_tracks__id');
+
+  $$TimelineTracksTableProcessedTableManager get trackId {
+    final $_column = $_itemColumn<String>('track_id')!;
+
+    final manager = $$TimelineTracksTableTableManager(
+      $_db,
+      $_db.timelineTracks,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_trackIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TimelineEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $TimelineEventsTable> {
+  $$TimelineEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startDay => $composableBuilder(
+    column: $table.startDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get endDay => $composableBuilder(
+    column: $table.endDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetType => $composableBuilder(
+    column: $table.targetType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$TimelineTracksTableFilterComposer get trackId {
+    final $$TimelineTracksTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.trackId,
+      referencedTable: $db.timelineTracks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TimelineTracksTableFilterComposer(
+            $db: $db,
+            $table: $db.timelineTracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TimelineEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TimelineEventsTable> {
+  $$TimelineEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startDay => $composableBuilder(
+    column: $table.startDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get endDay => $composableBuilder(
+    column: $table.endDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetType => $composableBuilder(
+    column: $table.targetType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get targetId => $composableBuilder(
+    column: $table.targetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$TimelineTracksTableOrderingComposer get trackId {
+    final $$TimelineTracksTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.trackId,
+      referencedTable: $db.timelineTracks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TimelineTracksTableOrderingComposer(
+            $db: $db,
+            $table: $db.timelineTracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TimelineEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TimelineEventsTable> {
+  $$TimelineEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get startDay =>
+      $composableBuilder(column: $table.startDay, builder: (column) => column);
+
+  GeneratedColumn<int> get endDay =>
+      $composableBuilder(column: $table.endDay, builder: (column) => column);
+
+  GeneratedColumn<String> get targetType => $composableBuilder(
+    column: $table.targetType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get targetId =>
+      $composableBuilder(column: $table.targetId, builder: (column) => column);
+
+  $$TimelineTracksTableAnnotationComposer get trackId {
+    final $$TimelineTracksTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.trackId,
+      referencedTable: $db.timelineTracks,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TimelineTracksTableAnnotationComposer(
+            $db: $db,
+            $table: $db.timelineTracks,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TimelineEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TimelineEventsTable,
+          TimelineEventRow,
+          $$TimelineEventsTableFilterComposer,
+          $$TimelineEventsTableOrderingComposer,
+          $$TimelineEventsTableAnnotationComposer,
+          $$TimelineEventsTableCreateCompanionBuilder,
+          $$TimelineEventsTableUpdateCompanionBuilder,
+          (TimelineEventRow, $$TimelineEventsTableReferences),
+          TimelineEventRow,
+          PrefetchHooks Function({bool trackId})
+        > {
+  $$TimelineEventsTableTableManager(
+    _$AppDatabase db,
+    $TimelineEventsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TimelineEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TimelineEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TimelineEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> trackId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<int> startDay = const Value.absent(),
+                Value<int?> endDay = const Value.absent(),
+                Value<String?> targetType = const Value.absent(),
+                Value<String?> targetId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TimelineEventsCompanion(
+                id: id,
+                trackId: trackId,
+                title: title,
+                startDay: startDay,
+                endDay: endDay,
+                targetType: targetType,
+                targetId: targetId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String trackId,
+                required String title,
+                required int startDay,
+                Value<int?> endDay = const Value.absent(),
+                Value<String?> targetType = const Value.absent(),
+                Value<String?> targetId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TimelineEventsCompanion.insert(
+                id: id,
+                trackId: trackId,
+                title: title,
+                startDay: startDay,
+                endDay: endDay,
+                targetType: targetType,
+                targetId: targetId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TimelineEventsTable, TimelineEventRow>(table),
+                  $$TimelineEventsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({trackId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (trackId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.trackId,
+                                referencedTable: $$TimelineEventsTableReferences
+                                    ._trackIdTable(db),
+                                referencedColumn:
+                                    $$TimelineEventsTableReferences
+                                        ._trackIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TimelineEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TimelineEventsTable,
+      TimelineEventRow,
+      $$TimelineEventsTableFilterComposer,
+      $$TimelineEventsTableOrderingComposer,
+      $$TimelineEventsTableAnnotationComposer,
+      $$TimelineEventsTableCreateCompanionBuilder,
+      $$TimelineEventsTableUpdateCompanionBuilder,
+      (TimelineEventRow, $$TimelineEventsTableReferences),
+      TimelineEventRow,
+      PrefetchHooks Function({bool trackId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -23420,4 +25392,8 @@ class $AppDatabaseManager {
       $$CampaignMapsTableTableManager(_db, _db.campaignMaps);
   $$MapPinsTableTableManager get mapPins =>
       $$MapPinsTableTableManager(_db, _db.mapPins);
+  $$TimelineTracksTableTableManager get timelineTracks =>
+      $$TimelineTracksTableTableManager(_db, _db.timelineTracks);
+  $$TimelineEventsTableTableManager get timelineEvents =>
+      $$TimelineEventsTableTableManager(_db, _db.timelineEvents);
 }

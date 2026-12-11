@@ -1281,4 +1281,51 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get openCard => 'Apri la card';
+
+  @override
+  String get undoAction => 'Annulla';
+
+  @override
+  String get redoAction => 'Ripristina';
+
+  @override
+  String get fitViewAction => 'Adatta alla vista';
+
+  @override
+  String get addImageNodeAction => 'Aggiungi immagine';
+
+  @override
+  String get addGroupAction => 'Aggiungi gruppo';
+
+  @override
+  String get groupDefaultTitle => 'Gruppo';
+
+  @override
+  String get timelineTitle => 'Cronologia';
+
+  @override
+  String get addTrackAction => 'Aggiungi traccia';
+
+  @override
+  String get noTracksYet =>
+      'Nessuna traccia. Aggiungine una per iniziare la cronologia.';
+
+  @override
+  String get trackTitle => 'Traccia';
+
+  @override
+  String get eventTitle => 'Evento';
+
+  @override
+  String get eventStartDay => 'Giorno di inizio';
+
+  @override
+  String get eventEndDay => 'Giorno di fine (facoltativo)';
+
+  @override
+  String get eventInvalid => 'Inserisci un titolo e giorni interi.';
+
+  @override
+  String get timelineHint =>
+      'Tieni premuto (o clic destro) su una riga per aggiungere un evento.';
 }

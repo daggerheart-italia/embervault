@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 import 'tables/adversaries_table.dart';
 import 'tables/attachments_table.dart';
 import 'tables/maps_table.dart';
+import 'tables/timeline_table.dart';
 import 'tables/campaigns_table.dart';
 import 'tables/canvas_nodes_table.dart';
 import 'tables/characters_table.dart';
@@ -51,13 +52,15 @@ part 'app_database.g.dart';
     Attachments,
     CampaignMaps,
     MapPins,
+    TimelineTracks,
+    TimelineEvents,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 11;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -148,6 +151,34 @@ class AppDatabase extends _$AppDatabase {
       if (from < 11) {
         await m.createTable(campaignMaps);
         await m.createTable(mapPins);
+      }
+      if (from < 12) {
+        // An older step of a chained upgrade may already have created
+        // canvas_nodes with today's columns, so add only the missing ones.
+        final existing = {
+          for (final r in await customSelect(
+            'PRAGMA table_info(canvas_nodes)',
+          ).get())
+            r.read<String>('name'),
+        };
+        if (!existing.contains('kind')) {
+          await m.addColumn(canvasNodes, canvasNodes.kind);
+          await customStatement(
+            "UPDATE canvas_nodes SET kind = 'entity' "
+            'WHERE entity_type IS NOT NULL',
+          );
+        }
+        if (!existing.contains('title')) {
+          await m.addColumn(canvasNodes, canvasNodes.title);
+        }
+        if (!existing.contains('width')) {
+          await m.addColumn(canvasNodes, canvasNodes.width);
+        }
+        if (!existing.contains('height')) {
+          await m.addColumn(canvasNodes, canvasNodes.height);
+        }
+        await m.createTable(timelineTracks);
+        await m.createTable(timelineEvents);
       }
     },
     beforeOpen: (details) async {

@@ -154,6 +154,7 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                         _GraphViewEntryCard(campaignId: campaign.id),
                         _StoryCanvasEntryCard(campaignId: campaign.id),
                         _PlayerViewEntryCard(campaignId: campaign.id),
+                        _TimelineEntryCard(campaignId: campaign.id),
                         _MapsEntryCard(campaignId: campaign.id),
                         for (final kind in WorldEntryKind.values)
                           _WorldEntryCard(campaignId: campaign.id, kind: kind),
@@ -461,6 +462,25 @@ class _MapsEntryCard extends ConsumerWidget {
         subtitle: Text(count == null ? l10n.loadingEllipsis : '$count'),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/campaigns/$campaignId/maps'),
+      ),
+    );
+  }
+}
+
+class _TimelineEntryCard extends StatelessWidget {
+  const _TimelineEntryCard({required this.campaignId});
+
+  final String campaignId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AppCard(
+      child: ListTile(
+        leading: const Icon(Icons.timeline),
+        title: Text(l10n.timelineTitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/campaigns/$campaignId/timeline'),
       ),
     );
   }

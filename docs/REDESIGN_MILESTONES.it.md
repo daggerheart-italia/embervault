@@ -148,6 +148,7 @@ F8. Immagine base, pan/zoom, pin con icona/colore/etichetta, collegamento a sche
 ### R6 — Cronologia e Canvas evoluto (L)
 F9, F10. Tracce colorate, eventi a pillola, cluster "+N", zoom/fit; canvas con immagini, gruppi, minimap, undo/redo.
 **Accettazione:** canvas con 500 nodi fluido.
+**Stato (2026-12-11):** implementata: schema v12, culling sulla vista, gruppi, immagini, ridimensionamento, minimappa, adatta vista, annulla/ripristina, cronologia con tracce, pillole, gruppi "+N", zoom/adatta, export v6; testata (storia, costo del layout per 5000 eventi, culling a 500 nodi, migrazione, round trip, widget cronologia). La fluidità non è stata misurata su un dispositivo e cronologia e canvas non sono stati provati a mano. Vedi [ADR-014](decisions/ADR-014-timeline-and-canvas.it.md).
 
 ### R7 — Revisioni, cestino, sottopagine (M)
 F11, F12. Storico con diff e ripristino, soft-delete, gerarchia con breadcrumb, conteggi per categoria.

@@ -109,6 +109,9 @@ class AttachmentService {
       final type = WorldEntryKind.values.byName(r.kind).entityType;
       (live[type] ??= {}).add(r.id);
     }
+    live[EntityTypes.canvasNode] = {
+      for (final r in await _db.select(_db.canvasNodes).get()) r.id,
+    };
     live[EntityTypes.map] = {
       for (final r in await _db.select(_db.campaignMaps).get()) r.id,
     };

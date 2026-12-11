@@ -147,6 +147,7 @@ F8. Base image, pan/zoom, pins with icon/color/label, link to cards with peek ca
 ### R6 — Timeline and evolved Canvas (L)
 F9, F10. Colored tracks, pill events, "+N" clusters, zoom/fit; canvas with images, groups, minimap, undo/redo.
 **Acceptance:** canvas with 500 nodes stays smooth.
+**Status (2026-12-11):** implemented: schema v12, viewport culling, groups, images, resize, minimap, fit, undo/redo, timeline with tracks, pills, "+N" clusters, zoom/fit, export v6; tested (history, layout cost for 5000 events, 500-node culling, migration, round trip, timeline widget). Smoothness was not measured on a device and the timeline/canvas were not exercised by hand. See [ADR-014](decisions/ADR-014-timeline-and-canvas.md).
 
 ### R7 — Revisions, trash, subpages (M)
 F11, F12. History with diff and restore, soft-delete, hierarchy with breadcrumbs, per-category counts.
