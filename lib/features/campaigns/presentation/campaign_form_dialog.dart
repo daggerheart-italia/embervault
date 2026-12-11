@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../attachments/presentation/attachment_picker.dart';
 import '../data/campaign_providers.dart';
 import '../domain/campaign.dart';
 
@@ -79,6 +81,16 @@ class _CampaignFormDialogState extends ConsumerState<_CampaignFormDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (_isEditing) ...[
+                AttachmentPicker(
+                  campaignId: widget.campaign!.id,
+                  ownerType: EntityTypes.campaign,
+                  ownerId: widget.campaign!.id,
+                  role: 'banner',
+                  aspectRatio: 16 / 9,
+                ),
+                const SizedBox(height: 12),
+              ],
               TextFormField(
                 controller: _nameController,
                 autofocus: true,

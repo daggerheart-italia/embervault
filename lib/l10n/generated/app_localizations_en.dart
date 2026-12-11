@@ -1218,4 +1218,65 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get componentGallerySubtitle =>
       'Shared colors, typography, controls and surfaces in your current theme.';
+
+  @override
+  String get attachmentChoose => 'Choose image';
+
+  @override
+  String get attachmentRemove => 'Remove image';
+
+  @override
+  String get attachmentCropTitle => 'Crop image';
+
+  @override
+  String get attachmentInvalid =>
+      'This image can\'t be used (PNG, JPG, WebP or GIF, up to 10 MB).';
+
+  @override
+  String get mapsTitle => 'Maps';
+
+  @override
+  String get newMapTooltip => 'New map';
+
+  @override
+  String get noMapsYet => 'No maps yet. Add one from an image.';
+
+  @override
+  String get mapNameTitle => 'Map name';
+
+  @override
+  String get pinLabelTitle => 'Pin';
+
+  @override
+  String get pinLabel => 'Label';
+
+  @override
+  String get pinLinkLabel => 'Linked card';
+
+  @override
+  String get pinNoLink => 'No link';
+
+  @override
+  String get pinColor => 'Color';
+
+  @override
+  String get pinIcon => 'Icon';
+
+  @override
+  String get mapHint => 'Long-press (or right-click) the map to add a pin.';
+
+  @override
+  String mapPinsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pins',
+      one: '1 pin',
+      zero: 'No pins',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openCard => 'Open card';
 }

@@ -7,6 +7,7 @@ import '../../notes/presentation/entity_tags_editor.dart';
 import '../../notes/presentation/note_preview.dart';
 import '../../entity_links/presentation/entity_links_section.dart';
 import '../../entity_links/presentation/entity_wikilink.dart';
+import '../../attachments/presentation/attachment_picker.dart';
 import '../domain/world_entry.dart';
 import '../data/world_providers.dart';
 import 'world_metadata_dialogs.dart';
@@ -70,6 +71,15 @@ class WorldCardBody extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        AttachmentPicker(
+          campaignId: entry.campaignId,
+          ownerType: entry.kind.entityType,
+          ownerId: entry.id,
+          role: 'portrait',
+          aspectRatio: 1,
+          width: 160,
+        ),
+        const SizedBox(height: 12),
         AppCard(
           child: Padding(
             padding: const EdgeInsets.all(16),

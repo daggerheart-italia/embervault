@@ -128,6 +128,9 @@ Decision Records in [`docs/decisions/`](docs/decisions/). A summary of each:
 | [006](docs/decisions/ADR-006-bundling-daggerheart-srd.md) | **Bundle the SRD JSON dataset** as assets under `assets/srd/`, imported at first run. | The DPCGL explicitly permits reproducing SRD mechanics/stat blocks in third-party tools, with attribution and no "Daggerheart" in the app's title (hence "Embervault"). Adversaries/Environments get real tables (`source = builtin`/`homebrew`); everything else goes into one generic `SrdReferenceEntries` table. The importer is idempotent and never overwrites homebrew. Paid rulebooks, official art and third-party homebrew are never used. |
 | [007](docs/decisions/ADR-007-sync-and-player-view-groundwork.md) | **Sync groundwork only**: a `SyncService` seam with a `LocalOnlySyncService`, plus a read-only Player View. | Honest status in Settings > Sync instead of a throwaway toy backend. Deliberately *not* done: no `updatedAt` columns on every table, no network sync, no separate OS window for the Player View. |
 | [008](docs/decisions/ADR-008-i18n-adversaries-environments.md) | **Separate mechanics from localized text** for SRD data, Adversaries, Environments and homebrew. | Switching language must never touch a prepared or running encounter (HP, Stress, conditions, custom names survive). Deterministic canonical SRD IDs, an idempotent two-pass ETL import with versioning, garbage collection that protects saved encounters, bilingual search with English aliases, and campaign export format v2 that re-links built-in content by canonical ID. Implemented as schema v6 + v7. |
+| [009](docs/decisions/ADR-009-design-system-and-appearance.md) | **One design system for both themes**: `AppPalette` theme extension plus spacing/radii/motion tokens; `AppearanceController` persists theme mode. | Light and dark share component specs; no network fonts (offline), no `flutter_animate`/`animations`/`fl_chart` until needed. Blur only on desktop-sized windows; reduced motion and transparency preferences are honored. |
+| [010](docs/decisions/ADR-010-campaign-workspace.md) | **Additive campaign workspace** route with tabs and up to three resizable panes, saved per campaign. | Existing routes stay valid; each tab keeps its own navigator state. Folders are a local, per-device organization and do not alter exports. |
+| [011](docs/decisions/ADR-011-world-knowledge-and-search.md) | **World metadata (schema v9) and derived FTS5 search** over campaign content and the SRD. | World entries join tags, links, graph and export (campaign format v3, older still readable). The FTS index is rebuildable, excluded from exports, and user text cannot inject FTS syntax. |
 
 ## Roadmap and known gaps
 
@@ -166,6 +169,7 @@ Every document is available in English and Italian.
 | Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | [ARCHITECTURE.it.md](ARCHITECTURE.it.md) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) | [ROADMAP.it.md](ROADMAP.it.md) |
 | Redesign plan | [REDESIGN_MILESTONES.md](docs/REDESIGN_MILESTONES.md) | [REDESIGN_MILESTONES.it.md](docs/REDESIGN_MILESTONES.it.md) |
+| Redesign validation | [REDESIGN_VALIDATION.md](docs/REDESIGN_VALIDATION.md) | [REDESIGN_VALIDATION.it.md](docs/REDESIGN_VALIDATION.it.md) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.it.md](CHANGELOG.it.md) |
 | Third-party notices | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | [THIRD_PARTY_NOTICES.it.md](THIRD_PARTY_NOTICES.it.md) |
 | ADR-001 Persistence | [en](docs/decisions/ADR-001-persistence.md) | [it](docs/decisions/ADR-001-persistence.it.md) |
@@ -176,6 +180,11 @@ Every document is available in English and Italian.
 | ADR-006 Bundling the SRD | [en](docs/decisions/ADR-006-bundling-daggerheart-srd.md) | [it](docs/decisions/ADR-006-bundling-daggerheart-srd.it.md) |
 | ADR-007 Sync and Player View | [en](docs/decisions/ADR-007-sync-and-player-view-groundwork.md) | [it](docs/decisions/ADR-007-sync-and-player-view-groundwork.it.md) |
 | ADR-008 i18n of SRD data | [en](docs/decisions/ADR-008-i18n-adversaries-environments.md) | [it](docs/decisions/ADR-008-i18n-adversaries-environments.it.md) |
+| ADR-009 Design system and appearance | [en](docs/decisions/ADR-009-design-system-and-appearance.md) | [it](docs/decisions/ADR-009-design-system-and-appearance.it.md) |
+| ADR-010 Campaign workspace | [en](docs/decisions/ADR-010-campaign-workspace.md) | [it](docs/decisions/ADR-010-campaign-workspace.it.md) |
+| ADR-011 World knowledge and search | [en](docs/decisions/ADR-011-world-knowledge-and-search.md) | [it](docs/decisions/ADR-011-world-knowledge-and-search.it.md) |
+| ADR-012 Managed attachments | [en](docs/decisions/ADR-012-managed-attachments.md) | [it](docs/decisions/ADR-012-managed-attachments.it.md) |
+| ADR-013 Maps with pins | [en](docs/decisions/ADR-013-maps-with-pins.md) | [it](docs/decisions/ADR-013-maps-with-pins.it.md) |
 
 ## License
 

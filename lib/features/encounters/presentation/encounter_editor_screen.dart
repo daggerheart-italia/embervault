@@ -314,12 +314,27 @@ class _StatusButton extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     if (MediaQuery.sizeOf(context).width < 600) {
       final (label, icon, next) = switch (encounter.status) {
-        EncounterStatus.prepared => (l10n.startEncounterAction, Icons.play_arrow_outlined, EncounterStatus.active),
-        EncounterStatus.active => (l10n.completeEncounterAction, Icons.check_circle_outline, EncounterStatus.completed),
-        EncounterStatus.completed => (l10n.reopenAction, Icons.replay, EncounterStatus.active),
+        EncounterStatus.prepared => (
+          l10n.startEncounterAction,
+          Icons.play_arrow_outlined,
+          EncounterStatus.active,
+        ),
+        EncounterStatus.active => (
+          l10n.completeEncounterAction,
+          Icons.check_circle_outline,
+          EncounterStatus.completed,
+        ),
+        EncounterStatus.completed => (
+          l10n.reopenAction,
+          Icons.replay,
+          EncounterStatus.active,
+        ),
       };
-      return IconButton(tooltip: label, icon: Icon(icon),
-        onPressed: () => repository.setStatus(encounter.id, next));
+      return IconButton(
+        tooltip: label,
+        icon: Icon(icon),
+        onPressed: () => repository.setStatus(encounter.id, next),
+      );
     }
     return switch (encounter.status) {
       EncounterStatus.prepared => TextButton(

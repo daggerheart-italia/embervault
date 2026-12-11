@@ -6,7 +6,11 @@ import '../../../shared/widgets/design_system.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/navigation/workspace_scope.dart';
 
+import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../attachments/data/attachment_providers.dart';
+import '../../attachments/presentation/attachment_image.dart';
+import '../../maps/data/map_providers.dart';
 import '../../world/data/world_providers.dart';
 import '../../world/domain/world_entry.dart';
 import '../../world/presentation/world_entries_screen.dart';
@@ -57,11 +61,33 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
           if (campaign == null) {
             return Center(child: Text(l10n.campaignNoLongerExists));
           }
+          final hasBanner =
+              ref
+                  .watch(
+                    attachmentProvider((
+                      ownerType: EntityTypes.campaign,
+                      ownerId: campaign.id,
+                      role: 'banner',
+                    )),
+                  )
+                  .value !=
+              null;
           return CustomScrollView(
             slivers: [
               SliverAppBar(
                 title: Text(campaign.name),
                 pinned: true,
+                expandedHeight: hasBanner ? 180 : null,
+                flexibleSpace: hasBanner
+                    ? FlexibleSpaceBar(
+                        background: AttachmentImage(
+                          ownerType: EntityTypes.campaign,
+                          ownerId: campaign.id,
+                          role: 'banner',
+                          cacheWidth: 1600,
+                        ),
+                      )
+                    : null,
                 actions: [
                   if (WorkspacePaneScope.maybeOf(context) == null)
                     IconButton(
@@ -128,6 +154,7 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                         _GraphViewEntryCard(campaignId: campaign.id),
                         _StoryCanvasEntryCard(campaignId: campaign.id),
                         _PlayerViewEntryCard(campaignId: campaign.id),
+                        _MapsEntryCard(campaignId: campaign.id),
                         for (final kind in WorldEntryKind.values)
                           _WorldEntryCard(campaignId: campaign.id, kind: kind),
                       ],
@@ -413,6 +440,27 @@ class _WorldEntryCard extends ConsumerWidget {
         subtitle: Text(count == null ? l10n.loadingEllipsis : '$count'),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/campaigns/$campaignId/world/${kind.name}'),
+      ),
+    );
+  }
+}
+
+class _MapsEntryCard extends ConsumerWidget {
+  const _MapsEntryCard({required this.campaignId});
+
+  final String campaignId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final count = ref.watch(mapsProvider(campaignId)).value?.length;
+    return AppCard(
+      child: ListTile(
+        leading: const Icon(Icons.map_outlined),
+        title: Text(l10n.mapsTitle),
+        subtitle: Text(count == null ? l10n.loadingEllipsis : '$count'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/campaigns/$campaignId/maps'),
       ),
     );
   }

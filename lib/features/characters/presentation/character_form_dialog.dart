@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../attachments/presentation/attachment_picker.dart';
 import '../data/character_providers.dart';
 import '../domain/character.dart';
 
@@ -119,6 +121,17 @@ class _CharacterFormDialogState extends ConsumerState<_CharacterFormDialog> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (_isEditing) ...[
+                  AttachmentPicker(
+                    campaignId: widget.character!.campaignId,
+                    ownerType: EntityTypes.character,
+                    ownerId: widget.character!.id,
+                    role: 'portrait',
+                    aspectRatio: 1,
+                    width: 120,
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 TextFormField(
                   controller: _nameController,
                   autofocus: true,

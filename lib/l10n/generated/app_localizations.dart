@@ -2276,6 +2276,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared colors, typography, controls and surfaces in your current theme.'**
   String get componentGallerySubtitle;
+
+  /// No description provided for @attachmentChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image'**
+  String get attachmentChoose;
+
+  /// No description provided for @attachmentRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove image'**
+  String get attachmentRemove;
+
+  /// No description provided for @attachmentCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop image'**
+  String get attachmentCropTitle;
+
+  /// No description provided for @attachmentInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This image can\'t be used (PNG, JPG, WebP or GIF, up to 10 MB).'**
+  String get attachmentInvalid;
+
+  /// No description provided for @mapsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps'**
+  String get mapsTitle;
+
+  /// No description provided for @newMapTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'New map'**
+  String get newMapTooltip;
+
+  /// No description provided for @noMapsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No maps yet. Add one from an image.'**
+  String get noMapsYet;
+
+  /// No description provided for @mapNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map name'**
+  String get mapNameTitle;
+
+  /// No description provided for @pinLabelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin'**
+  String get pinLabelTitle;
+
+  /// No description provided for @pinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get pinLabel;
+
+  /// No description provided for @pinLinkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked card'**
+  String get pinLinkLabel;
+
+  /// No description provided for @pinNoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'No link'**
+  String get pinNoLink;
+
+  /// No description provided for @pinColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get pinColor;
+
+  /// No description provided for @pinIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get pinIcon;
+
+  /// No description provided for @mapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press (or right-click) the map to add a pin.'**
+  String get mapHint;
+
+  /// No description provided for @mapPinsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No pins} one{1 pin} other{{count} pins}}'**
+  String mapPinsCount(int count);
+
+  /// No description provided for @openCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Open card'**
+  String get openCard;
 }
 
 class _AppLocalizationsDelegate

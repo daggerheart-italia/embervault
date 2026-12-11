@@ -5,11 +5,14 @@ import 'package:drift/drift.dart';
 
 import '../../../data/db/app_database.dart' as db;
 import '../../../data/db/tables/adversaries_table.dart' as db;
+import '../../../core/constants/entity_types.dart';
+import '../../attachments/data/attachment_service.dart';
 import '../domain/campaign_import_result.dart';
 import '../domain/campaign_portability_exceptions.dart';
 import '../../world/domain/world_entry.dart';
 
-const _formatVersion = 3;
+const _formatVersion = 5;
+const _attachmentsDir = 'attachments/';
 const _dataFileName = 'data.json';
 
 /// Exports/imports a single campaign as a `.dhcampaign` file — a zip
@@ -27,9 +30,10 @@ const _dataFileName = 'data.json';
 /// exported with an extra name field and re-resolved by name on import
 /// instead of by id.
 class CampaignPortabilityService {
-  CampaignPortabilityService(this._db);
+  CampaignPortabilityService(this._db, [this._attachments]);
 
   final db.AppDatabase _db;
+  final Future<AttachmentService> Function()? _attachments;
 
   Future<Uint8List> exportCampaign(String campaignId) async {
     final campaign = await (_db.select(
@@ -63,6 +67,14 @@ class CampaignPortabilityService {
     final canvasNodes = await (_db.select(
       _db.canvasNodes,
     )..where((t) => t.campaignId.equals(campaignId))).get();
+    final maps = await (_db.select(
+      _db.campaignMaps,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final mapPins = maps.isEmpty
+        ? const <db.MapPinRow>[]
+        : await (_db.select(
+            _db.mapPins,
+          )..where((t) => t.mapId.isIn(maps.map((m) => m.id)))).get();
     final fearHistory = await (_db.select(
       _db.fearHistory,
     )..where((t) => t.campaignId.equals(campaignId))).get();
@@ -104,7 +116,13 @@ class CampaignPortabilityService {
       referencedEnvironmentIds,
     );
 
+    final attachmentRows = await (_db.select(
+      _db.attachments,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final attachmentService = await _attachments?.call();
+
     final data = <String, dynamic>{
+      'attachments': [for (final a in attachmentRows) a.toJson()],
       'manifest': {
         'formatVersion': _formatVersion,
         'exportedAt': DateTime.now().toIso8601String(),
@@ -129,6 +147,8 @@ class CampaignPortabilityService {
           },
       ],
       'canvasNodes': canvasNodes.map((e) => e.toJson()).toList(),
+      'maps': maps.map((e) => e.toJson()).toList(),
+      'mapPins': mapPins.map((e) => e.toJson()).toList(),
       'fearHistory': fearHistory.map((e) => e.toJson()).toList(),
       'entityTags': entityTags.map((e) => e.toJson()).toList(),
       'entityLinks': entityLinks.map((e) => e.toJson()).toList(),
@@ -144,6 +164,17 @@ class CampaignPortabilityService {
     final jsonBytes = utf8.encode(jsonEncode(data));
     final archive = Archive()
       ..addFile(ArchiveFile(_dataFileName, jsonBytes.length, jsonBytes));
+    for (final row in attachmentRows) {
+      final bytes = await attachmentService?.readBytes(row);
+      if (bytes == null) continue;
+      archive.addFile(
+        ArchiveFile(
+          '$_attachmentsDir${row.id}.${row.extension}',
+          bytes.length,
+          bytes,
+        ),
+      );
+    }
     final zipBytes = ZipEncoder().encode(archive);
     return Uint8List.fromList(zipBytes);
   }
@@ -233,96 +264,164 @@ class CampaignPortabilityService {
     } catch (_) {
       throw const InvalidCampaignFileException('Invalid world metadata.');
     }
-    await _db.transaction(() async {
-      await _db
-          .into(_db.campaigns)
-          .insert(db.Campaign.fromJson(campaignJson).toCompanion(false));
+    // Attachments are validated like any other untrusted input: owner scope,
+    // type, size and the file's presence in the zip. Rows without a file are
+    // dropped rather than imported dangling.
+    final attachmentRows = <db.AttachmentRow>[];
+    final attachmentBytes = <db.AttachmentRow, Uint8List>{};
+    try {
+      for (final raw in _rows(data, 'attachments')) {
+        final row = db.AttachmentRow.fromJson(raw);
+        final file = archive.findFile(
+          '$_attachmentsDir${row.id}.${row.extension}',
+        );
+        if (row.campaignId != campaignId ||
+            !attachmentExtensions.contains(row.extension) ||
+            !EntityTypes.all.contains(row.ownerType) ||
+            file == null) {
+          if (file == null && row.campaignId == campaignId) continue;
+          throw const FormatException('Invalid attachment');
+        }
+        final bytes = Uint8List.fromList(file.content as List<int>);
+        if (bytes.isEmpty || bytes.length > attachmentMaxBytes) {
+          throw const FormatException('Invalid attachment size');
+        }
+        attachmentRows.add(row);
+        attachmentBytes[row] = bytes;
+      }
+    } catch (_) {
+      throw const InvalidCampaignFileException('Invalid attachments.');
+    }
+    final attachmentService = attachmentRows.isEmpty
+        ? null
+        : await _attachments?.call();
+    if (attachmentService != null) {
+      for (final row in attachmentRows) {
+        await attachmentService.writeBytes(row, attachmentBytes[row]!);
+      }
+    }
+    try {
+      await _db.transaction(() async {
+        await _db
+            .into(_db.campaigns)
+            .insert(db.Campaign.fromJson(campaignJson).toCompanion(false));
 
-      for (final row in _rows(data, 'notes')) {
-        await _db
-            .into(_db.notes)
-            .insert(db.Note.fromJson(row).toCompanion(false));
-      }
-      for (final row in worldRows) {
-        await _db
-            .into(_db.worldEntries)
-            .insert(db.WorldEntryRow.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'sessions')) {
-        await _db
-            .into(_db.sessions)
-            .insert(db.Session.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'tags')) {
-        await _db
-            .into(_db.tags)
-            .insert(db.Tag.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'characters')) {
-        await _db
-            .into(_db.characters)
-            .insert(db.Character.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'countdowns')) {
-        await _db
-            .into(_db.countdowns)
-            .insert(db.Countdown.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'adversaries')) {
-        await _db
-            .into(_db.adversaries)
-            .insert(db.Adversary.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'environments')) {
-        await _db
-            .into(_db.environments)
-            .insert(db.Environment.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'encounters')) {
-        var companion = db.Encounter.fromJson(row).toCompanion(false);
-        final builtinName = row['builtinEnvironmentName'] as String?;
-        if (builtinName != null) {
-          final template = await _resolveBuiltinEnvironmentId(builtinName);
-          companion = companion.copyWith(environmentId: Value(template));
+        for (final row in _rows(data, 'notes')) {
+          await _db
+              .into(_db.notes)
+              .insert(db.Note.fromJson(row).toCompanion(false));
         }
-        await _db.into(_db.encounters).insert(companion);
-      }
-      for (final row in _rows(data, 'canvasNodes')) {
-        await _db
-            .into(_db.canvasNodes)
-            .insert(db.CanvasNode.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'fearHistory')) {
-        await _db
-            .into(_db.fearHistory)
-            .insert(db.FearHistoryEntry.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'entityTags')) {
-        await _db
-            .into(_db.entityTags)
-            .insert(db.EntityTag.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'entityLinks')) {
-        await _db
-            .into(_db.entityLinks)
-            .insert(db.EntityLink.fromJson(row).toCompanion(false));
-      }
-      for (final row in _rows(data, 'encounterAdversaries')) {
-        var companion = db.EncounterAdversary.fromJson(row).toCompanion(false);
-        final builtinName = row['builtinAdversaryName'] as String?;
-        if (builtinName != null) {
-          final templateId = await _resolveBuiltinAdversaryId(builtinName);
-          if (templateId == null) {
-            // The SRD adversary this instance used no longer exists (or was
-            // renamed) on this install — skip it rather than insert a
-            // dangling reference.
-            continue;
+        for (final row in worldRows) {
+          await _db
+              .into(_db.worldEntries)
+              .insert(db.WorldEntryRow.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'sessions')) {
+          await _db
+              .into(_db.sessions)
+              .insert(db.Session.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'tags')) {
+          await _db
+              .into(_db.tags)
+              .insert(db.Tag.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'characters')) {
+          await _db
+              .into(_db.characters)
+              .insert(db.Character.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'countdowns')) {
+          await _db
+              .into(_db.countdowns)
+              .insert(db.Countdown.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'adversaries')) {
+          await _db
+              .into(_db.adversaries)
+              .insert(db.Adversary.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'environments')) {
+          await _db
+              .into(_db.environments)
+              .insert(db.Environment.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'encounters')) {
+          var companion = db.Encounter.fromJson(row).toCompanion(false);
+          final builtinName = row['builtinEnvironmentName'] as String?;
+          if (builtinName != null) {
+            final template = await _resolveBuiltinEnvironmentId(builtinName);
+            companion = companion.copyWith(environmentId: Value(template));
           }
-          companion = companion.copyWith(adversaryId: Value(templateId));
+          await _db.into(_db.encounters).insert(companion);
         }
-        await _db.into(_db.encounterAdversaries).insert(companion);
-      }
-    });
+        final mapIds = <String>{};
+        for (final row in _rows(data, 'maps')) {
+          final map = db.MapRow.fromJson(row);
+          mapIds.add(map.id);
+          await _db.into(_db.campaignMaps).insert(map.toCompanion(false));
+        }
+        for (final row in _rows(data, 'mapPins')) {
+          final pin = db.MapPinRow.fromJson(row);
+          if (!mapIds.contains(pin.mapId)) continue; // pin of a foreign map
+          await _db
+              .into(_db.mapPins)
+              .insert(
+                pin
+                    .copyWith(
+                      x: pin.x.clamp(0.0, 1.0),
+                      y: pin.y.clamp(0.0, 1.0),
+                    )
+                    .toCompanion(false),
+              );
+        }
+        for (final row in _rows(data, 'canvasNodes')) {
+          await _db
+              .into(_db.canvasNodes)
+              .insert(db.CanvasNode.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'fearHistory')) {
+          await _db
+              .into(_db.fearHistory)
+              .insert(db.FearHistoryEntry.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'entityTags')) {
+          await _db
+              .into(_db.entityTags)
+              .insert(db.EntityTag.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'entityLinks')) {
+          await _db
+              .into(_db.entityLinks)
+              .insert(db.EntityLink.fromJson(row).toCompanion(false));
+        }
+        for (final row in _rows(data, 'encounterAdversaries')) {
+          var companion = db.EncounterAdversary.fromJson(
+            row,
+          ).toCompanion(false);
+          final builtinName = row['builtinAdversaryName'] as String?;
+          if (builtinName != null) {
+            final templateId = await _resolveBuiltinAdversaryId(builtinName);
+            if (templateId == null) {
+              // The SRD adversary this instance used no longer exists (or was
+              // renamed) on this install — skip it rather than insert a
+              // dangling reference.
+              continue;
+            }
+            companion = companion.copyWith(adversaryId: Value(templateId));
+          }
+          await _db.into(_db.encounterAdversaries).insert(companion);
+        }
+        if (attachmentService != null) {
+          for (final row in attachmentRows) {
+            await _db.into(_db.attachments).insert(row.toCompanion(false));
+          }
+        }
+      });
+    } catch (_) {
+      await attachmentService?.deleteFiles(attachmentRows);
+      rethrow;
+    }
 
     return CampaignImportResult(
       campaignId: campaignId,

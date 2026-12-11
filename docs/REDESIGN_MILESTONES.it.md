@@ -138,10 +138,12 @@ campagna v3, FTS5 incluso SRD e deduplicazione delle traduzioni. Vedi
 ### R4 — Immagini e allegati (M)
 F7. Picker, copia gestita nello storage, miniature, ritaglio, sfondo banner, export/import con allegati, pulizia orfani.
 **Accettazione:** round-trip `.dhcampaign` identico, immagini incluse.
+**Stato (2026-12-11):** picker, ritaglio, storage gestito, schema v10, pulizia orfani ed export v4 implementati e testati; sfondo banner implementato (card e dettaglio, velo con opacità da 0.80 a 0.92 verificato per leggibilità su un'immagine nel caso peggiore, in chiaro/scuro a 360 e 900 px di larghezza); dialog di ritaglio e migrazione v9 → v10 testati; il selettore file nativo non è stato provato e resta aperta una prova su telefono reale. Vedi [ADR-012](decisions/ADR-012-managed-attachments.it.md).
 
 ### R5 — Mappe con pin (L)
 F8. Immagine base, pan/zoom, pin con icona/colore/etichetta, collegamento a schede con peek card, clustering, lista luoghi, mappe annidate.
 **Accettazione:** 200 pin a 60 fps.
+**Stato (2026-12-11):** implementata tranne mappe annidate, trascinamento dei pin e backlink delle mappe: schema v11, livello pin con painter e clustering, editor dei pin con card collegata e peek, export v5; testata (costo del clustering per 200 pin, repository, round trip, migrazione, flusso widget). Il valore di 60 fps non è stato misurato su un dispositivo. Vedi [ADR-013](decisions/ADR-013-maps-with-pins.it.md).
 
 ### R6 — Cronologia e Canvas evoluto (L)
 F9, F10. Tracce colorate, eventi a pillola, cluster "+N", zoom/fit; canvas con immagini, gruppi, minimap, undo/redo.

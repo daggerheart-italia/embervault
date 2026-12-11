@@ -1,7 +1,17 @@
+import '../../../core/constants/entity_types.dart';
 import 'world_metadata.dart';
 export 'world_metadata.dart';
 
-enum WorldEntryKind { npc, place, faction }
+enum WorldEntryKind {
+  npc(EntityTypes.npc),
+  place(EntityTypes.location),
+  faction(EntityTypes.faction);
+
+  const WorldEntryKind(this.entityType);
+
+  /// The polymorphic `EntityTypes` key persisted by links, tags and attachments.
+  final String entityType;
+}
 
 class WorldEntry {
   const WorldEntry({

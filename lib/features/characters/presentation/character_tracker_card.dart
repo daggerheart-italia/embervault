@@ -43,16 +43,18 @@ class CharacterTrackerCard extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Flexible(child: Text(
-                  character.className.isEmpty
-                      ? l10n.levelLine(character.level)
-                      : l10n.classAndLevelLine(
-                          character.className,
-                          character.level,
-                        ),
-                  style: Theme.of(context).textTheme.bodySmall,
-                  textAlign: TextAlign.end,
-                )),
+                Flexible(
+                  child: Text(
+                    character.className.isEmpty
+                        ? l10n.levelLine(character.level)
+                        : l10n.classAndLevelLine(
+                            character.className,
+                            character.level,
+                          ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                    textAlign: TextAlign.end,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 4),

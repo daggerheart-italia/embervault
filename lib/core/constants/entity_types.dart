@@ -18,6 +18,7 @@ class EntityTypes {
   static const String environment = 'environment';
   static const String srdReference = 'srdReference';
   static const String countdown = 'countdown';
+  static const String map = 'map';
 
   /// A single adversary *instance* inside an encounter (`EncounterAdversary`)
   /// — distinct from [adversary], which is the reusable library template.
@@ -38,6 +39,7 @@ class EntityTypes {
     environment,
     srdReference,
     countdown,
+    map,
     encounterAdversary,
   ];
 }

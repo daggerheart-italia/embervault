@@ -3,6 +3,8 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import 'tables/adversaries_table.dart';
+import 'tables/attachments_table.dart';
+import 'tables/maps_table.dart';
 import 'tables/campaigns_table.dart';
 import 'tables/canvas_nodes_table.dart';
 import 'tables/characters_table.dart';
@@ -46,13 +48,16 @@ part 'app_database.g.dart';
     EncounterAdversaries,
     CanvasNodes,
     WorldEntries,
+    Attachments,
+    CampaignMaps,
+    MapPins,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -138,6 +143,11 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(worldEntries, worldEntries.blocksJson);
         }
         await SearchIndex.install(this);
+      }
+      if (from < 10) await m.createTable(attachments);
+      if (from < 11) {
+        await m.createTable(campaignMaps);
+        await m.createTable(mapPins);
       }
     },
     beforeOpen: (details) async {

@@ -1219,4 +1219,66 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get componentGallerySubtitle =>
       'Colori, tipografia, controlli e superfici condivisi nel tema attuale.';
+
+  @override
+  String get attachmentChoose => 'Scegli immagine';
+
+  @override
+  String get attachmentRemove => 'Rimuovi immagine';
+
+  @override
+  String get attachmentCropTitle => 'Ritaglia immagine';
+
+  @override
+  String get attachmentInvalid =>
+      'Impossibile usare questa immagine (PNG, JPG, WebP o GIF, fino a 10 MB).';
+
+  @override
+  String get mapsTitle => 'Mappe';
+
+  @override
+  String get newMapTooltip => 'Nuova mappa';
+
+  @override
+  String get noMapsYet => 'Nessuna mappa. Aggiungine una da un\'immagine.';
+
+  @override
+  String get mapNameTitle => 'Nome della mappa';
+
+  @override
+  String get pinLabelTitle => 'Pin';
+
+  @override
+  String get pinLabel => 'Etichetta';
+
+  @override
+  String get pinLinkLabel => 'Card collegata';
+
+  @override
+  String get pinNoLink => 'Nessun collegamento';
+
+  @override
+  String get pinColor => 'Colore';
+
+  @override
+  String get pinIcon => 'Icona';
+
+  @override
+  String get mapHint =>
+      'Tieni premuto (o clic destro) sulla mappa per aggiungere un pin.';
+
+  @override
+  String mapPinsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pin',
+      one: '1 pin',
+      zero: 'Nessun pin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openCard => 'Apri la card';
 }

@@ -6,6 +6,8 @@ import '../../core/navigation/root_navigator_key.dart';
 import '../../features/campaigns/presentation/campaign_detail_screen.dart';
 import '../../features/campaigns/presentation/campaigns_list_screen.dart';
 import '../../features/characters/presentation/characters_list_screen.dart';
+import '../../features/maps/presentation/map_view_screen.dart';
+import '../../features/maps/presentation/maps_list_screen.dart';
 import '../../features/world/domain/world_entry.dart';
 import '../../features/world/presentation/world_entries_screen.dart';
 import '../../features/encounters/presentation/encounter_editor_screen.dart';
@@ -90,6 +92,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             builder: (context, state) => NoteEditorScreen(
                               campaignId: state.pathParameters['id']!,
                               noteId: state.pathParameters['noteId']!,
+                            ),
+                          ),
+                        ],
+                      ),
+                      GoRoute(
+                        path: 'maps',
+                        builder: (context, state) => MapsListScreen(
+                          campaignId: state.pathParameters['id']!,
+                        ),
+                        routes: [
+                          GoRoute(
+                            path: ':mapId',
+                            builder: (_, state) => MapViewScreen(
+                              campaignId: state.pathParameters['id']!,
+                              mapId: state.pathParameters['mapId']!,
                             ),
                           ),
                         ],

@@ -137,10 +137,12 @@ FTS5 including SRD and translation deduplication. See
 ### R4 — Images and attachments (M)
 F7. Picker, managed copy into storage, thumbnails, cropping, banner background, export/import with attachments, orphan cleanup.
 **Acceptance:** identical `.dhcampaign` round-trip, images included.
+**Status (2026-12-11):** picker, crop, managed storage, schema v10, orphan sweep and export v4 implemented and tested; banner background implemented (card and detail, scrim 0.80 to 0.92 opacity checked for legibility on a worst-case image in light/dark at 360 and 900 px wide); crop dialog and v9 to v10 migration tested; the native file picker was not exercised and a run on a real phone is still open. See [ADR-012](decisions/ADR-012-managed-attachments.md).
 
 ### R5 — Maps with pins (L)
 F8. Base image, pan/zoom, pins with icon/color/label, link to cards with peek card, clustering, places list, nested maps.
 **Acceptance:** 200 pins at 60 fps.
+**Status (2026-12-11):** implemented except nested maps, dragging pins and map backlinks: schema v11, painter-based pin layer with clustering, pin editor with card link and peek, export v5; tested (clustering cost for 200 pins, repository, round trip, migration, widget flow). The 60 fps figure was not measured on a device. See [ADR-013](decisions/ADR-013-maps-with-pins.md).
 
 ### R6 — Timeline and evolved Canvas (L)
 F9, F10. Colored tracks, pill events, "+N" clusters, zoom/fit; canvas with images, groups, minimap, undo/redo.
