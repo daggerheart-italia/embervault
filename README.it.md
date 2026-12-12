@@ -199,7 +199,6 @@ Ogni documento è disponibile in inglese e in italiano.
 | ADR-015 Revisioni, cestino, sottopagine | [en](docs/decisions/ADR-015-revisions-trash-subpages.md) | [it](docs/decisions/ADR-015-revisions-trash-subpages.it.md) |
 | ADR-016 Pubblicazione e solo GM | [en](docs/decisions/ADR-016-publishing-and-gm-only.md) | [it](docs/decisions/ADR-016-publishing-and-gm-only.it.md) |
 | ADR-017 Strumenti opzionali e tour | [en](docs/decisions/ADR-017-optional-tools-and-onboarding.md) | [it](docs/decisions/ADR-017-optional-tools-and-onboarding.it.md) |
-| ADR-014 Cronologia e canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
 
 ## Licenza
 
