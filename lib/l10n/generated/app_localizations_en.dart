@@ -1393,4 +1393,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get revisionDiffHint =>
       'Green lines come back if you restore, red lines are removed.';
+
+  @override
+  String get exportMarkdownAction => 'Export Markdown for players...';
+
+  @override
+  String get exportWikiAction => 'Export HTML wiki for players...';
+
+  @override
+  String get publishSuccess =>
+      'Exported. GM-only and trashed pages were left out.';
+
+  @override
+  String get publishAll => 'All';
+
+  @override
+  String get publishSearch => 'Search';
+
+  @override
+  String get gmOnlyMark => 'Mark as GM only (hidden from exports)';
+
+  @override
+  String get gmOnlyUnmark => 'GM only: include in exports';
+
+  @override
+  String get toolsSectionTitle => 'Tools';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourBack => 'Back';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourDone => 'Start';
+
+  @override
+  String get tourCampaignsTitle => 'Campaigns';
+
+  @override
+  String get tourCampaignsBody =>
+      'Each campaign is a separate world: sessions, characters, notes, maps and more live inside it.';
+
+  @override
+  String get tourKnowledgeTitle => 'Connect your lore';
+
+  @override
+  String get tourKnowledgeBody =>
+      'Link notes, NPCs, places and factions with [[wikilinks]]; see how they relate in the graph and on the canvas.';
+
+  @override
+  String get tourSpaceTitle => 'Make it yours';
+
+  @override
+  String get tourSpaceBody =>
+      'Pin places on maps, lay out the story on a timeline, and switch off the tools you do not use in Settings > Tools.';
+
+  @override
+  String get tourSafetyTitle => 'Your data stays safe';
+
+  @override
+  String get tourSafetyBody =>
+      'Deleted items go to the trash for 30 days, notes keep a history, and exports can leave out GM-only content.';
+
+  @override
+  String get fearTrendLabel => 'Fear trend';
 }

@@ -576,6 +576,19 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _gmOnlyMeta = const VerificationMeta('gmOnly');
+  @override
+  late final GeneratedColumn<bool> gmOnly = GeneratedColumn<bool>(
+    'gm_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("gm_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -610,6 +623,7 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
     isFavorite,
     deletedAt,
     parentId,
+    gmOnly,
     createdAt,
     updatedAt,
   ];
@@ -677,6 +691,12 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
       );
     }
+    if (data.containsKey('gm_only')) {
+      context.handle(
+        _gmOnlyMeta,
+        gmOnly.isAcceptableOrUnknown(data['gm_only']!, _gmOnlyMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -730,6 +750,10 @@ class $NotesTable extends Notes with TableInfo<$NotesTable, Note> {
         DriftSqlType.string,
         data['${effectivePrefix}parent_id'],
       ),
+      gmOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}gm_only'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -761,6 +785,9 @@ class Note extends DataClass implements Insertable<Note> {
   /// Parent note for subpages. No foreign key: the repository enforces depth,
   /// cycles and re-parenting on delete.
   final String? parentId;
+
+  /// Hidden from every publishable output: Markdown/HTML exports (ADR-016).
+  final bool gmOnly;
   final DateTime createdAt;
   final DateTime updatedAt;
   const Note({
@@ -772,6 +799,7 @@ class Note extends DataClass implements Insertable<Note> {
     required this.isFavorite,
     this.deletedAt,
     this.parentId,
+    required this.gmOnly,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -790,6 +818,7 @@ class Note extends DataClass implements Insertable<Note> {
     if (!nullToAbsent || parentId != null) {
       map['parent_id'] = Variable<String>(parentId);
     }
+    map['gm_only'] = Variable<bool>(gmOnly);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -809,6 +838,7 @@ class Note extends DataClass implements Insertable<Note> {
       parentId: parentId == null && nullToAbsent
           ? const Value.absent()
           : Value(parentId),
+      gmOnly: Value(gmOnly),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -828,6 +858,7 @@ class Note extends DataClass implements Insertable<Note> {
       isFavorite: serializer.fromJson<bool>(json['isFavorite']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       parentId: serializer.fromJson<String?>(json['parentId']),
+      gmOnly: serializer.fromJson<bool>(json['gmOnly']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -844,6 +875,7 @@ class Note extends DataClass implements Insertable<Note> {
       'isFavorite': serializer.toJson<bool>(isFavorite),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'parentId': serializer.toJson<String?>(parentId),
+      'gmOnly': serializer.toJson<bool>(gmOnly),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -858,6 +890,7 @@ class Note extends DataClass implements Insertable<Note> {
     bool? isFavorite,
     Value<DateTime?> deletedAt = const Value.absent(),
     Value<String?> parentId = const Value.absent(),
+    bool? gmOnly,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => Note(
@@ -869,6 +902,7 @@ class Note extends DataClass implements Insertable<Note> {
     isFavorite: isFavorite ?? this.isFavorite,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     parentId: parentId.present ? parentId.value : this.parentId,
+    gmOnly: gmOnly ?? this.gmOnly,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -888,6 +922,7 @@ class Note extends DataClass implements Insertable<Note> {
           : this.isFavorite,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       parentId: data.parentId.present ? data.parentId.value : this.parentId,
+      gmOnly: data.gmOnly.present ? data.gmOnly.value : this.gmOnly,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -904,6 +939,7 @@ class Note extends DataClass implements Insertable<Note> {
           ..write('isFavorite: $isFavorite, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('parentId: $parentId, ')
+          ..write('gmOnly: $gmOnly, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -920,6 +956,7 @@ class Note extends DataClass implements Insertable<Note> {
     isFavorite,
     deletedAt,
     parentId,
+    gmOnly,
     createdAt,
     updatedAt,
   );
@@ -935,6 +972,7 @@ class Note extends DataClass implements Insertable<Note> {
           other.isFavorite == this.isFavorite &&
           other.deletedAt == this.deletedAt &&
           other.parentId == this.parentId &&
+          other.gmOnly == this.gmOnly &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -948,6 +986,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
   final Value<bool> isFavorite;
   final Value<DateTime?> deletedAt;
   final Value<String?> parentId;
+  final Value<bool> gmOnly;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -960,6 +999,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.isFavorite = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.parentId = const Value.absent(),
+    this.gmOnly = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -973,6 +1013,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     this.isFavorite = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.parentId = const Value.absent(),
+    this.gmOnly = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -987,6 +1028,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Expression<bool>? isFavorite,
     Expression<DateTime>? deletedAt,
     Expression<String>? parentId,
+    Expression<bool>? gmOnly,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -1000,6 +1042,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
       if (isFavorite != null) 'is_favorite': isFavorite,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (parentId != null) 'parent_id': parentId,
+      if (gmOnly != null) 'gm_only': gmOnly,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -1015,6 +1058,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
     Value<bool>? isFavorite,
     Value<DateTime?>? deletedAt,
     Value<String?>? parentId,
+    Value<bool>? gmOnly,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -1028,6 +1072,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
       isFavorite: isFavorite ?? this.isFavorite,
       deletedAt: deletedAt ?? this.deletedAt,
       parentId: parentId ?? this.parentId,
+      gmOnly: gmOnly ?? this.gmOnly,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -1061,6 +1106,9 @@ class NotesCompanion extends UpdateCompanion<Note> {
     if (parentId.present) {
       map['parent_id'] = Variable<String>(parentId.value);
     }
+    if (gmOnly.present) {
+      map['gm_only'] = Variable<bool>(gmOnly.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -1084,6 +1132,7 @@ class NotesCompanion extends UpdateCompanion<Note> {
           ..write('isFavorite: $isFavorite, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('parentId: $parentId, ')
+          ..write('gmOnly: $gmOnly, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -10425,6 +10474,19 @@ class $WorldEntriesTable extends WorldEntries
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _gmOnlyMeta = const VerificationMeta('gmOnly');
+  @override
+  late final GeneratedColumn<bool> gmOnly = GeneratedColumn<bool>(
+    'gm_only',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("gm_only" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -10459,6 +10521,7 @@ class $WorldEntriesTable extends WorldEntries
     propertiesJson,
     blocksJson,
     deletedAt,
+    gmOnly,
     createdAt,
     updatedAt,
   ];
@@ -10531,6 +10594,12 @@ class $WorldEntriesTable extends WorldEntries
         deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
       );
     }
+    if (data.containsKey('gm_only')) {
+      context.handle(
+        _gmOnlyMeta,
+        gmOnly.isAcceptableOrUnknown(data['gm_only']!, _gmOnlyMeta),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -10584,6 +10653,10 @@ class $WorldEntriesTable extends WorldEntries
         DriftSqlType.dateTime,
         data['${effectivePrefix}deleted_at'],
       ),
+      gmOnly: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}gm_only'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -10612,6 +10685,9 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
 
   /// Set when the entry is in the trash; null means active (ADR-015).
   final DateTime? deletedAt;
+
+  /// Hidden from every publishable output: Markdown/HTML exports (ADR-016).
+  final bool gmOnly;
   final DateTime createdAt;
   final DateTime updatedAt;
   const WorldEntryRow({
@@ -10623,6 +10699,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     required this.propertiesJson,
     required this.blocksJson,
     this.deletedAt,
+    required this.gmOnly,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -10639,6 +10716,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
     }
+    map['gm_only'] = Variable<bool>(gmOnly);
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
@@ -10656,6 +10734,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
+      gmOnly: Value(gmOnly),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -10675,6 +10754,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       propertiesJson: serializer.fromJson<String>(json['propertiesJson']),
       blocksJson: serializer.fromJson<String>(json['blocksJson']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      gmOnly: serializer.fromJson<bool>(json['gmOnly']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -10691,6 +10771,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
       'propertiesJson': serializer.toJson<String>(propertiesJson),
       'blocksJson': serializer.toJson<String>(blocksJson),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'gmOnly': serializer.toJson<bool>(gmOnly),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -10705,6 +10786,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     String? propertiesJson,
     String? blocksJson,
     Value<DateTime?> deletedAt = const Value.absent(),
+    bool? gmOnly,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => WorldEntryRow(
@@ -10716,6 +10798,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     propertiesJson: propertiesJson ?? this.propertiesJson,
     blocksJson: blocksJson ?? this.blocksJson,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    gmOnly: gmOnly ?? this.gmOnly,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -10737,6 +10820,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
           ? data.blocksJson.value
           : this.blocksJson,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      gmOnly: data.gmOnly.present ? data.gmOnly.value : this.gmOnly,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -10753,6 +10837,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
           ..write('propertiesJson: $propertiesJson, ')
           ..write('blocksJson: $blocksJson, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('gmOnly: $gmOnly, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -10769,6 +10854,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
     propertiesJson,
     blocksJson,
     deletedAt,
+    gmOnly,
     createdAt,
     updatedAt,
   );
@@ -10784,6 +10870,7 @@ class WorldEntryRow extends DataClass implements Insertable<WorldEntryRow> {
           other.propertiesJson == this.propertiesJson &&
           other.blocksJson == this.blocksJson &&
           other.deletedAt == this.deletedAt &&
+          other.gmOnly == this.gmOnly &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -10797,6 +10884,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
   final Value<String> propertiesJson;
   final Value<String> blocksJson;
   final Value<DateTime?> deletedAt;
+  final Value<bool> gmOnly;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -10809,6 +10897,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     this.propertiesJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
     this.deletedAt = const Value.absent(),
+    this.gmOnly = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -10822,6 +10911,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     this.propertiesJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
     this.deletedAt = const Value.absent(),
+    this.gmOnly = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -10837,6 +10927,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     Expression<String>? propertiesJson,
     Expression<String>? blocksJson,
     Expression<DateTime>? deletedAt,
+    Expression<bool>? gmOnly,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -10850,6 +10941,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
       if (propertiesJson != null) 'properties_json': propertiesJson,
       if (blocksJson != null) 'blocks_json': blocksJson,
       if (deletedAt != null) 'deleted_at': deletedAt,
+      if (gmOnly != null) 'gm_only': gmOnly,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -10865,6 +10957,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     Value<String>? propertiesJson,
     Value<String>? blocksJson,
     Value<DateTime?>? deletedAt,
+    Value<bool>? gmOnly,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -10878,6 +10971,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
       propertiesJson: propertiesJson ?? this.propertiesJson,
       blocksJson: blocksJson ?? this.blocksJson,
       deletedAt: deletedAt ?? this.deletedAt,
+      gmOnly: gmOnly ?? this.gmOnly,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -10911,6 +11005,9 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
     if (deletedAt.present) {
       map['deleted_at'] = Variable<DateTime>(deletedAt.value);
     }
+    if (gmOnly.present) {
+      map['gm_only'] = Variable<bool>(gmOnly.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -10934,6 +11031,7 @@ class WorldEntriesCompanion extends UpdateCompanion<WorldEntryRow> {
           ..write('propertiesJson: $propertiesJson, ')
           ..write('blocksJson: $blocksJson, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('gmOnly: $gmOnly, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -15596,6 +15694,7 @@ typedef $$NotesTableCreateCompanionBuilder =
       Value<bool> isFavorite,
       Value<DateTime?> deletedAt,
       Value<String?> parentId,
+      Value<bool> gmOnly,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -15610,6 +15709,7 @@ typedef $$NotesTableUpdateCompanionBuilder =
       Value<bool> isFavorite,
       Value<DateTime?> deletedAt,
       Value<String?> parentId,
+      Value<bool> gmOnly,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -15696,6 +15796,11 @@ class $$NotesTableFilterComposer extends Composer<_$AppDatabase, $NotesTable> {
 
   ColumnFilters<String> get parentId => $composableBuilder(
     column: $table.parentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get gmOnly => $composableBuilder(
+    column: $table.gmOnly,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15802,6 +15907,11 @@ class $$NotesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get gmOnly => $composableBuilder(
+    column: $table.gmOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -15869,6 +15979,9 @@ class $$NotesTableAnnotationComposer
 
   GeneratedColumn<String> get parentId =>
       $composableBuilder(column: $table.parentId, builder: (column) => column);
+
+  GeneratedColumn<bool> get gmOnly =>
+      $composableBuilder(column: $table.gmOnly, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -15961,6 +16074,7 @@ class $$NotesTableTableManager
                 Value<bool> isFavorite = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<String?> parentId = const Value.absent(),
+                Value<bool> gmOnly = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -15973,6 +16087,7 @@ class $$NotesTableTableManager
                 isFavorite: isFavorite,
                 deletedAt: deletedAt,
                 parentId: parentId,
+                gmOnly: gmOnly,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -15987,6 +16102,7 @@ class $$NotesTableTableManager
                 Value<bool> isFavorite = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<String?> parentId = const Value.absent(),
+                Value<bool> gmOnly = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -15999,6 +16115,7 @@ class $$NotesTableTableManager
                 isFavorite: isFavorite,
                 deletedAt: deletedAt,
                 parentId: parentId,
+                gmOnly: gmOnly,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -23780,6 +23897,7 @@ typedef $$WorldEntriesTableCreateCompanionBuilder =
       Value<String> propertiesJson,
       Value<String> blocksJson,
       Value<DateTime?> deletedAt,
+      Value<bool> gmOnly,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -23794,6 +23912,7 @@ typedef $$WorldEntriesTableUpdateCompanionBuilder =
       Value<String> propertiesJson,
       Value<String> blocksJson,
       Value<DateTime?> deletedAt,
+      Value<bool> gmOnly,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
@@ -23862,6 +23981,11 @@ class $$WorldEntriesTableFilterComposer
 
   ColumnFilters<DateTime> get deletedAt => $composableBuilder(
     column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get gmOnly => $composableBuilder(
+    column: $table.gmOnly,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -23943,6 +24067,11 @@ class $$WorldEntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get gmOnly => $composableBuilder(
+    column: $table.gmOnly,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -24013,6 +24142,9 @@ class $$WorldEntriesTableAnnotationComposer
   GeneratedColumn<DateTime> get deletedAt =>
       $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
+  GeneratedColumn<bool> get gmOnly =>
+      $composableBuilder(column: $table.gmOnly, builder: (column) => column);
+
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
@@ -24079,6 +24211,7 @@ class $$WorldEntriesTableTableManager
                 Value<String> propertiesJson = const Value.absent(),
                 Value<String> blocksJson = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> gmOnly = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -24091,6 +24224,7 @@ class $$WorldEntriesTableTableManager
                 propertiesJson: propertiesJson,
                 blocksJson: blocksJson,
                 deletedAt: deletedAt,
+                gmOnly: gmOnly,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -24105,6 +24239,7 @@ class $$WorldEntriesTableTableManager
                 Value<String> propertiesJson = const Value.absent(),
                 Value<String> blocksJson = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
+                Value<bool> gmOnly = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -24117,6 +24252,7 @@ class $$WorldEntriesTableTableManager
                 propertiesJson: propertiesJson,
                 blocksJson: blocksJson,
                 deletedAt: deletedAt,
+                gmOnly: gmOnly,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 rowid: rowid,

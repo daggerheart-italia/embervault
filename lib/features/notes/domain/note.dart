@@ -13,6 +13,7 @@ class Note {
     required this.updatedAt,
     this.parentId,
     this.deletedAt,
+    this.gmOnly = false,
   });
 
   final String id;
@@ -29,6 +30,9 @@ class Note {
 
   /// Set while the note is in the trash.
   final DateTime? deletedAt;
+
+  /// Never published in Markdown/HTML exports (ADR-016).
+  final bool gmOnly;
 }
 
 /// The subpage tree of [notes] as (note, depth) in display order: roots first

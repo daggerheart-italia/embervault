@@ -158,13 +158,16 @@ F11, F12. Storico con diff e ripristino, soft-delete, gerarchia con breadcrumb, 
 ### R8 — Condivisione ed export (M)
 F13, F14. Export Markdown e wiki HTML read-only (hero, griglia, filtri, ricerca), contrassegno "solo GM", Vista Giocatori su finestra OS separata.
 **Accettazione:** nessun contenuto "solo GM" negli export.
+**Stato (2026-12-12):** zip Markdown, wiki HTML in sola lettura, flag solo GM, schema v14 ed export v8 implementati; i test verificano che contenuti solo GM e nel cestino non compaiano in nessun file prodotto. Vista Giocatori in finestra separata non fatta. Vedi [ADR-016](decisions/ADR-016-publishing-and-gm-only.it.md).
 
 ### R9 — Opzionali (M)
 F16, F17. Pagina Strumenti con moduli attivabili, audio ambient locale, tour di onboarding, sparkline/heatmap Bklit-style per HP/Stress/Fear.
+**Stato (2026-12-12):** moduli attivabili, tour iniziale e sparkline della Paura implementati e testati; audio ambient, heatmap PF/Stress e strumenti opzionali albero delle relazioni/radar/dizionario non fatti. Vedi [ADR-017](decisions/ADR-017-optional-tools-and-onboarding.it.md).
 
 ### R10 — Qualità e rilascio (M)
 Accessibilità, golden test in entrambi i temi, profilo prestazioni su mobile basso, aggiornamento README/ARCHITECTURE/CHANGELOG IT+EN,
 nuovi ADR (workspace a pannelli, sistema di temi), versione 2.0.
+**Stato (2026-12-12):** README, ARCHITECTURE e CHANGELOG (EN+IT) aggiornati, ADR-009..017 scritti, rilascio 1.0.4 invece di 2.0. Golden test con confronto di pixel e profilo su mobile basso non fatti (vedi ADR-017); l'accessibilità è coperta solo dalle convenzioni esistenti di tooltip/semantica, non verificata con un audit.
 
 ## 6. Ordine e dipendenze
 

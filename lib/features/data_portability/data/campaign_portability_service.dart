@@ -11,7 +11,7 @@ import '../domain/campaign_import_result.dart';
 import '../domain/campaign_portability_exceptions.dart';
 import '../../world/domain/world_entry.dart';
 
-const _formatVersion = 7;
+const _formatVersion = 8;
 const _attachmentsDir = 'attachments/';
 const _dataFileName = 'data.json';
 
@@ -319,7 +319,8 @@ class CampaignPortabilityService {
         // A note's parent must be in the same file; a dangling or cyclic
         // parentId from a hand-edited file is dropped rather than imported.
         final noteRows = [
-          for (final row in _rows(data, 'notes')) db.Note.fromJson(row),
+          for (final row in _rows(data, 'notes'))
+            db.Note.fromJson({'gmOnly': false, ...row}),
         ];
         final noteIds = {for (final n in noteRows) n.id};
         final parentOf = {for (final n in noteRows) n.id: n.parentId};
@@ -345,7 +346,12 @@ class CampaignPortabilityService {
         for (final row in worldRows) {
           await _db
               .into(_db.worldEntries)
-              .insert(db.WorldEntryRow.fromJson(row).toCompanion(false));
+              .insert(
+                db.WorldEntryRow.fromJson({
+                  'gmOnly': false,
+                  ...row,
+                }).toCompanion(false),
+              );
         }
         for (final row in _rows(data, 'sessions')) {
           await _db
@@ -420,7 +426,15 @@ class CampaignPortabilityService {
         for (final row in _rows(data, 'canvasNodes')) {
           await _db
               .into(_db.canvasNodes)
-              .insert(db.CanvasNode.fromJson(row).toCompanion(false));
+              .insert(
+                db.CanvasNode.fromJson({
+                  'kind': row['entityType'] != null ? 'entity' : 'sticky',
+                  'title': '',
+                  'width': 160.0,
+                  'height': 0.0,
+                  ...row,
+                }).toCompanion(false),
+              );
         }
         for (final row in _rows(data, 'fearHistory')) {
           await _db

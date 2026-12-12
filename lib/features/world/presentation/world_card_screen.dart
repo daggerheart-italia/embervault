@@ -39,6 +39,19 @@ class WorldCardScreen extends ConsumerWidget {
                 actions: [
                   if (entry != null)
                     IconButton(
+                      key: const Key('gmOnlyToggle'),
+                      tooltip: entry.gmOnly
+                          ? l10n.gmOnlyUnmark
+                          : l10n.gmOnlyMark,
+                      icon: Icon(
+                        entry.gmOnly ? Icons.lock : Icons.lock_open_outlined,
+                      ),
+                      onPressed: () => ref
+                          .read(worldEntryRepositoryProvider)
+                          .setGmOnly(entry.id, !entry.gmOnly),
+                    ),
+                  if (entry != null)
+                    IconButton(
                       tooltip: l10n.historyTitle,
                       icon: const Icon(Icons.history),
                       onPressed: () => context.push(

@@ -14,6 +14,7 @@ import 'backups_settings_card.dart';
 import 'locale_controller.dart';
 import 'shortcuts_settings_card.dart';
 import 'sync_settings_card.dart';
+import '../../tools/presentation/tools_settings_card.dart';
 import '../../../shared/hotkeys/app_shortcut_id.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -53,6 +54,13 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           const AppearanceSettingsCard(),
+          const SizedBox(height: 24),
+          Text(
+            l10n.toolsSectionTitle,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          const ToolsSettingsCard(),
           const SizedBox(height: 24),
           Text(
             l10n.windowSectionTitle,

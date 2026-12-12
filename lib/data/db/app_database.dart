@@ -63,7 +63,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -190,6 +190,7 @@ class AppDatabase extends _$AppDatabase {
         await _addTrashColumns(m);
         await m.createTable(revisions);
       }
+      if (from < 14) await _addGmOnlyColumns(m);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -215,6 +216,18 @@ class AppDatabase extends _$AppDatabase {
     final worldColumns = await columns('world_entries');
     if (worldColumns.isNotEmpty && !worldColumns.contains('deleted_at')) {
       await m.addColumn(worldEntries, worldEntries.deletedAt);
+    }
+  }
+
+  /// Adds `gm_only` to notes and world entries where it is missing (a chained
+  /// upgrade can create these tables with the current definition first).
+  Future<void> _addGmOnlyColumns(Migrator m) async {
+    Future<bool> has(String table) async => (await customSelect(
+      'PRAGMA table_info($table)',
+    ).get()).any((r) => r.read<String>('name') == 'gm_only');
+    if (!await has('notes')) await m.addColumn(notes, notes.gmOnly);
+    if (!await has('world_entries')) {
+      await m.addColumn(worldEntries, worldEntries.gmOnly);
     }
   }
 

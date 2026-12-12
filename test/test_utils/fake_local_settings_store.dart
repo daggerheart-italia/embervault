@@ -2,12 +2,13 @@ import 'package:embervault/core/storage/settings_store.dart';
 
 /// In-memory [SettingsStore] for widget/unit tests, avoiding real file I/O.
 ///
-/// Defaults to English already chosen, so tests exercise the app itself
-/// rather than the first-launch language picker; pass an empty map to test
-/// the picker specifically.
+/// Defaults to English already chosen and the first-run tour already seen, so
+/// tests exercise the app itself rather than first-launch dialogs; pass an
+/// empty map to test those specifically.
 class FakeLocalSettingsStore implements SettingsStore {
   FakeLocalSettingsStore({Map<String, dynamic>? initialValues})
-    : _values = initialValues ?? {'app.languageCode': 'en'};
+    : _values =
+          initialValues ?? {'app.languageCode': 'en', 'onboarding.seen': true};
 
   final Map<String, dynamic> _values;
 

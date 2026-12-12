@@ -43,6 +43,10 @@ abstract class NoteRepository {
   /// Takes a note out of the trash. Its parent is dropped if that page is gone.
   Future<void> restore(String id);
 
+  /// Marks a note as GM-only (kept out of exports). Not a content edit, so no
+  /// revision is recorded and `updatedAt` is unchanged.
+  Future<void> setGmOnly(String id, bool value);
+
   /// Deletes a note permanently.
   Future<void> purge(String id);
 

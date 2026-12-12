@@ -149,6 +149,12 @@ class NoteRepositoryDrift implements NoteRepository {
   Future<void> purge(String id) => Trash.purge(_db, EntityTypes.note, id);
 
   @override
+  Future<void> setGmOnly(String id, bool value) =>
+      (_db.update(_db.notes)..where((t) => t.id.equals(id))).write(
+        db.NotesCompanion(gmOnly: Value(value)),
+      );
+
+  @override
   Future<void> setParent(String id, String? parentId) =>
       _db.transaction(() async {
         final note = await (_db.select(
@@ -239,5 +245,6 @@ class NoteRepositoryDrift implements NoteRepository {
     updatedAt: row.updatedAt,
     parentId: row.parentId,
     deletedAt: row.deletedAt,
+    gmOnly: row.gmOnly,
   );
 }

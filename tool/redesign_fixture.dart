@@ -25,7 +25,11 @@ import 'package:embervault/features/story_canvas/data/canvas_providers.dart';
 
 class PreviewSettingsStore implements SettingsStore {
   PreviewSettingsStore(ThemeMode mode)
-    : _values = {'app.languageCode': 'en', 'app.themeMode': mode.name};
+    : _values = {
+        'app.languageCode': 'en',
+        'app.themeMode': mode.name,
+        'onboarding.seen': true,
+      };
   final Map<String, Object?> _values;
   @override
   T? get<T>(String key) => _values[key] as T?;

@@ -23,6 +23,7 @@ class WorldEntry {
     this.properties = const [],
     this.blocks = const [],
     this.deletedAt,
+    this.gmOnly = false,
   });
 
   final String id;
@@ -35,6 +36,9 @@ class WorldEntry {
 
   /// Set while the entry is in the trash.
   final DateTime? deletedAt;
+
+  /// Never published in Markdown/HTML exports (ADR-016).
+  final bool gmOnly;
   String get entityType =>
       kind == WorldEntryKind.place ? 'location' : kind.name;
 }

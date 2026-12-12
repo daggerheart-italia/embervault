@@ -38,6 +38,7 @@ class WorldEntryRepositoryDrift implements WorldEntryRepository {
     name: row.name,
     description: row.description,
     deletedAt: row.deletedAt,
+    gmOnly: row.gmOnly,
     properties: decodeWorldProperties(row.propertiesJson),
     blocks: decodeWorldBlocks(row.blocksJson),
   );
@@ -220,6 +221,12 @@ class WorldEntryRepositoryDrift implements WorldEntryRepository {
       (_db.update(_db.worldEntries)
             ..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
           .write(db.WorldEntriesCompanion(deletedAt: Value(DateTime.now())));
+
+  @override
+  Future<void> setGmOnly(String id, bool value) =>
+      (_db.update(_db.worldEntries)..where((t) => t.id.equals(id))).write(
+        db.WorldEntriesCompanion(gmOnly: Value(value)),
+      );
 
   @override
   Future<void> restore(String id) =>

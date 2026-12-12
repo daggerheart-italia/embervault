@@ -8,6 +8,8 @@ import '../../../core/navigation/workspace_scope.dart';
 
 import '../../../core/constants/entity_types.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../tools/data/tool_modules.dart';
+import '../../tools/presentation/fear_sparkline.dart';
 import '../../attachments/data/attachment_providers.dart';
 import '../../attachments/presentation/attachment_image.dart';
 import '../../maps/data/map_providers.dart';
@@ -51,6 +53,7 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final campaignAsync = ref.watch(campaignByIdProvider(widget.campaignId));
+    final disabledTools = ref.watch(disabledToolsProvider);
 
     return AppScaffold(
       body: campaignAsync.when(
@@ -128,6 +131,7 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                             const SizedBox(height: 12),
+                            FearSparkline(campaignId: campaign.id),
                             _InfoRow(
                               label: l10n.createdLabel,
                               value: DateFormat.yMMMd().format(
@@ -151,11 +155,16 @@ class _CampaignDetailScreenState extends ConsumerState<CampaignDetailScreen> {
                         _CharactersEntryCard(campaignId: campaign.id),
                         _NotesEntryCard(campaignId: campaign.id),
                         _EncountersEntryCard(campaignId: campaign.id),
-                        _GraphViewEntryCard(campaignId: campaign.id),
-                        _StoryCanvasEntryCard(campaignId: campaign.id),
-                        _PlayerViewEntryCard(campaignId: campaign.id),
-                        _TimelineEntryCard(campaignId: campaign.id),
-                        _MapsEntryCard(campaignId: campaign.id),
+                        if (!disabledTools.contains(ToolModule.graph))
+                          _GraphViewEntryCard(campaignId: campaign.id),
+                        if (!disabledTools.contains(ToolModule.canvas))
+                          _StoryCanvasEntryCard(campaignId: campaign.id),
+                        if (!disabledTools.contains(ToolModule.playerView))
+                          _PlayerViewEntryCard(campaignId: campaign.id),
+                        if (!disabledTools.contains(ToolModule.timeline))
+                          _TimelineEntryCard(campaignId: campaign.id),
+                        if (!disabledTools.contains(ToolModule.maps))
+                          _MapsEntryCard(campaignId: campaign.id),
                         _TrashEntryCard(campaignId: campaign.id),
                         for (final kind in WorldEntryKind.values)
                           _WorldEntryCard(campaignId: campaign.id, kind: kind),

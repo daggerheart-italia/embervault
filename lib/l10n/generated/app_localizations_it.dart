@@ -1396,4 +1396,72 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get revisionDiffHint =>
       'Le righe verdi tornano se ripristini, quelle rosse vengono rimosse.';
+
+  @override
+  String get exportMarkdownAction => 'Esporta Markdown per i giocatori...';
+
+  @override
+  String get exportWikiAction => 'Esporta wiki HTML per i giocatori...';
+
+  @override
+  String get publishSuccess =>
+      'Esportato. Le pagine solo GM e quelle nel cestino sono state escluse.';
+
+  @override
+  String get publishAll => 'Tutto';
+
+  @override
+  String get publishSearch => 'Cerca';
+
+  @override
+  String get gmOnlyMark => 'Segna come solo GM (esclusa dagli export)';
+
+  @override
+  String get gmOnlyUnmark => 'Solo GM: includi negli export';
+
+  @override
+  String get toolsSectionTitle => 'Strumenti';
+
+  @override
+  String get tourSkip => 'Salta';
+
+  @override
+  String get tourBack => 'Indietro';
+
+  @override
+  String get tourNext => 'Avanti';
+
+  @override
+  String get tourDone => 'Inizia';
+
+  @override
+  String get tourCampaignsTitle => 'Campagne';
+
+  @override
+  String get tourCampaignsBody =>
+      'Ogni campagna è un mondo a sé: sessioni, personaggi, note, mappe e altro vivono al suo interno.';
+
+  @override
+  String get tourKnowledgeTitle => 'Collega la tua storia';
+
+  @override
+  String get tourKnowledgeBody =>
+      'Collega note, PNG, luoghi e fazioni con i [[wikilink]]; guarda come si relazionano nel grafo e nel canvas.';
+
+  @override
+  String get tourSpaceTitle => 'Fallo tuo';
+
+  @override
+  String get tourSpaceBody =>
+      'Fissa i luoghi sulle mappe, ordina la storia su una cronologia e disattiva gli strumenti che non usi in Impostazioni > Strumenti.';
+
+  @override
+  String get tourSafetyTitle => 'I tuoi dati al sicuro';
+
+  @override
+  String get tourSafetyBody =>
+      'Gli elementi eliminati restano nel cestino per 30 giorni, le note hanno una cronologia e gli export possono escludere i contenuti solo GM.';
+
+  @override
+  String get fearTrendLabel => 'Andamento della Paura';
 }

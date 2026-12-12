@@ -2,6 +2,18 @@
 
 # Changelog
 
+## 1.0.4 — redesign R4–R10
+
+- Managed image attachments with cropping; campaign banner, portraits.
+- Maps with pins, clustering and card links; timeline with tracks and events;
+  Story Canvas with groups, images, minimap and undo/redo.
+- Note history with diff and restore, 30-day trash, subpages with breadcrumbs.
+- Markdown and read-only HTML wiki export with a "GM only" flag; optional
+  dashboard tools, Fear trend, first-run tour.
+- Schema v14; campaign format v8 (older files still import). iOS added to the
+  release workflow as an unsigned .ipa.
+- Not included: Player View in a separate OS window, ambient audio, nested maps.
+
 ## Unreleased — redesign R2/R3
 
 - Per-campaign workspace with persistent tabs, up to three resizable panes,

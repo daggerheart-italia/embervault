@@ -22,6 +22,9 @@ abstract class WorldEntryRepository {
   Future<void> delete(String id);
   Future<void> restore(String id);
 
+  /// Marks an entry as GM-only (kept out of exports); not a content edit.
+  Future<void> setGmOnly(String id, bool value);
+
   /// Deletes an entry permanently.
   Future<void> purge(String id);
   Stream<List<WorldEntry>> watchTrashed(String campaignId);

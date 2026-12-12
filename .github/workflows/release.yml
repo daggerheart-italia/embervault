@@ -1,16 +1,17 @@
 name: Release
 
 # Push a tag like `v1.0.0` to build every supported desktop/mobile platform
-# and attach the binaries to a matching GitHub Release. iOS is excluded — a
-# distributable .ipa needs an Apple Developer certificate/provisioning
-# profile to sign with, which isn't something CI can do on its own.
+# and attach the binaries to a matching GitHub Release. The iOS .ipa is
+# UNSIGNED: a signed build needs an Apple Developer certificate and
+# provisioning profile, which CI does not have. It can be installed only
+# after re-signing (e.g. Sideloadly, AltStore); it cannot go to the App Store.
 on:
   push:
     tags:
       - "v*"
 
 env:
-  FLUTTER_VERSION: "3.47.4"
+  FLUTTER_VERSION: "3.50.3"
 
 jobs:
   windows:
@@ -52,6 +53,28 @@ jobs:
         with:
           name: embervault-macos
           path: embervault-macos.zip
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+      - run: flutter pub get
+      - run: dart run build_runner build -d
+      - run: flutter build ios --release --no-codesign
+      - name: Package an unsigned .ipa
+        # An .ipa is a zip with the app under Payload/.
+        run: |
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr embervault-ios-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v5
+        with:
+          name: embervault-ios
+          path: embervault-ios-unsigned.ipa
 
   linux:
     runs-on: ubuntu-latest
@@ -103,7 +126,7 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
 
   release:
-    needs: [windows, macos, linux, android]
+    needs: [windows, macos, linux, android, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -118,6 +141,7 @@ jobs:
           mv artifacts/embervault-macos/embervault-macos.zip release/
           mv artifacts/embervault-linux/embervault-linux.tar.gz release/
           mv artifacts/embervault-android/app-release.apk release/embervault-android.apk
+          mv artifacts/embervault-ios/embervault-ios-unsigned.ipa release/
       - uses: softprops/action-gh-release@v2
         with:
           files: release/*

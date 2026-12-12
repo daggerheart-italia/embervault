@@ -130,6 +130,8 @@ void main() {
         findsOneWidget,
       );
 
+      await tester.ensureVisible(find.text('Notes'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Notes'));
       await tester.pumpAndSettle();
       expect(find.text('Session 1 recap'), findsOneWidget);

@@ -2,6 +2,20 @@
 
 # Changelog
 
+## 1.0.4 — redesign R4–R10
+
+- Allegati immagine gestiti con ritaglio; banner della campagna, ritratti.
+- Mappe con pin, raggruppamento e collegamento alle card; cronologia con tracce
+  ed eventi; Story Canvas con gruppi, immagini, minimappa e annulla/ripristina.
+- Cronologia delle note con diff e ripristino, cestino a 30 giorni, sottopagine
+  con breadcrumb.
+- Export Markdown e wiki HTML in sola lettura con flag "solo GM"; strumenti
+  opzionali della dashboard, andamento della Paura, tour iniziale.
+- Schema v14; formato campagna v8 (i file precedenti si importano ancora). iOS
+  aggiunto al workflow di release come .ipa non firmato.
+- Non incluso: Vista Giocatori in finestra separata, audio ambientale, mappe
+  annidate.
+
 ## Non rilasciato — redesign R2/R3
 
 - Workspace per campagna con schede persistenti, fino a tre pannelli

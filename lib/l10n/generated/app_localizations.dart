@@ -2576,6 +2576,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Green lines come back if you restore, red lines are removed.'**
   String get revisionDiffHint;
+
+  /// No description provided for @exportMarkdownAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Markdown for players...'**
+  String get exportMarkdownAction;
+
+  /// No description provided for @exportWikiAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export HTML wiki for players...'**
+  String get exportWikiAction;
+
+  /// No description provided for @publishSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported. GM-only and trashed pages were left out.'**
+  String get publishSuccess;
+
+  /// No description provided for @publishAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get publishAll;
+
+  /// No description provided for @publishSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get publishSearch;
+
+  /// No description provided for @gmOnlyMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as GM only (hidden from exports)'**
+  String get gmOnlyMark;
+
+  /// No description provided for @gmOnlyUnmark.
+  ///
+  /// In en, this message translates to:
+  /// **'GM only: include in exports'**
+  String get gmOnlyUnmark;
+
+  /// No description provided for @toolsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsSectionTitle;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tourSkip;
+
+  /// No description provided for @tourBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tourBack;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get tourDone;
+
+  /// No description provided for @tourCampaignsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get tourCampaignsTitle;
+
+  /// No description provided for @tourCampaignsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each campaign is a separate world: sessions, characters, notes, maps and more live inside it.'**
+  String get tourCampaignsBody;
+
+  /// No description provided for @tourKnowledgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your lore'**
+  String get tourKnowledgeTitle;
+
+  /// No description provided for @tourKnowledgeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Link notes, NPCs, places and factions with [[wikilinks]]; see how they relate in the graph and on the canvas.'**
+  String get tourKnowledgeBody;
+
+  /// No description provided for @tourSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get tourSpaceTitle;
+
+  /// No description provided for @tourSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin places on maps, lay out the story on a timeline, and switch off the tools you do not use in Settings > Tools.'**
+  String get tourSpaceBody;
+
+  /// No description provided for @tourSafetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays safe'**
+  String get tourSafetyTitle;
+
+  /// No description provided for @tourSafetyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted items go to the trash for 30 days, notes keep a history, and exports can leave out GM-only content.'**
+  String get tourSafetyBody;
+
+  /// No description provided for @fearTrendLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fear trend'**
+  String get fearTrendLabel;
 }
 
 class _AppLocalizationsDelegate

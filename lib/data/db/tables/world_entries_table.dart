@@ -18,6 +18,9 @@ class WorldEntries extends Table {
 
   /// Set when the entry is in the trash; null means active (ADR-015).
   DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  /// Hidden from every publishable output: Markdown/HTML exports (ADR-016).
+  BoolColumn get gmOnly => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 

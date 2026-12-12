@@ -456,6 +456,14 @@ License). Architecturally:
   and the Story Canvas's "Add entity" action are both thin wrappers around
   it with a different callback, rather than two near-identical dialogs.
 
+## Redesign features (R4-R9)
+
+- **Attachments** (ADR-012): one managed image per owner/role, files under the app support directory; campaign banner, portraits, map and canvas images.
+- **Maps, timeline, canvas** (ADR-013/014): painter-based layers with grid clustering and view culling; positions normalized or in canvas units.
+- **Trash, revisions, subpages** (ADR-015): soft delete via `deletedAt`, excluded by every list, FTS trigger and lookup; history in `revisions`.
+- **Publishing** (ADR-016): one filtered snapshot (no trash, no GM-only) feeds both the Markdown and HTML outputs.
+- **Optional tools** (ADR-017): disabled-module list in the local settings file; routes and data are unaffected.
+
 ## Data portability: campaign export/import, backups
 
 - **`CampaignPortabilityService`** exports one campaign's rows (every

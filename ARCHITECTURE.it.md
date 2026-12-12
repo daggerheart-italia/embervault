@@ -485,6 +485,14 @@ License). Dal punto di vista architetturale:
   sono entrambi sottili wrapper attorno a esso con un callback diverso,
   invece di due dialog quasi identici.
 
+## Funzionalità del redesign (R4-R9)
+
+- **Allegati** (ADR-012): un'immagine gestita per proprietario/ruolo, file nella cartella di supporto dell'app; banner della campagna, ritratti, immagini di mappe e canvas.
+- **Mappe, cronologia, canvas** (ADR-013/014): livelli disegnati con painter, raggruppamento a griglia e culling sulla vista; posizioni normalizzate o in unità del canvas.
+- **Cestino, revisioni, sottopagine** (ADR-015): eliminazione logica con `deletedAt`, esclusa da ogni elenco, trigger FTS e lookup; cronologia in `revisions`.
+- **Pubblicazione** (ADR-016): un unico snapshot filtrato (senza cestino e senza solo GM) alimenta sia l'output Markdown sia quello HTML.
+- **Strumenti opzionali** (ADR-017): elenco dei moduli disattivati nel file delle impostazioni locali; rotte e dati non cambiano.
+
 ## Portabilità dei dati: esportazione/importazione delle campagne, backup
 
 - **`CampaignPortabilityService`** esporta le righe di una campagna (ogni

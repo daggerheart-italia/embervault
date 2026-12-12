@@ -187,6 +187,8 @@ Every document is available in English and Italian.
 | ADR-013 Maps with pins | [en](docs/decisions/ADR-013-maps-with-pins.md) | [it](docs/decisions/ADR-013-maps-with-pins.it.md) |
 | ADR-014 Timeline and canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
 | ADR-015 Revisions, trash, subpages | [en](docs/decisions/ADR-015-revisions-trash-subpages.md) | [it](docs/decisions/ADR-015-revisions-trash-subpages.it.md) |
+| ADR-016 Publishing and GM-only | [en](docs/decisions/ADR-016-publishing-and-gm-only.md) | [it](docs/decisions/ADR-016-publishing-and-gm-only.it.md) |
+| ADR-017 Optional tools and tour | [en](docs/decisions/ADR-017-optional-tools-and-onboarding.md) | [it](docs/decisions/ADR-017-optional-tools-and-onboarding.it.md) |
 | ADR-014 Timeline and canvas | [en](docs/decisions/ADR-014-timeline-and-canvas.md) | [it](docs/decisions/ADR-014-timeline-and-canvas.it.md) |
 
 ## License

@@ -18,6 +18,8 @@ class CampaignCard extends StatelessWidget {
     required this.onEdit,
     required this.onDelete,
     required this.onExport,
+    this.onPublishMarkdown,
+    this.onPublishWiki,
   });
 
   final CampaignSummary summary;
@@ -26,6 +28,10 @@ class CampaignCard extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final VoidCallback onExport;
+
+  /// Player-safe exports (GM-only pages left out); hidden when null.
+  final VoidCallback? onPublishMarkdown;
+  final VoidCallback? onPublishWiki;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +51,18 @@ class CampaignCard extends StatelessWidget {
           icon: Icons.ios_share_outlined,
           onSelected: onExport,
         ),
+        if (onPublishMarkdown != null)
+          ContextMenuAction(
+            label: l10n.exportMarkdownAction,
+            icon: Icons.description_outlined,
+            onSelected: onPublishMarkdown!,
+          ),
+        if (onPublishWiki != null)
+          ContextMenuAction(
+            label: l10n.exportWikiAction,
+            icon: Icons.public,
+            onSelected: onPublishWiki!,
+          ),
         ContextMenuAction(
           label: l10n.delete,
           icon: Icons.delete_outline,
@@ -116,6 +134,9 @@ class CampaignCard extends StatelessWidget {
                               onSelected: (action) => switch (action) {
                                 _CampaignAction.edit => onEdit(),
                                 _CampaignAction.export => onExport(),
+                                _CampaignAction.markdown =>
+                                  onPublishMarkdown?.call(),
+                                _CampaignAction.wiki => onPublishWiki?.call(),
                                 _CampaignAction.delete => onDelete(),
                               },
                               itemBuilder: (context) => [
@@ -127,6 +148,16 @@ class CampaignCard extends StatelessWidget {
                                   value: _CampaignAction.export,
                                   child: Text(l10n.exportCampaignAction),
                                 ),
+                                if (onPublishMarkdown != null)
+                                  PopupMenuItem(
+                                    value: _CampaignAction.markdown,
+                                    child: Text(l10n.exportMarkdownAction),
+                                  ),
+                                if (onPublishWiki != null)
+                                  PopupMenuItem(
+                                    value: _CampaignAction.wiki,
+                                    child: Text(l10n.exportWikiAction),
+                                  ),
                                 PopupMenuItem(
                                   value: _CampaignAction.delete,
                                   child: Text(l10n.delete),
@@ -189,4 +220,4 @@ class CampaignCard extends StatelessWidget {
   }
 }
 
-enum _CampaignAction { edit, export, delete }
+enum _CampaignAction { edit, export, markdown, wiki, delete }

@@ -212,6 +212,14 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
                 tooltip: _isPreview ? l10n.editTooltip : l10n.previewTooltip,
                 onPressed: () => setState(() => _isPreview = !_isPreview),
               ),
+              IconButton(
+                key: const Key('gmOnlyToggle'),
+                icon: Icon(note.gmOnly ? Icons.lock : Icons.lock_open_outlined),
+                tooltip: note.gmOnly ? l10n.gmOnlyUnmark : l10n.gmOnlyMark,
+                onPressed: () => ref
+                    .read(noteRepositoryProvider)
+                    .setGmOnly(widget.noteId, !note.gmOnly),
+              ),
               if (compact)
                 PopupMenuButton<_NoteAction>(
                   onSelected: (action) {

@@ -11,6 +11,8 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/command_palette/command_palette.dart';
 import '../../data_portability/data/campaign_portability_providers.dart';
 import '../../data_portability/domain/campaign_portability_exceptions.dart';
+import '../../publishing/data/publishing_providers.dart';
+import '../../tools/presentation/onboarding_gate.dart';
 import '../data/campaign_providers.dart';
 import '../domain/campaign.dart';
 import 'active_campaign_controller.dart';
@@ -27,70 +29,78 @@ class CampaignsListScreen extends ConsumerWidget {
     final summariesAsync = ref.watch(campaignSummariesProvider);
     final activeCampaignId = ref.watch(activeCampaignControllerProvider);
 
-    return AppScaffold(
-      appBar: AppBar(
-        title: Text(l10n.campaignsTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search),
-            tooltip: withShortcutHint(
-              l10n.commandPaletteTooltip,
-              AppShortcutId.commandPalette,
+    return OnboardingGate(
+      child: AppScaffold(
+        appBar: AppBar(
+          title: Text(l10n.campaignsTitle),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.search),
+              tooltip: withShortcutHint(
+                l10n.commandPaletteTooltip,
+                AppShortcutId.commandPalette,
+              ),
+              onPressed: () => showCommandPalette(context),
             ),
-            onPressed: () => showCommandPalette(context),
-          ),
-          IconButton(
-            icon: const Icon(Icons.file_open_outlined),
-            tooltip: l10n.importCampaignTooltip,
-            onPressed: () => _importCampaign(context, ref),
-          ),
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: l10n.newCampaignTooltip,
-            onPressed: () => showCampaignFormDialog(context),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: summariesAsync.when(
-        loading: () => AppLoadingState(label: l10n.loadingEllipsis),
-        error: (error, stackTrace) =>
-            Center(child: Text(l10n.failedToLoadCampaigns(error.toString()))),
-        data: (summaries) {
-          if (summaries.isEmpty) {
-            return _EmptyState(onCreate: () => showCampaignFormDialog(context));
-          }
-          return GridView.builder(
-            padding: const EdgeInsets.all(16),
-            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 420,
-              mainAxisExtent:
-                  184 + 64 * (MediaQuery.textScalerOf(context).scale(1) - 1),
-              crossAxisSpacing: AppSpacing.lg,
-              mainAxisSpacing: AppSpacing.lg,
+            IconButton(
+              icon: const Icon(Icons.file_open_outlined),
+              tooltip: l10n.importCampaignTooltip,
+              onPressed: () => _importCampaign(context, ref),
             ),
-            itemCount: summaries.length,
-            itemBuilder: (context, index) {
-              final summary = summaries[index];
-              return FadeSlideIn(
-                index: index,
-                child: CampaignCard(
-                  summary: summary,
-                  isActive: summary.campaign.id == activeCampaignId,
-                  onOpen: () => _open(context, ref, summary.campaign),
-                  onEdit: () => showCampaignFormDialog(
-                    context,
-                    campaign: summary.campaign,
-                  ),
-                  onDelete: () =>
-                      _confirmDelete(context, ref, summary.campaign),
-                  onExport: () =>
-                      _exportCampaign(context, ref, summary.campaign),
-                ),
+            IconButton(
+              icon: const Icon(Icons.add),
+              tooltip: l10n.newCampaignTooltip,
+              onPressed: () => showCampaignFormDialog(context),
+            ),
+            const SizedBox(width: 8),
+          ],
+        ),
+        body: summariesAsync.when(
+          loading: () => AppLoadingState(label: l10n.loadingEllipsis),
+          error: (error, stackTrace) =>
+              Center(child: Text(l10n.failedToLoadCampaigns(error.toString()))),
+          data: (summaries) {
+            if (summaries.isEmpty) {
+              return _EmptyState(
+                onCreate: () => showCampaignFormDialog(context),
               );
-            },
-          );
-        },
+            }
+            return GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 420,
+                mainAxisExtent:
+                    184 + 64 * (MediaQuery.textScalerOf(context).scale(1) - 1),
+                crossAxisSpacing: AppSpacing.lg,
+                mainAxisSpacing: AppSpacing.lg,
+              ),
+              itemCount: summaries.length,
+              itemBuilder: (context, index) {
+                final summary = summaries[index];
+                return FadeSlideIn(
+                  index: index,
+                  child: CampaignCard(
+                    summary: summary,
+                    isActive: summary.campaign.id == activeCampaignId,
+                    onOpen: () => _open(context, ref, summary.campaign),
+                    onEdit: () => showCampaignFormDialog(
+                      context,
+                      campaign: summary.campaign,
+                    ),
+                    onDelete: () =>
+                        _confirmDelete(context, ref, summary.campaign),
+                    onExport: () =>
+                        _exportCampaign(context, ref, summary.campaign),
+                    onPublishMarkdown: () =>
+                        _publish(context, ref, summary.campaign, wiki: false),
+                    onPublishWiki: () =>
+                        _publish(context, ref, summary.campaign, wiki: true),
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }
@@ -155,6 +165,45 @@ class CampaignsListScreen extends ConsumerWidget {
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.exportCampaignSuccess)),
       );
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.exportCampaignFailed)),
+      );
+    }
+  }
+
+  Future<void> _publish(
+    BuildContext context,
+    WidgetRef ref,
+    Campaign campaign, {
+    required bool wiki,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final labels = (
+        lang: l10n.localeName,
+        notes: l10n.notesTitle,
+        npcs: l10n.npcsTitle,
+        places: l10n.placesTitle,
+        factions: l10n.factionsTitle,
+        all: l10n.publishAll,
+        search: l10n.publishSearch,
+      );
+      final service = ref.read(publishingServiceProvider);
+      final bytes = wiki
+          ? await service.exportHtmlWiki(campaign.id, labels)
+          : await service.exportMarkdown(campaign.id, labels);
+      final saved = await FilePicker.saveFile(
+        dialogTitle: wiki ? l10n.exportWikiAction : l10n.exportMarkdownAction,
+        fileName: '${campaign.name}-${wiki ? 'wiki' : 'markdown'}.zip',
+        darwinOptions: const DarwinOptions(saveExtensions: ['zip']),
+        windowsOptions: const WindowsOptions(saveExtensions: ['zip']),
+        linuxOptions: const LinuxOptions(saveExtensions: ['zip']),
+        bytes: bytes,
+      );
+      if (saved == null) return;
+      messenger.showSnackBar(SnackBar(content: Text(l10n.publishSuccess)));
     } catch (_) {
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.exportCampaignFailed)),

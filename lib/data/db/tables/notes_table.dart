@@ -19,6 +19,9 @@ class Notes extends Table {
   /// Parent note for subpages. No foreign key: the repository enforces depth,
   /// cycles and re-parenting on delete.
   TextColumn get parentId => text().nullable()();
+
+  /// Hidden from every publishable output: Markdown/HTML exports (ADR-016).
+  BoolColumn get gmOnly => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
