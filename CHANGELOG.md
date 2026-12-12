@@ -2,7 +2,7 @@
 
 # Changelog
 
-## 1.0.3 — redesign R0–R10
+## 1.0.4 — redesign R0–R10
 
 - New design system with light and dark themes (system/light/dark setting,
   reduced transparency option) and refreshed motion.

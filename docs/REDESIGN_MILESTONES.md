@@ -166,7 +166,7 @@ F16, F17. Tools page with toggleable modules, local ambient audio, onboarding to
 ### R10 — Quality and release (M)
 Accessibility, golden tests in both themes, performance profiling on low-end mobile, README/ARCHITECTURE/CHANGELOG update (EN+IT),
 new ADRs (panel workspace, theme system), version 2.0.
-**Status (2026-12-12):** README, ARCHITECTURE and CHANGELOG (EN+IT) updated, ADR-009..017 written, release 1.0.3 cut instead of 2.0. Pixel-compared golden tests and low-end mobile profiling were not done (see ADR-017); accessibility was only covered by the existing tooltip/semantics conventions, not audited.
+**Status (2026-12-12):** README, ARCHITECTURE and CHANGELOG (EN+IT) updated, ADR-009..017 written, release 1.0.4 cut instead of 2.0. Pixel-compared golden tests and low-end mobile profiling were not done (see ADR-017); accessibility was only covered by the existing tooltip/semantics conventions, not audited.
 
 ## 6. Order and dependencies
 

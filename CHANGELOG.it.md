@@ -2,7 +2,7 @@
 
 # Changelog
 
-## 1.0.3 — redesign R0–R10
+## 1.0.4 — redesign R0–R10
 
 - Nuovo design system con temi chiaro e scuro (impostazione sistema/chiaro/
   scuro, opzione per ridurre la trasparenza) e movimento rinnovato.
