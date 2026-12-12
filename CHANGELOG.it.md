@@ -2,8 +2,16 @@
 
 # Changelog
 
-## 1.0.4 — redesign R4–R10
+## 1.0.3 — redesign R0–R10
 
+- Nuovo design system con temi chiaro e scuro (impostazione sistema/chiaro/
+  scuro, opzione per ridurre la trasparenza) e movimento rinnovato.
+- Workspace per campagna: tre pannelli ridimensionabili con cronologie di tab
+  indipendenti, sidebar ad albero, launcher con recenti e anteprime in sola
+  lettura; su mobile diventa uno stack. Le rotte esistenti e i deep link
+  continuano a funzionare.
+- Proprietà tipizzate e sezioni per PNG, luoghi e fazioni, wikilink e
+  relazioni, e ricerca testuale ridisegnata (SQLite FTS5).
 - Allegati immagine gestiti con ritaglio; banner della campagna, ritratti.
 - Mappe con pin, raggruppamento e collegamento alle card; cronologia con tracce
   ed eventi; Story Canvas con gruppi, immagini, minimappa e annulla/ripristina.

@@ -2,8 +2,15 @@
 
 # Changelog
 
-## 1.0.4 — redesign R4–R10
+## 1.0.3 — redesign R0–R10
 
+- New design system with light and dark themes (system/light/dark setting,
+  reduced transparency option) and refreshed motion.
+- Campaign workspace: three resizable panes with independent tab histories, a
+  tree sidebar, a launcher with recent items and read-only previews; on mobile
+  it becomes a stack. Existing routes and deep links still work.
+- Typed properties and sections for NPCs, places and factions, wikilinks and
+  relations, and a redesigned full-text search (SQLite FTS5).
 - Managed image attachments with cropping; campaign banner, portraits.
 - Maps with pins, clustering and card links; timeline with tracks and events;
   Story Canvas with groups, images, minimap and undo/redo.

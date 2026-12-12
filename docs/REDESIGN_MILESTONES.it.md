@@ -167,7 +167,7 @@ F16, F17. Pagina Strumenti con moduli attivabili, audio ambient locale, tour di 
 ### R10 — Qualità e rilascio (M)
 Accessibilità, golden test in entrambi i temi, profilo prestazioni su mobile basso, aggiornamento README/ARCHITECTURE/CHANGELOG IT+EN,
 nuovi ADR (workspace a pannelli, sistema di temi), versione 2.0.
-**Stato (2026-12-12):** README, ARCHITECTURE e CHANGELOG (EN+IT) aggiornati, ADR-009..017 scritti, rilascio 1.0.4 invece di 2.0. Golden test con confronto di pixel e profilo su mobile basso non fatti (vedi ADR-017); l'accessibilità è coperta solo dalle convenzioni esistenti di tooltip/semantica, non verificata con un audit.
+**Stato (2026-12-12):** README, ARCHITECTURE e CHANGELOG (EN+IT) aggiornati, ADR-009..017 scritti, rilascio 1.0.3 invece di 2.0. Golden test con confronto di pixel e profilo su mobile basso non fatti (vedi ADR-017); l'accessibilità è coperta solo dalle convenzioni esistenti di tooltip/semantica, non verificata con un audit.
 
 ## 6. Ordine e dipendenze
 
