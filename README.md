@@ -170,6 +170,7 @@ Every document is available in English and Italian.
 | Roadmap | [ROADMAP.md](ROADMAP.md) | [ROADMAP.it.md](ROADMAP.it.md) |
 | Redesign plan | [REDESIGN_MILESTONES.md](docs/REDESIGN_MILESTONES.md) | [REDESIGN_MILESTONES.it.md](docs/REDESIGN_MILESTONES.it.md) |
 | Redesign validation | [REDESIGN_VALIDATION.md](docs/REDESIGN_VALIDATION.md) | [REDESIGN_VALIDATION.it.md](docs/REDESIGN_VALIDATION.it.md) |
+| Encounter Board release plan | [ENCOUNTER_BOARD_RELEASE_PLAN.md](docs/ENCOUNTER_BOARD_RELEASE_PLAN.md) | [ENCOUNTER_BOARD_RELEASE_PLAN.it.md](docs/ENCOUNTER_BOARD_RELEASE_PLAN.it.md) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.it.md](CHANGELOG.it.md) |
 | Third-party notices | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | [THIRD_PARTY_NOTICES.it.md](THIRD_PARTY_NOTICES.it.md) |
 | ADR-001 Persistence | [en](docs/decisions/ADR-001-persistence.md) | [it](docs/decisions/ADR-001-persistence.it.md) |

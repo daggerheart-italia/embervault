@@ -180,6 +180,7 @@ Ogni documento è disponibile in inglese e in italiano.
 | Roadmap | [ROADMAP.md](ROADMAP.md) | [ROADMAP.it.md](ROADMAP.it.md) |
 | Piano di redesign | [REDESIGN_MILESTONES.md](docs/REDESIGN_MILESTONES.md) | [REDESIGN_MILESTONES.it.md](docs/REDESIGN_MILESTONES.it.md) |
 | Validazione del redesign | [REDESIGN_VALIDATION.md](docs/REDESIGN_VALIDATION.md) | [REDESIGN_VALIDATION.it.md](docs/REDESIGN_VALIDATION.it.md) |
+| Piano di rilascio della lavagna incontri | [ENCOUNTER_BOARD_RELEASE_PLAN.md](docs/ENCOUNTER_BOARD_RELEASE_PLAN.md) | [ENCOUNTER_BOARD_RELEASE_PLAN.it.md](docs/ENCOUNTER_BOARD_RELEASE_PLAN.it.md) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.it.md](CHANGELOG.it.md) |
 | Note di terze parti | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | [THIRD_PARTY_NOTICES.it.md](THIRD_PARTY_NOTICES.it.md) |
 | ADR-001 Persistenza | [en](docs/decisions/ADR-001-persistence.md) | [it](docs/decisions/ADR-001-persistence.it.md) |
