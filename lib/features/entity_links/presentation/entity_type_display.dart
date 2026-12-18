@@ -10,6 +10,8 @@ String entityTypeLabel(AppLocalizations l, String type) => switch (type) {
   'note' => l.notesTitle,
   'character' => l.charactersTitle,
   'encounter' => l.encountersTitle,
+  'encounterAdversary' => l.adversariesTabLabel,
+  'encounterMinionGroup' => l.encounterBoardMinions,
   'npc' => l.npcsTitle,
   'location' => l.placesTitle,
   'faction' => l.factionsTitle,
@@ -24,7 +26,10 @@ Color entityTypeColor(BuildContext context, String type) {
   final palette = AppPalette.of(context);
   return switch (type) {
     EntityTypes.character => palette.hope,
-    EntityTypes.encounter || EntityTypes.adversary => palette.fear,
+    EntityTypes.encounter ||
+    EntityTypes.adversary ||
+    EntityTypes.encounterAdversary ||
+    EntityTypes.encounterMinionGroup => palette.fear,
     EntityTypes.environment => palette.arcane,
     _ => palette.ember,
   };
@@ -39,6 +44,8 @@ IconData entityTypeIcon(String type) => switch (type) {
   EntityTypes.character => Icons.person_outline,
   EntityTypes.encounter => Icons.local_fire_department_outlined,
   EntityTypes.adversary => Icons.shield_outlined,
+  EntityTypes.encounterAdversary => Icons.shield_outlined,
+  EntityTypes.encounterMinionGroup => Icons.groups_outlined,
   EntityTypes.environment => Icons.terrain_outlined,
   EntityTypes.npc => Icons.person_pin_outlined,
   EntityTypes.location => Icons.place_outlined,
@@ -67,6 +74,14 @@ String? entityTypeRoute(String type, String id, String? campaignId) {
           : '/campaigns/$campaignId/encounters/$id';
     case EntityTypes.adversary:
       return '/library/adversaries/${Uri.encodeComponent(id)}';
+    case EntityTypes.encounterAdversary:
+    case EntityTypes.encounterMinionGroup:
+      final segment = type == EntityTypes.encounterAdversary
+          ? 'instances'
+          : 'minion-groups';
+      return campaignId == null
+          ? null
+          : '/campaigns/$campaignId/$segment/${Uri.encodeComponent(id)}';
     case EntityTypes.environment:
       return '/library/environments/${Uri.encodeComponent(id)}';
     case EntityTypes.srdReference:

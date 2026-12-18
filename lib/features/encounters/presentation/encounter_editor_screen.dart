@@ -135,6 +135,27 @@ class _EncounterEditorScreenState extends ConsumerState<EncounterEditorScreen> {
           ),
           pinned: true,
           actions: [
+            IconButton(
+              key: const Key('encounterOpenBoard'),
+              icon: const Icon(Icons.dashboard_outlined),
+              tooltip: l10n.encounterBoardTitle,
+              onPressed: () async {
+                try {
+                  await _save();
+                  if (context.mounted) {
+                    context.push(
+                      '/campaigns/${widget.campaignId}/encounters/${widget.encounterId}/board',
+                    );
+                  }
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.encounterBoardActionFailed)),
+                    );
+                  }
+                }
+              },
+            ),
             _StatusButton(encounter: encounter, repository: repository),
             IconButton(
               icon: const Icon(Icons.delete_outline),

@@ -11,6 +11,9 @@ import '../../notes/presentation/note_editor_screen.dart';
 import '../../characters/presentation/characters_list_screen.dart';
 import '../../encounters/presentation/encounters_list_screen.dart';
 import '../../encounters/presentation/encounter_editor_screen.dart';
+import '../../encounter_board/presentation/encounter_board_screen.dart';
+import '../../encounter_board/presentation/encounter_builder_screen.dart';
+import '../../encounter_board/presentation/encounter_runtime_destination.dart';
 import '../../sessions/presentation/session_mode_screen.dart';
 import '../../graph_view/presentation/graph_screen.dart';
 import '../../story_canvas/presentation/story_canvas_screen.dart';
@@ -144,6 +147,35 @@ class _WorkspacePaneState extends State<WorkspacePane> {
           builder: (_, s) =>
               EncountersListScreen(campaignId: s.pathParameters['id']!),
         ),
+        GoRoute(
+          path: '/campaigns/:id/encounters/build',
+          builder: (_, s) => EncounterBuilderScreen(
+            key: ValueKey((
+              'encounter-builder',
+              s.pathParameters['id'],
+              s.uri.queryParameters['draft'],
+            )),
+            campaignId: s.pathParameters['id']!,
+            draftId: s.uri.queryParameters['draft'],
+          ),
+        ),
+        GoRoute(
+          path: '/campaigns/:id/encounters/:encounterId/board',
+          builder: (_, s) => EncounterBoardScreen(
+            campaignId: s.pathParameters['id']!,
+            encounterId: s.pathParameters['encounterId']!,
+            focusEntityId: s.uri.queryParameters['focusId'],
+          ),
+        ),
+        for (final runtime in [('instances', false), ('minion-groups', true)])
+          GoRoute(
+            path: '/campaigns/:id/${runtime.$1}/:targetId',
+            builder: (_, s) => EncounterRuntimeDestination(
+              campaignId: s.pathParameters['id']!,
+              targetId: s.pathParameters['targetId']!,
+              group: runtime.$2,
+            ),
+          ),
         GoRoute(
           path: '/campaigns/:id/encounters/:encounterId',
           builder: (_, s) => EncounterEditorScreen(

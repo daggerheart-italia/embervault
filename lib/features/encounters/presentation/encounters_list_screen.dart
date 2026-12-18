@@ -7,6 +7,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../data/encounter_providers.dart';
 import '../domain/encounter.dart';
+import '../../encounter_board/data/encounter_board_providers.dart';
 
 class EncountersListScreen extends ConsumerWidget {
   const EncountersListScreen({super.key, required this.campaignId});
@@ -24,6 +25,29 @@ class EncountersListScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.encountersTitle),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.calculate_outlined),
+            tooltip: l10n.builderNew,
+            onPressed: () => context.push('/campaigns/$campaignId/encounters/build'),
+          ),
+          ref.watch(encounterBudgetDraftsProvider(campaignId)).when(
+            loading: () => const SizedBox.shrink(),
+            error: (_, _) => const SizedBox.shrink(),
+            data: (drafts) {
+              final available = drafts.where((draft) => draft.committedEncounterId == null).toList();
+              if (available.isEmpty) return const SizedBox.shrink();
+              return PopupMenuButton<String>(
+                tooltip: l10n.builderResume,
+                icon: const Icon(Icons.restore),
+                onSelected: (id) => context.push('/campaigns/$campaignId/encounters/build?draft=$id'),
+                itemBuilder: (context) => [for (final draft in available)
+                  PopupMenuItem(value: draft.id, child: Text(
+                    draft.payload['name'] is String && (draft.payload['name'] as String).trim().isNotEmpty
+                      ? draft.payload['name'] as String : l10n.builderTitle)),
+                ],
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.add),
             tooltip: l10n.newEncounterTooltip,

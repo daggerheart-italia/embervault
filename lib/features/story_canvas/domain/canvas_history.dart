@@ -17,11 +17,13 @@ class CanvasHistory extends ChangeNotifier {
   final _undo = <CanvasCommand>[];
   final _redo = <CanvasCommand>[];
   bool _busy = false;
+  bool _disposed = false;
 
   bool get canUndo => _undo.isNotEmpty;
   bool get canRedo => _redo.isNotEmpty;
 
   void push(CanvasCommand command) {
+    if (_disposed) return;
     _undo.add(command);
     if (_undo.length > limit) _undo.removeAt(0);
     _redo.clear();
@@ -38,7 +40,7 @@ class CanvasHistory extends ChangeNotifier {
     List<CanvasCommand> to,
     Future<void> Function(CanvasCommand) run,
   ) async {
-    if (_busy || from.isEmpty) return;
+    if (_disposed || _busy || from.isEmpty) return;
     _busy = true;
     try {
       final command = from.last;
@@ -47,7 +49,13 @@ class CanvasHistory extends ChangeNotifier {
       to.add(command);
     } finally {
       _busy = false;
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

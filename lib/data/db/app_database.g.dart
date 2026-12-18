@@ -9737,6 +9737,525 @@ class EncounterAdversariesCompanion
   }
 }
 
+class $CanvasBoardsTable extends CanvasBoards
+    with TableInfo<$CanvasBoardsTable, CanvasBoardRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CanvasBoardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES campaigns (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _encounterIdMeta = const VerificationMeta(
+    'encounterId',
+  );
+  @override
+  late final GeneratedColumn<String> encounterId = GeneratedColumn<String>(
+    'encounter_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'UNIQUE REFERENCES encounters (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _viewportJsonMeta = const VerificationMeta(
+    'viewportJson',
+  );
+  @override
+  late final GeneratedColumn<String> viewportJson = GeneratedColumn<String>(
+    'viewport_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _budgetJsonMeta = const VerificationMeta(
+    'budgetJson',
+  );
+  @override
+  late final GeneratedColumn<String> budgetJson = GeneratedColumn<String>(
+    'budget_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    campaignId,
+    encounterId,
+    title,
+    viewportJson,
+    budgetJson,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'canvas_boards';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CanvasBoardRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('encounter_id')) {
+      context.handle(
+        _encounterIdMeta,
+        encounterId.isAcceptableOrUnknown(
+          data['encounter_id']!,
+          _encounterIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('viewport_json')) {
+      context.handle(
+        _viewportJsonMeta,
+        viewportJson.isAcceptableOrUnknown(
+          data['viewport_json']!,
+          _viewportJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('budget_json')) {
+      context.handle(
+        _budgetJsonMeta,
+        budgetJson.isAcceptableOrUnknown(data['budget_json']!, _budgetJsonMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CanvasBoardRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CanvasBoardRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      encounterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}encounter_id'],
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      viewportJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}viewport_json'],
+      )!,
+      budgetJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}budget_json'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CanvasBoardsTable createAlias(String alias) {
+    return $CanvasBoardsTable(attachedDatabase, alias);
+  }
+}
+
+class CanvasBoardRow extends DataClass implements Insertable<CanvasBoardRow> {
+  final String id;
+  final String campaignId;
+  final String? encounterId;
+  final String title;
+  final String viewportJson;
+  final String budgetJson;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const CanvasBoardRow({
+    required this.id,
+    required this.campaignId,
+    this.encounterId,
+    required this.title,
+    required this.viewportJson,
+    required this.budgetJson,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['campaign_id'] = Variable<String>(campaignId);
+    if (!nullToAbsent || encounterId != null) {
+      map['encounter_id'] = Variable<String>(encounterId);
+    }
+    map['title'] = Variable<String>(title);
+    map['viewport_json'] = Variable<String>(viewportJson);
+    map['budget_json'] = Variable<String>(budgetJson);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CanvasBoardsCompanion toCompanion(bool nullToAbsent) {
+    return CanvasBoardsCompanion(
+      id: Value(id),
+      campaignId: Value(campaignId),
+      encounterId: encounterId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(encounterId),
+      title: Value(title),
+      viewportJson: Value(viewportJson),
+      budgetJson: Value(budgetJson),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CanvasBoardRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CanvasBoardRow(
+      id: serializer.fromJson<String>(json['id']),
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      encounterId: serializer.fromJson<String?>(json['encounterId']),
+      title: serializer.fromJson<String>(json['title']),
+      viewportJson: serializer.fromJson<String>(json['viewportJson']),
+      budgetJson: serializer.fromJson<String>(json['budgetJson']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'campaignId': serializer.toJson<String>(campaignId),
+      'encounterId': serializer.toJson<String?>(encounterId),
+      'title': serializer.toJson<String>(title),
+      'viewportJson': serializer.toJson<String>(viewportJson),
+      'budgetJson': serializer.toJson<String>(budgetJson),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  CanvasBoardRow copyWith({
+    String? id,
+    String? campaignId,
+    Value<String?> encounterId = const Value.absent(),
+    String? title,
+    String? viewportJson,
+    String? budgetJson,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => CanvasBoardRow(
+    id: id ?? this.id,
+    campaignId: campaignId ?? this.campaignId,
+    encounterId: encounterId.present ? encounterId.value : this.encounterId,
+    title: title ?? this.title,
+    viewportJson: viewportJson ?? this.viewportJson,
+    budgetJson: budgetJson ?? this.budgetJson,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CanvasBoardRow copyWithCompanion(CanvasBoardsCompanion data) {
+    return CanvasBoardRow(
+      id: data.id.present ? data.id.value : this.id,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      encounterId: data.encounterId.present
+          ? data.encounterId.value
+          : this.encounterId,
+      title: data.title.present ? data.title.value : this.title,
+      viewportJson: data.viewportJson.present
+          ? data.viewportJson.value
+          : this.viewportJson,
+      budgetJson: data.budgetJson.present
+          ? data.budgetJson.value
+          : this.budgetJson,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CanvasBoardRow(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('encounterId: $encounterId, ')
+          ..write('title: $title, ')
+          ..write('viewportJson: $viewportJson, ')
+          ..write('budgetJson: $budgetJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    campaignId,
+    encounterId,
+    title,
+    viewportJson,
+    budgetJson,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CanvasBoardRow &&
+          other.id == this.id &&
+          other.campaignId == this.campaignId &&
+          other.encounterId == this.encounterId &&
+          other.title == this.title &&
+          other.viewportJson == this.viewportJson &&
+          other.budgetJson == this.budgetJson &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CanvasBoardsCompanion extends UpdateCompanion<CanvasBoardRow> {
+  final Value<String> id;
+  final Value<String> campaignId;
+  final Value<String?> encounterId;
+  final Value<String> title;
+  final Value<String> viewportJson;
+  final Value<String> budgetJson;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const CanvasBoardsCompanion({
+    this.id = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.encounterId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.viewportJson = const Value.absent(),
+    this.budgetJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CanvasBoardsCompanion.insert({
+    this.id = const Value.absent(),
+    required String campaignId,
+    this.encounterId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.viewportJson = const Value.absent(),
+    this.budgetJson = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : campaignId = Value(campaignId);
+  static Insertable<CanvasBoardRow> custom({
+    Expression<String>? id,
+    Expression<String>? campaignId,
+    Expression<String>? encounterId,
+    Expression<String>? title,
+    Expression<String>? viewportJson,
+    Expression<String>? budgetJson,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (encounterId != null) 'encounter_id': encounterId,
+      if (title != null) 'title': title,
+      if (viewportJson != null) 'viewport_json': viewportJson,
+      if (budgetJson != null) 'budget_json': budgetJson,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CanvasBoardsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? campaignId,
+    Value<String?>? encounterId,
+    Value<String>? title,
+    Value<String>? viewportJson,
+    Value<String>? budgetJson,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return CanvasBoardsCompanion(
+      id: id ?? this.id,
+      campaignId: campaignId ?? this.campaignId,
+      encounterId: encounterId ?? this.encounterId,
+      title: title ?? this.title,
+      viewportJson: viewportJson ?? this.viewportJson,
+      budgetJson: budgetJson ?? this.budgetJson,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (encounterId.present) {
+      map['encounter_id'] = Variable<String>(encounterId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (viewportJson.present) {
+      map['viewport_json'] = Variable<String>(viewportJson.value);
+    }
+    if (budgetJson.present) {
+      map['budget_json'] = Variable<String>(budgetJson.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CanvasBoardsCompanion(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('encounterId: $encounterId, ')
+          ..write('title: $title, ')
+          ..write('viewportJson: $viewportJson, ')
+          ..write('budgetJson: $budgetJson, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $CanvasNodesTable extends CanvasNodes
     with TableInfo<$CanvasNodesTable, CanvasNode> {
   @override
@@ -9766,6 +10285,48 @@ class $CanvasNodesTable extends CanvasNodes
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES campaigns (id) ON DELETE CASCADE',
     ),
+  );
+  static const VerificationMeta _boardIdMeta = const VerificationMeta(
+    'boardId',
+  );
+  @override
+  late final GeneratedColumn<String> boardId = GeneratedColumn<String>(
+    'board_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES canvas_boards (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _lockedMeta = const VerificationMeta('locked');
+  @override
+  late final GeneratedColumn<bool> locked = GeneratedColumn<bool>(
+    'locked',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("locked" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _collapsedMeta = const VerificationMeta(
+    'collapsed',
+  );
+  @override
+  late final GeneratedColumn<bool> collapsed = GeneratedColumn<bool>(
+    'collapsed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("collapsed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
   );
   static const VerificationMeta _entityTypeMeta = const VerificationMeta(
     'entityType',
@@ -9865,6 +10426,9 @@ class $CanvasNodesTable extends CanvasNodes
   List<GeneratedColumn> get $columns => [
     id,
     campaignId,
+    boardId,
+    locked,
+    collapsed,
     entityType,
     entityId,
     stickyText,
@@ -9897,6 +10461,24 @@ class $CanvasNodesTable extends CanvasNodes
       );
     } else if (isInserting) {
       context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('board_id')) {
+      context.handle(
+        _boardIdMeta,
+        boardId.isAcceptableOrUnknown(data['board_id']!, _boardIdMeta),
+      );
+    }
+    if (data.containsKey('locked')) {
+      context.handle(
+        _lockedMeta,
+        locked.isAcceptableOrUnknown(data['locked']!, _lockedMeta),
+      );
+    }
+    if (data.containsKey('collapsed')) {
+      context.handle(
+        _collapsedMeta,
+        collapsed.isAcceptableOrUnknown(data['collapsed']!, _collapsedMeta),
+      );
     }
     if (data.containsKey('entity_type')) {
       context.handle(
@@ -9963,6 +10545,18 @@ class $CanvasNodesTable extends CanvasNodes
         DriftSqlType.string,
         data['${effectivePrefix}campaign_id'],
       )!,
+      boardId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}board_id'],
+      ),
+      locked: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}locked'],
+      )!,
+      collapsed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}collapsed'],
+      )!,
       entityType: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}entity_type'],
@@ -10011,6 +10605,11 @@ class $CanvasNodesTable extends CanvasNodes
 class CanvasNode extends DataClass implements Insertable<CanvasNode> {
   final String id;
   final String campaignId;
+
+  /// Nullable for legacy raw inserts; repository writes resolve the Story Canvas.
+  final String? boardId;
+  final bool locked;
+  final bool collapsed;
   final String? entityType;
   final String? entityId;
   final String stickyText;
@@ -10028,6 +10627,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
   const CanvasNode({
     required this.id,
     required this.campaignId,
+    this.boardId,
+    required this.locked,
+    required this.collapsed,
     this.entityType,
     this.entityId,
     required this.stickyText,
@@ -10043,6 +10645,11 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
     map['campaign_id'] = Variable<String>(campaignId);
+    if (!nullToAbsent || boardId != null) {
+      map['board_id'] = Variable<String>(boardId);
+    }
+    map['locked'] = Variable<bool>(locked);
+    map['collapsed'] = Variable<bool>(collapsed);
     if (!nullToAbsent || entityType != null) {
       map['entity_type'] = Variable<String>(entityType);
     }
@@ -10063,6 +10670,11 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     return CanvasNodesCompanion(
       id: Value(id),
       campaignId: Value(campaignId),
+      boardId: boardId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(boardId),
+      locked: Value(locked),
+      collapsed: Value(collapsed),
       entityType: entityType == null && nullToAbsent
           ? const Value.absent()
           : Value(entityType),
@@ -10087,6 +10699,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     return CanvasNode(
       id: serializer.fromJson<String>(json['id']),
       campaignId: serializer.fromJson<String>(json['campaignId']),
+      boardId: serializer.fromJson<String?>(json['boardId']),
+      locked: serializer.fromJson<bool>(json['locked']),
+      collapsed: serializer.fromJson<bool>(json['collapsed']),
       entityType: serializer.fromJson<String?>(json['entityType']),
       entityId: serializer.fromJson<String?>(json['entityId']),
       stickyText: serializer.fromJson<String>(json['stickyText']),
@@ -10104,6 +10719,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
       'campaignId': serializer.toJson<String>(campaignId),
+      'boardId': serializer.toJson<String?>(boardId),
+      'locked': serializer.toJson<bool>(locked),
+      'collapsed': serializer.toJson<bool>(collapsed),
       'entityType': serializer.toJson<String?>(entityType),
       'entityId': serializer.toJson<String?>(entityId),
       'stickyText': serializer.toJson<String>(stickyText),
@@ -10119,6 +10737,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
   CanvasNode copyWith({
     String? id,
     String? campaignId,
+    Value<String?> boardId = const Value.absent(),
+    bool? locked,
+    bool? collapsed,
     Value<String?> entityType = const Value.absent(),
     Value<String?> entityId = const Value.absent(),
     String? stickyText,
@@ -10131,6 +10752,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
   }) => CanvasNode(
     id: id ?? this.id,
     campaignId: campaignId ?? this.campaignId,
+    boardId: boardId.present ? boardId.value : this.boardId,
+    locked: locked ?? this.locked,
+    collapsed: collapsed ?? this.collapsed,
     entityType: entityType.present ? entityType.value : this.entityType,
     entityId: entityId.present ? entityId.value : this.entityId,
     stickyText: stickyText ?? this.stickyText,
@@ -10147,6 +10771,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
       campaignId: data.campaignId.present
           ? data.campaignId.value
           : this.campaignId,
+      boardId: data.boardId.present ? data.boardId.value : this.boardId,
+      locked: data.locked.present ? data.locked.value : this.locked,
+      collapsed: data.collapsed.present ? data.collapsed.value : this.collapsed,
       entityType: data.entityType.present
           ? data.entityType.value
           : this.entityType,
@@ -10168,6 +10795,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
     return (StringBuffer('CanvasNode(')
           ..write('id: $id, ')
           ..write('campaignId: $campaignId, ')
+          ..write('boardId: $boardId, ')
+          ..write('locked: $locked, ')
+          ..write('collapsed: $collapsed, ')
           ..write('entityType: $entityType, ')
           ..write('entityId: $entityId, ')
           ..write('stickyText: $stickyText, ')
@@ -10185,6 +10815,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
   int get hashCode => Object.hash(
     id,
     campaignId,
+    boardId,
+    locked,
+    collapsed,
     entityType,
     entityId,
     stickyText,
@@ -10201,6 +10834,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
       (other is CanvasNode &&
           other.id == this.id &&
           other.campaignId == this.campaignId &&
+          other.boardId == this.boardId &&
+          other.locked == this.locked &&
+          other.collapsed == this.collapsed &&
           other.entityType == this.entityType &&
           other.entityId == this.entityId &&
           other.stickyText == this.stickyText &&
@@ -10215,6 +10851,9 @@ class CanvasNode extends DataClass implements Insertable<CanvasNode> {
 class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
   final Value<String> id;
   final Value<String> campaignId;
+  final Value<String?> boardId;
+  final Value<bool> locked;
+  final Value<bool> collapsed;
   final Value<String?> entityType;
   final Value<String?> entityId;
   final Value<String> stickyText;
@@ -10228,6 +10867,9 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
   const CanvasNodesCompanion({
     this.id = const Value.absent(),
     this.campaignId = const Value.absent(),
+    this.boardId = const Value.absent(),
+    this.locked = const Value.absent(),
+    this.collapsed = const Value.absent(),
     this.entityType = const Value.absent(),
     this.entityId = const Value.absent(),
     this.stickyText = const Value.absent(),
@@ -10242,6 +10884,9 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
   CanvasNodesCompanion.insert({
     this.id = const Value.absent(),
     required String campaignId,
+    this.boardId = const Value.absent(),
+    this.locked = const Value.absent(),
+    this.collapsed = const Value.absent(),
     this.entityType = const Value.absent(),
     this.entityId = const Value.absent(),
     this.stickyText = const Value.absent(),
@@ -10256,6 +10901,9 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
   static Insertable<CanvasNode> custom({
     Expression<String>? id,
     Expression<String>? campaignId,
+    Expression<String>? boardId,
+    Expression<bool>? locked,
+    Expression<bool>? collapsed,
     Expression<String>? entityType,
     Expression<String>? entityId,
     Expression<String>? stickyText,
@@ -10270,6 +10918,9 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (campaignId != null) 'campaign_id': campaignId,
+      if (boardId != null) 'board_id': boardId,
+      if (locked != null) 'locked': locked,
+      if (collapsed != null) 'collapsed': collapsed,
       if (entityType != null) 'entity_type': entityType,
       if (entityId != null) 'entity_id': entityId,
       if (stickyText != null) 'sticky_text': stickyText,
@@ -10286,6 +10937,9 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
   CanvasNodesCompanion copyWith({
     Value<String>? id,
     Value<String>? campaignId,
+    Value<String?>? boardId,
+    Value<bool>? locked,
+    Value<bool>? collapsed,
     Value<String?>? entityType,
     Value<String?>? entityId,
     Value<String>? stickyText,
@@ -10300,6 +10954,9 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     return CanvasNodesCompanion(
       id: id ?? this.id,
       campaignId: campaignId ?? this.campaignId,
+      boardId: boardId ?? this.boardId,
+      locked: locked ?? this.locked,
+      collapsed: collapsed ?? this.collapsed,
       entityType: entityType ?? this.entityType,
       entityId: entityId ?? this.entityId,
       stickyText: stickyText ?? this.stickyText,
@@ -10321,6 +10978,15 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     }
     if (campaignId.present) {
       map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (boardId.present) {
+      map['board_id'] = Variable<String>(boardId.value);
+    }
+    if (locked.present) {
+      map['locked'] = Variable<bool>(locked.value);
+    }
+    if (collapsed.present) {
+      map['collapsed'] = Variable<bool>(collapsed.value);
     }
     if (entityType.present) {
       map['entity_type'] = Variable<String>(entityType.value);
@@ -10360,6 +11026,9 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
     return (StringBuffer('CanvasNodesCompanion(')
           ..write('id: $id, ')
           ..write('campaignId: $campaignId, ')
+          ..write('boardId: $boardId, ')
+          ..write('locked: $locked, ')
+          ..write('collapsed: $collapsed, ')
           ..write('entityType: $entityType, ')
           ..write('entityId: $entityId, ')
           ..write('stickyText: $stickyText, ')
@@ -10369,6 +11038,1056 @@ class CanvasNodesCompanion extends UpdateCompanion<CanvasNode> {
           ..write('height: $height, ')
           ..write('x: $x, ')
           ..write('y: $y, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EncounterMinionGroupsTable extends EncounterMinionGroups
+    with TableInfo<$EncounterMinionGroupsTable, EncounterMinionGroupRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EncounterMinionGroupsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _encounterIdMeta = const VerificationMeta(
+    'encounterId',
+  );
+  @override
+  late final GeneratedColumn<String> encounterId = GeneratedColumn<String>(
+    'encounter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES encounters (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, encounterId, title];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'encounter_minion_groups';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EncounterMinionGroupRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('encounter_id')) {
+      context.handle(
+        _encounterIdMeta,
+        encounterId.isAcceptableOrUnknown(
+          data['encounter_id']!,
+          _encounterIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_encounterIdMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EncounterMinionGroupRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EncounterMinionGroupRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      encounterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}encounter_id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+    );
+  }
+
+  @override
+  $EncounterMinionGroupsTable createAlias(String alias) {
+    return $EncounterMinionGroupsTable(attachedDatabase, alias);
+  }
+}
+
+class EncounterMinionGroupRow extends DataClass
+    implements Insertable<EncounterMinionGroupRow> {
+  final String id;
+  final String encounterId;
+  final String title;
+  const EncounterMinionGroupRow({
+    required this.id,
+    required this.encounterId,
+    required this.title,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['encounter_id'] = Variable<String>(encounterId);
+    map['title'] = Variable<String>(title);
+    return map;
+  }
+
+  EncounterMinionGroupsCompanion toCompanion(bool nullToAbsent) {
+    return EncounterMinionGroupsCompanion(
+      id: Value(id),
+      encounterId: Value(encounterId),
+      title: Value(title),
+    );
+  }
+
+  factory EncounterMinionGroupRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EncounterMinionGroupRow(
+      id: serializer.fromJson<String>(json['id']),
+      encounterId: serializer.fromJson<String>(json['encounterId']),
+      title: serializer.fromJson<String>(json['title']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'encounterId': serializer.toJson<String>(encounterId),
+      'title': serializer.toJson<String>(title),
+    };
+  }
+
+  EncounterMinionGroupRow copyWith({
+    String? id,
+    String? encounterId,
+    String? title,
+  }) => EncounterMinionGroupRow(
+    id: id ?? this.id,
+    encounterId: encounterId ?? this.encounterId,
+    title: title ?? this.title,
+  );
+  EncounterMinionGroupRow copyWithCompanion(
+    EncounterMinionGroupsCompanion data,
+  ) {
+    return EncounterMinionGroupRow(
+      id: data.id.present ? data.id.value : this.id,
+      encounterId: data.encounterId.present
+          ? data.encounterId.value
+          : this.encounterId,
+      title: data.title.present ? data.title.value : this.title,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EncounterMinionGroupRow(')
+          ..write('id: $id, ')
+          ..write('encounterId: $encounterId, ')
+          ..write('title: $title')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, encounterId, title);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EncounterMinionGroupRow &&
+          other.id == this.id &&
+          other.encounterId == this.encounterId &&
+          other.title == this.title);
+}
+
+class EncounterMinionGroupsCompanion
+    extends UpdateCompanion<EncounterMinionGroupRow> {
+  final Value<String> id;
+  final Value<String> encounterId;
+  final Value<String> title;
+  final Value<int> rowid;
+  const EncounterMinionGroupsCompanion({
+    this.id = const Value.absent(),
+    this.encounterId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EncounterMinionGroupsCompanion.insert({
+    this.id = const Value.absent(),
+    required String encounterId,
+    this.title = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : encounterId = Value(encounterId);
+  static Insertable<EncounterMinionGroupRow> custom({
+    Expression<String>? id,
+    Expression<String>? encounterId,
+    Expression<String>? title,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (encounterId != null) 'encounter_id': encounterId,
+      if (title != null) 'title': title,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EncounterMinionGroupsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? encounterId,
+    Value<String>? title,
+    Value<int>? rowid,
+  }) {
+    return EncounterMinionGroupsCompanion(
+      id: id ?? this.id,
+      encounterId: encounterId ?? this.encounterId,
+      title: title ?? this.title,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (encounterId.present) {
+      map['encounter_id'] = Variable<String>(encounterId.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EncounterMinionGroupsCompanion(')
+          ..write('id: $id, ')
+          ..write('encounterId: $encounterId, ')
+          ..write('title: $title, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EncounterMinionMembersTable extends EncounterMinionMembers
+    with TableInfo<$EncounterMinionMembersTable, EncounterMinionMemberRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EncounterMinionMembersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _groupIdMeta = const VerificationMeta(
+    'groupId',
+  );
+  @override
+  late final GeneratedColumn<String> groupId = GeneratedColumn<String>(
+    'group_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES encounter_minion_groups (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _instanceIdMeta = const VerificationMeta(
+    'instanceId',
+  );
+  @override
+  late final GeneratedColumn<String> instanceId = GeneratedColumn<String>(
+    'instance_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES encounter_adversaries (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [groupId, instanceId, sortOrder];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'encounter_minion_members';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EncounterMinionMemberRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('group_id')) {
+      context.handle(
+        _groupIdMeta,
+        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_groupIdMeta);
+    }
+    if (data.containsKey('instance_id')) {
+      context.handle(
+        _instanceIdMeta,
+        instanceId.isAcceptableOrUnknown(data['instance_id']!, _instanceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_instanceIdMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {instanceId};
+  @override
+  EncounterMinionMemberRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EncounterMinionMemberRow(
+      groupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}group_id'],
+      )!,
+      instanceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}instance_id'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+    );
+  }
+
+  @override
+  $EncounterMinionMembersTable createAlias(String alias) {
+    return $EncounterMinionMembersTable(attachedDatabase, alias);
+  }
+}
+
+class EncounterMinionMemberRow extends DataClass
+    implements Insertable<EncounterMinionMemberRow> {
+  final String groupId;
+  final String instanceId;
+  final int sortOrder;
+  const EncounterMinionMemberRow({
+    required this.groupId,
+    required this.instanceId,
+    required this.sortOrder,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['group_id'] = Variable<String>(groupId);
+    map['instance_id'] = Variable<String>(instanceId);
+    map['sort_order'] = Variable<int>(sortOrder);
+    return map;
+  }
+
+  EncounterMinionMembersCompanion toCompanion(bool nullToAbsent) {
+    return EncounterMinionMembersCompanion(
+      groupId: Value(groupId),
+      instanceId: Value(instanceId),
+      sortOrder: Value(sortOrder),
+    );
+  }
+
+  factory EncounterMinionMemberRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EncounterMinionMemberRow(
+      groupId: serializer.fromJson<String>(json['groupId']),
+      instanceId: serializer.fromJson<String>(json['instanceId']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'groupId': serializer.toJson<String>(groupId),
+      'instanceId': serializer.toJson<String>(instanceId),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+    };
+  }
+
+  EncounterMinionMemberRow copyWith({
+    String? groupId,
+    String? instanceId,
+    int? sortOrder,
+  }) => EncounterMinionMemberRow(
+    groupId: groupId ?? this.groupId,
+    instanceId: instanceId ?? this.instanceId,
+    sortOrder: sortOrder ?? this.sortOrder,
+  );
+  EncounterMinionMemberRow copyWithCompanion(
+    EncounterMinionMembersCompanion data,
+  ) {
+    return EncounterMinionMemberRow(
+      groupId: data.groupId.present ? data.groupId.value : this.groupId,
+      instanceId: data.instanceId.present
+          ? data.instanceId.value
+          : this.instanceId,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EncounterMinionMemberRow(')
+          ..write('groupId: $groupId, ')
+          ..write('instanceId: $instanceId, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(groupId, instanceId, sortOrder);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EncounterMinionMemberRow &&
+          other.groupId == this.groupId &&
+          other.instanceId == this.instanceId &&
+          other.sortOrder == this.sortOrder);
+}
+
+class EncounterMinionMembersCompanion
+    extends UpdateCompanion<EncounterMinionMemberRow> {
+  final Value<String> groupId;
+  final Value<String> instanceId;
+  final Value<int> sortOrder;
+  final Value<int> rowid;
+  const EncounterMinionMembersCompanion({
+    this.groupId = const Value.absent(),
+    this.instanceId = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EncounterMinionMembersCompanion.insert({
+    required String groupId,
+    required String instanceId,
+    this.sortOrder = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : groupId = Value(groupId),
+       instanceId = Value(instanceId);
+  static Insertable<EncounterMinionMemberRow> custom({
+    Expression<String>? groupId,
+    Expression<String>? instanceId,
+    Expression<int>? sortOrder,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (groupId != null) 'group_id': groupId,
+      if (instanceId != null) 'instance_id': instanceId,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EncounterMinionMembersCompanion copyWith({
+    Value<String>? groupId,
+    Value<String>? instanceId,
+    Value<int>? sortOrder,
+    Value<int>? rowid,
+  }) {
+    return EncounterMinionMembersCompanion(
+      groupId: groupId ?? this.groupId,
+      instanceId: instanceId ?? this.instanceId,
+      sortOrder: sortOrder ?? this.sortOrder,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (groupId.present) {
+      map['group_id'] = Variable<String>(groupId.value);
+    }
+    if (instanceId.present) {
+      map['instance_id'] = Variable<String>(instanceId.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EncounterMinionMembersCompanion(')
+          ..write('groupId: $groupId, ')
+          ..write('instanceId: $instanceId, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EncounterBudgetDraftsTable extends EncounterBudgetDrafts
+    with TableInfo<$EncounterBudgetDraftsTable, EncounterBudgetDraftRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EncounterBudgetDraftsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _campaignIdMeta = const VerificationMeta(
+    'campaignId',
+  );
+  @override
+  late final GeneratedColumn<String> campaignId = GeneratedColumn<String>(
+    'campaign_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES campaigns (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _committedEncounterIdMeta =
+      const VerificationMeta('committedEncounterId');
+  @override
+  late final GeneratedColumn<String> committedEncounterId =
+      GeneratedColumn<String>(
+        'committed_encounter_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES encounters (id) ON DELETE SET NULL',
+        ),
+      );
+  static const VerificationMeta _committedAtMeta = const VerificationMeta(
+    'committedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> committedAt = GeneratedColumn<DateTime>(
+    'committed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    campaignId,
+    payloadJson,
+    committedEncounterId,
+    committedAt,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'encounter_budget_drafts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EncounterBudgetDraftRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('campaign_id')) {
+      context.handle(
+        _campaignIdMeta,
+        campaignId.isAcceptableOrUnknown(data['campaign_id']!, _campaignIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_campaignIdMeta);
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('committed_encounter_id')) {
+      context.handle(
+        _committedEncounterIdMeta,
+        committedEncounterId.isAcceptableOrUnknown(
+          data['committed_encounter_id']!,
+          _committedEncounterIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('committed_at')) {
+      context.handle(
+        _committedAtMeta,
+        committedAt.isAcceptableOrUnknown(
+          data['committed_at']!,
+          _committedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EncounterBudgetDraftRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EncounterBudgetDraftRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      campaignId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}campaign_id'],
+      )!,
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      )!,
+      committedEncounterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}committed_encounter_id'],
+      ),
+      committedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}committed_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $EncounterBudgetDraftsTable createAlias(String alias) {
+    return $EncounterBudgetDraftsTable(attachedDatabase, alias);
+  }
+}
+
+class EncounterBudgetDraftRow extends DataClass
+    implements Insertable<EncounterBudgetDraftRow> {
+  final String id;
+  final String campaignId;
+  final String payloadJson;
+  final String? committedEncounterId;
+  final DateTime? committedAt;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const EncounterBudgetDraftRow({
+    required this.id,
+    required this.campaignId,
+    required this.payloadJson,
+    this.committedEncounterId,
+    this.committedAt,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['campaign_id'] = Variable<String>(campaignId);
+    map['payload_json'] = Variable<String>(payloadJson);
+    if (!nullToAbsent || committedEncounterId != null) {
+      map['committed_encounter_id'] = Variable<String>(committedEncounterId);
+    }
+    if (!nullToAbsent || committedAt != null) {
+      map['committed_at'] = Variable<DateTime>(committedAt);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  EncounterBudgetDraftsCompanion toCompanion(bool nullToAbsent) {
+    return EncounterBudgetDraftsCompanion(
+      id: Value(id),
+      campaignId: Value(campaignId),
+      payloadJson: Value(payloadJson),
+      committedEncounterId: committedEncounterId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(committedEncounterId),
+      committedAt: committedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(committedAt),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory EncounterBudgetDraftRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EncounterBudgetDraftRow(
+      id: serializer.fromJson<String>(json['id']),
+      campaignId: serializer.fromJson<String>(json['campaignId']),
+      payloadJson: serializer.fromJson<String>(json['payloadJson']),
+      committedEncounterId: serializer.fromJson<String?>(
+        json['committedEncounterId'],
+      ),
+      committedAt: serializer.fromJson<DateTime?>(json['committedAt']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'campaignId': serializer.toJson<String>(campaignId),
+      'payloadJson': serializer.toJson<String>(payloadJson),
+      'committedEncounterId': serializer.toJson<String?>(committedEncounterId),
+      'committedAt': serializer.toJson<DateTime?>(committedAt),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  EncounterBudgetDraftRow copyWith({
+    String? id,
+    String? campaignId,
+    String? payloadJson,
+    Value<String?> committedEncounterId = const Value.absent(),
+    Value<DateTime?> committedAt = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => EncounterBudgetDraftRow(
+    id: id ?? this.id,
+    campaignId: campaignId ?? this.campaignId,
+    payloadJson: payloadJson ?? this.payloadJson,
+    committedEncounterId: committedEncounterId.present
+        ? committedEncounterId.value
+        : this.committedEncounterId,
+    committedAt: committedAt.present ? committedAt.value : this.committedAt,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  EncounterBudgetDraftRow copyWithCompanion(
+    EncounterBudgetDraftsCompanion data,
+  ) {
+    return EncounterBudgetDraftRow(
+      id: data.id.present ? data.id.value : this.id,
+      campaignId: data.campaignId.present
+          ? data.campaignId.value
+          : this.campaignId,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      committedEncounterId: data.committedEncounterId.present
+          ? data.committedEncounterId.value
+          : this.committedEncounterId,
+      committedAt: data.committedAt.present
+          ? data.committedAt.value
+          : this.committedAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EncounterBudgetDraftRow(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('committedEncounterId: $committedEncounterId, ')
+          ..write('committedAt: $committedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    campaignId,
+    payloadJson,
+    committedEncounterId,
+    committedAt,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EncounterBudgetDraftRow &&
+          other.id == this.id &&
+          other.campaignId == this.campaignId &&
+          other.payloadJson == this.payloadJson &&
+          other.committedEncounterId == this.committedEncounterId &&
+          other.committedAt == this.committedAt &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class EncounterBudgetDraftsCompanion
+    extends UpdateCompanion<EncounterBudgetDraftRow> {
+  final Value<String> id;
+  final Value<String> campaignId;
+  final Value<String> payloadJson;
+  final Value<String?> committedEncounterId;
+  final Value<DateTime?> committedAt;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const EncounterBudgetDraftsCompanion({
+    this.id = const Value.absent(),
+    this.campaignId = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.committedEncounterId = const Value.absent(),
+    this.committedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EncounterBudgetDraftsCompanion.insert({
+    this.id = const Value.absent(),
+    required String campaignId,
+    this.payloadJson = const Value.absent(),
+    this.committedEncounterId = const Value.absent(),
+    this.committedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : campaignId = Value(campaignId);
+  static Insertable<EncounterBudgetDraftRow> custom({
+    Expression<String>? id,
+    Expression<String>? campaignId,
+    Expression<String>? payloadJson,
+    Expression<String>? committedEncounterId,
+    Expression<DateTime>? committedAt,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (campaignId != null) 'campaign_id': campaignId,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (committedEncounterId != null)
+        'committed_encounter_id': committedEncounterId,
+      if (committedAt != null) 'committed_at': committedAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EncounterBudgetDraftsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? campaignId,
+    Value<String>? payloadJson,
+    Value<String?>? committedEncounterId,
+    Value<DateTime?>? committedAt,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return EncounterBudgetDraftsCompanion(
+      id: id ?? this.id,
+      campaignId: campaignId ?? this.campaignId,
+      payloadJson: payloadJson ?? this.payloadJson,
+      committedEncounterId: committedEncounterId ?? this.committedEncounterId,
+      committedAt: committedAt ?? this.committedAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (campaignId.present) {
+      map['campaign_id'] = Variable<String>(campaignId.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (committedEncounterId.present) {
+      map['committed_encounter_id'] = Variable<String>(
+        committedEncounterId.value,
+      );
+    }
+    if (committedAt.present) {
+      map['committed_at'] = Variable<DateTime>(committedAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EncounterBudgetDraftsCompanion(')
+          ..write('id: $id, ')
+          ..write('campaignId: $campaignId, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('committedEncounterId: $committedEncounterId, ')
+          ..write('committedAt: $committedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -13702,7 +15421,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $EncountersTable encounters = $EncountersTable(this);
   late final $EncounterAdversariesTable encounterAdversaries =
       $EncounterAdversariesTable(this);
+  late final $CanvasBoardsTable canvasBoards = $CanvasBoardsTable(this);
   late final $CanvasNodesTable canvasNodes = $CanvasNodesTable(this);
+  late final $EncounterMinionGroupsTable encounterMinionGroups =
+      $EncounterMinionGroupsTable(this);
+  late final $EncounterMinionMembersTable encounterMinionMembers =
+      $EncounterMinionMembersTable(this);
+  late final $EncounterBudgetDraftsTable encounterBudgetDrafts =
+      $EncounterBudgetDraftsTable(this);
   late final $WorldEntriesTable worldEntries = $WorldEntriesTable(this);
   late final $AttachmentsTable attachments = $AttachmentsTable(this);
   late final $CampaignMapsTable campaignMaps = $CampaignMapsTable(this);
@@ -13735,7 +15461,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     srdReferenceEntries,
     encounters,
     encounterAdversaries,
+    canvasBoards,
     canvasNodes,
+    encounterMinionGroups,
+    encounterMinionMembers,
+    encounterBudgetDrafts,
     worldEntries,
     attachments,
     campaignMaps,
@@ -13894,7 +15624,67 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         'campaigns',
         limitUpdateKind: UpdateKind.delete,
       ),
+      result: [TableUpdate('canvas_boards', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'encounters',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('canvas_boards', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'campaigns',
+        limitUpdateKind: UpdateKind.delete,
+      ),
       result: [TableUpdate('canvas_nodes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'canvas_boards',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('canvas_nodes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'encounters',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('encounter_minion_groups', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'encounter_minion_groups',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('encounter_minion_members', kind: UpdateKind.delete),
+      ],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'encounter_adversaries',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('encounter_minion_members', kind: UpdateKind.delete),
+      ],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'campaigns',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('encounter_budget_drafts', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'encounters',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('encounter_budget_drafts', kind: UpdateKind.update)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -14158,6 +15948,24 @@ final class $$CampaignsTableReferences
     );
   }
 
+  static MultiTypedResultKey<$CanvasBoardsTable, List<CanvasBoardRow>>
+  _canvasBoardsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.canvasBoards,
+    aliasName: 'campaigns__id__canvas_boards__campaign_id',
+  );
+
+  $$CanvasBoardsTableProcessedTableManager get canvasBoardsRefs {
+    final manager = $$CanvasBoardsTableTableManager(
+      $_db,
+      $_db.canvasBoards,
+    ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_canvasBoardsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<$CanvasNodesTable, List<CanvasNode>>
   _canvasNodesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.canvasNodes,
@@ -14171,6 +15979,31 @@ final class $$CampaignsTableReferences
     ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_canvasNodesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $EncounterBudgetDraftsTable,
+    List<EncounterBudgetDraftRow>
+  >
+  _encounterBudgetDraftsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.encounterBudgetDrafts,
+        aliasName: 'campaigns__id__encounter_budget_drafts__campaign_id',
+      );
+
+  $$EncounterBudgetDraftsTableProcessedTableManager
+  get encounterBudgetDraftsRefs {
+    final manager = $$EncounterBudgetDraftsTableTableManager(
+      $_db,
+      $_db.encounterBudgetDrafts,
+    ).filter((f) => f.campaignId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _encounterBudgetDraftsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -14561,6 +16394,31 @@ class $$CampaignsTableFilterComposer
     return f(composer);
   }
 
+  Expression<bool> canvasBoardsRefs(
+    Expression<bool> Function($$CanvasBoardsTableFilterComposer f) f,
+  ) {
+    final $$CanvasBoardsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.canvasBoards,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasBoardsTableFilterComposer(
+            $db: $db,
+            $table: $db.canvasBoards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<bool> canvasNodesRefs(
     Expression<bool> Function($$CanvasNodesTableFilterComposer f) f,
   ) {
@@ -14583,6 +16441,32 @@ class $$CampaignsTableFilterComposer
                 $removeJoinBuilderFromRootComposer,
           ),
     );
+    return f(composer);
+  }
+
+  Expression<bool> encounterBudgetDraftsRefs(
+    Expression<bool> Function($$EncounterBudgetDraftsTableFilterComposer f) f,
+  ) {
+    final $$EncounterBudgetDraftsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterBudgetDrafts,
+          getReferencedColumn: (t) => t.campaignId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterBudgetDraftsTableFilterComposer(
+                $db: $db,
+                $table: $db.encounterBudgetDrafts,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
     return f(composer);
   }
 
@@ -15041,6 +16925,31 @@ class $$CampaignsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> canvasBoardsRefs<T extends Object>(
+    Expression<T> Function($$CanvasBoardsTableAnnotationComposer a) f,
+  ) {
+    final $$CanvasBoardsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.canvasBoards,
+      getReferencedColumn: (t) => t.campaignId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasBoardsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.canvasBoards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> canvasNodesRefs<T extends Object>(
     Expression<T> Function($$CanvasNodesTableAnnotationComposer a) f,
   ) {
@@ -15063,6 +16972,32 @@ class $$CampaignsTableAnnotationComposer
                 $removeJoinBuilderFromRootComposer,
           ),
     );
+    return f(composer);
+  }
+
+  Expression<T> encounterBudgetDraftsRefs<T extends Object>(
+    Expression<T> Function($$EncounterBudgetDraftsTableAnnotationComposer a) f,
+  ) {
+    final $$EncounterBudgetDraftsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterBudgetDrafts,
+          getReferencedColumn: (t) => t.campaignId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterBudgetDraftsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.encounterBudgetDrafts,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
     return f(composer);
   }
 
@@ -15216,7 +17151,9 @@ class $$CampaignsTableTableManager
             bool adversariesRefs,
             bool environmentsRefs,
             bool encountersRefs,
+            bool canvasBoardsRefs,
             bool canvasNodesRefs,
+            bool encounterBudgetDraftsRefs,
             bool worldEntriesRefs,
             bool attachmentsRefs,
             bool campaignMapsRefs,
@@ -15295,7 +17232,9 @@ class $$CampaignsTableTableManager
                 adversariesRefs = false,
                 environmentsRefs = false,
                 encountersRefs = false,
+                canvasBoardsRefs = false,
                 canvasNodesRefs = false,
+                encounterBudgetDraftsRefs = false,
                 worldEntriesRefs = false,
                 attachmentsRefs = false,
                 campaignMapsRefs = false,
@@ -15315,7 +17254,9 @@ class $$CampaignsTableTableManager
                     if (adversariesRefs) db.adversaries,
                     if (environmentsRefs) db.environments,
                     if (encountersRefs) db.encounters,
+                    if (canvasBoardsRefs) db.canvasBoards,
                     if (canvasNodesRefs) db.canvasNodes,
+                    if (encounterBudgetDraftsRefs) db.encounterBudgetDrafts,
                     if (worldEntriesRefs) db.worldEntries,
                     if (attachmentsRefs) db.attachments,
                     if (campaignMapsRefs) db.campaignMaps,
@@ -15525,6 +17466,26 @@ class $$CampaignsTableTableManager
                           referencedColumn: 'campaign_id',
                           typedResults: items,
                         ),
+                      if (canvasBoardsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Campaign,
+                          $CampaignsTable,
+                          CanvasBoardRow,
+                          $CanvasBoardsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CampaignsTableReferences
+                              ._canvasBoardsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CampaignsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).canvasBoardsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
+                          typedResults: items,
+                        ),
                       if (canvasNodesRefs)
                         await $_getPrefetchedDataByColumns<
                           Campaign,
@@ -15541,6 +17502,26 @@ class $$CampaignsTableTableManager
                                 table,
                                 p0,
                               ).canvasNodesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'campaign_id',
+                          typedResults: items,
+                        ),
+                      if (encounterBudgetDraftsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Campaign,
+                          $CampaignsTable,
+                          EncounterBudgetDraftRow,
+                          $EncounterBudgetDraftsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CampaignsTableReferences
+                              ._encounterBudgetDraftsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CampaignsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).encounterBudgetDraftsRefs,
                           currentColumn: 'id',
                           referencedColumn: 'campaign_id',
                           typedResults: items,
@@ -15676,7 +17657,9 @@ typedef $$CampaignsTableProcessedTableManager =
         bool adversariesRefs,
         bool environmentsRefs,
         bool encountersRefs,
+        bool canvasBoardsRefs,
         bool canvasNodesRefs,
+        bool encounterBudgetDraftsRefs,
         bool worldEntriesRefs,
         bool attachmentsRefs,
         bool campaignMapsRefs,
@@ -22330,6 +24313,79 @@ final class $$EncountersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$CanvasBoardsTable, List<CanvasBoardRow>>
+  _canvasBoardsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.canvasBoards,
+    aliasName: 'encounters__id__canvas_boards__encounter_id',
+  );
+
+  $$CanvasBoardsTableProcessedTableManager get canvasBoardsRefs {
+    final manager = $$CanvasBoardsTableTableManager(
+      $_db,
+      $_db.canvasBoards,
+    ).filter((f) => f.encounterId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_canvasBoardsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $EncounterMinionGroupsTable,
+    List<EncounterMinionGroupRow>
+  >
+  _encounterMinionGroupsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.encounterMinionGroups,
+        aliasName: 'encounters__id__encounter_minion_groups__encounter_id',
+      );
+
+  $$EncounterMinionGroupsTableProcessedTableManager
+  get encounterMinionGroupsRefs {
+    final manager = $$EncounterMinionGroupsTableTableManager(
+      $_db,
+      $_db.encounterMinionGroups,
+    ).filter((f) => f.encounterId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _encounterMinionGroupsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $EncounterBudgetDraftsTable,
+    List<EncounterBudgetDraftRow>
+  >
+  _encounterBudgetDraftsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.encounterBudgetDrafts,
+        aliasName:
+            'encounters__id__encounter_budget_drafts__committed_encounter_id',
+      );
+
+  $$EncounterBudgetDraftsTableProcessedTableManager
+  get encounterBudgetDraftsRefs {
+    final manager =
+        $$EncounterBudgetDraftsTableTableManager(
+          $_db,
+          $_db.encounterBudgetDrafts,
+        ).filter(
+          (f) =>
+              f.committedEncounterId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _encounterBudgetDraftsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$EncountersTableFilterComposer
@@ -22478,6 +24534,83 @@ class $$EncountersTableFilterComposer
                 $removeJoinBuilderFromRootComposer,
           ),
     );
+    return f(composer);
+  }
+
+  Expression<bool> canvasBoardsRefs(
+    Expression<bool> Function($$CanvasBoardsTableFilterComposer f) f,
+  ) {
+    final $$CanvasBoardsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.canvasBoards,
+      getReferencedColumn: (t) => t.encounterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasBoardsTableFilterComposer(
+            $db: $db,
+            $table: $db.canvasBoards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> encounterMinionGroupsRefs(
+    Expression<bool> Function($$EncounterMinionGroupsTableFilterComposer f) f,
+  ) {
+    final $$EncounterMinionGroupsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterMinionGroups,
+          getReferencedColumn: (t) => t.encounterId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionGroupsTableFilterComposer(
+                $db: $db,
+                $table: $db.encounterMinionGroups,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> encounterBudgetDraftsRefs(
+    Expression<bool> Function($$EncounterBudgetDraftsTableFilterComposer f) f,
+  ) {
+    final $$EncounterBudgetDraftsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterBudgetDrafts,
+          getReferencedColumn: (t) => t.committedEncounterId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterBudgetDraftsTableFilterComposer(
+                $db: $db,
+                $table: $db.encounterBudgetDrafts,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
     return f(composer);
   }
 }
@@ -22740,6 +24873,83 @@ class $$EncountersTableAnnotationComposer
         );
     return f(composer);
   }
+
+  Expression<T> canvasBoardsRefs<T extends Object>(
+    Expression<T> Function($$CanvasBoardsTableAnnotationComposer a) f,
+  ) {
+    final $$CanvasBoardsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.canvasBoards,
+      getReferencedColumn: (t) => t.encounterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasBoardsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.canvasBoards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> encounterMinionGroupsRefs<T extends Object>(
+    Expression<T> Function($$EncounterMinionGroupsTableAnnotationComposer a) f,
+  ) {
+    final $$EncounterMinionGroupsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterMinionGroups,
+          getReferencedColumn: (t) => t.encounterId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionGroupsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.encounterMinionGroups,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> encounterBudgetDraftsRefs<T extends Object>(
+    Expression<T> Function($$EncounterBudgetDraftsTableAnnotationComposer a) f,
+  ) {
+    final $$EncounterBudgetDraftsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterBudgetDrafts,
+          getReferencedColumn: (t) => t.committedEncounterId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterBudgetDraftsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.encounterBudgetDrafts,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$EncountersTableTableManager
@@ -22760,6 +24970,9 @@ class $$EncountersTableTableManager
             bool sessionId,
             bool environmentId,
             bool encounterAdversariesRefs,
+            bool canvasBoardsRefs,
+            bool encounterMinionGroupsRefs,
+            bool encounterBudgetDraftsRefs,
           })
         > {
   $$EncountersTableTableManager(_$AppDatabase db, $EncountersTable table)
@@ -22847,11 +25060,17 @@ class $$EncountersTableTableManager
                 sessionId = false,
                 environmentId = false,
                 encounterAdversariesRefs = false,
+                canvasBoardsRefs = false,
+                encounterMinionGroupsRefs = false,
+                encounterBudgetDraftsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (encounterAdversariesRefs) db.encounterAdversaries,
+                    if (canvasBoardsRefs) db.canvasBoards,
+                    if (encounterMinionGroupsRefs) db.encounterMinionGroups,
+                    if (encounterBudgetDraftsRefs) db.encounterBudgetDrafts,
                   ],
                   addJoins:
                       <
@@ -22936,6 +25155,66 @@ class $$EncountersTableTableManager
                           referencedColumn: 'encounter_id',
                           typedResults: items,
                         ),
+                      if (canvasBoardsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Encounter,
+                          $EncountersTable,
+                          CanvasBoardRow,
+                          $CanvasBoardsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$EncountersTableReferences
+                              ._canvasBoardsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$EncountersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).canvasBoardsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'encounter_id',
+                          typedResults: items,
+                        ),
+                      if (encounterMinionGroupsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Encounter,
+                          $EncountersTable,
+                          EncounterMinionGroupRow,
+                          $EncounterMinionGroupsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$EncountersTableReferences
+                              ._encounterMinionGroupsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$EncountersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).encounterMinionGroupsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'encounter_id',
+                          typedResults: items,
+                        ),
+                      if (encounterBudgetDraftsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Encounter,
+                          $EncountersTable,
+                          EncounterBudgetDraftRow,
+                          $EncounterBudgetDraftsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$EncountersTableReferences
+                              ._encounterBudgetDraftsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$EncountersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).encounterBudgetDraftsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'committed_encounter_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -22961,6 +25240,9 @@ typedef $$EncountersTableProcessedTableManager =
         bool sessionId,
         bool environmentId,
         bool encounterAdversariesRefs,
+        bool canvasBoardsRefs,
+        bool encounterMinionGroupsRefs,
+        bool encounterBudgetDraftsRefs,
       })
     >;
 typedef $$EncounterAdversariesTableCreateCompanionBuilder =
@@ -23032,6 +25314,32 @@ final class $$EncounterAdversariesTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $EncounterMinionMembersTable,
+    List<EncounterMinionMemberRow>
+  >
+  _encounterMinionMembersRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.encounterMinionMembers,
+        aliasName:
+            'encounter_adversaries__id__encounter_minion_members__instance_id',
+      );
+
+  $$EncounterMinionMembersTableProcessedTableManager
+  get encounterMinionMembersRefs {
+    final manager = $$EncounterMinionMembersTableTableManager(
+      $_db,
+      $_db.encounterMinionMembers,
+    ).filter((f) => f.instanceId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _encounterMinionMembersRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -23119,6 +25427,32 @@ class $$EncounterAdversariesTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> encounterMinionMembersRefs(
+    Expression<bool> Function($$EncounterMinionMembersTableFilterComposer f) f,
+  ) {
+    final $$EncounterMinionMembersTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterMinionMembers,
+          getReferencedColumn: (t) => t.instanceId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionMembersTableFilterComposer(
+                $db: $db,
+                $table: $db.encounterMinionMembers,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 }
 
@@ -23286,6 +25620,32 @@ class $$EncounterAdversariesTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> encounterMinionMembersRefs<T extends Object>(
+    Expression<T> Function($$EncounterMinionMembersTableAnnotationComposer a) f,
+  ) {
+    final $$EncounterMinionMembersTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterMinionMembers,
+          getReferencedColumn: (t) => t.instanceId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionMembersTableAnnotationComposer(
+                $db: $db,
+                $table: $db.encounterMinionMembers,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$EncounterAdversariesTableTableManager
@@ -23301,7 +25661,11 @@ class $$EncounterAdversariesTableTableManager
           $$EncounterAdversariesTableUpdateCompanionBuilder,
           (EncounterAdversary, $$EncounterAdversariesTableReferences),
           EncounterAdversary,
-          PrefetchHooks Function({bool encounterId, bool adversaryId})
+          PrefetchHooks Function({
+            bool encounterId,
+            bool adversaryId,
+            bool encounterMinionMembersRefs,
+          })
         > {
   $$EncounterAdversariesTableTableManager(
     _$AppDatabase db,
@@ -23376,64 +25740,92 @@ class $$EncounterAdversariesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({encounterId = false, adversaryId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (encounterId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.encounterId,
-                                referencedTable:
-                                    $$EncounterAdversariesTableReferences
-                                        ._encounterIdTable(db),
-                                referencedColumn:
-                                    $$EncounterAdversariesTableReferences
-                                        ._encounterIdTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
-                    if (adversaryId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.adversaryId,
-                                referencedTable:
-                                    $$EncounterAdversariesTableReferences
-                                        ._adversaryIdTable(db),
-                                referencedColumn:
-                                    $$EncounterAdversariesTableReferences
-                                        ._adversaryIdTable(db)
-                                        .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                encounterId = false,
+                adversaryId = false,
+                encounterMinionMembersRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (encounterMinionMembersRefs) db.encounterMinionMembers,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (encounterId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.encounterId,
+                                    referencedTable:
+                                        $$EncounterAdversariesTableReferences
+                                            ._encounterIdTable(db),
+                                    referencedColumn:
+                                        $$EncounterAdversariesTableReferences
+                                            ._encounterIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (adversaryId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.adversaryId,
+                                    referencedTable:
+                                        $$EncounterAdversariesTableReferences
+                                            ._adversaryIdTable(db),
+                                    referencedColumn:
+                                        $$EncounterAdversariesTableReferences
+                                            ._adversaryIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (encounterMinionMembersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          EncounterAdversary,
+                          $EncounterAdversariesTable,
+                          EncounterMinionMemberRow,
+                          $EncounterMinionMembersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$EncounterAdversariesTableReferences
+                              ._encounterMinionMembersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$EncounterAdversariesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).encounterMinionMembersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'instance_id',
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -23450,12 +25842,591 @@ typedef $$EncounterAdversariesTableProcessedTableManager =
       $$EncounterAdversariesTableUpdateCompanionBuilder,
       (EncounterAdversary, $$EncounterAdversariesTableReferences),
       EncounterAdversary,
-      PrefetchHooks Function({bool encounterId, bool adversaryId})
+      PrefetchHooks Function({
+        bool encounterId,
+        bool adversaryId,
+        bool encounterMinionMembersRefs,
+      })
+    >;
+typedef $$CanvasBoardsTableCreateCompanionBuilder =
+    CanvasBoardsCompanion Function({
+      Value<String> id,
+      required String campaignId,
+      Value<String?> encounterId,
+      Value<String> title,
+      Value<String> viewportJson,
+      Value<String> budgetJson,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$CanvasBoardsTableUpdateCompanionBuilder =
+    CanvasBoardsCompanion Function({
+      Value<String> id,
+      Value<String> campaignId,
+      Value<String?> encounterId,
+      Value<String> title,
+      Value<String> viewportJson,
+      Value<String> budgetJson,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$CanvasBoardsTableReferences
+    extends BaseReferences<_$AppDatabase, $CanvasBoardsTable, CanvasBoardRow> {
+  $$CanvasBoardsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CampaignsTable _campaignIdTable(_$AppDatabase db) =>
+      db.campaigns.createAlias('canvas_boards__campaign_id__campaigns__id');
+
+  $$CampaignsTableProcessedTableManager get campaignId {
+    final $_column = $_itemColumn<String>('campaign_id')!;
+
+    final manager = $$CampaignsTableTableManager(
+      $_db,
+      $_db.campaigns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_campaignIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $EncountersTable _encounterIdTable(_$AppDatabase db) =>
+      db.encounters.createAlias('canvas_boards__encounter_id__encounters__id');
+
+  $$EncountersTableProcessedTableManager? get encounterId {
+    final $_column = $_itemColumn<String>('encounter_id');
+    if ($_column == null) return null;
+    final manager = $$EncountersTableTableManager(
+      $_db,
+      $_db.encounters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_encounterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$CanvasNodesTable, List<CanvasNode>>
+  _canvasNodesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.canvasNodes,
+    aliasName: 'canvas_boards__id__canvas_nodes__board_id',
+  );
+
+  $$CanvasNodesTableProcessedTableManager get canvasNodesRefs {
+    final manager = $$CanvasNodesTableTableManager(
+      $_db,
+      $_db.canvasNodes,
+    ).filter((f) => f.boardId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_canvasNodesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$CanvasBoardsTableFilterComposer
+    extends Composer<_$AppDatabase, $CanvasBoardsTable> {
+  $$CanvasBoardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get viewportJson => $composableBuilder(
+    column: $table.viewportJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get budgetJson => $composableBuilder(
+    column: $table.budgetJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CampaignsTableFilterComposer get campaignId {
+    final $$CampaignsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableFilterComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$EncountersTableFilterComposer get encounterId {
+    final $$EncountersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.encounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableFilterComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> canvasNodesRefs(
+    Expression<bool> Function($$CanvasNodesTableFilterComposer f) f,
+  ) {
+    final $$CanvasNodesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.canvasNodes,
+      getReferencedColumn: (t) => t.boardId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasNodesTableFilterComposer(
+            $db: $db,
+            $table: $db.canvasNodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CanvasBoardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CanvasBoardsTable> {
+  $$CanvasBoardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get viewportJson => $composableBuilder(
+    column: $table.viewportJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get budgetJson => $composableBuilder(
+    column: $table.budgetJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CampaignsTableOrderingComposer get campaignId {
+    final $$CampaignsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableOrderingComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$EncountersTableOrderingComposer get encounterId {
+    final $$EncountersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.encounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableOrderingComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CanvasBoardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CanvasBoardsTable> {
+  $$CanvasBoardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get viewportJson => $composableBuilder(
+    column: $table.viewportJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get budgetJson => $composableBuilder(
+    column: $table.budgetJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$CampaignsTableAnnotationComposer get campaignId {
+    final $$CampaignsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$EncountersTableAnnotationComposer get encounterId {
+    final $$EncountersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.encounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> canvasNodesRefs<T extends Object>(
+    Expression<T> Function($$CanvasNodesTableAnnotationComposer a) f,
+  ) {
+    final $$CanvasNodesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.canvasNodes,
+      getReferencedColumn: (t) => t.boardId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasNodesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.canvasNodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CanvasBoardsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CanvasBoardsTable,
+          CanvasBoardRow,
+          $$CanvasBoardsTableFilterComposer,
+          $$CanvasBoardsTableOrderingComposer,
+          $$CanvasBoardsTableAnnotationComposer,
+          $$CanvasBoardsTableCreateCompanionBuilder,
+          $$CanvasBoardsTableUpdateCompanionBuilder,
+          (CanvasBoardRow, $$CanvasBoardsTableReferences),
+          CanvasBoardRow,
+          PrefetchHooks Function({
+            bool campaignId,
+            bool encounterId,
+            bool canvasNodesRefs,
+          })
+        > {
+  $$CanvasBoardsTableTableManager(_$AppDatabase db, $CanvasBoardsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CanvasBoardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CanvasBoardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CanvasBoardsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> campaignId = const Value.absent(),
+                Value<String?> encounterId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> viewportJson = const Value.absent(),
+                Value<String> budgetJson = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CanvasBoardsCompanion(
+                id: id,
+                campaignId: campaignId,
+                encounterId: encounterId,
+                title: title,
+                viewportJson: viewportJson,
+                budgetJson: budgetJson,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String campaignId,
+                Value<String?> encounterId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> viewportJson = const Value.absent(),
+                Value<String> budgetJson = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CanvasBoardsCompanion.insert(
+                id: id,
+                campaignId: campaignId,
+                encounterId: encounterId,
+                title: title,
+                viewportJson: viewportJson,
+                budgetJson: budgetJson,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CanvasBoardsTable, CanvasBoardRow>(table),
+                  $$CanvasBoardsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                campaignId = false,
+                encounterId = false,
+                canvasNodesRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (canvasNodesRefs) db.canvasNodes,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (campaignId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.campaignId,
+                                    referencedTable:
+                                        $$CanvasBoardsTableReferences
+                                            ._campaignIdTable(db),
+                                    referencedColumn:
+                                        $$CanvasBoardsTableReferences
+                                            ._campaignIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (encounterId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.encounterId,
+                                    referencedTable:
+                                        $$CanvasBoardsTableReferences
+                                            ._encounterIdTable(db),
+                                    referencedColumn:
+                                        $$CanvasBoardsTableReferences
+                                            ._encounterIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (canvasNodesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          CanvasBoardRow,
+                          $CanvasBoardsTable,
+                          CanvasNode,
+                          $CanvasNodesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CanvasBoardsTableReferences
+                              ._canvasNodesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CanvasBoardsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).canvasNodesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'board_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$CanvasBoardsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CanvasBoardsTable,
+      CanvasBoardRow,
+      $$CanvasBoardsTableFilterComposer,
+      $$CanvasBoardsTableOrderingComposer,
+      $$CanvasBoardsTableAnnotationComposer,
+      $$CanvasBoardsTableCreateCompanionBuilder,
+      $$CanvasBoardsTableUpdateCompanionBuilder,
+      (CanvasBoardRow, $$CanvasBoardsTableReferences),
+      CanvasBoardRow,
+      PrefetchHooks Function({
+        bool campaignId,
+        bool encounterId,
+        bool canvasNodesRefs,
+      })
     >;
 typedef $$CanvasNodesTableCreateCompanionBuilder =
     CanvasNodesCompanion Function({
       Value<String> id,
       required String campaignId,
+      Value<String?> boardId,
+      Value<bool> locked,
+      Value<bool> collapsed,
       Value<String?> entityType,
       Value<String?> entityId,
       Value<String> stickyText,
@@ -23471,6 +26442,9 @@ typedef $$CanvasNodesTableUpdateCompanionBuilder =
     CanvasNodesCompanion Function({
       Value<String> id,
       Value<String> campaignId,
+      Value<String?> boardId,
+      Value<bool> locked,
+      Value<bool> collapsed,
       Value<String?> entityType,
       Value<String?> entityId,
       Value<String> stickyText,
@@ -23503,6 +26477,23 @@ final class $$CanvasNodesTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static $CanvasBoardsTable _boardIdTable(_$AppDatabase db) =>
+      db.canvasBoards.createAlias('canvas_nodes__board_id__canvas_boards__id');
+
+  $$CanvasBoardsTableProcessedTableManager? get boardId {
+    final $_column = $_itemColumn<String>('board_id');
+    if ($_column == null) return null;
+    final manager = $$CanvasBoardsTableTableManager(
+      $_db,
+      $_db.canvasBoards,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_boardIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
 }
 
 class $$CanvasNodesTableFilterComposer
@@ -23516,6 +26507,16 @@ class $$CanvasNodesTableFilterComposer
   });
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get locked => $composableBuilder(
+    column: $table.locked,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get collapsed => $composableBuilder(
+    column: $table.collapsed,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -23586,6 +26587,29 @@ class $$CanvasNodesTableFilterComposer
     );
     return composer;
   }
+
+  $$CanvasBoardsTableFilterComposer get boardId {
+    final $$CanvasBoardsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.boardId,
+      referencedTable: $db.canvasBoards,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasBoardsTableFilterComposer(
+            $db: $db,
+            $table: $db.canvasBoards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$CanvasNodesTableOrderingComposer
@@ -23599,6 +26623,16 @@ class $$CanvasNodesTableOrderingComposer
   });
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get locked => $composableBuilder(
+    column: $table.locked,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get collapsed => $composableBuilder(
+    column: $table.collapsed,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -23669,6 +26703,29 @@ class $$CanvasNodesTableOrderingComposer
     );
     return composer;
   }
+
+  $$CanvasBoardsTableOrderingComposer get boardId {
+    final $$CanvasBoardsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.boardId,
+      referencedTable: $db.canvasBoards,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasBoardsTableOrderingComposer(
+            $db: $db,
+            $table: $db.canvasBoards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$CanvasNodesTableAnnotationComposer
@@ -23682,6 +26739,12 @@ class $$CanvasNodesTableAnnotationComposer
   });
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get locked =>
+      $composableBuilder(column: $table.locked, builder: (column) => column);
+
+  GeneratedColumn<bool> get collapsed =>
+      $composableBuilder(column: $table.collapsed, builder: (column) => column);
 
   GeneratedColumn<String> get entityType => $composableBuilder(
     column: $table.entityType,
@@ -23736,6 +26799,29 @@ class $$CanvasNodesTableAnnotationComposer
     );
     return composer;
   }
+
+  $$CanvasBoardsTableAnnotationComposer get boardId {
+    final $$CanvasBoardsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.boardId,
+      referencedTable: $db.canvasBoards,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CanvasBoardsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.canvasBoards,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$CanvasNodesTableTableManager
@@ -23751,7 +26837,7 @@ class $$CanvasNodesTableTableManager
           $$CanvasNodesTableUpdateCompanionBuilder,
           (CanvasNode, $$CanvasNodesTableReferences),
           CanvasNode,
-          PrefetchHooks Function({bool campaignId})
+          PrefetchHooks Function({bool campaignId, bool boardId})
         > {
   $$CanvasNodesTableTableManager(_$AppDatabase db, $CanvasNodesTable table)
     : super(
@@ -23768,6 +26854,9 @@ class $$CanvasNodesTableTableManager
               ({
                 Value<String> id = const Value.absent(),
                 Value<String> campaignId = const Value.absent(),
+                Value<String?> boardId = const Value.absent(),
+                Value<bool> locked = const Value.absent(),
+                Value<bool> collapsed = const Value.absent(),
                 Value<String?> entityType = const Value.absent(),
                 Value<String?> entityId = const Value.absent(),
                 Value<String> stickyText = const Value.absent(),
@@ -23781,6 +26870,9 @@ class $$CanvasNodesTableTableManager
               }) => CanvasNodesCompanion(
                 id: id,
                 campaignId: campaignId,
+                boardId: boardId,
+                locked: locked,
+                collapsed: collapsed,
                 entityType: entityType,
                 entityId: entityId,
                 stickyText: stickyText,
@@ -23796,6 +26888,9 @@ class $$CanvasNodesTableTableManager
               ({
                 Value<String> id = const Value.absent(),
                 required String campaignId,
+                Value<String?> boardId = const Value.absent(),
+                Value<bool> locked = const Value.absent(),
+                Value<bool> collapsed = const Value.absent(),
                 Value<String?> entityType = const Value.absent(),
                 Value<String?> entityId = const Value.absent(),
                 Value<String> stickyText = const Value.absent(),
@@ -23809,6 +26904,9 @@ class $$CanvasNodesTableTableManager
               }) => CanvasNodesCompanion.insert(
                 id: id,
                 campaignId: campaignId,
+                boardId: boardId,
+                locked: locked,
+                collapsed: collapsed,
                 entityType: entityType,
                 entityId: entityId,
                 stickyText: stickyText,
@@ -23828,7 +26926,7 @@ class $$CanvasNodesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({campaignId = false}) {
+          prefetchHooksCallback: ({campaignId = false, boardId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -23861,6 +26959,19 @@ class $$CanvasNodesTableTableManager
                               )
                               as T;
                     }
+                    if (boardId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.boardId,
+                                referencedTable: $$CanvasNodesTableReferences
+                                    ._boardIdTable(db),
+                                referencedColumn: $$CanvasNodesTableReferences
+                                    ._boardIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
 
                     return state;
                   },
@@ -23885,7 +26996,1298 @@ typedef $$CanvasNodesTableProcessedTableManager =
       $$CanvasNodesTableUpdateCompanionBuilder,
       (CanvasNode, $$CanvasNodesTableReferences),
       CanvasNode,
-      PrefetchHooks Function({bool campaignId})
+      PrefetchHooks Function({bool campaignId, bool boardId})
+    >;
+typedef $$EncounterMinionGroupsTableCreateCompanionBuilder =
+    EncounterMinionGroupsCompanion Function({
+      Value<String> id,
+      required String encounterId,
+      Value<String> title,
+      Value<int> rowid,
+    });
+typedef $$EncounterMinionGroupsTableUpdateCompanionBuilder =
+    EncounterMinionGroupsCompanion Function({
+      Value<String> id,
+      Value<String> encounterId,
+      Value<String> title,
+      Value<int> rowid,
+    });
+
+final class $$EncounterMinionGroupsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $EncounterMinionGroupsTable,
+          EncounterMinionGroupRow
+        > {
+  $$EncounterMinionGroupsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $EncountersTable _encounterIdTable(_$AppDatabase db) => db.encounters
+      .createAlias('encounter_minion_groups__encounter_id__encounters__id');
+
+  $$EncountersTableProcessedTableManager get encounterId {
+    final $_column = $_itemColumn<String>('encounter_id')!;
+
+    final manager = $$EncountersTableTableManager(
+      $_db,
+      $_db.encounters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_encounterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $EncounterMinionMembersTable,
+    List<EncounterMinionMemberRow>
+  >
+  _encounterMinionMembersRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.encounterMinionMembers,
+        aliasName:
+            'encounter_minion_groups__id__encounter_minion_members__group_id',
+      );
+
+  $$EncounterMinionMembersTableProcessedTableManager
+  get encounterMinionMembersRefs {
+    final manager = $$EncounterMinionMembersTableTableManager(
+      $_db,
+      $_db.encounterMinionMembers,
+    ).filter((f) => f.groupId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _encounterMinionMembersRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$EncounterMinionGroupsTableFilterComposer
+    extends Composer<_$AppDatabase, $EncounterMinionGroupsTable> {
+  $$EncounterMinionGroupsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$EncountersTableFilterComposer get encounterId {
+    final $$EncountersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.encounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableFilterComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> encounterMinionMembersRefs(
+    Expression<bool> Function($$EncounterMinionMembersTableFilterComposer f) f,
+  ) {
+    final $$EncounterMinionMembersTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterMinionMembers,
+          getReferencedColumn: (t) => t.groupId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionMembersTableFilterComposer(
+                $db: $db,
+                $table: $db.encounterMinionMembers,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$EncounterMinionGroupsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EncounterMinionGroupsTable> {
+  $$EncounterMinionGroupsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$EncountersTableOrderingComposer get encounterId {
+    final $$EncountersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.encounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableOrderingComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EncounterMinionGroupsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EncounterMinionGroupsTable> {
+  $$EncounterMinionGroupsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  $$EncountersTableAnnotationComposer get encounterId {
+    final $$EncountersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.encounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> encounterMinionMembersRefs<T extends Object>(
+    Expression<T> Function($$EncounterMinionMembersTableAnnotationComposer a) f,
+  ) {
+    final $$EncounterMinionMembersTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.encounterMinionMembers,
+          getReferencedColumn: (t) => t.groupId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionMembersTableAnnotationComposer(
+                $db: $db,
+                $table: $db.encounterMinionMembers,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$EncounterMinionGroupsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EncounterMinionGroupsTable,
+          EncounterMinionGroupRow,
+          $$EncounterMinionGroupsTableFilterComposer,
+          $$EncounterMinionGroupsTableOrderingComposer,
+          $$EncounterMinionGroupsTableAnnotationComposer,
+          $$EncounterMinionGroupsTableCreateCompanionBuilder,
+          $$EncounterMinionGroupsTableUpdateCompanionBuilder,
+          (EncounterMinionGroupRow, $$EncounterMinionGroupsTableReferences),
+          EncounterMinionGroupRow,
+          PrefetchHooks Function({
+            bool encounterId,
+            bool encounterMinionMembersRefs,
+          })
+        > {
+  $$EncounterMinionGroupsTableTableManager(
+    _$AppDatabase db,
+    $EncounterMinionGroupsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EncounterMinionGroupsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$EncounterMinionGroupsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$EncounterMinionGroupsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> encounterId = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EncounterMinionGroupsCompanion(
+                id: id,
+                encounterId: encounterId,
+                title: title,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String encounterId,
+                Value<String> title = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EncounterMinionGroupsCompanion.insert(
+                id: id,
+                encounterId: encounterId,
+                title: title,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $EncounterMinionGroupsTable,
+                    EncounterMinionGroupRow
+                  >(table),
+                  $$EncounterMinionGroupsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({encounterId = false, encounterMinionMembersRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (encounterMinionMembersRefs) db.encounterMinionMembers,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (encounterId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.encounterId,
+                                    referencedTable:
+                                        $$EncounterMinionGroupsTableReferences
+                                            ._encounterIdTable(db),
+                                    referencedColumn:
+                                        $$EncounterMinionGroupsTableReferences
+                                            ._encounterIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (encounterMinionMembersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          EncounterMinionGroupRow,
+                          $EncounterMinionGroupsTable,
+                          EncounterMinionMemberRow,
+                          $EncounterMinionMembersTable
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$EncounterMinionGroupsTableReferences
+                                  ._encounterMinionMembersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$EncounterMinionGroupsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).encounterMinionMembersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'group_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$EncounterMinionGroupsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EncounterMinionGroupsTable,
+      EncounterMinionGroupRow,
+      $$EncounterMinionGroupsTableFilterComposer,
+      $$EncounterMinionGroupsTableOrderingComposer,
+      $$EncounterMinionGroupsTableAnnotationComposer,
+      $$EncounterMinionGroupsTableCreateCompanionBuilder,
+      $$EncounterMinionGroupsTableUpdateCompanionBuilder,
+      (EncounterMinionGroupRow, $$EncounterMinionGroupsTableReferences),
+      EncounterMinionGroupRow,
+      PrefetchHooks Function({
+        bool encounterId,
+        bool encounterMinionMembersRefs,
+      })
+    >;
+typedef $$EncounterMinionMembersTableCreateCompanionBuilder =
+    EncounterMinionMembersCompanion Function({
+      required String groupId,
+      required String instanceId,
+      Value<int> sortOrder,
+      Value<int> rowid,
+    });
+typedef $$EncounterMinionMembersTableUpdateCompanionBuilder =
+    EncounterMinionMembersCompanion Function({
+      Value<String> groupId,
+      Value<String> instanceId,
+      Value<int> sortOrder,
+      Value<int> rowid,
+    });
+
+final class $$EncounterMinionMembersTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $EncounterMinionMembersTable,
+          EncounterMinionMemberRow
+        > {
+  $$EncounterMinionMembersTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $EncounterMinionGroupsTable _groupIdTable(_$AppDatabase db) =>
+      db.encounterMinionGroups.createAlias(
+        'encounter_minion_members__group_id__encounter_minion_groups__id',
+      );
+
+  $$EncounterMinionGroupsTableProcessedTableManager get groupId {
+    final $_column = $_itemColumn<String>('group_id')!;
+
+    final manager = $$EncounterMinionGroupsTableTableManager(
+      $_db,
+      $_db.encounterMinionGroups,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_groupIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $EncounterAdversariesTable _instanceIdTable(_$AppDatabase db) =>
+      db.encounterAdversaries.createAlias(
+        'encounter_minion_members__instance_id__encounter_adversaries__id',
+      );
+
+  $$EncounterAdversariesTableProcessedTableManager get instanceId {
+    final $_column = $_itemColumn<String>('instance_id')!;
+
+    final manager = $$EncounterAdversariesTableTableManager(
+      $_db,
+      $_db.encounterAdversaries,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_instanceIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$EncounterMinionMembersTableFilterComposer
+    extends Composer<_$AppDatabase, $EncounterMinionMembersTable> {
+  $$EncounterMinionMembersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$EncounterMinionGroupsTableFilterComposer get groupId {
+    final $$EncounterMinionGroupsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.groupId,
+          referencedTable: $db.encounterMinionGroups,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionGroupsTableFilterComposer(
+                $db: $db,
+                $table: $db.encounterMinionGroups,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$EncounterAdversariesTableFilterComposer get instanceId {
+    final $$EncounterAdversariesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.instanceId,
+      referencedTable: $db.encounterAdversaries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncounterAdversariesTableFilterComposer(
+            $db: $db,
+            $table: $db.encounterAdversaries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EncounterMinionMembersTableOrderingComposer
+    extends Composer<_$AppDatabase, $EncounterMinionMembersTable> {
+  $$EncounterMinionMembersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$EncounterMinionGroupsTableOrderingComposer get groupId {
+    final $$EncounterMinionGroupsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.groupId,
+          referencedTable: $db.encounterMinionGroups,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionGroupsTableOrderingComposer(
+                $db: $db,
+                $table: $db.encounterMinionGroups,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$EncounterAdversariesTableOrderingComposer get instanceId {
+    final $$EncounterAdversariesTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.instanceId,
+          referencedTable: $db.encounterAdversaries,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterAdversariesTableOrderingComposer(
+                $db: $db,
+                $table: $db.encounterAdversaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$EncounterMinionMembersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EncounterMinionMembersTable> {
+  $$EncounterMinionMembersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  $$EncounterMinionGroupsTableAnnotationComposer get groupId {
+    final $$EncounterMinionGroupsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.groupId,
+          referencedTable: $db.encounterMinionGroups,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterMinionGroupsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.encounterMinionGroups,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+
+  $$EncounterAdversariesTableAnnotationComposer get instanceId {
+    final $$EncounterAdversariesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.instanceId,
+          referencedTable: $db.encounterAdversaries,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$EncounterAdversariesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.encounterAdversaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$EncounterMinionMembersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EncounterMinionMembersTable,
+          EncounterMinionMemberRow,
+          $$EncounterMinionMembersTableFilterComposer,
+          $$EncounterMinionMembersTableOrderingComposer,
+          $$EncounterMinionMembersTableAnnotationComposer,
+          $$EncounterMinionMembersTableCreateCompanionBuilder,
+          $$EncounterMinionMembersTableUpdateCompanionBuilder,
+          (EncounterMinionMemberRow, $$EncounterMinionMembersTableReferences),
+          EncounterMinionMemberRow,
+          PrefetchHooks Function({bool groupId, bool instanceId})
+        > {
+  $$EncounterMinionMembersTableTableManager(
+    _$AppDatabase db,
+    $EncounterMinionMembersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EncounterMinionMembersTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$EncounterMinionMembersTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$EncounterMinionMembersTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> groupId = const Value.absent(),
+                Value<String> instanceId = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EncounterMinionMembersCompanion(
+                groupId: groupId,
+                instanceId: instanceId,
+                sortOrder: sortOrder,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String groupId,
+                required String instanceId,
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EncounterMinionMembersCompanion.insert(
+                groupId: groupId,
+                instanceId: instanceId,
+                sortOrder: sortOrder,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $EncounterMinionMembersTable,
+                    EncounterMinionMemberRow
+                  >(table),
+                  $$EncounterMinionMembersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({groupId = false, instanceId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (groupId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.groupId,
+                                referencedTable:
+                                    $$EncounterMinionMembersTableReferences
+                                        ._groupIdTable(db),
+                                referencedColumn:
+                                    $$EncounterMinionMembersTableReferences
+                                        ._groupIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+                    if (instanceId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.instanceId,
+                                referencedTable:
+                                    $$EncounterMinionMembersTableReferences
+                                        ._instanceIdTable(db),
+                                referencedColumn:
+                                    $$EncounterMinionMembersTableReferences
+                                        ._instanceIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EncounterMinionMembersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EncounterMinionMembersTable,
+      EncounterMinionMemberRow,
+      $$EncounterMinionMembersTableFilterComposer,
+      $$EncounterMinionMembersTableOrderingComposer,
+      $$EncounterMinionMembersTableAnnotationComposer,
+      $$EncounterMinionMembersTableCreateCompanionBuilder,
+      $$EncounterMinionMembersTableUpdateCompanionBuilder,
+      (EncounterMinionMemberRow, $$EncounterMinionMembersTableReferences),
+      EncounterMinionMemberRow,
+      PrefetchHooks Function({bool groupId, bool instanceId})
+    >;
+typedef $$EncounterBudgetDraftsTableCreateCompanionBuilder =
+    EncounterBudgetDraftsCompanion Function({
+      Value<String> id,
+      required String campaignId,
+      Value<String> payloadJson,
+      Value<String?> committedEncounterId,
+      Value<DateTime?> committedAt,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$EncounterBudgetDraftsTableUpdateCompanionBuilder =
+    EncounterBudgetDraftsCompanion Function({
+      Value<String> id,
+      Value<String> campaignId,
+      Value<String> payloadJson,
+      Value<String?> committedEncounterId,
+      Value<DateTime?> committedAt,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$EncounterBudgetDraftsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $EncounterBudgetDraftsTable,
+          EncounterBudgetDraftRow
+        > {
+  $$EncounterBudgetDraftsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CampaignsTable _campaignIdTable(_$AppDatabase db) => db.campaigns
+      .createAlias('encounter_budget_drafts__campaign_id__campaigns__id');
+
+  $$CampaignsTableProcessedTableManager get campaignId {
+    final $_column = $_itemColumn<String>('campaign_id')!;
+
+    final manager = $$CampaignsTableTableManager(
+      $_db,
+      $_db.campaigns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_campaignIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $EncountersTable _committedEncounterIdTable(_$AppDatabase db) =>
+      db.encounters.createAlias(
+        'encounter_budget_drafts__committed_encounter_id__encounters__id',
+      );
+
+  $$EncountersTableProcessedTableManager? get committedEncounterId {
+    final $_column = $_itemColumn<String>('committed_encounter_id');
+    if ($_column == null) return null;
+    final manager = $$EncountersTableTableManager(
+      $_db,
+      $_db.encounters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(
+      _committedEncounterIdTable($_db),
+    );
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$EncounterBudgetDraftsTableFilterComposer
+    extends Composer<_$AppDatabase, $EncounterBudgetDraftsTable> {
+  $$EncounterBudgetDraftsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get committedAt => $composableBuilder(
+    column: $table.committedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CampaignsTableFilterComposer get campaignId {
+    final $$CampaignsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableFilterComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$EncountersTableFilterComposer get committedEncounterId {
+    final $$EncountersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.committedEncounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableFilterComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EncounterBudgetDraftsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EncounterBudgetDraftsTable> {
+  $$EncounterBudgetDraftsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get committedAt => $composableBuilder(
+    column: $table.committedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CampaignsTableOrderingComposer get campaignId {
+    final $$CampaignsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableOrderingComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$EncountersTableOrderingComposer get committedEncounterId {
+    final $$EncountersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.committedEncounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableOrderingComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EncounterBudgetDraftsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EncounterBudgetDraftsTable> {
+  $$EncounterBudgetDraftsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get committedAt => $composableBuilder(
+    column: $table.committedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$CampaignsTableAnnotationComposer get campaignId {
+    final $$CampaignsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.campaignId,
+      referencedTable: $db.campaigns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CampaignsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.campaigns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$EncountersTableAnnotationComposer get committedEncounterId {
+    final $$EncountersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.committedEncounterId,
+      referencedTable: $db.encounters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EncountersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.encounters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EncounterBudgetDraftsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EncounterBudgetDraftsTable,
+          EncounterBudgetDraftRow,
+          $$EncounterBudgetDraftsTableFilterComposer,
+          $$EncounterBudgetDraftsTableOrderingComposer,
+          $$EncounterBudgetDraftsTableAnnotationComposer,
+          $$EncounterBudgetDraftsTableCreateCompanionBuilder,
+          $$EncounterBudgetDraftsTableUpdateCompanionBuilder,
+          (EncounterBudgetDraftRow, $$EncounterBudgetDraftsTableReferences),
+          EncounterBudgetDraftRow,
+          PrefetchHooks Function({bool campaignId, bool committedEncounterId})
+        > {
+  $$EncounterBudgetDraftsTableTableManager(
+    _$AppDatabase db,
+    $EncounterBudgetDraftsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EncounterBudgetDraftsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$EncounterBudgetDraftsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$EncounterBudgetDraftsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> campaignId = const Value.absent(),
+                Value<String> payloadJson = const Value.absent(),
+                Value<String?> committedEncounterId = const Value.absent(),
+                Value<DateTime?> committedAt = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EncounterBudgetDraftsCompanion(
+                id: id,
+                campaignId: campaignId,
+                payloadJson: payloadJson,
+                committedEncounterId: committedEncounterId,
+                committedAt: committedAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String campaignId,
+                Value<String> payloadJson = const Value.absent(),
+                Value<String?> committedEncounterId = const Value.absent(),
+                Value<DateTime?> committedAt = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EncounterBudgetDraftsCompanion.insert(
+                id: id,
+                campaignId: campaignId,
+                payloadJson: payloadJson,
+                committedEncounterId: committedEncounterId,
+                committedAt: committedAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $EncounterBudgetDraftsTable,
+                    EncounterBudgetDraftRow
+                  >(table),
+                  $$EncounterBudgetDraftsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({campaignId = false, committedEncounterId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (campaignId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.campaignId,
+                                    referencedTable:
+                                        $$EncounterBudgetDraftsTableReferences
+                                            ._campaignIdTable(db),
+                                    referencedColumn:
+                                        $$EncounterBudgetDraftsTableReferences
+                                            ._campaignIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (committedEncounterId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.committedEncounterId,
+                                    referencedTable:
+                                        $$EncounterBudgetDraftsTableReferences
+                                            ._committedEncounterIdTable(db),
+                                    referencedColumn:
+                                        $$EncounterBudgetDraftsTableReferences
+                                            ._committedEncounterIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$EncounterBudgetDraftsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EncounterBudgetDraftsTable,
+      EncounterBudgetDraftRow,
+      $$EncounterBudgetDraftsTableFilterComposer,
+      $$EncounterBudgetDraftsTableOrderingComposer,
+      $$EncounterBudgetDraftsTableAnnotationComposer,
+      $$EncounterBudgetDraftsTableCreateCompanionBuilder,
+      $$EncounterBudgetDraftsTableUpdateCompanionBuilder,
+      (EncounterBudgetDraftRow, $$EncounterBudgetDraftsTableReferences),
+      EncounterBudgetDraftRow,
+      PrefetchHooks Function({bool campaignId, bool committedEncounterId})
     >;
 typedef $$WorldEntriesTableCreateCompanionBuilder =
     WorldEntriesCompanion Function({
@@ -26660,8 +31062,19 @@ class $AppDatabaseManager {
       $$EncountersTableTableManager(_db, _db.encounters);
   $$EncounterAdversariesTableTableManager get encounterAdversaries =>
       $$EncounterAdversariesTableTableManager(_db, _db.encounterAdversaries);
+  $$CanvasBoardsTableTableManager get canvasBoards =>
+      $$CanvasBoardsTableTableManager(_db, _db.canvasBoards);
   $$CanvasNodesTableTableManager get canvasNodes =>
       $$CanvasNodesTableTableManager(_db, _db.canvasNodes);
+  $$EncounterMinionGroupsTableTableManager get encounterMinionGroups =>
+      $$EncounterMinionGroupsTableTableManager(_db, _db.encounterMinionGroups);
+  $$EncounterMinionMembersTableTableManager get encounterMinionMembers =>
+      $$EncounterMinionMembersTableTableManager(
+        _db,
+        _db.encounterMinionMembers,
+      );
+  $$EncounterBudgetDraftsTableTableManager get encounterBudgetDrafts =>
+      $$EncounterBudgetDraftsTableTableManager(_db, _db.encounterBudgetDrafts);
   $$WorldEntriesTableTableManager get worldEntries =>
       $$WorldEntriesTableTableManager(_db, _db.worldEntries);
   $$AttachmentsTableTableManager get attachments =>

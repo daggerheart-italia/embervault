@@ -89,6 +89,7 @@ class EncounterRepositoryDrift implements EncounterRepository {
   }) {
     final activeTr = _db.alias(_db.adversaryTranslations, 'tr_active');
     final defaultTr = _db.alias(_db.adversaryTranslations, 'tr_default');
+    final englishTr = _db.alias(_db.adversaryTranslations, 'tr_english');
     final query =
         _db.select(_db.encounterAdversaries).join([
             innerJoin(
@@ -106,6 +107,11 @@ class EncounterRepositoryDrift implements EncounterRepository {
               defaultTr,
               defaultTr.adversaryId.equalsExp(_db.adversaries.id) &
                   defaultTr.locale.equalsExp(_db.adversaries.defaultLocale),
+            ),
+            leftOuterJoin(
+              englishTr,
+              englishTr.adversaryId.equalsExp(_db.adversaries.id) &
+                  englishTr.locale.equals('en'),
             ),
           ])
           ..where(_db.encounterAdversaries.encounterId.equals(encounterId))
@@ -127,6 +133,7 @@ class EncounterRepositoryDrift implements EncounterRepository {
         final template = row.readTable(_db.adversaries);
         final active = row.readTableOrNull(activeTr);
         final fallback = row.readTableOrNull(defaultTr);
+        final english = row.readTableOrNull(englishTr);
         final resolvedName = _resolveText(
           active?.name,
           fallback?.name,
@@ -156,8 +163,42 @@ class EncounterRepositoryDrift implements EncounterRepository {
           currentStress: instance.currentStress,
           isDefeated: instance.isDefeated,
           sortOrder: instance.sortOrder,
-          feats: Feat.listFromJsonString(
-            (active ?? fallback)?.featsJson ?? template.featsJson,
+          tier: template.tier,
+          difficulty: template.difficulty,
+          thresholds: template.thresholds,
+          attackModifier: template.attackModifier,
+          attackName: _resolveText(
+            active?.attackName,
+            fallback?.attackName,
+            template.attackName,
+          ),
+          attackRange: _resolveText(
+            active?.attackRange,
+            fallback?.attackRange,
+            template.attackRange,
+          ),
+          damage: template.damage,
+          experience: _resolveText(
+            active?.experience,
+            fallback?.experience,
+            template.experience,
+          ),
+          description: _resolveText(
+            active?.description,
+            fallback?.description,
+            template.description,
+          ),
+          motivesAndTactics: _resolveText(
+            active?.motivesAndTactics,
+            fallback?.motivesAndTactics,
+            template.motivesAndTactics,
+          ),
+          sourceRole: _resolveText(english?.role, null, template.role),
+          sourceBook: template.sourceBook,
+          feats: List.unmodifiable(
+            Feat.listFromJsonString(
+              (active ?? fallback)?.featsJson ?? template.featsJson,
+            ),
           ),
         );
       }).toList();
@@ -174,51 +215,60 @@ class EncounterRepositoryDrift implements EncounterRepository {
   }
 
   @override
-  Future<void> addAdversary(String encounterId, String adversaryId) async {
-    final template = await (_db.select(
-      _db.adversaries,
-    )..where((t) => t.id.equals(adversaryId))).getSingle();
-    final nextOrder = await _nextSortOrder(encounterId);
+  Future<void> addAdversary(String encounterId, String adversaryId) =>
+      _db.transaction(() async {
+        final encounter = await (_db.select(
+          _db.encounters,
+        )..where((t) => t.id.equals(encounterId))).getSingle();
+        final template = await (_db.select(
+          _db.adversaries,
+        )..where((t) => t.id.equals(adversaryId))).getSingle();
+        if (template.campaignId != null &&
+            template.campaignId != encounter.campaignId) {
+          throw ArgumentError('Adversary does not belong to this campaign');
+        }
+        final nextOrder = await _nextSortOrder(encounterId);
 
-    await _db
-        .into(_db.encounterAdversaries)
-        .insert(
-          db.EncounterAdversariesCompanion.insert(
-            encounterId: encounterId,
-            adversaryId: adversaryId,
-            currentHp: Value(template.hpMax),
-            currentStress: const Value(0),
-            sortOrder: Value(nextOrder),
-          ),
-        );
-  }
+        await _db
+            .into(_db.encounterAdversaries)
+            .insert(
+              db.EncounterAdversariesCompanion.insert(
+                encounterId: encounterId,
+                adversaryId: adversaryId,
+                currentHp: Value(template.hpMax),
+                currentStress: const Value(0),
+                sortOrder: Value(nextOrder),
+              ),
+            );
+      });
 
   @override
-  Future<void> duplicateAdversary(String encounterAdversaryId) async {
-    final source = await (_db.select(
-      _db.encounterAdversaries,
-    )..where((t) => t.id.equals(encounterAdversaryId))).getSingle();
-    final template = await (_db.select(
-      _db.adversaries,
-    )..where((t) => t.id.equals(source.adversaryId))).getSingle();
-    final nextOrder = await _nextSortOrder(source.encounterId);
+  Future<void> duplicateAdversary(String encounterAdversaryId) =>
+      _db.transaction(() async {
+        final source = await (_db.select(
+          _db.encounterAdversaries,
+        )..where((t) => t.id.equals(encounterAdversaryId))).getSingle();
+        final template = await (_db.select(
+          _db.adversaries,
+        )..where((t) => t.id.equals(source.adversaryId))).getSingle();
+        final nextOrder = await _nextSortOrder(source.encounterId);
 
-    await _db
-        .into(_db.encounterAdversaries)
-        .insert(
-          db.EncounterAdversariesCompanion.insert(
-            encounterId: source.encounterId,
-            adversaryId: source.adversaryId,
-            // No customName: clones are told apart at read time by a
-            // per-template copy counter (watchAdversaries), so the name
-            // keeps following the active locale. customName stays free for
-            // explicit reskin overrides.
-            currentHp: Value(template.hpMax),
-            currentStress: const Value(0),
-            sortOrder: Value(nextOrder),
-          ),
-        );
-  }
+        await _db
+            .into(_db.encounterAdversaries)
+            .insert(
+              db.EncounterAdversariesCompanion.insert(
+                encounterId: source.encounterId,
+                adversaryId: source.adversaryId,
+                // No customName: clones are told apart at read time by a
+                // per-template copy counter (watchAdversaries), so the name
+                // keeps following the active locale. customName stays free for
+                // explicit reskin overrides.
+                currentHp: Value(template.hpMax),
+                currentStress: const Value(0),
+                sortOrder: Value(nextOrder),
+              ),
+            );
+      });
 
   @override
   Future<void> removeAdversary(String encounterAdversaryId) {
@@ -232,7 +282,7 @@ class EncounterRepositoryDrift implements EncounterRepository {
     String encounterAdversaryId,
     EncounterAdversaryStat stat,
     int delta,
-  ) async {
+  ) => _db.transaction(() async {
     final instance = await (_db.select(
       _db.encounterAdversaries,
     )..where((t) => t.id.equals(encounterAdversaryId))).getSingle();
@@ -254,7 +304,7 @@ class EncounterRepositoryDrift implements EncounterRepository {
     await (_db.update(
       _db.encounterAdversaries,
     )..where((t) => t.id.equals(encounterAdversaryId))).write(companion);
-  }
+  });
 
   @override
   Future<void> setDefeated(String encounterAdversaryId, bool isDefeated) {
@@ -267,26 +317,40 @@ class EncounterRepositoryDrift implements EncounterRepository {
   Future<void> reorderAdversaries(
     String encounterId,
     List<String> encounterAdversaryIds,
-  ) {
-    return _db.batch((batch) {
+  ) => _db.transaction(() async {
+    if (encounterAdversaryIds.toSet().length != encounterAdversaryIds.length) {
+      throw ArgumentError('Duplicate encounter instances');
+    }
+    await (_db.select(
+      _db.encounters,
+    )..where((t) => t.id.equals(encounterId))).getSingle();
+    final instances = await (_db.select(
+      _db.encounterAdversaries,
+    )..where((t) => t.id.isIn(encounterAdversaryIds))).get();
+    if (instances.length != encounterAdversaryIds.length ||
+        instances.any((row) => row.encounterId != encounterId)) {
+      throw ArgumentError('Foreign or missing encounter instance');
+    }
+    await _db.batch((batch) {
       for (var i = 0; i < encounterAdversaryIds.length; i++) {
         batch.update(
           _db.encounterAdversaries,
           db.EncounterAdversariesCompanion(sortOrder: Value(i)),
-          where: (t) => t.id.equals(encounterAdversaryIds[i]),
+          where: (t) =>
+              t.encounterId.equals(encounterId) &
+              t.id.equals(encounterAdversaryIds[i]),
         );
       }
     });
-  }
+  });
 
   Future<int> _nextSortOrder(String encounterId) async {
+    final maximum = _db.encounterAdversaries.sortOrder.max();
     final query = _db.selectOnly(_db.encounterAdversaries)
-      ..addColumns([_db.encounterAdversaries.id.count()])
+      ..addColumns([maximum])
       ..where(_db.encounterAdversaries.encounterId.equals(encounterId));
-    final count = await query
-        .map((row) => row.read(_db.encounterAdversaries.id.count()) ?? 0)
-        .getSingle();
-    return count;
+    final last = await query.map((row) => row.read(maximum) ?? -1).getSingle();
+    return last + 1;
   }
 
   db.EncounterStatus _toDbStatus(EncounterStatus status) => switch (status) {

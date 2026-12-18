@@ -1,16 +1,13 @@
 {
   "@@locale": "it",
-
   "cancel": "Annulla",
   "save": "Salva",
   "create": "Crea",
   "edit": "Modifica",
   "delete": "Elimina",
-
   "campaignsNavLabel": "Campagne",
   "libraryNavLabel": "Libreria",
   "settingsNavLabel": "Impostazioni",
-
   "campaignsTitle": "Campagne",
   "newCampaignTooltip": "Nuova campagna",
   "failedToLoadCampaigns": "Impossibile caricare le campagne: {error}",
@@ -28,7 +25,6 @@
   "nameLabel": "Nome",
   "nameRequired": "Il nome è obbligatorio",
   "descriptionLabel": "Descrizione",
-
   "failedToLoadCampaign": "Impossibile caricare la campagna: {error}",
   "campaignNoLongerExists": "Questa campagna non esiste più.",
   "noDescriptionYet": "Ancora nessuna descrizione.",
@@ -43,7 +39,6 @@
   "deleteWorldEntryTitle": "Eliminare l'elemento?",
   "loadingEllipsis": "Caricamento…",
   "noteCount": "{count, plural, one{{count} nota} other{{count} note}}",
-
   "notesTitle": "Note",
   "newNoteTooltip": "Nuova nota",
   "searchNotesHint": "Cerca nelle note",
@@ -51,7 +46,6 @@
   "noNotesYet": "Ancora nessuna nota — creane una per iniziare.",
   "noNotesMatch": "Nessuna nota corrisponde a \"{query}\".",
   "untitledNote": "Nota senza titolo",
-
   "pinTooltip": "Fissa",
   "unpinTooltip": "Rimuovi fissaggio",
   "favoriteTooltip": "Aggiungi ai preferiti",
@@ -68,7 +62,6 @@
   "nothingHereYet": "Ancora nulla da mostrare.",
   "addTagAction": "Aggiungi tag",
   "tagNameHint": "Nome del tag",
-
   "settingsTitle": "Impostazioni",
   "windowSectionTitle": "Finestra",
   "windowNotSupported": "La gestione della finestra è disponibile solo su desktop.",
@@ -80,12 +73,10 @@
   "presetLarge": "Grande",
   "presetUltrawide": "Ultrawide",
   "presetCustom": "Personalizzata",
-
   "languageSectionTitle": "Lingua",
   "languageSettingSubtitle": "Scegli la lingua dell'app.",
   "chooseLanguageTitle": "Scegli la lingua",
   "chooseLanguageSubtitle": "Potrai cambiarla in seguito dalle Impostazioni.",
-
   "charactersTitle": "Personaggi",
   "newCharacterTooltip": "Nuovo personaggio",
   "newCharacterTitle": "Nuovo personaggio",
@@ -106,12 +97,10 @@
   "deleteCharacterTitle": "Eliminare il personaggio?",
   "deleteCharacterContent": "Questo elimina definitivamente \"{name}\". L'operazione non può essere annullata.",
   "characterCount": "{count, plural, one{{count} personaggio} other{{count} personaggi}}",
-
   "fearTitle": "Paura",
   "resetAction": "Azzera",
   "completeAction": "Completa",
   "reopenAction": "Riapri",
-
   "newCountdownTitle": "Nuovo countdown",
   "newCountdownTooltip": "Nuovo countdown",
   "countdownTypeLabel": "Tipo",
@@ -121,7 +110,6 @@
   "countdownMaxInvalid": "Deve essere almeno 1",
   "countdownsTitle": "Countdown",
   "noCountdownsYet": "Ancora nessun countdown.",
-
   "sessionCardTitle": "Sessione",
   "noActiveSession": "Nessuna sessione attiva",
   "sessionInProgress": "Sessione {number} in corso",
@@ -136,12 +124,10 @@
   "sessionRecapNoteTitle": "Resoconto sessione {number}",
   "sessionScratchpadTitle": "Appunti di sessione",
   "sessionScratchpadHint": "Appunti rapidi per questa sessione — alla fine ti verrà proposto di salvarli come nota permanente.",
-
   "libraryTitle": "Libreria",
   "adversariesTabLabel": "Avversari",
   "environmentsTabLabel": "Ambienti",
   "aboutTabLabel": "Info",
-
   "roleLabel": "Ruolo",
   "tierLabel": "Livello",
   "typeLabel": "Tipo",
@@ -151,7 +137,6 @@
   "motivesAndTacticsLabel": "Motivazioni e tattiche",
   "impulsesLabel": "Impulsi",
   "potentialAdversariesLabel": "Possibili avversari",
-
   "newAdversaryTooltip": "Nuovo avversario",
   "newAdversaryTitle": "Nuovo avversario",
   "editAdversaryTitle": "Modifica avversario",
@@ -159,14 +144,12 @@
   "noAdversariesFound": "Nessun avversario trovato.",
   "tierLine": "Livello {tier}",
   "tierAndRoleLine": "Livello {tier} · {role}",
-
   "newEnvironmentTooltip": "Nuovo ambiente",
   "newEnvironmentTitle": "Nuovo ambiente",
   "editEnvironmentTitle": "Modifica ambiente",
   "searchEnvironmentsHint": "Cerca ambienti",
   "noEnvironmentsFound": "Nessun ambiente trovato.",
   "tierAndTypeLine": "Livello {tier} · {type}",
-
   "searchReferenceHint": "Cerca nel riferimento",
   "noReferenceResults": "Nessun risultato.",
   "categoryClass": "Classi",
@@ -181,10 +164,8 @@
   "categoryConsumable": "Consumabili",
   "categoryTransformation": "Trasformazioni",
   "categoryMotherboardAugment": "Potenziamenti Scheda Madre",
-
   "aboutSrdTitle": "Daggerheart SRD",
   "aboutSrdBody": "I contenuti di Avversari, Ambienti e Riferimento in questa Libreria provengono dal System Reference Document di Daggerheart, usato su licenza — vedi l'attribuzione qui sotto. I contenuti che crei tu (homebrew) sono contrassegnati separatamente e non vengono mai sovrascritti dagli aggiornamenti dell'app.",
-
   "fieldCharacterDescription": "Descrizione del personaggio",
   "fieldClothes": "Abiti",
   "fieldEyes": "Occhi",
@@ -222,7 +203,6 @@
   "fieldEffect": "Effetto",
   "fieldMaterials": "Materiali",
   "fieldActions": "Azioni",
-
   "encountersTitle": "Encounter",
   "newEncounterTooltip": "Nuovo encounter",
   "newEncounterTitle": "Nuovo encounter",
@@ -249,7 +229,6 @@
   "duplicateAction": "Duplica",
   "removeAction": "Rimuovi",
   "defeatedLabel": "Sconfitto",
-
   "commandPaletteTooltip": "Tavolozza comandi",
   "commandPaletteHint": "Cerca o digita un comando...",
   "commandGoToCampaigns": "Vai a Campagne",
@@ -257,7 +236,6 @@
   "commandGoToSettings": "Vai a Impostazioni",
   "commandToggleFullscreen": "Attiva/disattiva schermo intero",
   "noCommandResults": "Nessun risultato.",
-
   "shortcutsSectionTitle": "Scorciatoie",
   "shortcutCommandPaletteLabel": "Apri tavolozza comandi",
   "shortcutToggleFullscreenLabel": "Attiva/disattiva schermo intero",
@@ -265,14 +243,12 @@
   "recordShortcutTitle": "Premi una combinazione di tasti",
   "pressKeysHint": "Premi ora la nuova combinazione di tasti, oppure Annulla per mantenere quella attuale.",
   "shortcutConflict": "Questa combinazione è già usata da un'altra scorciatoia.",
-
   "graphViewTitle": "Grafo della Conoscenza",
   "localGraphTitle": "Grafo Locale",
   "showFullGraphAction": "Mostra grafo completo",
   "noGraphDataYet": "Ancora nessun collegamento — collega alcune entità per vederle qui.",
   "viewInGraphAction": "Vedi nel grafo",
   "linkCount": "{count, plural, one{{count} collegamento} other{{count} collegamenti}}",
-
   "storyCanvasTitle": "Story Canvas",
   "addStickyNoteAction": "Aggiungi nota adesiva",
   "addEntityToCanvasAction": "Aggiungi entità",
@@ -280,7 +256,6 @@
   "removeFromCanvasAction": "Rimuovi dalla bacheca",
   "stickyNoteHint": "Scrivi una nota...",
   "canvasNodeCount": "{count, plural, one{{count} elemento} other{{count} elementi}}",
-
   "linksSectionTitle": "Collegamenti",
   "addLinkAction": "Aggiungi collegamento",
   "linkToEntityTitle": "Collega a...",
@@ -289,7 +264,6 @@
   "noOutgoingLinks": "Nessun collegamento in uscita.",
   "noBacklinksYet": "Ancora nessun collegamento verso qui.",
   "removeLinkTooltip": "Rimuovi collegamento",
-
   "exportCampaignAction": "Esporta campagna...",
   "exportCampaignSuccess": "Campagna esportata.",
   "exportCampaignFailed": "Impossibile esportare la campagna — controlla i log.",
@@ -298,7 +272,6 @@
   "importCampaignAlreadyExists": "\"{name}\" è già stata importata.",
   "importCampaignInvalidFile": "Questo non sembra un file .dhcampaign valido.",
   "importCampaignUnsupportedFormat": "Questo file campagna è stato esportato da una versione più recente di Embervault.",
-
   "backupsSectionTitle": "Backup",
   "backupNowAction": "Esegui backup ora",
   "backupCreated": "Backup creato.",
@@ -311,32 +284,46 @@
   "restoreStagedTitle": "Riavvio necessario",
   "restoreStagedContent": "Chiudi e riapri Embervault per completare il ripristino di questo backup.",
   "closeAppAction": "Chiudi l'app ora",
-
   "syncSectionTitle": "Sincronizzazione",
   "syncLocalOnlyExplanation": "Embervault salva tutto solo su questo dispositivo. La sincronizzazione cloud e una Player View per altri dispositivi sono previste in un futuro aggiornamento — vedi ADR-007.",
   "syncStatusLocalOnly": "Solo locale",
   "syncStatusConnected": "Connesso",
   "syncStatusSyncing": "Sincronizzazione...",
   "syncStatusError": "Errore di sincronizzazione",
-
   "playerViewTitle": "Player View",
   "playerViewEntryTitle": "Player View",
-
   "dataSectionTitle": "Dati",
   "refreshSrdContentAction": "Aggiorna contenuti SRD",
   "refreshSrdContentSubtitle": "Rilegge dal disco i file SRD inclusi nell'app — usalo dopo aver modificato un file di traduzione, senza aspettare un aggiornamento dell'app. Non tocca mai i tuoi contenuti homebrew.",
   "srdContentRefreshed": "Contenuti SRD aggiornati.",
   "srdContentRefreshFailed": "Impossibile aggiornare i contenuti SRD — controlla i log.",
-
   "srdCleanupTitle": "Pulisci voci SRD duplicate",
   "srdCleanupSubtitle": "Rilevate {count} voci SRD duplicate da una versione precedente dell'app. La pulizia sposta i riferimenti (incontri, canvas, tag) sulla voce corretta e rimuove i duplicati. I tuoi contenuti homebrew non vengono toccati.",
-  "@srdCleanupSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@srdCleanupSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "srdCleanupAction": "Pulisci duplicati",
   "srdCleanupConfirmTitle": "Pulire le voci SRD duplicate?",
   "srdCleanupConfirmMessage": "Verranno rimosse {count} voci SRD duplicate. I riferimenti in incontri, canvas e tag vengono migrati automaticamente. I tuoi contenuti homebrew non vengono toccati.",
-  "@srdCleanupConfirmMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@srdCleanupConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "srdCleanupDone": "Rimosse {count} voci SRD duplicate.",
-  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}},
+  "@srdCleanupDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "decreaseValue": "Diminuisci valore",
   "increaseValue": "Aumenta valore",
   "workspaceTitle": "Workspace",
@@ -357,7 +344,13 @@
   "workspaceRootFolder": "Senza cartella",
   "workspaceMoveSelection": "Sposta selezione",
   "workspaceSelectedCount": "{count} selezionati",
-  "@workspaceSelectedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@workspaceSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workspaceResizePane": "Ridimensiona pannelli",
   "workspaceNoResults": "Nessuna scheda corrisponde alla ricerca.",
   "workspaceRecent": "Recenti",
@@ -387,7 +380,13 @@
   "worldMoveUp": "Sposta in alto",
   "worldMoveDown": "Sposta in basso",
   "worldDeleteField": "Eliminare {name}?",
-  "@worldDeleteField": {"placeholders": {"name": {"type": "String"}}},
+  "@worldDeleteField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "peekOpen": "Apri scheda",
   "peekPreview": "Anteprima scheda",
   "appearanceTitle": "Aspetto",
@@ -415,7 +414,13 @@
   "pinIcon": "Icona",
   "mapHint": "Tieni premuto (o clic destro) sulla mappa per aggiungere un pin.",
   "mapPinsCount": "{count, plural, =0{Nessun pin} one{1 pin} other{{count} pin}}",
-  "@mapPinsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapPinsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "openCard": "Apri la card",
   "undoAction": "Annulla",
   "redoAction": "Ripristina",
@@ -435,12 +440,24 @@
   "trashTitle": "Cestino",
   "trashEmpty": "Il cestino è vuoto.",
   "trashDaysLeft": "{count, plural, =0{Eliminato oggi} one{Resta 1 giorno} other{Restano {count} giorni}}",
-  "@trashDaysLeft": {"placeholders": {"count": {"type": "int"}}},
+  "@trashDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "restoreFromTrash": "Ripristina",
   "deleteForever": "Elimina definitivamente",
   "deleteForeverTitle": "Eliminare definitivamente?",
   "deleteForeverContent": "\"{title}\" verrà rimosso in modo permanente, con i suoi collegamenti e la cronologia.",
-  "@deleteForeverContent": {"placeholders": {"title": {"type": "String"}}},
+  "@deleteForeverContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "historyTitle": "Cronologia",
   "historyEmpty": "Nessuna versione precedente.",
   "historyRestore": "Ripristina questa versione",
@@ -472,5 +489,133 @@
   "tourSpaceBody": "Fissa i luoghi sulle mappe, ordina la storia su una cronologia e disattiva gli strumenti che non usi in Impostazioni > Strumenti.",
   "tourSafetyTitle": "I tuoi dati al sicuro",
   "tourSafetyBody": "Gli elementi eliminati restano nel cestino per 30 giorni, le note hanno una cronologia e gli export possono escludere i contenuti solo GM.",
-  "fearTrendLabel": "Andamento della Paura"
+  "fearTrendLabel": "Andamento della Paura",
+  "encounterBoardTitle": "Lavagna incontri",
+  "encounterBoardActionFailed": "Impossibile completare l’azione. Riprova.",
+  "encounterBoardArrange": "Disponi le schede",
+  "encounterBoardDrag": "Sposta la scheda dalla maniglia",
+  "encounterBoardResize": "Ridimensiona la scheda",
+  "encounterBoardRoster": "Partecipanti",
+  "encounterBoardCanvas": "Lavagna",
+  "encounterBoardPlaceAll": "Posiziona i partecipanti mancanti",
+  "encounterBoardPlace": "Posiziona sulla lavagna",
+  "encounterBoardPlaced": "Posizionato sulla lavagna",
+  "encounterBoardCardActions": "Azioni della scheda",
+  "encounterBoardExpand": "Espandi scheda",
+  "encounterBoardCollapse": "Comprimi scheda",
+  "encounterBoardLock": "Blocca posizione",
+  "encounterBoardUnlock": "Sblocca posizione",
+  "encounterBoardRemovePlacement": "Rimuovi dalla lavagna",
+  "encounterBoardRemoveInstance": "Rimuovi dall’incontro",
+  "encounterBoardRemoveInstanceConfirm": "Rimuovere questa istanza di avversario dall’incontro?",
+  "encounterBoardDamage": "Danni",
+  "encounterBoardExperience": "Esperienze",
+  "encounterBoardMinions": "Gruppo di servitori",
+  "encounterBoardDetails": "Scheda completa",
+  "encounterBoardInitialComposition": "Composizione iniziale",
+  "encounterBoardDamageReminder": "Bonus ai danni: {bonus} per tutti gli avversari; applicazione manuale del GM.",
+  "@encounterBoardDamageReminder": {
+    "placeholders": {
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterBoardAllRoles": "Tutti i ruoli",
+  "encounterBoardAllTiers": "Tutti i ranghi",
+  "encounterBoardAllSources": "Tutte le fonti",
+  "encounterBoardMemberCount": "{count} membri indipendenti",
+  "@encounterBoardMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterBoardBudgetSummary": "{spent}/{budget} PB",
+  "@encounterBoardBudgetSummary": {
+    "placeholders": {
+      "spent": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterBoardTemplateInUse": "Questo avversario è usato in un incontro. Rimuovi le sue istanze dagli incontri prima di eliminare il modello.",
+  "encounterBoardTemplateWarning": "Le modifiche al modello aggiornano la meccanica mostrata negli incontri esistenti. PF e Stress correnti vengono conservati.",
+  "encounterBoardTemplateEditWarning": "Le modifiche al modello aggiornano anche le meccaniche negli incontri esistenti. PF attuali, Stress e condizioni vengono mantenuti.",
+  "builderTitle": "Compositore di incontri",
+  "builderCatalog": "Catalogo avversari",
+  "builderDeck": "Avversari selezionati",
+  "builderSearch": "Cerca nomi e descrizioni",
+  "builderAllRoles": "Tutti i ruoli",
+  "builderAllTiers": "Tutti i ranghi",
+  "builderAllSources": "Tutte le fonti",
+  "builderName": "Nome dell'incontro",
+  "builderPcCount": "PG partecipanti",
+  "builderTier": "Rango dell'incontro",
+  "builderEnvironment": "Ambiente (facoltativo)",
+  "builderNoEnvironment": "Nessun ambiente",
+  "builderNormal": "Normale",
+  "builderEasier": "Più facile / breve (−1)",
+  "builderHarder": "Più difficile / lungo (+2)",
+  "builderDifficulty": "Difficoltà",
+  "builderDamage": "Bonus ai danni di tutti gli avversari",
+  "builderNoDamage": "Nessun bonus ai danni",
+  "builderDamageD4": "+1d4 danni (−2 PB)",
+  "builderDamage2": "+2 danni (−2 PB)",
+  "builderDamageHelp": "Registra la scelta del GM. Applica il bonus quando tiri i danni.",
+  "builderAdd": "Aggiungi selezione",
+  "builderPreview": "Anteprima",
+  "builderQuantity": "Quantità",
+  "builderCustomName": "Nome personalizzato dell'istanza / gruppo",
+  "builderRole": "Ruolo per i Punti Battaglia",
+  "builderUnknown": "Sconosciuto — definisci il costo",
+  "builderManualCost": "Costo manuale per unità / gruppo pari ai PG",
+  "builderCostReason": "Motivo del costo manuale",
+  "builderManualAdjustment": "Modifica manuale al budget (con segno)",
+  "builderAdjustmentReason": "Motivo della modifica al budget",
+  "builderManualHelp": "Inserisci una spiegazione prima del valore manuale. Cancella il valore per ripristinare il costo standard.",
+  "builderSummary": "Riepilogo Punti Battaglia",
+  "builderBase": "Budget base: 3 × PG + 2",
+  "builderBudget": "Budget modificato",
+  "builderSpent": "Spesi",
+  "builderRemaining": "Rimanenti",
+  "builderIncomplete": "Incompleto: definisci i costi sconosciuti prima di creare l'incontro.",
+  "builderEmpty": "Aggiungi avversari dal catalogo. Ogni selezione è un gruppo separato.",
+  "builderTierAdvice": "Ranghi diversi: il SRD 2.0 p. 93 raccomanda modifiche esplicite alle statistiche. Controlla le schede; non viene applicata alcuna modifica automatica.",
+  "builderMinionHelp": "Gli scagnozzi costano un PB per gruppo pari ai PG, arrotondato per eccesso per selezione.",
+  "builderCreate": "Crea la plancia dell'incontro",
+  "builderOverTitle": "Creare oltre il budget?",
+  "builderOverBody": "Questo incontro spende più Punti Battaglia del budget modificato. Conferma questa scelta deliberata del GM.",
+  "builderConfirm": "Crea oltre il budget",
+  "builderCancel": "Annulla",
+  "builderRemove": "Rimuovi selezione",
+  "builderSaved": "Bozza salvata",
+  "builderSaving": "Salvataggio bozza…",
+  "builderError": "Impossibile salvare o creare l'incontro. Controlla la bozza e gli avversari selezionati, poi riprova.",
+  "builderRetry": "Riprova",
+  "builderDraftError": "La bozza è assente, appartiene a un'altra campagna o non è leggibile.",
+  "builderResume": "Riprendi bozza",
+  "builderNew": "Componi con i Punti Battaglia",
+  "builderSoloAdjustment": "Due o più Solitari",
+  "builderLowerAdjustment": "Almeno un avversario di rango inferiore",
+  "builderHeavyAdjustment": "Nessun Bruto, Orda, Condottiero o Solitario",
+  "builderManualLabel": "Modifica manuale",
+  "builderSourceRole": "Ruolo originale nella fonte",
+  "builderSource": "Fonte",
+  "builderNoResults": "Nessun avversario corrispondente",
+  "builderInvalid": "Inserisci un numero intero nell'intervallo consentito.",
+  "builderRoleMinion": "Scagnozzo",
+  "builderRoleSocial": "Controparte",
+  "builderRoleSupport": "Supporto",
+  "builderRoleHorde": "Orda",
+  "builderRoleRanged": "Tiratore",
+  "builderRoleSkulk": "Sicario",
+  "builderRoleStandard": "Avversario base",
+  "builderRoleLeader": "Condottiero",
+  "builderRoleBruiser": "Bruto",
+  "builderRoleSolo": "Solitario"
 }

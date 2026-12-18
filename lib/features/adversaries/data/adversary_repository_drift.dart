@@ -5,6 +5,7 @@ import '../../../data/db/app_database.dart' as db;
 import '../../../data/db/tables/adversaries_table.dart' as db;
 import '../../../shared/models/feat.dart';
 import '../domain/adversary.dart';
+import '../domain/adversary_in_use_exception.dart';
 import '../domain/adversary_repository.dart';
 
 class AdversaryRepositoryDrift implements AdversaryRepository {
@@ -244,9 +245,15 @@ class AdversaryRepositoryDrift implements AdversaryRepository {
   }
 
   @override
-  Future<void> delete(String id) {
-    return (_db.delete(_db.adversaries)..where((t) => t.id.equals(id))).go();
-  }
+  Future<void> delete(String id) => _db.transaction(() async {
+    final used =
+        await (_db.select(_db.encounterAdversaries)
+              ..where((t) => t.adversaryId.equals(id))
+              ..limit(1))
+            .get();
+    if (used.isNotEmpty) throw AdversaryInUseException(id);
+    await (_db.delete(_db.adversaries)..where((t) => t.id.equals(id))).go();
+  });
 
   @override
   Future<void> upsertBuiltin(

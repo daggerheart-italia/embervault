@@ -12,6 +12,9 @@ import '../../features/maps/presentation/maps_list_screen.dart';
 import '../../features/world/domain/world_entry.dart';
 import '../../features/world/presentation/world_entries_screen.dart';
 import '../../features/encounters/presentation/encounter_editor_screen.dart';
+import '../../features/encounter_board/presentation/encounter_board_screen.dart';
+import '../../features/encounter_board/presentation/encounter_builder_screen.dart';
+import '../../features/encounter_board/presentation/encounter_runtime_destination.dart';
 import '../../features/encounters/presentation/encounters_list_screen.dart';
 import '../../features/graph_view/presentation/graph_screen.dart';
 import '../../features/library/presentation/library_screen.dart';
@@ -192,12 +195,45 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                           campaignId: state.pathParameters['id']!,
                         ),
                       ),
+                      for (final runtime in [
+                        ('instances', false),
+                        ('minion-groups', true),
+                      ])
+                        GoRoute(
+                          path: '${runtime.$1}/:targetId',
+                          builder: (_, state) => EncounterRuntimeDestination(
+                            campaignId: state.pathParameters['id']!,
+                            targetId: state.pathParameters['targetId']!,
+                            group: runtime.$2,
+                          ),
+                        ),
                       GoRoute(
                         path: 'encounters',
                         builder: (context, state) => EncountersListScreen(
                           campaignId: state.pathParameters['id']!,
                         ),
                         routes: [
+                          GoRoute(
+                            path: 'build',
+                            builder: (_, state) => EncounterBuilderScreen(
+                              key: ValueKey((
+                                'encounter-builder',
+                                state.pathParameters['id'],
+                                state.uri.queryParameters['draft'],
+                              )),
+                              campaignId: state.pathParameters['id']!,
+                              draftId: state.uri.queryParameters['draft'],
+                            ),
+                          ),
+                          GoRoute(
+                            path: ':encounterId/board',
+                            builder: (_, state) => EncounterBoardScreen(
+                              campaignId: state.pathParameters['id']!,
+                              encounterId: state.pathParameters['encounterId']!,
+                              focusEntityId:
+                                  state.uri.queryParameters['focusId'],
+                            ),
+                          ),
                           GoRoute(
                             path: ':encounterId',
                             builder: (context, state) => EncounterEditorScreen(

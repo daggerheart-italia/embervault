@@ -2,8 +2,11 @@
 
 # Lavagna incontri — piano di implementazione e rilascio
 
-Data: 2026-12-15. Stato: proposta, non implementata né approvata per il rilascio.
+Data: 2026-12-15. Aggiornamento: 2026-12-16. Stato: implementazione avviata; verifica del rilascio da completare.
 Codice esaminato: `75e8f74`, app 1.0.4+4, schema database v14, formato backup campagna v8.
+Rilascio scelto dall'utente: **1.0.5+5**. La base sopra è storica.
+Regole e politica di eliminazione della Fase 0 sono nel [contratto delle regole verificate](ENCOUNTER_BOARD_RULES.it.md)
+e nell'[ADR-018](decisions/ADR-018-encounter-board-and-battle-points.it.md).
 
 ## Obiettivo principale
 
@@ -327,9 +330,9 @@ le Fasi 3–5; versione stabile soltanto dopo feedback e superamento dei criteri
 prestazionali. Usare un flag per l'esposizione graduale. Includere backup prima
 della migrazione e guida al recupero, introduzione/aiuto IT/EN, README,
 ARCHITECTURE, CHANGELOG e registri di milestone/verifica aggiornati.
-Confermare attribuzioni e licenze di dati/fonti. Scegliere il numero di versione
-dal ramo di rilascio corrente: questo piano non riserva la 2.0 e non dichiara
-accettato tutto il redesign precedente.
+Confermare attribuzioni e licenze di dati/fonti. L'utente ha scelto il rilascio
+1.0.5+5: questo piano non riserva la 2.0 e non dichiara accettato tutto il
+redesign precedente.
 
 **Riferimenti:** [roadmap di rilascio](../ROADMAP.it.md),
 [note di terze parti](../THIRD_PARTY_NOTICES.it.md),
@@ -369,9 +372,9 @@ in questo primo rilascio essenziale.
 
 ## Verifica della pianificazione
 
-Il documento si basa su evidenze visive e lettura del codice. Per questa attività
-non sono stati modificati codice applicativo, schema, versione di rilascio o
-dati di produzione. Test della funzione, benchmark e pacchetti qui descritti
-sono **requisiti futuri per il rilascio**, non risultati ottenuti scrivendo il
-piano. La verifica autorevole delle regole e la politica di aggiornamento/
-eliminazione della Fase 0 rimangono prerequisiti espliciti.
+La pianificazione originale usava evidenze visive e lettura del codice. Il
+2026-12-16 l'utente ha autorizzato l'implementazione e scelto il rilascio 1.0.5+5.
+Verifica autorevole delle regole e politica di eliminazione protetta della Fase 0
+sono nel contratto delle regole e nell'ADR-018 collegati. Test, benchmark e
+pacchetti qui descritti restano **requisiti di rilascio** finché non vengono
+registrati gli esiti effettivi: scrivere il piano non dimostra l'avvenuta distribuzione.

@@ -13,6 +13,9 @@ class CanvasNode {
   const CanvasNode({
     required this.id,
     required this.campaignId,
+    this.boardId,
+    this.locked = false,
+    this.collapsed = false,
     this.entityType,
     this.entityId,
     required this.stickyText,
@@ -28,6 +31,8 @@ class CanvasNode {
 
   final String id;
   final String campaignId;
+  final String? boardId;
+  final bool locked, collapsed;
   final String? entityType;
   final String? entityId;
   final String stickyText;
@@ -47,18 +52,27 @@ class CanvasNode {
   Rect rect({double fallbackHeight = 110}) =>
       Rect.fromLTWH(x, y, width, height > 0 ? height : fallbackHeight);
 
-  CanvasNode copyWith({double? x, double? y, double? width, double? height}) =>
-      CanvasNode(
-        id: id,
-        campaignId: campaignId,
-        entityType: entityType,
-        entityId: entityId,
-        stickyText: stickyText,
-        x: x ?? this.x,
-        y: y ?? this.y,
-        kind: kind,
-        title: title,
-        width: width ?? this.width,
-        height: height ?? this.height,
-      );
+  CanvasNode copyWith({
+    double? x,
+    double? y,
+    double? width,
+    double? height,
+    bool? locked,
+    bool? collapsed,
+  }) => CanvasNode(
+    id: id,
+    campaignId: campaignId,
+    boardId: boardId,
+    locked: locked ?? this.locked,
+    collapsed: collapsed ?? this.collapsed,
+    entityType: entityType,
+    entityId: entityId,
+    stickyText: stickyText,
+    x: x ?? this.x,
+    y: y ?? this.y,
+    kind: kind,
+    title: title,
+    width: width ?? this.width,
+    height: height ?? this.height,
+  );
 }

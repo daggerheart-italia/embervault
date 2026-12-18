@@ -10,8 +10,12 @@ import '../../attachments/data/attachment_service.dart';
 import '../domain/campaign_import_result.dart';
 import '../domain/campaign_portability_exceptions.dart';
 import '../../world/domain/world_entry.dart';
+import '../../encounter_board/domain/encounter_board.dart';
+import '../../encounter_board/data/encounter_board_repository_drift.dart';
+import '../../story_canvas/data/canvas_repository_drift.dart';
+import '../../story_canvas/domain/canvas_node.dart' as canvas;
 
-const _formatVersion = 8;
+const _formatVersion = 9;
 const _attachmentsDir = 'attachments/';
 const _dataFileName = 'data.json';
 
@@ -107,6 +111,23 @@ class CampaignPortabilityService {
         : await (_db.select(
             _db.encounterAdversaries,
           )..where((t) => t.encounterId.isIn(encounterIds))).get();
+    final boards = await (_db.select(
+      _db.canvasBoards,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
+    final minionGroups = encounterIds.isEmpty
+        ? const <db.EncounterMinionGroupRow>[]
+        : await (_db.select(
+            _db.encounterMinionGroups,
+          )..where((t) => t.encounterId.isIn(encounterIds))).get();
+    final minionGroupIds = minionGroups.map((row) => row.id).toSet();
+    final minionMembers = minionGroupIds.isEmpty
+        ? const <db.EncounterMinionMemberRow>[]
+        : await (_db.select(
+            _db.encounterMinionMembers,
+          )..where((t) => t.groupId.isIn(minionGroupIds))).get();
+    final budgetDrafts = await (_db.select(
+      _db.encounterBudgetDrafts,
+    )..where((t) => t.campaignId.equals(campaignId))).get();
 
     // Resolve builtin-template names once, in bulk, for the two references
     // that don't survive a plain id copy (see class doc).
@@ -130,7 +151,6 @@ class CampaignPortabilityService {
     final attachmentService = await _attachments?.call();
 
     final data = <String, dynamic>{
-      'attachments': [for (final a in attachmentRows) a.toJson()],
       'manifest': {
         'formatVersion': _formatVersion,
         'exportedAt': DateTime.now().toIso8601String(),
@@ -155,6 +175,10 @@ class CampaignPortabilityService {
           },
       ],
       'canvasNodes': canvasNodes.map((e) => e.toJson()).toList(),
+      'canvasBoards': boards.map((e) => e.toJson()).toList(),
+      'minionGroups': minionGroups.map((e) => e.toJson()).toList(),
+      'minionMembers': minionMembers.map((e) => e.toJson()).toList(),
+      'budgetDrafts': budgetDrafts.map((e) => e.toJson()).toList(),
       'timelineTracks': tracks.map((e) => e.toJson()).toList(),
       'timelineEvents': timelineEvents.map((e) => e.toJson()).toList(),
       'maps': maps.map((e) => e.toJson()).toList(),
@@ -171,10 +195,24 @@ class CampaignPortabilityService {
       ],
     };
 
+    final owners = _attachmentOwnerIds(
+      data,
+      campaignId,
+      worldEntries.map((row) => row.toJson()).toList(),
+      canvasNodes,
+    );
+    // Image-node removal keeps its file for in-memory undo. That undo history
+    // is not part of a backup, so export only owners included in this snapshot;
+    // trashed notes/world entries remain included in the complete GM backup.
+    final liveAttachments = attachmentRows
+        .where((row) => owners[row.ownerType]?.contains(row.ownerId) ?? false)
+        .toList();
+    data['attachments'] = [for (final row in liveAttachments) row.toJson()];
+
     final jsonBytes = utf8.encode(jsonEncode(data));
     final archive = Archive()
       ..addFile(ArchiveFile(_dataFileName, jsonBytes.length, jsonBytes));
-    for (final row in attachmentRows) {
+    for (final row in liveAttachments) {
       final bytes = await attachmentService?.readBytes(row);
       if (bytes == null) continue;
       archive.addFile(
@@ -274,14 +312,203 @@ class CampaignPortabilityService {
     } catch (_) {
       throw const InvalidCampaignFileException('Invalid world metadata.');
     }
+    final boardRows = <db.CanvasBoardRow>[];
+    final minionGroupRows = <db.EncounterMinionGroupRow>[];
+    final minionMemberRows = <db.EncounterMinionMemberRow>[];
+    final budgetDraftRows = <db.EncounterBudgetDraftRow>[];
+    final canvasRows = <db.CanvasNode>[];
+    // Validate the complete spatial graph before writing campaign or image data.
+    try {
+      final encounterRows = _rows(data, 'encounters');
+      final encounterIds = {
+        for (final row in encounterRows) row['id'] as String,
+      };
+      if (encounterRows.any((row) => row['campaignId'] != campaignId) ||
+          encounterIds.length != encounterRows.length) {
+        throw const FormatException('Foreign encounter');
+      }
+      final instanceRows = _rows(data, 'encounterAdversaries');
+      final instanceEncounter = {
+        for (final row in instanceRows)
+          row['id'] as String: row['encounterId'] as String,
+      };
+      if (instanceEncounter.length != instanceRows.length ||
+          instanceEncounter.values.any((id) => !encounterIds.contains(id))) {
+        throw const FormatException('Foreign instance');
+      }
+      final boardIds = <String>{};
+      final boardEncounters = <String>{};
+      if (formatVersion >= 9) {
+        for (final raw in _rows(data, 'canvasBoards')) {
+          var row = db.CanvasBoardRow.fromJson(raw);
+          if (row.id.isEmpty ||
+              row.campaignId != campaignId ||
+              !boardIds.add(row.id) ||
+              (row.encounterId != null &&
+                  (!encounterIds.contains(row.encounterId) ||
+                      !boardEncounters.add(row.encounterId!)))) {
+            throw const FormatException('Foreign or duplicate board');
+          }
+          if (row.encounterId == null && row.id != storyBoardId(campaignId)) {
+            throw const FormatException('Invalid Story Canvas identity');
+          }
+          if (row.encounterId != null &&
+              row.id != encounterBoardId(row.encounterId!)) {
+            throw const FormatException('Invalid encounter board identity');
+          }
+          if (row.title.length > 200) {
+            throw const FormatException('Invalid board title');
+          }
+          decodeBoardJson(row.budgetJson);
+          row = row.copyWith(
+            viewportJson: BoardViewport.fromJson(row.viewportJson).toJson(),
+          );
+          boardRows.add(row);
+        }
+        final groups = <String, String>{};
+        for (final raw in _rows(data, 'minionGroups')) {
+          final row = db.EncounterMinionGroupRow.fromJson(raw);
+          if (row.id.isEmpty ||
+              groups.containsKey(row.id) ||
+              !encounterIds.contains(row.encounterId) ||
+              row.title.length > 200) {
+            throw const FormatException('Foreign minion group');
+          }
+          groups[row.id] = row.encounterId;
+          minionGroupRows.add(row);
+        }
+        final groupedInstances = <String>{};
+        for (final raw in _rows(data, 'minionMembers')) {
+          final row = db.EncounterMinionMemberRow.fromJson(raw);
+          if (!groups.containsKey(row.groupId) ||
+              instanceEncounter[row.instanceId] != groups[row.groupId] ||
+              !groupedInstances.add(row.instanceId) ||
+              row.sortOrder < 0) {
+            throw const FormatException('Foreign minion member');
+          }
+          minionMemberRows.add(row);
+        }
+        final draftIds = <String>{};
+        for (final raw in _rows(data, 'budgetDrafts')) {
+          final row = db.EncounterBudgetDraftRow.fromJson(raw);
+          decodeBoardJson(row.payloadJson);
+          if (row.id.isEmpty ||
+              row.campaignId != campaignId ||
+              !draftIds.add(row.id) ||
+              (row.committedEncounterId != null &&
+                  (!encounterIds.contains(row.committedEncounterId) ||
+                      row.committedAt == null))) {
+            throw const FormatException('Foreign or invalid budget draft');
+          }
+          budgetDraftRows.add(row);
+        }
+      }
+      final nodeIds = <String>{};
+      final spatialTargets = <String>{};
+      final boardsById = {for (final board in boardRows) board.id: board};
+      for (final raw in _rows(data, 'canvasNodes')) {
+        var row = db.CanvasNode.fromJson({
+          'kind': raw['entityType'] != null ? 'entity' : 'sticky',
+          'title': '',
+          'width': 160.0,
+          'height': 0.0,
+          'boardId': null,
+          'locked': false,
+          'collapsed': false,
+          ...raw,
+        });
+        if (row.campaignId != campaignId || !nodeIds.add(row.id)) {
+          throw const FormatException('Foreign canvas node');
+        }
+        canvas.CanvasNodeKind.values.byName(row.kind);
+        validateBoardPoint(row.x, row.y);
+        validateBoardSize(row.width, row.height);
+        final boardId = formatVersion < 9 || row.boardId == null
+            ? storyBoardId(campaignId)
+            : row.boardId!;
+        if (boardId != storyBoardId(campaignId) &&
+            !boardIds.contains(boardId)) {
+          throw const FormatException('Foreign board node');
+        }
+        final ownerEncounter = boardsById[boardId]?.encounterId;
+        if (row.entityType == 'encounterAdversary' &&
+            instanceEncounter.containsKey(row.entityId) &&
+            ownerEncounter != null &&
+            instanceEncounter[row.entityId] != ownerEncounter) {
+          throw const FormatException('Wrong encounter target');
+        }
+        if (row.entityType == minionGroupEntityType) {
+          final target = minionGroupRows.where(
+            (group) => group.id == row.entityId,
+          );
+          if (target.isNotEmpty &&
+              ownerEncounter != null &&
+              target.single.encounterId != ownerEncounter) {
+            throw const FormatException('Wrong minion group target');
+          }
+        }
+        if (boardId != storyBoardId(campaignId) &&
+            row.entityType != null &&
+            row.entityId != null &&
+            !spatialTargets.add('$boardId:${row.entityType}:${row.entityId}')) {
+          throw const FormatException('Duplicate board placement');
+        }
+        row = row.copyWith(boardId: Value(boardId));
+        canvasRows.add(row);
+      }
+    } catch (_) {
+      throw const InvalidCampaignFileException('Invalid encounter board data.');
+    }
     // Attachments are validated like any other untrusted input: owner scope,
     // type, size and the file's presence in the zip. Rows without a file are
     // dropped rather than imported dangling.
     final attachmentRows = <db.AttachmentRow>[];
     final attachmentBytes = <db.AttachmentRow, Uint8List>{};
+    final attachmentIds = <String>{};
     try {
+      final owners = _attachmentOwnerIds(
+        data,
+        campaignId,
+        worldRows,
+        canvasRows,
+      );
+      final archiveOwnerIds = {
+        campaignId,
+        for (final key in [
+          'sessions',
+          'characters',
+          'notes',
+          'worldEntries',
+          'encounters',
+          'encounterAdversaries',
+          'adversaries',
+          'environments',
+          'countdowns',
+          'maps',
+          'canvasNodes',
+        ])
+          for (final row in _rows(data, key)) row['id'] as String,
+      };
       for (final raw in _rows(data, 'attachments')) {
         final row = db.AttachmentRow.fromJson(raw);
+        if (!isValidAttachmentId(row.id) ||
+            !attachmentIds.add(row.id) ||
+            row.campaignId != campaignId ||
+            !attachmentExtensions.contains(row.extension) ||
+            !EntityTypes.all.contains(row.ownerType)) {
+          throw const FormatException('Invalid attachment identity');
+        }
+        if (!(owners[row.ownerType]?.contains(row.ownerId) ?? false)) {
+          // Old exporters included temporary orphans retained for canvas undo.
+          // Only a genuinely absent owner is skippable: another archive kind
+          // or an existing receiving record is an invalid/foreign reference.
+          if (formatVersion >= 9 ||
+              archiveOwnerIds.contains(row.ownerId) ||
+              await _attachmentOwnerIdExists(row.ownerId)) {
+            throw const FormatException('Invalid attachment owner');
+          }
+          continue;
+        }
         final file = archive.findFile(
           '$_attachmentsDir${row.id}.${row.extension}',
         );
@@ -299,18 +526,40 @@ class CampaignPortabilityService {
         attachmentRows.add(row);
         attachmentBytes[row] = bytes;
       }
+      if (attachmentRows.isNotEmpty) {
+        final collisions = await (_db.select(
+          _db.attachments,
+        )..where((t) => t.id.isIn(attachmentRows.map((row) => row.id)))).get();
+        if (collisions.isNotEmpty) {
+          throw const FormatException('Attachment identity already exists');
+        }
+      }
     } catch (_) {
       throw const InvalidCampaignFileException('Invalid attachments.');
     }
     final attachmentService = attachmentRows.isEmpty
         ? null
         : await _attachments?.call();
-    if (attachmentService != null) {
-      for (final row in attachmentRows) {
-        await attachmentService.writeBytes(row, attachmentBytes[row]!);
-      }
-    }
+    final writtenAttachments = <db.AttachmentRow>[];
     try {
+      if (attachmentService != null) {
+        // Check the whole batch before writing, including unregistered files.
+        for (final row in attachmentRows) {
+          if (await attachmentService.fileOf(row).exists()) {
+            throw const InvalidCampaignFileException(
+              'Attachment file already exists.',
+            );
+          }
+        }
+        for (final row in attachmentRows) {
+          await attachmentService.writeBytes(
+            row,
+            attachmentBytes[row]!,
+            replaceExisting: false,
+          );
+          writtenAttachments.add(row);
+        }
+      }
       await _db.transaction(() async {
         await _db
             .into(_db.campaigns)
@@ -423,19 +672,6 @@ class CampaignPortabilityService {
                     .toCompanion(false),
               );
         }
-        for (final row in _rows(data, 'canvasNodes')) {
-          await _db
-              .into(_db.canvasNodes)
-              .insert(
-                db.CanvasNode.fromJson({
-                  'kind': row['entityType'] != null ? 'entity' : 'sticky',
-                  'title': '',
-                  'width': 160.0,
-                  'height': 0.0,
-                  ...row,
-                }).toCompanion(false),
-              );
-        }
         for (final row in _rows(data, 'fearHistory')) {
           await _db
               .into(_db.fearHistory)
@@ -451,6 +687,7 @@ class CampaignPortabilityService {
               .into(_db.entityLinks)
               .insert(db.EntityLink.fromJson(row).toCompanion(false));
         }
+        final importedInstanceIds = <String>{};
         for (final row in _rows(data, 'encounterAdversaries')) {
           var companion = db.EncounterAdversary.fromJson(
             row,
@@ -466,16 +703,80 @@ class CampaignPortabilityService {
             }
             companion = companion.copyWith(adversaryId: Value(templateId));
           }
+          final template =
+              await (_db.select(_db.adversaries)
+                    ..where((t) => t.id.equals(companion.adversaryId.value)))
+                  .getSingle();
+          if (template.campaignId != null &&
+              template.campaignId != campaignId) {
+            throw const InvalidCampaignFileException(
+              'Foreign adversary template.',
+            );
+          }
           await _db.into(_db.encounterAdversaries).insert(companion);
+          importedInstanceIds.add(companion.id.value);
+        }
+        for (final row in boardRows) {
+          await _db.into(_db.canvasBoards).insert(row.toCompanion(false));
+        }
+        await EncounterBoardRepositoryDrift(_db).ensureStoryBoard(campaignId);
+        for (final row in minionGroupRows) {
+          await _db
+              .into(_db.encounterMinionGroups)
+              .insert(row.toCompanion(false));
+        }
+        for (final row in minionMemberRows) {
+          // A builtin absent on this installation already makes its instance
+          // unresolvable; keep the group/placement, omit only its missing member.
+          if (importedInstanceIds.contains(row.instanceId)) {
+            await _db
+                .into(_db.encounterMinionMembers)
+                .insert(row.toCompanion(false));
+          }
+        }
+        for (final row in budgetDraftRows) {
+          await _db
+              .into(_db.encounterBudgetDrafts)
+              .insert(row.toCompanion(false));
+        }
+        final canvasRepository = CanvasRepositoryDrift(_db);
+        for (final row in canvasRows) {
+          await canvasRepository.validateNode(
+            canvas.CanvasNode(
+              id: row.id,
+              campaignId: row.campaignId,
+              boardId: row.boardId,
+              locked: row.locked,
+              collapsed: row.collapsed,
+              entityType: row.entityType,
+              entityId: row.entityId,
+              stickyText: row.stickyText,
+              x: row.x,
+              y: row.y,
+              kind: canvas.CanvasNodeKind.values.byName(row.kind),
+              title: row.title,
+              width: row.width,
+              height: row.height,
+            ),
+          );
+          await _db.into(_db.canvasNodes).insert(row.toCompanion(false));
         }
         if (attachmentService != null) {
           for (final row in attachmentRows) {
+            // Legacy imports may skip an instance whose builtin template is
+            // unavailable here. Its image follows that same missing-owner
+            // policy instead of becoming a dangling attachment.
+            if (row.ownerType == EntityTypes.encounterAdversary &&
+                !importedInstanceIds.contains(row.ownerId)) {
+              await attachmentService.deleteFiles([row]);
+              continue;
+            }
             await _db.into(_db.attachments).insert(row.toCompanion(false));
           }
         }
       });
     } catch (_) {
-      await attachmentService?.deleteFiles(attachmentRows);
+      await attachmentService?.deleteFiles(writtenAttachments);
       rethrow;
     }
 
@@ -489,6 +790,71 @@ class CampaignPortabilityService {
     final list = data[key] as List?;
     if (list == null) return const [];
     return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+  }
+
+  /// An import can attach only to records owned by this archive's campaign,
+  /// never to an unrelated record already present on the receiving device.
+  /// New-format missing owners are rejected; genuine old-format orphans and
+  /// valid rows with missing image files are skipped above. Global SRD entries are not
+  /// campaign-owned records in the backup and cannot receive imported images.
+  Map<String, Set<String>> _attachmentOwnerIds(
+    Map<String, dynamic> data,
+    String campaignId,
+    List<Map<String, dynamic>> worldRows,
+    List<db.CanvasNode> canvasRows,
+  ) {
+    Set<String> ownedRows(String key) => {
+      for (final row in _rows(data, key))
+        if (row['campaignId'] == campaignId) row['id'] as String,
+    };
+    final encounters = ownedRows('encounters');
+    return {
+      EntityTypes.campaign: {campaignId},
+      EntityTypes.session: ownedRows('sessions'),
+      EntityTypes.character: ownedRows('characters'),
+      EntityTypes.note: ownedRows('notes'),
+      EntityTypes.encounter: encounters,
+      EntityTypes.adversary: ownedRows('adversaries'),
+      EntityTypes.environment: ownedRows('environments'),
+      EntityTypes.countdown: ownedRows('countdowns'),
+      EntityTypes.map: ownedRows('maps'),
+      EntityTypes.canvasNode: {for (final row in canvasRows) row.id},
+      EntityTypes.encounterAdversary: {
+        for (final row in _rows(data, 'encounterAdversaries'))
+          if (encounters.contains(row['encounterId'])) row['id'] as String,
+      },
+      for (final kind in WorldEntryKind.values)
+        (kind == WorldEntryKind.place ? EntityTypes.location : kind.name): {
+          for (final row in worldRows)
+            if (row['campaignId'] == campaignId && row['kind'] == kind.name)
+              row['id'] as String,
+        },
+    };
+  }
+
+  Future<bool> _attachmentOwnerIdExists(String id) async {
+    const tables = [
+      'campaigns',
+      'sessions',
+      'characters',
+      'notes',
+      'world_entries',
+      'encounters',
+      'encounter_adversaries',
+      'adversaries',
+      'environments',
+      'countdowns',
+      'campaign_maps',
+      'canvas_nodes',
+      'srd_reference_entries',
+    ];
+    final rows = await _db
+        .customSelect(
+          '${tables.map((table) => 'SELECT 1 FROM $table WHERE id = ?').join(' UNION ALL ')} LIMIT 1',
+          variables: [for (final _ in tables) Variable.withString(id)],
+        )
+        .get();
+    return rows.isNotEmpty;
   }
 
   /// Resolves a builtin adversary's id by name on this install. Builtin rows

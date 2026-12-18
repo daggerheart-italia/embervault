@@ -15,3 +15,9 @@ final canvasNodesProvider = StreamProvider.family<List<CanvasNode>, String>((
 ) {
   return ref.watch(canvasRepositoryProvider).watchAllForCampaign(campaignId);
 });
+
+final boardCanvasNodesProvider = StreamProvider.autoDispose
+    .family<List<CanvasNode>, String>(
+      (ref, boardId) =>
+          ref.watch(canvasRepositoryProvider).watchForBoard(boardId),
+    );

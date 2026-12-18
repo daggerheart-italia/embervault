@@ -1461,4 +1461,337 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fearTrendLabel => 'Fear trend';
+
+  @override
+  String get encounterBoardTitle => 'Encounter board';
+
+  @override
+  String get encounterBoardActionFailed =>
+      'Could not complete the action. Try again.';
+
+  @override
+  String get encounterBoardArrange => 'Arrange cards';
+
+  @override
+  String get encounterBoardDrag => 'Move card using its handle';
+
+  @override
+  String get encounterBoardResize => 'Resize card';
+
+  @override
+  String get encounterBoardRoster => 'Participants';
+
+  @override
+  String get encounterBoardCanvas => 'Board';
+
+  @override
+  String get encounterBoardPlaceAll => 'Place unplaced participants';
+
+  @override
+  String get encounterBoardPlace => 'Place on board';
+
+  @override
+  String get encounterBoardPlaced => 'Placed on board';
+
+  @override
+  String get encounterBoardCardActions => 'Card actions';
+
+  @override
+  String get encounterBoardExpand => 'Expand card';
+
+  @override
+  String get encounterBoardCollapse => 'Collapse card';
+
+  @override
+  String get encounterBoardLock => 'Lock position';
+
+  @override
+  String get encounterBoardUnlock => 'Unlock position';
+
+  @override
+  String get encounterBoardRemovePlacement => 'Remove from board';
+
+  @override
+  String get encounterBoardRemoveInstance => 'Remove from encounter';
+
+  @override
+  String get encounterBoardRemoveInstanceConfirm =>
+      'Remove this adversary instance from the encounter?';
+
+  @override
+  String get encounterBoardDamage => 'Damage';
+
+  @override
+  String get encounterBoardExperience => 'Experience';
+
+  @override
+  String get encounterBoardMinions => 'Minion group';
+
+  @override
+  String get encounterBoardDetails => 'Full stat block';
+
+  @override
+  String get encounterBoardInitialComposition => 'Initial composition';
+
+  @override
+  String encounterBoardDamageReminder(String bonus) {
+    return 'Damage bonus: $bonus on all adversaries; the GM applies it.';
+  }
+
+  @override
+  String get encounterBoardAllRoles => 'All roles';
+
+  @override
+  String get encounterBoardAllTiers => 'All tiers';
+
+  @override
+  String get encounterBoardAllSources => 'All sources';
+
+  @override
+  String encounterBoardMemberCount(int count) {
+    return '$count independent members';
+  }
+
+  @override
+  String encounterBoardBudgetSummary(int spent, int budget) {
+    return '$spent/$budget BP';
+  }
+
+  @override
+  String get encounterBoardTemplateInUse =>
+      'This adversary is used by an encounter. Remove its encounter instances before deleting the template.';
+
+  @override
+  String get encounterBoardTemplateWarning =>
+      'Template edits update mechanics shown by existing encounters. Their current HP and Stress remain unchanged.';
+
+  @override
+  String get encounterBoardTemplateEditWarning =>
+      'Template changes also update mechanics in existing encounters. Current HP, Stress and conditions are preserved.';
+
+  @override
+  String get builderTitle => 'Encounter builder';
+
+  @override
+  String get builderCatalog => 'Adversary catalog';
+
+  @override
+  String get builderDeck => 'Selected adversaries';
+
+  @override
+  String get builderSearch => 'Search names and descriptions';
+
+  @override
+  String get builderAllRoles => 'All roles';
+
+  @override
+  String get builderAllTiers => 'All tiers';
+
+  @override
+  String get builderAllSources => 'All sources';
+
+  @override
+  String get builderName => 'Encounter name';
+
+  @override
+  String get builderPcCount => 'Participating PCs';
+
+  @override
+  String get builderTier => 'Encounter tier';
+
+  @override
+  String get builderEnvironment => 'Environment (optional)';
+
+  @override
+  String get builderNoEnvironment => 'No environment';
+
+  @override
+  String get builderNormal => 'Normal';
+
+  @override
+  String get builderEasier => 'Easier / shorter (−1)';
+
+  @override
+  String get builderHarder => 'Harder / longer (+2)';
+
+  @override
+  String get builderDifficulty => 'Difficulty';
+
+  @override
+  String get builderDamage => 'All-adversary damage boost';
+
+  @override
+  String get builderNoDamage => 'No damage boost';
+
+  @override
+  String get builderDamageD4 => '+1d4 damage (−2 BP)';
+
+  @override
+  String get builderDamage2 => '+2 damage (−2 BP)';
+
+  @override
+  String get builderDamageHelp =>
+      'Records GM intent. Apply the bonus when rolling damage.';
+
+  @override
+  String get builderAdd => 'Add selection';
+
+  @override
+  String get builderPreview => 'Preview';
+
+  @override
+  String get builderQuantity => 'Quantity';
+
+  @override
+  String get builderCustomName => 'Custom instance / group name';
+
+  @override
+  String get builderRole => 'Battle Points role';
+
+  @override
+  String get builderUnknown => 'Unknown — resolve cost';
+
+  @override
+  String get builderManualCost => 'Manual unit / party-sized group cost';
+
+  @override
+  String get builderCostReason => 'Reason for manual cost';
+
+  @override
+  String get builderManualAdjustment => 'Manual budget adjustment (signed)';
+
+  @override
+  String get builderAdjustmentReason => 'Reason for budget adjustment';
+
+  @override
+  String get builderManualHelp =>
+      'Enter an explanation before entering a manual value. Clear the value to restore standard pricing.';
+
+  @override
+  String get builderSummary => 'Battle Points summary';
+
+  @override
+  String get builderBase => 'Base budget: 3 × PCs + 2';
+
+  @override
+  String get builderBudget => 'Adjusted budget';
+
+  @override
+  String get builderSpent => 'Spent';
+
+  @override
+  String get builderRemaining => 'Remaining';
+
+  @override
+  String get builderIncomplete =>
+      'Incomplete: resolve unknown costs before creating an encounter.';
+
+  @override
+  String get builderEmpty =>
+      'Add adversaries from the catalog. Each selection is a separate group.';
+
+  @override
+  String get builderTierAdvice =>
+      'Tier mismatch: SRD 2.0 p. 93 recommends explicit stat adjustments for other tiers. Review stat blocks; no automatic scaling is applied.';
+
+  @override
+  String get builderMinionHelp =>
+      'Minions cost one BP per party-sized group, rounded up per selection.';
+
+  @override
+  String get builderCreate => 'Create encounter board';
+
+  @override
+  String get builderOverTitle => 'Create above budget?';
+
+  @override
+  String get builderOverBody =>
+      'This encounter spends more Battle Points than its adjusted budget. Confirm this deliberate GM choice.';
+
+  @override
+  String get builderConfirm => 'Create above budget';
+
+  @override
+  String get builderCancel => 'Cancel';
+
+  @override
+  String get builderRemove => 'Remove selection';
+
+  @override
+  String get builderSaved => 'Draft saved';
+
+  @override
+  String get builderSaving => 'Saving draft…';
+
+  @override
+  String get builderError =>
+      'Could not save or create this encounter. Check the draft and catalog selections, then retry.';
+
+  @override
+  String get builderRetry => 'Retry';
+
+  @override
+  String get builderDraftError =>
+      'This draft is missing, belongs to another campaign, or cannot be read.';
+
+  @override
+  String get builderResume => 'Resume draft';
+
+  @override
+  String get builderNew => 'Build with Battle Points';
+
+  @override
+  String get builderSoloAdjustment => 'Two or more Solos';
+
+  @override
+  String get builderLowerAdjustment => 'At least one lower-tier adversary';
+
+  @override
+  String get builderHeavyAdjustment => 'No Bruisers, Hordes, Leaders or Solos';
+
+  @override
+  String get builderManualLabel => 'Manual adjustment';
+
+  @override
+  String get builderSourceRole => 'Original source role';
+
+  @override
+  String get builderSource => 'Source';
+
+  @override
+  String get builderNoResults => 'No matching adversaries';
+
+  @override
+  String get builderInvalid =>
+      'Enter a whole number within the supported range.';
+
+  @override
+  String get builderRoleMinion => 'Minion';
+
+  @override
+  String get builderRoleSocial => 'Social';
+
+  @override
+  String get builderRoleSupport => 'Support';
+
+  @override
+  String get builderRoleHorde => 'Horde';
+
+  @override
+  String get builderRoleRanged => 'Ranged';
+
+  @override
+  String get builderRoleSkulk => 'Skulk';
+
+  @override
+  String get builderRoleStandard => 'Standard';
+
+  @override
+  String get builderRoleLeader => 'Leader';
+
+  @override
+  String get builderRoleBruiser => 'Bruiser';
+
+  @override
+  String get builderRoleSolo => 'Solo';
 }

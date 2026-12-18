@@ -11,6 +11,15 @@ import '../../world/domain/world_entry.dart';
 const attachmentExtensions = {'png', 'jpg', 'jpeg', 'webp', 'gif'};
 const attachmentMaxBytes = 10 * 1024 * 1024;
 
+/// Attachment IDs are filenames, not paths. UUIDs and legacy simple IDs work
+/// on every supported platform; separators, drive names and device names do not.
+bool isValidAttachmentId(String id) =>
+    RegExp(r'^[A-Za-z0-9_-]{1,200}$').hasMatch(id) &&
+    !RegExp(
+      r'^(con|prn|aux|nul|com[1-9]|lpt[1-9])$',
+      caseSensitive: false,
+    ).hasMatch(id);
+
 class InvalidAttachmentException implements Exception {
   const InvalidAttachmentException(this.message);
   final String message;
@@ -26,8 +35,20 @@ class AttachmentService {
   final AppDatabase _db;
   final Directory _root;
 
-  File fileOf(AttachmentRow row) =>
-      File(p.join(_root.path, '${row.id}.${row.extension}'));
+  File fileOf(AttachmentRow row) {
+    if (!isValidAttachmentId(row.id) ||
+        !attachmentExtensions.contains(row.extension)) {
+      throw const InvalidAttachmentException(
+        'Invalid managed attachment name.',
+      );
+    }
+    final root = p.normalize(p.absolute(_root.path));
+    final target = p.normalize(p.join(root, '${row.id}.${row.extension}'));
+    if (!p.isWithin(root, target)) {
+      throw const InvalidAttachmentException('Attachment is outside storage.');
+    }
+    return File(target);
+  }
 
   Future<Uint8List?> readBytes(AttachmentRow row) async {
     final f = fileOf(row);
@@ -35,9 +56,26 @@ class AttachmentService {
   }
 
   /// Writes [bytes] for an already-validated row (used by campaign import).
-  Future<void> writeBytes(AttachmentRow row, Uint8List bytes) async {
+  Future<void> writeBytes(
+    AttachmentRow row,
+    Uint8List bytes, {
+    bool replaceExisting = true,
+  }) async {
+    final file = fileOf(row);
     await _root.create(recursive: true);
-    await fileOf(row).writeAsBytes(bytes, flush: true);
+    if (replaceExisting) {
+      await file.writeAsBytes(bytes, flush: true);
+      return;
+    }
+    // create(exclusive: true) also closes the race between import preflight
+    // and writing. A failed import must never overwrite an existing image.
+    await file.create(exclusive: true);
+    try {
+      await file.writeAsBytes(bytes, flush: true);
+    } catch (_) {
+      if (await file.exists()) await file.delete();
+      rethrow;
+    }
   }
 
   Future<void> deleteFiles(Iterable<AttachmentRow> rows) async {

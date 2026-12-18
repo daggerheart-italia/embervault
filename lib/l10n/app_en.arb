@@ -1,40 +1,66 @@
 {
   "@@locale": "en",
-
   "cancel": "Cancel",
   "save": "Save",
   "create": "Create",
   "edit": "Edit",
   "delete": "Delete",
-
   "campaignsNavLabel": "Campaigns",
   "libraryNavLabel": "Library",
   "settingsNavLabel": "Settings",
-
   "campaignsTitle": "Campaigns",
   "newCampaignTooltip": "New campaign",
   "failedToLoadCampaigns": "Failed to load campaigns: {error}",
-  "@failedToLoadCampaigns": {"placeholders": {"error": {"type": "String"}}},
+  "@failedToLoadCampaigns": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "noCampaignsYetTitle": "No campaigns yet",
   "noCampaignsYetSubtitle": "Create your first campaign to get started",
   "deleteCampaignTitle": "Delete campaign?",
   "deleteCampaignContent": "This permanently deletes \"{name}\" and everything in it (sessions, notes, and any other campaign data). This cannot be undone.",
-  "@deleteCampaignContent": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteCampaignContent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "activeBadge": "Active",
   "noDescription": "No description",
   "sessionCount": "{count, plural, one{{count} session} other{{count} sessions}}",
-  "@sessionCount": {"placeholders": {"count": {"type": "int"}}},
+  "@sessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "updatedOn": "Updated {date}",
-  "@updatedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@updatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "editCampaignTitle": "Edit campaign",
   "newCampaignTitle": "New campaign",
   "editCampaignTooltip": "Edit campaign",
   "nameLabel": "Name",
   "nameRequired": "Name is required",
   "descriptionLabel": "Description",
-
   "failedToLoadCampaign": "Failed to load campaign: {error}",
-  "@failedToLoadCampaign": {"placeholders": {"error": {"type": "String"}}},
+  "@failedToLoadCampaign": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "campaignNoLongerExists": "This campaign no longer exists.",
   "noDescriptionYet": "No description yet.",
   "overviewTitle": "Overview",
@@ -48,18 +74,34 @@
   "deleteWorldEntryTitle": "Delete entry?",
   "loadingEllipsis": "Loading…",
   "noteCount": "{count, plural, one{{count} note} other{{count} notes}}",
-  "@noteCount": {"placeholders": {"count": {"type": "int"}}},
-
+  "@noteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "notesTitle": "Notes",
   "newNoteTooltip": "New note",
   "searchNotesHint": "Search notes",
   "failedToLoadNotes": "Failed to load notes: {error}",
-  "@failedToLoadNotes": {"placeholders": {"error": {"type": "String"}}},
+  "@failedToLoadNotes": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "noNotesYet": "No notes yet — create one to get started.",
   "noNotesMatch": "No notes match \"{query}\".",
-  "@noNotesMatch": {"placeholders": {"query": {"type": "String"}}},
+  "@noNotesMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "untitledNote": "Untitled note",
-
   "pinTooltip": "Pin",
   "unpinTooltip": "Unpin",
   "favoriteTooltip": "Favorite",
@@ -72,12 +114,17 @@
   "deleteNoteContent": "It moves to the trash and is deleted for good after 30 days.",
   "noteNoLongerExists": "This note no longer exists.",
   "failedToLoadNote": "Failed to load note: {error}",
-  "@failedToLoadNote": {"placeholders": {"error": {"type": "String"}}},
+  "@failedToLoadNote": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "linkedFromTitle": "Linked from",
   "nothingHereYet": "Nothing here yet.",
   "addTagAction": "Add tag",
   "tagNameHint": "Tag name",
-
   "settingsTitle": "Settings",
   "windowSectionTitle": "Window",
   "windowNotSupported": "Window management is only available on desktop.",
@@ -89,18 +136,22 @@
   "presetLarge": "Large",
   "presetUltrawide": "Ultrawide",
   "presetCustom": "Custom",
-
   "languageSectionTitle": "Language",
   "languageSettingSubtitle": "Choose the app's display language.",
   "chooseLanguageTitle": "Choose your language",
   "chooseLanguageSubtitle": "You can change this later from Settings.",
-
   "charactersTitle": "Characters",
   "newCharacterTooltip": "New character",
   "newCharacterTitle": "New character",
   "editCharacterTitle": "Edit character",
   "failedToLoadCharacters": "Failed to load characters: {error}",
-  "@failedToLoadCharacters": {"placeholders": {"error": {"type": "String"}}},
+  "@failedToLoadCharacters": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "noCharactersYet": "No characters yet.",
   "classLabel": "Class",
   "levelLabel": "Level",
@@ -112,20 +163,45 @@
   "stressLabel": "Stress",
   "armorLabel": "Armor",
   "levelLine": "Level {level}",
-  "@levelLine": {"placeholders": {"level": {"type": "int"}}},
+  "@levelLine": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "classAndLevelLine": "{className} · Level {level}",
-  "@classAndLevelLine": {"placeholders": {"className": {"type": "String"}, "level": {"type": "int"}}},
+  "@classAndLevelLine": {
+    "placeholders": {
+      "className": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "deleteCharacterTitle": "Delete character?",
   "deleteCharacterContent": "This permanently deletes \"{name}\". This cannot be undone.",
-  "@deleteCharacterContent": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteCharacterContent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "characterCount": "{count, plural, one{{count} character} other{{count} characters}}",
-  "@characterCount": {"placeholders": {"count": {"type": "int"}}},
-
+  "@characterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "fearTitle": "Fear",
   "resetAction": "Reset",
   "completeAction": "Complete",
   "reopenAction": "Reopen",
-
   "newCountdownTitle": "New countdown",
   "newCountdownTooltip": "New countdown",
   "countdownTypeLabel": "Type",
@@ -135,30 +211,45 @@
   "countdownMaxInvalid": "Must be at least 1",
   "countdownsTitle": "Countdowns",
   "noCountdownsYet": "No countdowns yet.",
-
   "sessionCardTitle": "Session",
   "noActiveSession": "No active session",
   "sessionInProgress": "Session {number} in progress",
-  "@sessionInProgress": {"placeholders": {"number": {"type": "int"}}},
+  "@sessionInProgress": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "startSessionAction": "Start session",
   "resumeSessionAction": "Resume session",
   "sessionAppBarTitle": "Session {number}",
-  "@sessionAppBarTitle": {"placeholders": {"number": {"type": "int"}}},
+  "@sessionAppBarTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "endSessionAction": "End session",
   "endSessionTitle": "End this session?",
   "endSessionContent": "You can save the scratchpad as a permanent note, or discard it.",
   "endSessionWithoutSaving": "Discard",
   "endSessionSaveAsNote": "Save as note",
   "sessionRecapNoteTitle": "Session {number} recap",
-  "@sessionRecapNoteTitle": {"placeholders": {"number": {"type": "int"}}},
+  "@sessionRecapNoteTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "sessionScratchpadTitle": "Session notes",
   "sessionScratchpadHint": "Quick notes for this session — you'll be offered to save these as a permanent note when you end the session.",
-
   "libraryTitle": "Library",
   "adversariesTabLabel": "Adversaries",
   "environmentsTabLabel": "Environments",
   "aboutTabLabel": "About",
-
   "roleLabel": "Role",
   "tierLabel": "Tier",
   "typeLabel": "Type",
@@ -168,25 +259,46 @@
   "motivesAndTacticsLabel": "Motives & Tactics",
   "impulsesLabel": "Impulses",
   "potentialAdversariesLabel": "Potential adversaries",
-
   "newAdversaryTooltip": "New adversary",
   "newAdversaryTitle": "New adversary",
   "editAdversaryTitle": "Edit adversary",
   "searchAdversariesHint": "Search adversaries",
   "noAdversariesFound": "No adversaries found.",
   "tierLine": "Tier {tier}",
-  "@tierLine": {"placeholders": {"tier": {"type": "int"}}},
+  "@tierLine": {
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      }
+    }
+  },
   "tierAndRoleLine": "Tier {tier} · {role}",
-  "@tierAndRoleLine": {"placeholders": {"tier": {"type": "int"}, "role": {"type": "String"}}},
-
+  "@tierAndRoleLine": {
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "newEnvironmentTooltip": "New environment",
   "newEnvironmentTitle": "New environment",
   "editEnvironmentTitle": "Edit environment",
   "searchEnvironmentsHint": "Search environments",
   "noEnvironmentsFound": "No environments found.",
   "tierAndTypeLine": "Tier {tier} · {type}",
-  "@tierAndTypeLine": {"placeholders": {"tier": {"type": "int"}, "type": {"type": "String"}}},
-
+  "@tierAndTypeLine": {
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
   "searchReferenceHint": "Search reference",
   "noReferenceResults": "No results.",
   "categoryClass": "Classes",
@@ -201,10 +313,8 @@
   "categoryConsumable": "Consumables",
   "categoryTransformation": "Transformations",
   "categoryMotherboardAugment": "Motherboard Augments",
-
   "aboutSrdTitle": "Daggerheart SRD",
   "aboutSrdBody": "The Adversaries, Environments and Reference content in this Library come from the Daggerheart System Reference Document, used under license — see the attribution below. Content you create yourself (homebrew) is marked separately and is never overwritten by app updates.",
-
   "fieldCharacterDescription": "Character description",
   "fieldClothes": "Clothes",
   "fieldEyes": "Eyes",
@@ -242,13 +352,18 @@
   "fieldEffect": "Effect",
   "fieldMaterials": "Materials",
   "fieldActions": "Actions",
-
   "encountersTitle": "Encounters",
   "newEncounterTooltip": "New encounter",
   "newEncounterTitle": "New encounter",
   "noEncountersYet": "No encounters yet.",
   "encounterCount": "{count, plural, one{{count} encounter} other{{count} encounters}}",
-  "@encounterCount": {"placeholders": {"count": {"type": "int"}}},
+  "@encounterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "encounterStatusPrepared": "Prepared",
   "encounterStatusActive": "Active",
   "encounterStatusCompleted": "Completed",
@@ -270,7 +385,6 @@
   "duplicateAction": "Duplicate",
   "removeAction": "Remove",
   "defeatedLabel": "Defeated",
-
   "commandPaletteTooltip": "Command palette",
   "commandPaletteHint": "Search or type a command...",
   "commandGoToCampaigns": "Go to Campaigns",
@@ -278,7 +392,6 @@
   "commandGoToSettings": "Go to Settings",
   "commandToggleFullscreen": "Toggle fullscreen",
   "noCommandResults": "No matches.",
-
   "shortcutsSectionTitle": "Shortcuts",
   "shortcutCommandPaletteLabel": "Open command palette",
   "shortcutToggleFullscreenLabel": "Toggle fullscreen",
@@ -286,15 +399,19 @@
   "recordShortcutTitle": "Press a key combination",
   "pressKeysHint": "Press the new key combination now, or Cancel to keep the current one.",
   "shortcutConflict": "That combination is already used by another shortcut.",
-
   "graphViewTitle": "Knowledge Graph",
   "localGraphTitle": "Local Graph",
   "showFullGraphAction": "Show full graph",
   "noGraphDataYet": "No connections yet — link some entities to see them here.",
   "viewInGraphAction": "View in graph",
   "linkCount": "{count, plural, one{{count} connection} other{{count} connections}}",
-  "@linkCount": {"placeholders": {"count": {"type": "int"}}},
-
+  "@linkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "storyCanvasTitle": "Story Canvas",
   "addStickyNoteAction": "Add sticky note",
   "addEntityToCanvasAction": "Add entity",
@@ -302,8 +419,13 @@
   "removeFromCanvasAction": "Remove from canvas",
   "stickyNoteHint": "Write a note...",
   "canvasNodeCount": "{count, plural, one{{count} item} other{{count} items}}",
-  "@canvasNodeCount": {"placeholders": {"count": {"type": "int"}}},
-
+  "@canvasNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "linksSectionTitle": "Links",
   "addLinkAction": "Add link",
   "linkToEntityTitle": "Link to...",
@@ -312,18 +434,28 @@
   "noOutgoingLinks": "No outgoing links.",
   "noBacklinksYet": "Nothing links here yet.",
   "removeLinkTooltip": "Remove link",
-
   "exportCampaignAction": "Export campaign...",
   "exportCampaignSuccess": "Campaign exported.",
   "exportCampaignFailed": "Couldn't export the campaign — check the logs.",
   "importCampaignTooltip": "Import campaign...",
   "importCampaignSuccess": "Imported \"{name}\".",
-  "@importCampaignSuccess": {"placeholders": {"name": {"type": "String"}}},
+  "@importCampaignSuccess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "importCampaignAlreadyExists": "\"{name}\" is already imported.",
-  "@importCampaignAlreadyExists": {"placeholders": {"name": {"type": "String"}}},
+  "@importCampaignAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "importCampaignInvalidFile": "That doesn't look like a valid .dhcampaign file.",
   "importCampaignUnsupportedFormat": "This campaign file was exported by a newer version of Embervault.",
-
   "backupsSectionTitle": "Backups",
   "backupNowAction": "Back up now",
   "backupCreated": "Backup created.",
@@ -336,32 +468,46 @@
   "restoreStagedTitle": "Restart required",
   "restoreStagedContent": "Close and reopen Embervault to finish restoring this backup.",
   "closeAppAction": "Close app now",
-
   "syncSectionTitle": "Sync",
   "syncLocalOnlyExplanation": "Embervault stores everything on this device only. Cloud sync and a Player View for other devices are planned for a future update — see ADR-007.",
   "syncStatusLocalOnly": "Local only",
   "syncStatusConnected": "Connected",
   "syncStatusSyncing": "Syncing...",
   "syncStatusError": "Sync error",
-
   "playerViewTitle": "Player View",
   "playerViewEntryTitle": "Player View",
-
   "dataSectionTitle": "Data",
   "refreshSrdContentAction": "Refresh SRD content",
   "refreshSrdContentSubtitle": "Re-reads the bundled SRD files from disk — use this after editing a translation file, without waiting for an app update. Never affects your own homebrew content.",
   "srdContentRefreshed": "SRD content refreshed.",
   "srdContentRefreshFailed": "Couldn't refresh SRD content — check the logs.",
-
   "srdCleanupTitle": "Clean up duplicate SRD entries",
   "srdCleanupSubtitle": "Found {count} duplicate SRD entries left over from an older version of the app. Cleaning up re-points their references (encounters, canvas, tags) to the correct entry and removes the duplicates. Your homebrew content is never touched.",
-  "@srdCleanupSubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "@srdCleanupSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "srdCleanupAction": "Clean up duplicates",
   "srdCleanupConfirmTitle": "Clean up duplicate SRD entries?",
   "srdCleanupConfirmMessage": "This will remove {count} duplicate SRD entries. References in encounters, the canvas, and tags are migrated automatically. Your homebrew content is not affected.",
-  "@srdCleanupConfirmMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@srdCleanupConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "srdCleanupDone": "Removed {count} duplicate SRD entries.",
-  "@srdCleanupDone": {"placeholders": {"count": {"type": "int"}}},
+  "@srdCleanupDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "decreaseValue": "Decrease value",
   "increaseValue": "Increase value",
   "workspaceTitle": "Workspace",
@@ -382,7 +528,13 @@
   "workspaceRootFolder": "Unfiled",
   "workspaceMoveSelection": "Move selected",
   "workspaceSelectedCount": "{count} selected",
-  "@workspaceSelectedCount": {"placeholders": {"count": {"type": "int"}}},
+  "@workspaceSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workspaceResizePane": "Resize panes",
   "workspaceNoResults": "No cards match this search.",
   "workspaceRecent": "Recent",
@@ -412,7 +564,13 @@
   "worldMoveUp": "Move up",
   "worldMoveDown": "Move down",
   "worldDeleteField": "Delete {name}?",
-  "@worldDeleteField": {"placeholders": {"name": {"type": "String"}}},
+  "@worldDeleteField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "peekOpen": "Open card",
   "peekPreview": "Card preview",
   "appearanceTitle": "Appearance",
@@ -440,7 +598,13 @@
   "pinIcon": "Icon",
   "mapHint": "Long-press (or right-click) the map to add a pin.",
   "mapPinsCount": "{count, plural, =0{No pins} one{1 pin} other{{count} pins}}",
-  "@mapPinsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@mapPinsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "openCard": "Open card",
   "undoAction": "Undo",
   "redoAction": "Redo",
@@ -460,12 +624,24 @@
   "trashTitle": "Trash",
   "trashEmpty": "The trash is empty.",
   "trashDaysLeft": "{count, plural, =0{Deleted today} one{1 day left} other{{count} days left}}",
-  "@trashDaysLeft": {"placeholders": {"count": {"type": "int"}}},
+  "@trashDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "restoreFromTrash": "Restore",
   "deleteForever": "Delete forever",
   "deleteForeverTitle": "Delete forever?",
   "deleteForeverContent": "\"{title}\" will be removed permanently, with its links and history.",
-  "@deleteForeverContent": {"placeholders": {"title": {"type": "String"}}},
+  "@deleteForeverContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "historyTitle": "History",
   "historyEmpty": "No earlier versions yet.",
   "historyRestore": "Restore this version",
@@ -497,5 +673,133 @@
   "tourSpaceBody": "Pin places on maps, lay out the story on a timeline, and switch off the tools you do not use in Settings > Tools.",
   "tourSafetyTitle": "Your data stays safe",
   "tourSafetyBody": "Deleted items go to the trash for 30 days, notes keep a history, and exports can leave out GM-only content.",
-  "fearTrendLabel": "Fear trend"
+  "fearTrendLabel": "Fear trend",
+  "encounterBoardTitle": "Encounter board",
+  "encounterBoardActionFailed": "Could not complete the action. Try again.",
+  "encounterBoardArrange": "Arrange cards",
+  "encounterBoardDrag": "Move card using its handle",
+  "encounterBoardResize": "Resize card",
+  "encounterBoardRoster": "Participants",
+  "encounterBoardCanvas": "Board",
+  "encounterBoardPlaceAll": "Place unplaced participants",
+  "encounterBoardPlace": "Place on board",
+  "encounterBoardPlaced": "Placed on board",
+  "encounterBoardCardActions": "Card actions",
+  "encounterBoardExpand": "Expand card",
+  "encounterBoardCollapse": "Collapse card",
+  "encounterBoardLock": "Lock position",
+  "encounterBoardUnlock": "Unlock position",
+  "encounterBoardRemovePlacement": "Remove from board",
+  "encounterBoardRemoveInstance": "Remove from encounter",
+  "encounterBoardRemoveInstanceConfirm": "Remove this adversary instance from the encounter?",
+  "encounterBoardDamage": "Damage",
+  "encounterBoardExperience": "Experience",
+  "encounterBoardMinions": "Minion group",
+  "encounterBoardDetails": "Full stat block",
+  "encounterBoardInitialComposition": "Initial composition",
+  "encounterBoardDamageReminder": "Damage bonus: {bonus} on all adversaries; the GM applies it.",
+  "@encounterBoardDamageReminder": {
+    "placeholders": {
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterBoardAllRoles": "All roles",
+  "encounterBoardAllTiers": "All tiers",
+  "encounterBoardAllSources": "All sources",
+  "encounterBoardMemberCount": "{count} independent members",
+  "@encounterBoardMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterBoardBudgetSummary": "{spent}/{budget} BP",
+  "@encounterBoardBudgetSummary": {
+    "placeholders": {
+      "spent": {
+        "type": "int"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  },
+  "encounterBoardTemplateInUse": "This adversary is used by an encounter. Remove its encounter instances before deleting the template.",
+  "encounterBoardTemplateWarning": "Template edits update mechanics shown by existing encounters. Their current HP and Stress remain unchanged.",
+  "encounterBoardTemplateEditWarning": "Template changes also update mechanics in existing encounters. Current HP, Stress and conditions are preserved.",
+  "builderTitle": "Encounter builder",
+  "builderCatalog": "Adversary catalog",
+  "builderDeck": "Selected adversaries",
+  "builderSearch": "Search names and descriptions",
+  "builderAllRoles": "All roles",
+  "builderAllTiers": "All tiers",
+  "builderAllSources": "All sources",
+  "builderName": "Encounter name",
+  "builderPcCount": "Participating PCs",
+  "builderTier": "Encounter tier",
+  "builderEnvironment": "Environment (optional)",
+  "builderNoEnvironment": "No environment",
+  "builderNormal": "Normal",
+  "builderEasier": "Easier / shorter (−1)",
+  "builderHarder": "Harder / longer (+2)",
+  "builderDifficulty": "Difficulty",
+  "builderDamage": "All-adversary damage boost",
+  "builderNoDamage": "No damage boost",
+  "builderDamageD4": "+1d4 damage (−2 BP)",
+  "builderDamage2": "+2 damage (−2 BP)",
+  "builderDamageHelp": "Records GM intent. Apply the bonus when rolling damage.",
+  "builderAdd": "Add selection",
+  "builderPreview": "Preview",
+  "builderQuantity": "Quantity",
+  "builderCustomName": "Custom instance / group name",
+  "builderRole": "Battle Points role",
+  "builderUnknown": "Unknown — resolve cost",
+  "builderManualCost": "Manual unit / party-sized group cost",
+  "builderCostReason": "Reason for manual cost",
+  "builderManualAdjustment": "Manual budget adjustment (signed)",
+  "builderAdjustmentReason": "Reason for budget adjustment",
+  "builderManualHelp": "Enter an explanation before entering a manual value. Clear the value to restore standard pricing.",
+  "builderSummary": "Battle Points summary",
+  "builderBase": "Base budget: 3 × PCs + 2",
+  "builderBudget": "Adjusted budget",
+  "builderSpent": "Spent",
+  "builderRemaining": "Remaining",
+  "builderIncomplete": "Incomplete: resolve unknown costs before creating an encounter.",
+  "builderEmpty": "Add adversaries from the catalog. Each selection is a separate group.",
+  "builderTierAdvice": "Tier mismatch: SRD 2.0 p. 93 recommends explicit stat adjustments for other tiers. Review stat blocks; no automatic scaling is applied.",
+  "builderMinionHelp": "Minions cost one BP per party-sized group, rounded up per selection.",
+  "builderCreate": "Create encounter board",
+  "builderOverTitle": "Create above budget?",
+  "builderOverBody": "This encounter spends more Battle Points than its adjusted budget. Confirm this deliberate GM choice.",
+  "builderConfirm": "Create above budget",
+  "builderCancel": "Cancel",
+  "builderRemove": "Remove selection",
+  "builderSaved": "Draft saved",
+  "builderSaving": "Saving draft…",
+  "builderError": "Could not save or create this encounter. Check the draft and catalog selections, then retry.",
+  "builderRetry": "Retry",
+  "builderDraftError": "This draft is missing, belongs to another campaign, or cannot be read.",
+  "builderResume": "Resume draft",
+  "builderNew": "Build with Battle Points",
+  "builderSoloAdjustment": "Two or more Solos",
+  "builderLowerAdjustment": "At least one lower-tier adversary",
+  "builderHeavyAdjustment": "No Bruisers, Hordes, Leaders or Solos",
+  "builderManualLabel": "Manual adjustment",
+  "builderSourceRole": "Original source role",
+  "builderSource": "Source",
+  "builderNoResults": "No matching adversaries",
+  "builderInvalid": "Enter a whole number within the supported range.",
+  "builderRoleMinion": "Minion",
+  "builderRoleSocial": "Social",
+  "builderRoleSupport": "Support",
+  "builderRoleHorde": "Horde",
+  "builderRoleRanged": "Ranged",
+  "builderRoleSkulk": "Skulk",
+  "builderRoleStandard": "Standard",
+  "builderRoleLeader": "Leader",
+  "builderRoleBruiser": "Bruiser",
+  "builderRoleSolo": "Solo"
 }

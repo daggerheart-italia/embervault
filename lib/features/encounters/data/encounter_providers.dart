@@ -34,3 +34,20 @@ final encounterAdversariesProvider =
           .watch(encounterRepositoryProvider)
           .watchAdversaries(encounterId, locale: locale);
     });
+
+/// A board card subscribes to one instance from the shared encounter query.
+/// Value equality on the view suppresses unrelated roster/stat notifications.
+/// Key: (encounter ID, encounter-adversary instance ID).
+final encounterAdversaryProvider = Provider.autoDispose
+    .family<AsyncValue<EncounterAdversaryView?>, (String, String)>((ref, key) {
+      return ref.watch(
+        encounterAdversariesProvider(key.$1).select(
+          (value) => value.whenData((instances) {
+            for (final instance in instances) {
+              if (instance.id == key.$2) return instance;
+            }
+            return null;
+          }),
+        ),
+      );
+    });

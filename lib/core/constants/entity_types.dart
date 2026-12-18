@@ -26,6 +26,7 @@ class EntityTypes {
   /// Conditions ("Poisoned", "Restrained") tag the instance, not the
   /// template.
   static const String encounterAdversary = 'encounterAdversary';
+  static const String encounterMinionGroup = 'encounterMinionGroup';
 
   static const List<String> all = [
     campaign,
@@ -43,5 +44,6 @@ class EntityTypes {
     map,
     canvasNode,
     encounterAdversary,
+    encounterMinionGroup,
   ];
 }

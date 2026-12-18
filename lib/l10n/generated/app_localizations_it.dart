@@ -1464,4 +1464,340 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fearTrendLabel => 'Andamento della Paura';
+
+  @override
+  String get encounterBoardTitle => 'Lavagna incontri';
+
+  @override
+  String get encounterBoardActionFailed =>
+      'Impossibile completare l’azione. Riprova.';
+
+  @override
+  String get encounterBoardArrange => 'Disponi le schede';
+
+  @override
+  String get encounterBoardDrag => 'Sposta la scheda dalla maniglia';
+
+  @override
+  String get encounterBoardResize => 'Ridimensiona la scheda';
+
+  @override
+  String get encounterBoardRoster => 'Partecipanti';
+
+  @override
+  String get encounterBoardCanvas => 'Lavagna';
+
+  @override
+  String get encounterBoardPlaceAll => 'Posiziona i partecipanti mancanti';
+
+  @override
+  String get encounterBoardPlace => 'Posiziona sulla lavagna';
+
+  @override
+  String get encounterBoardPlaced => 'Posizionato sulla lavagna';
+
+  @override
+  String get encounterBoardCardActions => 'Azioni della scheda';
+
+  @override
+  String get encounterBoardExpand => 'Espandi scheda';
+
+  @override
+  String get encounterBoardCollapse => 'Comprimi scheda';
+
+  @override
+  String get encounterBoardLock => 'Blocca posizione';
+
+  @override
+  String get encounterBoardUnlock => 'Sblocca posizione';
+
+  @override
+  String get encounterBoardRemovePlacement => 'Rimuovi dalla lavagna';
+
+  @override
+  String get encounterBoardRemoveInstance => 'Rimuovi dall’incontro';
+
+  @override
+  String get encounterBoardRemoveInstanceConfirm =>
+      'Rimuovere questa istanza di avversario dall’incontro?';
+
+  @override
+  String get encounterBoardDamage => 'Danni';
+
+  @override
+  String get encounterBoardExperience => 'Esperienze';
+
+  @override
+  String get encounterBoardMinions => 'Gruppo di servitori';
+
+  @override
+  String get encounterBoardDetails => 'Scheda completa';
+
+  @override
+  String get encounterBoardInitialComposition => 'Composizione iniziale';
+
+  @override
+  String encounterBoardDamageReminder(String bonus) {
+    return 'Bonus ai danni: $bonus per tutti gli avversari; applicazione manuale del GM.';
+  }
+
+  @override
+  String get encounterBoardAllRoles => 'Tutti i ruoli';
+
+  @override
+  String get encounterBoardAllTiers => 'Tutti i ranghi';
+
+  @override
+  String get encounterBoardAllSources => 'Tutte le fonti';
+
+  @override
+  String encounterBoardMemberCount(int count) {
+    return '$count membri indipendenti';
+  }
+
+  @override
+  String encounterBoardBudgetSummary(int spent, int budget) {
+    return '$spent/$budget PB';
+  }
+
+  @override
+  String get encounterBoardTemplateInUse =>
+      'Questo avversario è usato in un incontro. Rimuovi le sue istanze dagli incontri prima di eliminare il modello.';
+
+  @override
+  String get encounterBoardTemplateWarning =>
+      'Le modifiche al modello aggiornano la meccanica mostrata negli incontri esistenti. PF e Stress correnti vengono conservati.';
+
+  @override
+  String get encounterBoardTemplateEditWarning =>
+      'Le modifiche al modello aggiornano anche le meccaniche negli incontri esistenti. PF attuali, Stress e condizioni vengono mantenuti.';
+
+  @override
+  String get builderTitle => 'Compositore di incontri';
+
+  @override
+  String get builderCatalog => 'Catalogo avversari';
+
+  @override
+  String get builderDeck => 'Avversari selezionati';
+
+  @override
+  String get builderSearch => 'Cerca nomi e descrizioni';
+
+  @override
+  String get builderAllRoles => 'Tutti i ruoli';
+
+  @override
+  String get builderAllTiers => 'Tutti i ranghi';
+
+  @override
+  String get builderAllSources => 'Tutte le fonti';
+
+  @override
+  String get builderName => 'Nome dell\'incontro';
+
+  @override
+  String get builderPcCount => 'PG partecipanti';
+
+  @override
+  String get builderTier => 'Rango dell\'incontro';
+
+  @override
+  String get builderEnvironment => 'Ambiente (facoltativo)';
+
+  @override
+  String get builderNoEnvironment => 'Nessun ambiente';
+
+  @override
+  String get builderNormal => 'Normale';
+
+  @override
+  String get builderEasier => 'Più facile / breve (−1)';
+
+  @override
+  String get builderHarder => 'Più difficile / lungo (+2)';
+
+  @override
+  String get builderDifficulty => 'Difficoltà';
+
+  @override
+  String get builderDamage => 'Bonus ai danni di tutti gli avversari';
+
+  @override
+  String get builderNoDamage => 'Nessun bonus ai danni';
+
+  @override
+  String get builderDamageD4 => '+1d4 danni (−2 PB)';
+
+  @override
+  String get builderDamage2 => '+2 danni (−2 PB)';
+
+  @override
+  String get builderDamageHelp =>
+      'Registra la scelta del GM. Applica il bonus quando tiri i danni.';
+
+  @override
+  String get builderAdd => 'Aggiungi selezione';
+
+  @override
+  String get builderPreview => 'Anteprima';
+
+  @override
+  String get builderQuantity => 'Quantità';
+
+  @override
+  String get builderCustomName => 'Nome personalizzato dell\'istanza / gruppo';
+
+  @override
+  String get builderRole => 'Ruolo per i Punti Battaglia';
+
+  @override
+  String get builderUnknown => 'Sconosciuto — definisci il costo';
+
+  @override
+  String get builderManualCost => 'Costo manuale per unità / gruppo pari ai PG';
+
+  @override
+  String get builderCostReason => 'Motivo del costo manuale';
+
+  @override
+  String get builderManualAdjustment =>
+      'Modifica manuale al budget (con segno)';
+
+  @override
+  String get builderAdjustmentReason => 'Motivo della modifica al budget';
+
+  @override
+  String get builderManualHelp =>
+      'Inserisci una spiegazione prima del valore manuale. Cancella il valore per ripristinare il costo standard.';
+
+  @override
+  String get builderSummary => 'Riepilogo Punti Battaglia';
+
+  @override
+  String get builderBase => 'Budget base: 3 × PG + 2';
+
+  @override
+  String get builderBudget => 'Budget modificato';
+
+  @override
+  String get builderSpent => 'Spesi';
+
+  @override
+  String get builderRemaining => 'Rimanenti';
+
+  @override
+  String get builderIncomplete =>
+      'Incompleto: definisci i costi sconosciuti prima di creare l\'incontro.';
+
+  @override
+  String get builderEmpty =>
+      'Aggiungi avversari dal catalogo. Ogni selezione è un gruppo separato.';
+
+  @override
+  String get builderTierAdvice =>
+      'Ranghi diversi: il SRD 2.0 p. 93 raccomanda modifiche esplicite alle statistiche. Controlla le schede; non viene applicata alcuna modifica automatica.';
+
+  @override
+  String get builderMinionHelp =>
+      'Gli scagnozzi costano un PB per gruppo pari ai PG, arrotondato per eccesso per selezione.';
+
+  @override
+  String get builderCreate => 'Crea la plancia dell\'incontro';
+
+  @override
+  String get builderOverTitle => 'Creare oltre il budget?';
+
+  @override
+  String get builderOverBody =>
+      'Questo incontro spende più Punti Battaglia del budget modificato. Conferma questa scelta deliberata del GM.';
+
+  @override
+  String get builderConfirm => 'Crea oltre il budget';
+
+  @override
+  String get builderCancel => 'Annulla';
+
+  @override
+  String get builderRemove => 'Rimuovi selezione';
+
+  @override
+  String get builderSaved => 'Bozza salvata';
+
+  @override
+  String get builderSaving => 'Salvataggio bozza…';
+
+  @override
+  String get builderError =>
+      'Impossibile salvare o creare l\'incontro. Controlla la bozza e gli avversari selezionati, poi riprova.';
+
+  @override
+  String get builderRetry => 'Riprova';
+
+  @override
+  String get builderDraftError =>
+      'La bozza è assente, appartiene a un\'altra campagna o non è leggibile.';
+
+  @override
+  String get builderResume => 'Riprendi bozza';
+
+  @override
+  String get builderNew => 'Componi con i Punti Battaglia';
+
+  @override
+  String get builderSoloAdjustment => 'Due o più Solitari';
+
+  @override
+  String get builderLowerAdjustment =>
+      'Almeno un avversario di rango inferiore';
+
+  @override
+  String get builderHeavyAdjustment =>
+      'Nessun Bruto, Orda, Condottiero o Solitario';
+
+  @override
+  String get builderManualLabel => 'Modifica manuale';
+
+  @override
+  String get builderSourceRole => 'Ruolo originale nella fonte';
+
+  @override
+  String get builderSource => 'Fonte';
+
+  @override
+  String get builderNoResults => 'Nessun avversario corrispondente';
+
+  @override
+  String get builderInvalid =>
+      'Inserisci un numero intero nell\'intervallo consentito.';
+
+  @override
+  String get builderRoleMinion => 'Scagnozzo';
+
+  @override
+  String get builderRoleSocial => 'Controparte';
+
+  @override
+  String get builderRoleSupport => 'Supporto';
+
+  @override
+  String get builderRoleHorde => 'Orda';
+
+  @override
+  String get builderRoleRanged => 'Tiratore';
+
+  @override
+  String get builderRoleSkulk => 'Sicario';
+
+  @override
+  String get builderRoleStandard => 'Avversario base';
+
+  @override
+  String get builderRoleLeader => 'Condottiero';
+
+  @override
+  String get builderRoleBruiser => 'Bruto';
+
+  @override
+  String get builderRoleSolo => 'Solitario';
 }

@@ -2,6 +2,14 @@
 
 # Changelog
 
+## 1.0.5 — in sviluppo
+
+- Prevista lavagna incontri: layout per incontro, schede avversario operative,
+  servitori tracciati indipendentemente e assistente Battle Points basato sull'SRD.
+- Regole verificate su pagina 72 dell'SRD 1.0 e pagine 93–94 dell'SRD 2.0;
+  implementazione e verifica del rilascio sono in corso. La sezione non dichiara
+  una versione già distribuita.
+
 ## 1.0.4 — redesign R0–R10
 
 - Nuovo design system con temi chiaro e scuro (impostazione sistema/chiaro/

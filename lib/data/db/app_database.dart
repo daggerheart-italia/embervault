@@ -9,6 +9,7 @@ import 'tables/revisions_table.dart';
 import 'tables/timeline_table.dart';
 import 'tables/campaigns_table.dart';
 import 'tables/canvas_nodes_table.dart';
+import 'tables/canvas_boards_table.dart';
 import 'tables/characters_table.dart';
 import 'tables/countdowns_table.dart';
 import 'tables/encounter_adversaries_table.dart';
@@ -50,6 +51,10 @@ part 'app_database.g.dart';
     Encounters,
     EncounterAdversaries,
     CanvasNodes,
+    CanvasBoards,
+    EncounterMinionGroups,
+    EncounterMinionMembers,
+    EncounterBudgetDrafts,
     WorldEntries,
     Attachments,
     CampaignMaps,
@@ -63,13 +68,14 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (Migrator m) async {
       await m.createAll();
       await SearchIndex.install(this);
+      await _installBoardIndexes();
     },
     onUpgrade: (Migrator m, int from, int to) async {
       if (from < 2) {
@@ -191,6 +197,34 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(revisions);
       }
       if (from < 14) await _addGmOnlyColumns(m);
+      if (from < 15) {
+        await m.createTable(canvasBoards);
+        await m.createTable(encounterMinionGroups);
+        await m.createTable(encounterMinionMembers);
+        await m.createTable(encounterBudgetDrafts);
+        final columns = {
+          for (final row in await customSelect(
+            'PRAGMA table_info(canvas_nodes)',
+          ).get())
+            row.read<String>('name'),
+        };
+        if (!columns.contains('board_id')) {
+          await m.addColumn(canvasNodes, canvasNodes.boardId);
+        }
+        if (!columns.contains('locked')) {
+          await m.addColumn(canvasNodes, canvasNodes.locked);
+        }
+        if (!columns.contains('collapsed')) {
+          await m.addColumn(canvasNodes, canvasNodes.collapsed);
+        }
+        await customStatement(
+          "INSERT INTO canvas_boards (id,campaign_id,title) SELECT 'story:' || id,id,'' FROM campaigns",
+        );
+        await customStatement(
+          "UPDATE canvas_nodes SET board_id = 'story:' || campaign_id WHERE board_id IS NULL",
+        );
+        await _installBoardIndexes();
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -198,6 +232,20 @@ class AppDatabase extends _$AppDatabase {
       await Trash.purgeExpired(this);
     },
   );
+
+  Future<void> _installBoardIndexes() async {
+    await customStatement(
+      'CREATE UNIQUE INDEX IF NOT EXISTS canvas_boards_story ON canvas_boards(campaign_id) WHERE encounter_id IS NULL',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS canvas_nodes_board ON canvas_nodes(board_id)',
+    );
+    // Historical Story Canvas files may contain duplicate placements; retain
+    // every node/attachment rather than deleting user content during upgrade.
+    await customStatement(
+      "CREATE UNIQUE INDEX IF NOT EXISTS canvas_nodes_board_target ON canvas_nodes(board_id,entity_type,entity_id) WHERE board_id NOT LIKE 'story:%' AND entity_type IS NOT NULL AND entity_id IS NOT NULL",
+    );
+  }
 
   /// Adds `deleted_at` (notes, world entries) and `parent_id` (notes) where the
   /// table exists without them; safe to call repeatedly in a chained upgrade.

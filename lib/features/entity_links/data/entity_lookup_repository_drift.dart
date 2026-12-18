@@ -24,6 +24,28 @@ class EntityLookupRepositoryDrift {
       'SELECT r.name, r.campaign_id, r.description, NULL AS thumbnail FROM encounters r WHERE r.id = ?',
       {_db.encounters},
     ),
+    'encounterAdversary' => _LookupSource(
+      '''SELECT coalesce(nullif(a.custom_name, ''), t.name, r.name) AS name,
+      e.campaign_id, coalesce(t.description, r.description) AS description,
+      NULL AS thumbnail FROM encounter_adversaries a
+      JOIN encounters e ON e.id = a.encounter_id
+      JOIN adversaries r ON r.id = a.adversary_id
+      LEFT JOIN adversary_translations t ON t.adversary_id = r.id AND t.locale = ?
+      WHERE a.id = ?''',
+      {
+        _db.encounterAdversaries,
+        _db.encounters,
+        _db.adversaries,
+        _db.adversaryTranslations,
+      },
+      localized: true,
+    ),
+    'encounterMinionGroup' => _LookupSource(
+      '''SELECT g.title AS name, e.campaign_id, '' AS description,
+      NULL AS thumbnail FROM encounter_minion_groups g
+      JOIN encounters e ON e.id = g.encounter_id WHERE g.id = ?''',
+      {_db.encounterMinionGroups, _db.encounters},
+    ),
     'npc' || 'location' || 'faction' => _LookupSource(
       "SELECT r.name, r.campaign_id, r.description, NULL AS thumbnail FROM world_entries r WHERE r.id = ? AND r.deleted_at IS NULL AND r.kind = '${type == 'location' ? 'place' : type}'",
       {_db.worldEntries},

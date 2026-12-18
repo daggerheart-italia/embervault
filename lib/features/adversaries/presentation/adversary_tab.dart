@@ -6,6 +6,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../data/adversary_providers.dart';
 import '../domain/adversary.dart';
+import '../domain/adversary_in_use_exception.dart';
 import 'adversary_form_dialog.dart';
 
 class AdversaryTab extends ConsumerStatefulWidget {
@@ -104,15 +105,13 @@ class AdversaryLibraryCard extends ConsumerWidget {
               ContextMenuAction(
                 label: l10n.edit,
                 icon: Icons.edit_outlined,
-                onSelected: () =>
-                    showAdversaryFormDialog(context, adversary: adversary),
+                onSelected: () => _edit(context),
               ),
               ContextMenuAction(
                 label: l10n.delete,
                 icon: Icons.delete_outline,
                 isDestructive: true,
-                onSelected: () =>
-                    ref.read(adversaryRepositoryProvider).delete(adversary.id),
+                onSelected: () => _delete(context, ref),
               ),
             ],
       child: AppCard(
@@ -147,8 +146,7 @@ class AdversaryLibraryCard extends ConsumerWidget {
               ? IconButton(
                   icon: const Icon(Icons.edit_outlined),
                   tooltip: l10n.edit,
-                  onPressed: () =>
-                      showAdversaryFormDialog(context, adversary: adversary),
+                  onPressed: () => _edit(context),
                 )
               : const Icon(Icons.menu_book_outlined),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -201,6 +199,45 @@ class AdversaryLibraryCard extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _edit(BuildContext context) async {
+    final l = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.edit),
+        content: Text(l.encounterBoardTemplateEditWarning),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l.doneAction),
+          ),
+        ],
+      ),
+    );
+    if (context.mounted) {
+      await showAdversaryFormDialog(context, adversary: adversary);
+    }
+  }
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context)!;
+    try {
+      await ref.read(adversaryRepositoryProvider).delete(adversary.id);
+    } on AdversaryInUseException {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.encounterBoardTemplateInUse)));
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.encounterBoardActionFailed)));
+      }
+    }
   }
 
   Widget _stat(String label, String value) {

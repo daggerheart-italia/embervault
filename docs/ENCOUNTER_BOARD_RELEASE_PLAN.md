@@ -2,8 +2,11 @@
 
 # Encounter Board — implementation and release plan
 
-Date: 2026-12-15. Status: proposal, not implemented or release-approved.
+Date: 2026-12-15. Updated: 2026-12-16. Status: implementation started; release verification pending.
 Code baseline reviewed: `75e8f74`, app 1.0.4+4, database schema v14, campaign backup format v8.
+Target release set by the user: **1.0.5+5**. The baseline above is historical.
+Phase 0 rules and deletion policy are recorded in [the verified rules contract](ENCOUNTER_BOARD_RULES.md)
+and [ADR-018](decisions/ADR-018-encounter-board-and-battle-points.md).
 
 ## Primary goal
 
@@ -291,8 +294,8 @@ Phases 3–5; stable release only after feedback and performance gates pass.
 Use a feature flag for staged exposure. Ship migration backups and a recovery
 guide, EN/IT onboarding/help, README, ARCHITECTURE, CHANGELOG and updated
 milestone/validation records. Confirm data/source attribution and licensing.
-Choose the release number from the current release branch; this plan does not
-reserve 2.0 or claim that all earlier redesign work is accepted.
+The user selected release 1.0.5+5. This plan does not reserve 2.0 or claim that
+all earlier redesign work is accepted.
 
 **References:** [release roadmap](../ROADMAP.md),
 [third-party notices](../THIRD_PARTY_NOTICES.md),
@@ -327,8 +330,9 @@ the adversary workflow is proven; they are not silently included in this MVP.
 
 ## Planning validation
 
-This document is based on visual evidence and source inspection. No application
-code, schema, release version or production data was changed for this task.
-Feature tests, benchmarks and packaging described here are **future release
-requirements**, not results obtained by writing the plan. Phase 0's authoritative
-rule verification and deletion/update policy remain explicit prerequisites.
+The original planning task used visual evidence and source inspection. On
+2026-12-16 the user authorized implementation and selected release 1.0.5+5.
+Phase 0's authoritative rule verification and protected-deletion policy are
+recorded in the linked rules contract and ADR-018. Feature tests, benchmarks
+and packaging below remain **release requirements** until their actual results
+are recorded; writing this plan does not prove that the feature has shipped.

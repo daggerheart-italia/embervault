@@ -4,11 +4,13 @@ import 'canvas_node.dart';
 
 abstract class CanvasRepository {
   Stream<List<CanvasNode>> watchAllForCampaign(String campaignId);
+  Stream<List<CanvasNode>> watchForBoard(String boardId);
 
   /// A no-op (returns the existing node) if this entity is already on the
   /// canvas — placing the same entity twice would just be clutter.
   Future<CanvasNode> addEntityNode({
     required String campaignId,
+    String? boardId,
     required String entityType,
     required String entityId,
     required double x,
@@ -17,6 +19,7 @@ abstract class CanvasRepository {
 
   Future<CanvasNode> addStickyNode({
     required String campaignId,
+    String? boardId,
     required double x,
     required double y,
   });
@@ -25,12 +28,14 @@ abstract class CanvasRepository {
   /// `canvasNode`, role `image`) using the returned id.
   Future<CanvasNode> addImageNode({
     required String campaignId,
+    String? boardId,
     required double x,
     required double y,
   });
 
   Future<CanvasNode> addGroupNode({
     required String campaignId,
+    String? boardId,
     required double x,
     required double y,
     required String title,
@@ -49,6 +54,7 @@ abstract class CanvasRepository {
   Future<void> updateTitle(String id, String title);
 
   Future<void> updateStickyText(String id, String text);
+  Future<void> updatePresentation(String id, {bool? locked, bool? collapsed});
 
   Future<void> removeNode(String id);
 }

@@ -2702,6 +2702,630 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fear trend'**
   String get fearTrendLabel;
+
+  /// No description provided for @encounterBoardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encounter board'**
+  String get encounterBoardTitle;
+
+  /// No description provided for @encounterBoardActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete the action. Try again.'**
+  String get encounterBoardActionFailed;
+
+  /// No description provided for @encounterBoardArrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange cards'**
+  String get encounterBoardArrange;
+
+  /// No description provided for @encounterBoardDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Move card using its handle'**
+  String get encounterBoardDrag;
+
+  /// No description provided for @encounterBoardResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize card'**
+  String get encounterBoardResize;
+
+  /// No description provided for @encounterBoardRoster.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get encounterBoardRoster;
+
+  /// No description provided for @encounterBoardCanvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get encounterBoardCanvas;
+
+  /// No description provided for @encounterBoardPlaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Place unplaced participants'**
+  String get encounterBoardPlaceAll;
+
+  /// No description provided for @encounterBoardPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place on board'**
+  String get encounterBoardPlace;
+
+  /// No description provided for @encounterBoardPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed on board'**
+  String get encounterBoardPlaced;
+
+  /// No description provided for @encounterBoardCardActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Card actions'**
+  String get encounterBoardCardActions;
+
+  /// No description provided for @encounterBoardExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand card'**
+  String get encounterBoardExpand;
+
+  /// No description provided for @encounterBoardCollapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse card'**
+  String get encounterBoardCollapse;
+
+  /// No description provided for @encounterBoardLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock position'**
+  String get encounterBoardLock;
+
+  /// No description provided for @encounterBoardUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock position'**
+  String get encounterBoardUnlock;
+
+  /// No description provided for @encounterBoardRemovePlacement.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from board'**
+  String get encounterBoardRemovePlacement;
+
+  /// No description provided for @encounterBoardRemoveInstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from encounter'**
+  String get encounterBoardRemoveInstance;
+
+  /// No description provided for @encounterBoardRemoveInstanceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this adversary instance from the encounter?'**
+  String get encounterBoardRemoveInstanceConfirm;
+
+  /// No description provided for @encounterBoardDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage'**
+  String get encounterBoardDamage;
+
+  /// No description provided for @encounterBoardExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get encounterBoardExperience;
+
+  /// No description provided for @encounterBoardMinions.
+  ///
+  /// In en, this message translates to:
+  /// **'Minion group'**
+  String get encounterBoardMinions;
+
+  /// No description provided for @encounterBoardDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Full stat block'**
+  String get encounterBoardDetails;
+
+  /// No description provided for @encounterBoardInitialComposition.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial composition'**
+  String get encounterBoardInitialComposition;
+
+  /// No description provided for @encounterBoardDamageReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Damage bonus: {bonus} on all adversaries; the GM applies it.'**
+  String encounterBoardDamageReminder(String bonus);
+
+  /// No description provided for @encounterBoardAllRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'All roles'**
+  String get encounterBoardAllRoles;
+
+  /// No description provided for @encounterBoardAllTiers.
+  ///
+  /// In en, this message translates to:
+  /// **'All tiers'**
+  String get encounterBoardAllTiers;
+
+  /// No description provided for @encounterBoardAllSources.
+  ///
+  /// In en, this message translates to:
+  /// **'All sources'**
+  String get encounterBoardAllSources;
+
+  /// No description provided for @encounterBoardMemberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} independent members'**
+  String encounterBoardMemberCount(int count);
+
+  /// No description provided for @encounterBoardBudgetSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent}/{budget} BP'**
+  String encounterBoardBudgetSummary(int spent, int budget);
+
+  /// No description provided for @encounterBoardTemplateInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This adversary is used by an encounter. Remove its encounter instances before deleting the template.'**
+  String get encounterBoardTemplateInUse;
+
+  /// No description provided for @encounterBoardTemplateWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Template edits update mechanics shown by existing encounters. Their current HP and Stress remain unchanged.'**
+  String get encounterBoardTemplateWarning;
+
+  /// No description provided for @encounterBoardTemplateEditWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Template changes also update mechanics in existing encounters. Current HP, Stress and conditions are preserved.'**
+  String get encounterBoardTemplateEditWarning;
+
+  /// No description provided for @builderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encounter builder'**
+  String get builderTitle;
+
+  /// No description provided for @builderCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Adversary catalog'**
+  String get builderCatalog;
+
+  /// No description provided for @builderDeck.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected adversaries'**
+  String get builderDeck;
+
+  /// No description provided for @builderSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search names and descriptions'**
+  String get builderSearch;
+
+  /// No description provided for @builderAllRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'All roles'**
+  String get builderAllRoles;
+
+  /// No description provided for @builderAllTiers.
+  ///
+  /// In en, this message translates to:
+  /// **'All tiers'**
+  String get builderAllTiers;
+
+  /// No description provided for @builderAllSources.
+  ///
+  /// In en, this message translates to:
+  /// **'All sources'**
+  String get builderAllSources;
+
+  /// No description provided for @builderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Encounter name'**
+  String get builderName;
+
+  /// No description provided for @builderPcCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Participating PCs'**
+  String get builderPcCount;
+
+  /// No description provided for @builderTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Encounter tier'**
+  String get builderTier;
+
+  /// No description provided for @builderEnvironment.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment (optional)'**
+  String get builderEnvironment;
+
+  /// No description provided for @builderNoEnvironment.
+  ///
+  /// In en, this message translates to:
+  /// **'No environment'**
+  String get builderNoEnvironment;
+
+  /// No description provided for @builderNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get builderNormal;
+
+  /// No description provided for @builderEasier.
+  ///
+  /// In en, this message translates to:
+  /// **'Easier / shorter (−1)'**
+  String get builderEasier;
+
+  /// No description provided for @builderHarder.
+  ///
+  /// In en, this message translates to:
+  /// **'Harder / longer (+2)'**
+  String get builderHarder;
+
+  /// No description provided for @builderDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get builderDifficulty;
+
+  /// No description provided for @builderDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'All-adversary damage boost'**
+  String get builderDamage;
+
+  /// No description provided for @builderNoDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'No damage boost'**
+  String get builderNoDamage;
+
+  /// No description provided for @builderDamageD4.
+  ///
+  /// In en, this message translates to:
+  /// **'+1d4 damage (−2 BP)'**
+  String get builderDamageD4;
+
+  /// No description provided for @builderDamage2.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 damage (−2 BP)'**
+  String get builderDamage2;
+
+  /// No description provided for @builderDamageHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Records GM intent. Apply the bonus when rolling damage.'**
+  String get builderDamageHelp;
+
+  /// No description provided for @builderAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add selection'**
+  String get builderAdd;
+
+  /// No description provided for @builderPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get builderPreview;
+
+  /// No description provided for @builderQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get builderQuantity;
+
+  /// No description provided for @builderCustomName.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom instance / group name'**
+  String get builderCustomName;
+
+  /// No description provided for @builderRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Battle Points role'**
+  String get builderRole;
+
+  /// No description provided for @builderUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown — resolve cost'**
+  String get builderUnknown;
+
+  /// No description provided for @builderManualCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual unit / party-sized group cost'**
+  String get builderManualCost;
+
+  /// No description provided for @builderCostReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for manual cost'**
+  String get builderCostReason;
+
+  /// No description provided for @builderManualAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual budget adjustment (signed)'**
+  String get builderManualAdjustment;
+
+  /// No description provided for @builderAdjustmentReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for budget adjustment'**
+  String get builderAdjustmentReason;
+
+  /// No description provided for @builderManualHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an explanation before entering a manual value. Clear the value to restore standard pricing.'**
+  String get builderManualHelp;
+
+  /// No description provided for @builderSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Battle Points summary'**
+  String get builderSummary;
+
+  /// No description provided for @builderBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Base budget: 3 × PCs + 2'**
+  String get builderBase;
+
+  /// No description provided for @builderBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted budget'**
+  String get builderBudget;
+
+  /// No description provided for @builderSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get builderSpent;
+
+  /// No description provided for @builderRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get builderRemaining;
+
+  /// No description provided for @builderIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete: resolve unknown costs before creating an encounter.'**
+  String get builderIncomplete;
+
+  /// No description provided for @builderEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add adversaries from the catalog. Each selection is a separate group.'**
+  String get builderEmpty;
+
+  /// No description provided for @builderTierAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tier mismatch: SRD 2.0 p. 93 recommends explicit stat adjustments for other tiers. Review stat blocks; no automatic scaling is applied.'**
+  String get builderTierAdvice;
+
+  /// No description provided for @builderMinionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Minions cost one BP per party-sized group, rounded up per selection.'**
+  String get builderMinionHelp;
+
+  /// No description provided for @builderCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create encounter board'**
+  String get builderCreate;
+
+  /// No description provided for @builderOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create above budget?'**
+  String get builderOverTitle;
+
+  /// No description provided for @builderOverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This encounter spends more Battle Points than its adjusted budget. Confirm this deliberate GM choice.'**
+  String get builderOverBody;
+
+  /// No description provided for @builderConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Create above budget'**
+  String get builderConfirm;
+
+  /// No description provided for @builderCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get builderCancel;
+
+  /// No description provided for @builderRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove selection'**
+  String get builderRemove;
+
+  /// No description provided for @builderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get builderSaved;
+
+  /// No description provided for @builderSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving draft…'**
+  String get builderSaving;
+
+  /// No description provided for @builderError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save or create this encounter. Check the draft and catalog selections, then retry.'**
+  String get builderError;
+
+  /// No description provided for @builderRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get builderRetry;
+
+  /// No description provided for @builderDraftError.
+  ///
+  /// In en, this message translates to:
+  /// **'This draft is missing, belongs to another campaign, or cannot be read.'**
+  String get builderDraftError;
+
+  /// No description provided for @builderResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume draft'**
+  String get builderResume;
+
+  /// No description provided for @builderNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Build with Battle Points'**
+  String get builderNew;
+
+  /// No description provided for @builderSoloAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Two or more Solos'**
+  String get builderSoloAdjustment;
+
+  /// No description provided for @builderLowerAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one lower-tier adversary'**
+  String get builderLowerAdjustment;
+
+  /// No description provided for @builderHeavyAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'No Bruisers, Hordes, Leaders or Solos'**
+  String get builderHeavyAdjustment;
+
+  /// No description provided for @builderManualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual adjustment'**
+  String get builderManualLabel;
+
+  /// No description provided for @builderSourceRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Original source role'**
+  String get builderSourceRole;
+
+  /// No description provided for @builderSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get builderSource;
+
+  /// No description provided for @builderNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching adversaries'**
+  String get builderNoResults;
+
+  /// No description provided for @builderInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number within the supported range.'**
+  String get builderInvalid;
+
+  /// No description provided for @builderRoleMinion.
+  ///
+  /// In en, this message translates to:
+  /// **'Minion'**
+  String get builderRoleMinion;
+
+  /// No description provided for @builderRoleSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get builderRoleSocial;
+
+  /// No description provided for @builderRoleSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get builderRoleSupport;
+
+  /// No description provided for @builderRoleHorde.
+  ///
+  /// In en, this message translates to:
+  /// **'Horde'**
+  String get builderRoleHorde;
+
+  /// No description provided for @builderRoleRanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranged'**
+  String get builderRoleRanged;
+
+  /// No description provided for @builderRoleSkulk.
+  ///
+  /// In en, this message translates to:
+  /// **'Skulk'**
+  String get builderRoleSkulk;
+
+  /// No description provided for @builderRoleStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get builderRoleStandard;
+
+  /// No description provided for @builderRoleLeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Leader'**
+  String get builderRoleLeader;
+
+  /// No description provided for @builderRoleBruiser.
+  ///
+  /// In en, this message translates to:
+  /// **'Bruiser'**
+  String get builderRoleBruiser;
+
+  /// No description provided for @builderRoleSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo'**
+  String get builderRoleSolo;
 }
 
 class _AppLocalizationsDelegate
