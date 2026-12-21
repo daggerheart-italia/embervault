@@ -110,7 +110,7 @@ void main() {
       final search = GlobalSearchRepositoryDrift(database);
       await search.search('needle', campaignId: c.id);
       final samples = <double>[];
-      for (var i = 0; i < 7; i++) {
+      for (var i = 0; i < 21; i++) {
         final timer = Stopwatch()..start();
         final hits = await search.search('needle', campaignId: c.id);
         timer.stop();
@@ -118,22 +118,20 @@ void main() {
         samples.add(timer.elapsedMicroseconds / 1000);
       }
       samples.sort();
+      // True p95 of 21 samples: tolerates one outlier (GC, loaded machine).
+      final p95 = samples[(samples.length * 0.95).ceil() - 1];
       final report = {
         'records': 10000,
         'query': 'needle',
         'samplesMs': samples,
-        'p95Ms': samples.last,
+        'p95Ms': p95,
       };
       final file = File('build/redesign/fts-benchmark.json');
       await file.parent.create(recursive: true);
       await file.writeAsString(
         const JsonEncoder.withIndent('  ').convert(report),
       );
-      expect(
-        samples.last,
-        lessThan(100),
-        reason: 'FTS p95 on 10k records: ${samples.last} ms',
-      );
+      expect(p95, lessThan(100), reason: 'FTS p95 on 10k records: $p95 ms');
     },
   );
 }
