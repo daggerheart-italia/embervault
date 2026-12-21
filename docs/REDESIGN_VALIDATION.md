@@ -233,3 +233,12 @@ laptop has two GPUs (Intel UHD and RTX 3060), a "Balanced" power plan and other
 applications open; their effect is not verified. A decision needs many repeats
 with the median, on an idle machine with the app on the dedicated GPU, or a
 reference device. The tool supports `--dart-define=PHASE=mixed`.
+
+### Final 1.0.5 verification (Flutter 3.50.4)
+
+Date: 2026-12-22. Environment: Windows, Flutter 3.50.4 stable (upgraded from the
+3.50.3 used for the earlier measurements) with an updated `pubspec.lock` (17
+transitive packages). `flutter analyze` reports no issues; `flutter test` passes
+345 tests. The release workflow uses Flutter 3.50.4; the v1.0.5 release was
+built by CI on all platforms. The earlier performance measurements still refer to
+Flutter 3.50.3.

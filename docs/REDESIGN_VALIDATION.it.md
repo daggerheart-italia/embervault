@@ -243,3 +243,12 @@ laptop ha due GPU (Intel UHD e RTX 3060), piano energetico «Bilanciato» e altr
 applicazioni aperte; non è verificato che incidano. Per decidere servono molte
 ripetizioni con mediana, su macchina ferma e con l'app sulla GPU dedicata, o un
 dispositivo di riferimento. Lo strumento supporta `--dart-define=PHASE=mixed`.
+
+### Verifica finale 1.0.5 (Flutter 3.50.4)
+
+Data: 2026-12-22. Ambiente: Windows, Flutter 3.50.4 stable (aggiornato dalla 3.50.3
+usata per le misure precedenti) con `pubspec.lock` aggiornato (17 pacchetti
+transitivi). `flutter analyze` senza problemi; `flutter test` con 345 test
+superati. Il workflow di release usa Flutter 3.50.4; la release v1.0.5 è
+stata costruita dalla CI su tutte le piattaforme. Le misure di prestazioni
+precedenti restano riferite a Flutter 3.50.3.
