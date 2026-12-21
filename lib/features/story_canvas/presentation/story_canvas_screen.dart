@@ -34,6 +34,22 @@ const _canvasPadding = 600.0;
 const _cullMargin = 300.0;
 const _minNodeSize = Size(80, 60);
 
+/// Below this zoom, cards can drop controls that are unusable at that size.
+const canvasFarScale = 0.5;
+
+/// Tells cards whether the canvas is zoomed out. Dependents rebuild only when
+/// the value flips, not on every zoom tick.
+class CanvasZoomFar extends InheritedWidget {
+  const CanvasZoomFar({super.key, required this.far, required super.child});
+  final bool far;
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CanvasZoomFar>()?.far ?? false;
+
+  @override
+  bool updateShouldNotify(CanvasZoomFar oldWidget) => far != oldWidget.far;
+}
+
 typedef CanvasEntityBuilder =
     Widget? Function(
       BuildContext context,
@@ -195,6 +211,10 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
     return Rect.fromLTWH(p.dx, p.dy, s.width, s.height > 0 ? s.height : 110);
   }
 
+  /// Visible zoom. Not getMaxScaleOnAxis: our matrices keep z at 1, so it
+  /// would report 1 for any zoom below 1.
+  double get _zoom => _controller.value.entry(0, 0).abs();
+
   Rect _visibleScene() {
     final inverse = Matrix4.tryInvert(_controller.value);
     if (inverse == null || _viewport.isEmpty) return Rect.largest;
@@ -230,7 +250,7 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
   }
 
   void _centerOn(Offset scene) {
-    final z = _controller.value.getMaxScaleOnAxis();
+    final z = _zoom;
     _controller.value = Matrix4.identity()
       ..translateByDouble(
         _viewport.width / 2 - (scene.dx + _sceneShift.dx) * z,
@@ -248,7 +268,7 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
     return BoardViewport(
       x: center.dx,
       y: center.dy,
-      scale: _controller.value.getMaxScaleOnAxis().clamp(0.1, 3),
+      scale: _zoom.clamp(0.1, 3),
     );
   }
 
@@ -529,22 +549,25 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
       ...shown.where((n) => n.kind == CanvasNodeKind.group),
       ...shown.where((n) => n.kind != CanvasNodeKind.group),
     ];
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Positioned.fill(
-          child: CustomPaint(
-            painter: _CanvasEdgesPainter(
-              nodes: nodes,
-              links: links,
-              positionOf: (node) => _pos(node) + _sceneShift,
-              color: AppPalette.of(context).border,
-              visible: visible.shift(_sceneShift),
+    return CanvasZoomFar(
+      far: _zoom < canvasFarScale,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _CanvasEdgesPainter(
+                nodes: nodes,
+                links: links,
+                positionOf: (node) => _pos(node) + _sceneShift,
+                color: AppPalette.of(context).border,
+                visible: visible.shift(_sceneShift),
+              ),
             ),
           ),
-        ),
-        for (final node in ordered) _buildNode(context, node),
-      ],
+          for (final node in ordered) _buildNode(context, node),
+        ],
+      ),
     );
   }
 
@@ -602,7 +625,7 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
       onStart: () => _sizeOverrides[node.id] = size,
       onDelta: (delta) => setState(() {
         final old = _sizeOverrides[node.id] ?? size;
-        final change = delta / _controller.value.getMaxScaleOnAxis();
+        final change = delta / _zoom;
         _sizeOverrides[node.id] = Size(
           (old.width + change.dx).clamp(
             _boardMode && node.kind == CanvasNodeKind.entity
@@ -621,7 +644,7 @@ class _StoryCanvasScreenState extends ConsumerState<StoryCanvasScreen> {
   );
 
   void _dragUpdate(DragUpdateDetails details) => setState(() {
-    final scale = _controller.value.getMaxScaleOnAxis();
+    final scale = _zoom;
     final delta = _lastDragGlobal == null
         ? details.delta
         : details.globalPosition - _lastDragGlobal!;

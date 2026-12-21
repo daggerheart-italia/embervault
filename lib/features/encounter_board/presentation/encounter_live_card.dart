@@ -11,6 +11,8 @@ import '../../environments/data/environment_providers.dart';
 import '../../notes/presentation/entity_tags_editor.dart';
 import '../../story_canvas/data/canvas_providers.dart';
 import '../../story_canvas/domain/canvas_node.dart';
+import '../../story_canvas/presentation/story_canvas_screen.dart'
+    show CanvasZoomFar;
 import '../data/encounter_board_providers.dart';
 import '../data/encounter_board_service.dart';
 import '../domain/encounter_board.dart';
@@ -82,6 +84,29 @@ class EncounterBoardNodeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context)!;
+    if (CanvasZoomFar.of(context)) {
+      return AppCard(
+        margin: EdgeInsets.zero,
+        child: Row(
+          children: [
+            dragHandle,
+            Expanded(
+              child: node.entityType == EntityTypes.encounterAdversary
+                  ? _FarSummary(
+                      encounterId: encounterId,
+                      instanceId: node.entityId!,
+                    )
+                  : Text(
+                      node.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+            ),
+          ],
+        ),
+      );
+    }
     final repository = ref.read(canvasRepositoryProvider);
     final content = switch (node.entityType) {
       EntityTypes.encounterAdversary => SingleChildScrollView(
@@ -181,6 +206,41 @@ class EncounterBoardNodeCard extends ConsumerWidget {
           Expanded(child: content),
         ],
       ),
+    );
+  }
+}
+
+/// Name and HP/Stress only: what stays legible when the board is zoomed out.
+class _FarSummary extends ConsumerWidget {
+  const _FarSummary({required this.encounterId, required this.instanceId});
+  final String encounterId, instanceId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final instance = ref
+        .watch(encounterAdversaryProvider((encounterId, instanceId)))
+        .value;
+    if (instance == null) return Text(l.loadingEllipsis);
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          instance.copyCount > 1
+              ? '${instance.displayName} · ${instance.copyIndex}'
+              : instance.displayName,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: text.titleLarge,
+        ),
+        Text(
+          '${l.hpLabel} ${instance.currentHp}/${instance.hpMax} · '
+          '${l.stressLabel} ${instance.currentStress}/${instance.stressMax}',
+          style: text.titleMedium,
+        ),
+      ],
     );
   }
 }

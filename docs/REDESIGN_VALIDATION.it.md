@@ -167,3 +167,22 @@ delle lavagne, portabilità, servizio, compositore, schermate lavagna e builder)
 p95/p99 su desktop e dispositivo fisico, prova di build dei pacchetti, due sessioni
 complete di gestione incontri e usabilità su mobile fisico. Il rilascio resta in
 anteprima finché non sono registrati.
+
+### Prestazioni lavagna incontri su desktop
+
+Misura: `tool/encounter_board_profile.dart` in profile mode su Windows, finestra
+1280×900, input del mouse simulato, rotta già calda, tempo totale per frame.
+Dati grezzi in `build/redesign/profile-encounter-board.json`.
+
+Prima della scheda ridotta, 48 istanze, zoom indietro (3× → 0,1×): p95 66,7 ms,
+peggiore 80,1 ms, 25 frame su 42 oltre 16 ms (build p95 19,9 ms, raster p95
+22,3 ms). Pan e zoom avanti erano fluidi (p95 ≤ 10 ms).
+
+Dopo (sotto 0,5× la scheda mostra solo nome, PF e Stress), due esecuzioni:
+p95 15,6 e 13,0 ms, peggiore 28,8 e 21,1 ms, 3 e 2 frame oltre 16 ms su 54 e 56
+(build p95 6,6 e 5,7 ms, raster p95 7,1 e 5,6 ms).
+
+**Limiti:** solo desktop, due esecuzioni, 48 avversari semplici. Restano da
+misurare la fixture del piano (100 istanze, 20 schede espanse, 500 nodi misti),
+la fixture mobile fisica e l'input-to-response. La soglia 0,5× non è stata
+confrontata con alternative.

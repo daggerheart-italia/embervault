@@ -157,3 +157,22 @@ persistence, portability, service, composer, board and builder screens).
 measurements on desktop and a physical device, package build checks, two full
 encounter-management sessions and physical mobile usability. The release stays
 in preview until these are recorded.
+
+### Encounter Board desktop performance
+
+Measured with `tool/encounter_board_profile.dart` in profile mode on Windows,
+1280×900 window, synthetic mouse input, warm route, total frame time. Raw data in
+`build/redesign/profile-encounter-board.json`.
+
+Before the reduced card, 48 instances, zoom out (3× → 0.1×): p95 66.7 ms, worst
+80.1 ms, 25 of 42 frames over 16 ms (build p95 19.9 ms, raster p95 22.3 ms). Pan
+and zoom in were smooth (p95 ≤ 10 ms).
+
+After (below 0.5× the card shows only name, HP and Stress), two runs: p95 15.6
+and 13.0 ms, worst 28.8 and 21.1 ms, 3 and 2 frames over 16 ms of 54 and 56
+(build p95 6.6 and 5.7 ms, raster p95 7.1 and 5.6 ms).
+
+**Limits:** desktop only, two runs, 48 simple adversaries. Still to measure: the
+plan's fixture (100 instances, 20 expanded cards, 500 mixed nodes), the physical
+mobile fixture and input-to-response. The 0.5× threshold was not compared with
+alternatives.

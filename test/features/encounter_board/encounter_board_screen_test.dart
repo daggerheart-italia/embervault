@@ -121,6 +121,38 @@ void main() {
     );
   }
 
+  testWidgets('zoomed-out card shows a summary and restores controls', (
+    tester,
+  ) async {
+    await service.open(campaign, encounter);
+    await show(
+      tester,
+      EncounterBoardScreen(campaignId: campaign, encounterId: encounter),
+    );
+    final hp = find.byKey(ValueKey('boardHp-$instance'));
+    final controller = tester
+        .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+        .transformationController!;
+    final near = controller.value.clone();
+    expect(hp, findsOneWidget);
+
+    // Zoom out around the card so it stays in view: only the zoom level differs.
+    final focal = tester.getCenter(hp);
+    controller.value =
+        (Matrix4.translationValues(focal.dx, focal.dy, 0)
+          ..scaleByDouble(0.4, 0.4, 1, 1)
+          ..translateByDouble(-focal.dx, -focal.dy, 0, 1)) *
+        near;
+    await tester.pump();
+    expect(hp, findsNothing);
+    expect(find.textContaining('6/6'), findsOneWidget);
+
+    controller.value = near;
+    await tester.pump();
+    expect(hp, findsOneWidget);
+    await clean(tester);
+  });
+
   testWidgets(
     '375px roster opens a usable sheet and canvas toolbar scrolls without overflow',
     (tester) async {
