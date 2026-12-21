@@ -506,6 +506,16 @@ License). Architecturally:
   runs first so the copy is a complete snapshot, not missing frames still
   sitting in the WAL file. Automatic, at most once per day, on launch;
   keeps the 10 most recent.
+- **Backups include the managed images.** Images are files outside the
+  database (`attachments/` in the application support directory), so the
+  `.sqlite` copy alone would leave maps and pictures dangling. Image files
+  are immutable per id (replacing an image creates a new id), so all backups
+  share one mirror, `backups/attachments/`, where each file is copied once.
+  Every backup writes `embervault-<timestamp>.attachments.txt`, the list of
+  files it needs. Restore copies those files back into the live directory
+  (before staging the database; a file missing from the mirror is skipped,
+  not fatal); pruning deletes mirror files no remaining manifest lists.
+  Backups made before this have no manifest and restore the database only.
 - **Restoring a backup requires a restart — it's staged, not live.**
   Swapping the database file out from under an open Drift connection risks
   corruption or a stale file handle, especially on Windows (this codebase
@@ -515,9 +525,9 @@ License). Architecturally:
   *before* the database is ever opened) swaps it in and clears any stale
   `-wal`/`-shm` files from the previous session.
 - **`BackupService`'s directory resolution is injectable**
-  (`documentsDirectory` constructor param, defaulting to
-  `path_provider`'s `getApplicationDocumentsDirectory`) purely for
-  testability — see the widget-test gotcha below.
+  (`documentsDirectory` and `attachmentsDirectory` constructor params,
+  defaulting to `path_provider`'s `getApplicationDocumentsDirectory` and
+  `defaultAttachmentsDirectory()`) purely for testability — see the widget-test gotcha below.
 - **Widget-test gotcha**: any widget test that renders the Settings screen
   now needs `backupServiceProvider` overridden with a fake (see
   `test/test_utils/fake_backup_service.dart`). `BackupsSettingsCard` calls

@@ -539,6 +539,17 @@ License). Dal punto di vista architetturale:
   copia è uno snapshot completo, senza frame ancora presenti nel file WAL.
   Automatico, al massimo una volta al giorno, all'avvio; conserva i 10 più
   recenti.
+- **I backup includono le immagini gestite.** Le immagini sono file fuori dal
+  database (`attachments/` nella directory di supporto dell'applicazione),
+  quindi la sola copia `.sqlite` lascerebbe mappe e immagini senza file. I file
+  immagine sono immutabili per id (sostituire un'immagine crea un nuovo id),
+  perciò tutti i backup condividono un'unica copia, `backups/attachments/`,
+  dove ogni file viene copiato una sola volta. Ogni backup scrive
+  `embervault-<timestamp>.attachments.txt`, l'elenco dei file che gli servono.
+  Il ripristino ricopia quei file nella directory attiva (prima di predisporre
+  il database; un file mancante nella copia viene saltato, non è bloccante);
+  la pulizia elimina i file della copia che nessun elenco rimasto richiede. I
+  backup precedenti non hanno l'elenco e ripristinano solo il database.
 - **Il ripristino di un backup richiede un riavvio — è predisposto, non
   immediato.** Sostituire il file del database sotto una connessione Drift
   aperta rischia corruzione o un handle di file obsoleto, specialmente su
@@ -548,9 +559,9 @@ License). Dal punto di vista architetturale:
   `main()` *prima* che il database venga mai aperto) lo sostituisce e rimuove
   gli eventuali file `-wal`/`-shm` obsoleti della sessione precedente.
 - **La risoluzione della directory di `BackupService` è iniettabile**
-  (parametro di costruttore `documentsDirectory`, che di default usa
-  `getApplicationDocumentsDirectory` di `path_provider`) unicamente per
-  testabilità — vedi l'insidia dei widget test qui sotto.
+  (parametri di costruttore `documentsDirectory` e `attachmentsDirectory`, che
+  di default usano `getApplicationDocumentsDirectory` di `path_provider` e
+  `defaultAttachmentsDirectory()`) unicamente per testabilità — vedi l'insidia dei widget test qui sotto.
 - **Insidia dei widget test**: qualsiasi widget test che renderizza la
   schermata Impostazioni ora richiede l'override di `backupServiceProvider`
   con un fake (vedi `test/test_utils/fake_backup_service.dart`).

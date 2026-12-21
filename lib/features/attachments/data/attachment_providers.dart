@@ -1,9 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
+import '../../../core/storage/attachments_directory.dart';
 import '../../../data/db/app_database.dart';
 import '../../../data/db/database_provider.dart';
 import 'attachment_service.dart';
@@ -11,10 +8,9 @@ import 'attachment_service.dart';
 final attachmentServiceProvider = FutureProvider<AttachmentService>((
   ref,
 ) async {
-  final base = await getApplicationSupportDirectory();
   final service = AttachmentService(
     ref.watch(appDatabaseProvider),
-    Directory(p.join(base.path, 'attachments')),
+    await defaultAttachmentsDirectory(),
   );
   await service.sweepOrphans(); // once per launch
   return service;

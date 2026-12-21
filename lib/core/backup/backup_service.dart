@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../data/db/app_database.dart';
 import '../../data/db/database_provider.dart';
 import '../core_providers.dart';
+import '../storage/attachments_directory.dart';
 import '../storage/settings_store.dart';
 
 const _dbFileName = 'embervault.sqlite';
@@ -31,8 +32,11 @@ class BackupService {
     this._db,
     this._settings, {
     Future<Directory> Function()? documentsDirectory,
+    Future<Directory> Function()? attachmentsDirectory,
   }) : _documentsDirectory =
-           documentsDirectory ?? getApplicationDocumentsDirectory;
+           documentsDirectory ?? getApplicationDocumentsDirectory,
+       _attachmentsDirectory =
+           attachmentsDirectory ?? defaultAttachmentsDirectory;
 
   final AppDatabase _db;
   final SettingsStore _settings;
@@ -40,6 +44,7 @@ class BackupService {
   /// Injectable so tests can point this at a temp directory instead of
   /// going through the real `path_provider` platform channel.
   final Future<Directory> Function() _documentsDirectory;
+  final Future<Directory> Function() _attachmentsDirectory;
 
   Future<void> maybeBackupOnLaunch() async {
     final lastAtRaw = _settings.get<String>(_lastBackupSettingsKey);
@@ -63,6 +68,7 @@ class BackupService {
       p.join(backupsDir.path, 'embervault-$timestamp.sqlite'),
     );
     await dbFile.copy(backupFile.path);
+    await _mirrorAttachments(backupFile);
 
     await _settings.set(
       _lastBackupSettingsKey,
@@ -87,9 +93,16 @@ class BackupService {
     return files;
   }
 
-  Future<void> deleteBackup(File file) => file.delete();
+  Future<void> deleteBackup(File file) async {
+    await file.delete();
+    await _deleteManifest(file);
+    await _pruneMirror();
+  }
 
   Future<void> stageRestore(File backup) async {
+    // Images first and additive: a missing mirror file must not block the
+    // database restore, and putting files back is harmless if it is cancelled.
+    await _restoreAttachments(backup);
     final dir = await _documentsDirectory();
     await backup.copy(p.join(dir.path, _pendingRestoreFileName));
   }
@@ -98,6 +111,93 @@ class BackupService {
     final files = await listBackups();
     for (final file in files.skip(_maxBackups)) {
       await file.delete();
+      await _deleteManifest(file);
+    }
+    await _pruneMirror();
+  }
+
+  // Images are immutable per id (a replaced image gets a new id), so every
+  // backup shares one mirror and lists, in a manifest, the files it needs.
+  Future<Directory> _mirrorDir() async =>
+      Directory(p.join((await _backupsDir()).path, 'attachments'));
+
+  File _manifestOf(File backup) =>
+      File('${p.withoutExtension(backup.path)}.attachments.txt');
+
+  /// Manifest names come from a file the user can edit: plain file names only.
+  Future<List<String>> _readManifest(File backup) async {
+    final manifest = _manifestOf(backup);
+    if (!await manifest.exists()) return const [];
+    return [
+      for (final line in await manifest.readAsLines())
+        if (line.isNotEmpty && p.basename(line) == line && line != '..') line,
+    ];
+  }
+
+  Future<void> _deleteManifest(File backup) async {
+    final manifest = _manifestOf(backup);
+    if (await manifest.exists()) await manifest.delete();
+  }
+
+  Future<void> _mirrorAttachments(File backup) async {
+    final live = await _attachmentsDirectory();
+    final names = <String>[];
+    if (await live.exists()) {
+      final mirror = await _mirrorDir();
+      await mirror.create(recursive: true);
+      await for (final entry in live.list()) {
+        if (entry is! File) continue;
+        final name = p.basename(entry.path);
+        try {
+          await _copyIfDifferent(entry, File(p.join(mirror.path, name)));
+        } on FileSystemException {
+          if (await entry.exists()) rethrow;
+          continue; // deleted while the backup was running
+        }
+        names.add(name);
+      }
+    }
+    await _manifestOf(backup).writeAsString(names.join('\n'), flush: true);
+  }
+
+  Future<void> _restoreAttachments(File backup) async {
+    final names = await _readManifest(backup);
+    if (names.isEmpty) return;
+    final mirror = await _mirrorDir();
+    final live = await _attachmentsDirectory();
+    await live.create(recursive: true);
+    for (final name in names) {
+      final source = File(p.join(mirror.path, name));
+      if (await source.exists()) {
+        await _copyIfDifferent(source, File(p.join(live.path, name)));
+      }
+    }
+  }
+
+  Future<void> _copyIfDifferent(File source, File target) async {
+    if (!await target.exists() ||
+        await target.length() != await source.length()) {
+      await source.copy(target.path);
+    }
+  }
+
+  /// Drops mirror files no remaining backup lists. Best effort: a failure here
+  /// loses nothing and the next backup retries.
+  Future<void> _pruneMirror() async {
+    try {
+      final mirror = await _mirrorDir();
+      if (!await mirror.exists()) return;
+      final needed = <String>{};
+      for (final backup in await listBackups()) {
+        needed.addAll(await _readManifest(backup));
+      }
+      await for (final entry in mirror.list()) {
+        if (entry is File && !needed.contains(p.basename(entry.path))) {
+          await entry.delete();
+        }
+      }
+    } on FileSystemException {
+      return;
     }
   }
 

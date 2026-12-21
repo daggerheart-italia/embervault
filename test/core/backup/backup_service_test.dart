@@ -11,6 +11,7 @@ import '../../test_utils/fake_local_settings_store.dart';
 
 void main() {
   late Directory tempDir;
+  late Directory live; // stands in for the managed attachments directory
   late AppDatabase db;
   late BackupService backups;
   late FakeLocalSettingsStore settings;
@@ -20,10 +21,12 @@ void main() {
     final dbFile = File(p.join(tempDir.path, 'embervault.sqlite'));
     db = AppDatabase(NativeDatabase(dbFile));
     settings = FakeLocalSettingsStore();
+    live = Directory(p.join(tempDir.path, 'live_attachments'));
     backups = BackupService(
       db,
       settings,
       documentsDirectory: () async => tempDir,
+      attachmentsDirectory: () async => live,
     );
   });
 
@@ -119,5 +122,97 @@ void main() {
       applyPendingRestoreIfAny(documentsDirectory: () async => tempDir),
       completes,
     );
+  });
+
+  group('attachments', () {
+    Future<void> image(String name, List<int> bytes) async {
+      await live.create(recursive: true);
+      await File(p.join(live.path, name)).writeAsBytes(bytes);
+    }
+
+    Directory mirror() =>
+        Directory(p.join(tempDir.path, 'backups', 'attachments'));
+    File manifest(File backup) =>
+        File('${p.withoutExtension(backup.path)}.attachments.txt');
+    List<String> names(Directory d) =>
+        d.listSync().map((e) => p.basename(e.path)).toList()..sort();
+
+    test(
+      'backupNow mirrors images once and lists them in a manifest',
+      () async {
+        await image('a.png', [1, 2, 3]);
+        await image('b.png', [4, 5]);
+
+        final first = await backups.backupNow();
+        await Future<void>.delayed(const Duration(seconds: 1));
+        final second = await backups.backupNow();
+
+        expect(names(mirror()), ['a.png', 'b.png']);
+        expect(await manifest(first).readAsLines(), ['a.png', 'b.png']);
+        expect(await manifest(second).readAsLines(), ['a.png', 'b.png']);
+        expect(
+          await backups.listBackups(),
+          hasLength(2),
+          reason: 'manifests and the mirror are not backups',
+        );
+      },
+    );
+
+    test('stageRestore puts back an image deleted after the backup', () async {
+      await image('a.png', [1, 2, 3]);
+      final backup = await backups.backupNow();
+      await File(p.join(live.path, 'a.png')).delete();
+
+      await backups.stageRestore(backup);
+
+      expect(await File(p.join(live.path, 'a.png')).readAsBytes(), [1, 2, 3]);
+    });
+
+    test('deleteBackup drops mirror files no other backup needs', () async {
+      await image('a.png', [1]);
+      final first = await backups.backupNow();
+      await File(p.join(live.path, 'a.png')).delete();
+      await image('b.png', [2]);
+      await Future<void>.delayed(const Duration(seconds: 1));
+      await backups.backupNow();
+      expect(names(mirror()), ['a.png', 'b.png']);
+
+      await backups.deleteBackup(first);
+
+      expect(names(mirror()), ['b.png']);
+      expect(await manifest(first).exists(), isFalse);
+    });
+
+    test('a backup without a manifest restores the database only', () async {
+      await image('a.png', [1]);
+      final backup = await backups.backupNow();
+      await manifest(backup).delete();
+      await File(p.join(live.path, 'a.png')).delete();
+
+      await backups.stageRestore(backup);
+
+      expect(await File(p.join(live.path, 'a.png')).exists(), isFalse);
+      expect(
+        await File(p.join(tempDir.path, 'pending_restore.sqlite')).exists(),
+        isTrue,
+      );
+    });
+
+    test('manifest names that are not plain file names are ignored', () async {
+      await image('a.png', [1]);
+      final backup = await backups.backupNow();
+      await File(p.join(tempDir.path, 'evil.png')).writeAsBytes([9]);
+      await manifest(backup).writeAsString('../../evil.png\n..\na.png');
+      await File(p.join(live.path, 'a.png')).delete();
+
+      await backups.stageRestore(backup);
+
+      expect(names(live), ['a.png']);
+      expect(
+        await File(p.join(tempDir.parent.path, 'evil.png')).exists(),
+        isFalse,
+        reason: 'a manifest must not write outside the attachments directory',
+      );
+    });
   });
 }
