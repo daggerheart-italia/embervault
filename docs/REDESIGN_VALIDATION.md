@@ -176,3 +176,34 @@ and 13.0 ms, worst 28.8 and 21.1 ms, 3 and 2 frames over 16 ms of 54 and 56
 plan's fixture (100 instances, 20 expanded cards, 500 mixed nodes), the physical
 mobile fixture and input-to-response. The 0.5× threshold was not compared with
 alternatives.
+
+### Encounter Board: plan fixture on desktop
+
+Measured with `tool/encounter_board_profile.dart --dart-define=PLAN=true` in
+profile mode on Windows, 1280×900 window, synthetic mouse input. Fixture: 100
+instances (20 expanded, 80 collapsed) and 500 nodes (400 sticky notes and
+groups). Three 10 s phases: pan, zoom, mixed (alternating pan and zoom toward the
+extra nodes). Plan target: p95 build and raster ≤16.7 ms, each.
+
+**Before the reduced sticky/group rendering:** the mixed phase collapsed (309
+frames in 10 s, build p95 48.2 ms, raster p95 50.9 ms, worst 191.6 ms). Variants
+showed the 400 extra nodes were the cause (without them: build 4.4 ms, raster
+14.8 ms), all mounted at once when zoomed far out.
+
+**After** (below 0.5× sticky notes show static text, groups only the title), two
+runs:
+
+| Phase | frames | build p95 | raster p95 | total p95 | worst |
+|---|---|---|---|---|---|
+| pan (run 1 / 2) | 783 / 510 | 2.0 / 2.2 ms | 7.6 / 8.1 ms | 11.8 / 22.7 ms | 18.8 / 29.7 ms |
+| zoom (run 1 / 2) | 563 / 358 | 5.7 / 6.7 ms | 8.3 / 8.6 ms | 13.7 / 26.3 ms | 36.4 / 40.6 ms |
+| mixed (run 1 / 2) | 607 / 457 | 10.7 / 11.1 ms | **21.1 / 21.9 ms** | 37.0 / 50.6 ms | 82.9 / 85.3 ms |
+
+Pan and zoom meet the target for build and raster. **The mixed phase does not:**
+raster stays above 16.7 ms in both runs, so the plan target is not met. Groups
+only (400): raster p95 26.1 ms, build p95 32.9 ms.
+
+**Limits:** noisy measurements (run 2 has many more slow frames even in pan), one
+machine, identical adversaries. Not measured: dragging, input-to-response time,
+memory, physical mobile device, rebuilds of expanded cards when an enemy changes.
+The cause of the remaining raster cost is not investigated.

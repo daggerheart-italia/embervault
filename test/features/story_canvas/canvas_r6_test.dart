@@ -197,4 +197,58 @@ void main() {
     expect(built, greaterThan(0));
     expect(built, lessThan(150)); // viewport + margin, not all 500
   });
+
+  testWidgets('zoomed out, sticky notes drop their text fields', (
+    tester,
+  ) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    late String campaignId;
+    await tester.runAsync(() async {
+      campaignId = (await CampaignRepositoryDrift(db).create(name: 'C')).id;
+      final repo = CanvasRepositoryDrift(db);
+      final note = await repo.addStickyNode(
+        campaignId: campaignId,
+        x: 40,
+        y: 40,
+      );
+      await repo.updateStickyText(note.id, 'hello');
+    });
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 1));
+      await tester.runAsync(db.close);
+    });
+    await tester.binding.setSurfaceSize(const Size(1000, 700));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        child: MaterialApp(
+          localizationsDelegates: appLocalizationDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: StoryCanvasScreen(campaignId: campaignId),
+        ),
+      ),
+    );
+    for (var i = 0; i < 20; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+      if (find.byType(TextFormField).evaluate().isNotEmpty) break;
+    }
+    final controller = tester
+        .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+        .transformationController!;
+    expect(find.byType(TextFormField), findsOneWidget);
+
+    controller.value = Matrix4.diagonal3Values(0.3, 0.3, 1);
+    await tester.pump();
+    expect(find.byType(TextFormField), findsNothing);
+    expect(find.text('hello'), findsOneWidget);
+
+    controller.value = Matrix4.identity();
+    await tester.pump();
+    expect(find.byType(TextFormField), findsOneWidget);
+  });
 }

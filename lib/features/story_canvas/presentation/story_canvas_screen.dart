@@ -1017,6 +1017,20 @@ class _StickyCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    // Zoomed out: static text; hundreds of live TextFormFields are too heavy.
+    if (CanvasZoomFar.of(context)) {
+      return AppCard(
+        color: theme.colorScheme.tertiaryContainer,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Text(
+            node.stickyText,
+            overflow: TextOverflow.fade,
+            style: theme.textTheme.titleMedium,
+          ),
+        ),
+      );
+    }
     return AppCard(
       color: theme.colorScheme.tertiaryContainer,
       child: Padding(
@@ -1116,6 +1130,8 @@ class _GroupFrame extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final palette = AppPalette.of(context);
+    // Zoomed out: a static title instead of a live TextFormField.
+    final far = CanvasZoomFar.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: palette.ember.withValues(alpha: 0.06),
@@ -1126,30 +1142,37 @@ class _GroupFrame extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(12, 4, 4, 0),
         child: Align(
           alignment: Alignment.topLeft,
-          child: Row(
-            children: [
-              Expanded(
-                child: TextFormField(
-                  initialValue: node.title,
-                  style: Theme.of(context).textTheme.titleSmall,
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    isDense: true,
-                    hintText: l10n.groupDefaultTitle,
-                  ),
-                  onChanged: (v) => ref
-                      .read(canvasRepositoryProvider)
-                      .updateTitle(node.id, v),
+          child: far
+              ? Text(
+                  node.title.isEmpty ? l10n.groupDefaultTitle : node.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleLarge,
+                )
+              : Row(
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        initialValue: node.title,
+                        style: Theme.of(context).textTheme.titleSmall,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          isDense: true,
+                          hintText: l10n.groupDefaultTitle,
+                        ),
+                        onChanged: (v) => ref
+                            .read(canvasRepositoryProvider)
+                            .updateTitle(node.id, v),
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 16),
+                      tooltip: l10n.removeFromCanvasAction,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => onRemove(node),
+                    ),
+                  ],
                 ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.close, size: 16),
-                tooltip: l10n.removeFromCanvasAction,
-                visualDensity: VisualDensity.compact,
-                onPressed: () => onRemove(node),
-              ),
-            ],
-          ),
         ),
       ),
     );

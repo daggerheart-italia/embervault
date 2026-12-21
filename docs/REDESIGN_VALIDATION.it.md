@@ -186,3 +186,34 @@ p95 15,6 e 13,0 ms, peggiore 28,8 e 21,1 ms, 3 e 2 frame oltre 16 ms su 54 e 56
 misurare la fixture del piano (100 istanze, 20 schede espanse, 500 nodi misti),
 la fixture mobile fisica e l'input-to-response. La soglia 0,5× non è stata
 confrontata con alternative.
+
+### Lavagna incontri: fixture del piano su desktop
+
+Misura: `tool/encounter_board_profile.dart --dart-define=PLAN=true` in profile
+mode su Windows, finestra 1280×900, input del mouse simulato. Fixture: 100
+istanze (20 espanse, 80 compresse) e 500 nodi (400 tra note adesive e gruppi).
+Tre fasi da 10 s: pan, zoom, fase mista (pan e zoom alternati verso l'area dei
+nodi extra). Obiettivo del piano: p95 di build e raster ≤16,7 ms, ciascuno.
+
+**Prima della versione ridotta di adesive e gruppi:** la fase mista collassava
+(309 frame in 10 s, build p95 48,2 ms, raster p95 50,9 ms, peggiore 191,6 ms). Le
+varianti hanno mostrato che causa erano i 400 nodi extra (senza di essi: build
+4,4 ms, raster 14,8 ms), montati tutti insieme a zoom lontano.
+
+**Dopo** (sotto 0,5× adesive con testo statico, gruppi con solo titolo), due
+esecuzioni:
+
+| Fase | frame | build p95 | raster p95 | totale p95 | peggiore |
+|---|---|---|---|---|---|
+| pan (prova 1 / 2) | 783 / 510 | 2,0 / 2,2 ms | 7,6 / 8,1 ms | 11,8 / 22,7 ms | 18,8 / 29,7 ms |
+| zoom (prova 1 / 2) | 563 / 358 | 5,7 / 6,7 ms | 8,3 / 8,6 ms | 13,7 / 26,3 ms | 36,4 / 40,6 ms |
+| mista (prova 1 / 2) | 607 / 457 | 10,7 / 11,1 ms | **21,1 / 21,9 ms** | 37,0 / 50,6 ms | 82,9 / 85,3 ms |
+
+Pan e zoom rispettano l'obiettivo per build e raster. **La fase mista no:** il
+raster resta sopra 16,7 ms in entrambe le prove, quindi l'obiettivo del piano
+non è raggiunto. Solo gruppi (400): raster p95 26,1 ms, build p95 32,9 ms.
+
+**Limiti:** misure rumorose (la prova 2 ha molti più frame lenti anche nel pan),
+una sola macchina, avversari tutti uguali. Non misurati: trascinamento, tempo
+input-risposta, memoria, dispositivo mobile fisico, ricostruzione delle schede
+espanse alla modifica di un nemico. La causa del raster residuo non è indagata.
