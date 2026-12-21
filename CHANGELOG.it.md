@@ -2,13 +2,18 @@
 
 # Changelog
 
-## 1.0.5 — in sviluppo
+## 1.0.5 — Lavagna incontri
 
-- Prevista lavagna incontri: layout per incontro, schede avversario operative,
-  servitori tracciati indipendentemente e assistente Battle Points basato sull'SRD.
-- Regole verificate su pagina 72 dell'SRD 1.0 e pagine 93–94 dell'SRD 2.0;
-  implementazione completata e testata (343 test); restano da registrare prestazioni, pacchetti e prove su dispositivo. La sezione non dichiara
-  una versione già distribuita.
+- Lavagna incontri: una lavagna per ogni incontro con schede avversario
+  operative (PF e Stress, duplicazione), servitori tracciati indipendentemente e
+  un costruttore di incontri.
+- Assistente Battle Points basato sull'SRD (regole verificate su pagina 72
+  dell'SRD 1.0 e pagine 93–94 dell'SRD 2.0).
+- Le lavagne fanno parte dei backup (formato di backup v9, schema database v15);
+  i backup precedenti vengono importati nella lavagna predefinita. Le lavagne
+  restano private e sono escluse dagli export pubblici.
+- Story Canvas: con lo zoom lontano schede, note adesive e gruppi passano a una
+  vista più leggera, e il livello di zoom non viene più letto male sotto il 100%.
 
 ## 1.0.4 — redesign R0–R10
 

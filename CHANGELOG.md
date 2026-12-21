@@ -2,12 +2,17 @@
 
 # Changelog
 
-## 1.0.5 — under development
+## 1.0.5 — Encounter Board
 
-- Planned Encounter Board: encounter-specific layouts, live adversary cards,
-  independent minion tracking and an SRD-based Battle Points assistant.
-- Rules verified against SRD 1.0 page 72 and SRD 2.0 pages 93–94; implementation
-  implementation is complete and tested (343 tests); performance, package and device checks remain to be recorded. This section is not a shipped-release claim.
+- Encounter Board: a board per encounter with live adversary cards (HP and
+  Stress, duplication), independent minion tracking and an encounter builder.
+- Battle Points assistant based on the SRD (rules verified against SRD 1.0
+  page 72 and SRD 2.0 pages 93–94).
+- Boards are part of backups (backup format v9, database schema v15); older
+  backups import into the default board. Boards stay private and are excluded
+  from public exports.
+- Story Canvas: zoomed out, cards, sticky notes and groups switch to a lighter
+  view, and the zoom level is no longer misread below 100%.
 
 ## 1.0.4 — redesign R0–R10
 
