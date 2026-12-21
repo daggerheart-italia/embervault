@@ -207,3 +207,29 @@ only (400): raster p95 26.1 ms, build p95 32.9 ms.
 machine, identical adversaries. Not measured: dragging, input-to-response time,
 memory, physical mobile device, rebuilds of expanded cards when an enemy changes.
 The cause of the remaining raster cost is not investigated.
+
+#### Residual raster cost of the mixed phase: inconclusive investigation
+
+Goal: find why the mixed-phase raster p95 stayed above 16.7 ms. Experiment: same
+plan fixture, mixed phase only, two runs per variant in alternating order.
+Raster p95 (run 1 / run 2):
+
+| Variant | Raster p95 |
+|---|---|
+| current code | 16.7 / 8.5 ms |
+| no `Clip.antiAlias` on the reduced cards | 15.7 / 25.7 ms |
+| `RepaintBoundary` on every node | 13.0 / 41.9 ms |
+| far nodes reduced to a grey rectangle (lower bound) | 6.8 / 15.4 ms |
+
+**Outcome:** run-to-run noise on identical code (8.5 to 21.9 ms for the current
+code across the three runs overall; 6.8 to 15.4 ms even for plain grey
+rectangles) exceeds the differences between variants. No cause can be
+attributed and no fix was applied. Only shadows are ruled out (theme elevation
+is 0).
+
+**Consequence:** the earlier measurement (raster 21.1 and 21.9 ms) stands as a
+measurement, but "target not met" is not demonstrated on this machine. The
+laptop has two GPUs (Intel UHD and RTX 3060), a "Balanced" power plan and other
+applications open; their effect is not verified. A decision needs many repeats
+with the median, on an idle machine with the app on the dedicated GPU, or a
+reference device. The tool supports `--dart-define=PHASE=mixed`.

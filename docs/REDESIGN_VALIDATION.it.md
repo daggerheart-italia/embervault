@@ -217,3 +217,29 @@ non è raggiunto. Solo gruppi (400): raster p95 26,1 ms, build p95 32,9 ms.
 una sola macchina, avversari tutti uguali. Non misurati: trascinamento, tempo
 input-risposta, memoria, dispositivo mobile fisico, ricostruzione delle schede
 espanse alla modifica di un nemico. La causa del raster residuo non è indagata.
+
+#### Raster residuo della fase mista: indagine inconcludente
+
+Obiettivo: capire perché il raster p95 della fase mista restava sopra 16,7 ms.
+Esperimento: stessa fixture del piano, solo fase mista, due esecuzioni per
+variante in ordine alternato. Raster p95 (prova 1 / prova 2):
+
+| Variante | Raster p95 |
+|---|---|
+| codice attuale | 16,7 / 8,5 ms |
+| senza `Clip.antiAlias` sulle schede ridotte | 15,7 / 25,7 ms |
+| `RepaintBoundary` su ogni nodo | 13,0 / 41,9 ms |
+| nodi lontani ridotti a un rettangolo grigio (limite inferiore) | 6,8 / 15,4 ms |
+
+**Esito:** il rumore tra esecuzioni identiche (da 8,5 a 21,9 ms per il codice
+attuale nelle tre esecuzioni complessive; da 6,8 a 15,4 ms anche per i soli
+rettangoli grigi) supera le differenze tra le varianti. Nessuna causa è
+attribuibile e nessuna correzione è stata applicata. Escluse solo le ombre
+(elevazione del tema 0).
+
+**Conseguenza:** la misura precedente (raster 21,1 e 21,9 ms) resta valida come
+misura, ma «obiettivo non raggiunto» non è dimostrato su questa macchina. Il
+laptop ha due GPU (Intel UHD e RTX 3060), piano energetico «Bilanciato» e altre
+applicazioni aperte; non è verificato che incidano. Per decidere servono molte
+ripetizioni con mediana, su macchina ferma e con l'app sulla GPU dedicata, o un
+dispositivo di riferimento. Lo strumento supporta `--dart-define=PHASE=mixed`.
