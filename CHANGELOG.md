@@ -7,7 +7,7 @@
 - Planned Encounter Board: encounter-specific layouts, live adversary cards,
   independent minion tracking and an SRD-based Battle Points assistant.
 - Rules verified against SRD 1.0 page 72 and SRD 2.0 pages 93–94; implementation
-  and release verification are in progress. This section is not a shipped-release claim.
+  implementation is complete and tested (343 tests); performance, package and device checks remain to be recorded. This section is not a shipped-release claim.
 
 ## 1.0.4 — redesign R0–R10
 

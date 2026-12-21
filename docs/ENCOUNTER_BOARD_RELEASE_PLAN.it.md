@@ -2,7 +2,7 @@
 
 # Lavagna incontri — piano di implementazione e rilascio
 
-Data: 2026-12-15. Aggiornamento: 2026-12-16. Stato: implementazione avviata; verifica del rilascio da completare.
+Data: 2026-12-15. Aggiornamento: 2026-12-16. Stato: implementazione completata e testata (analisi e 343 test); misure di prestazioni, pacchetti e prove su dispositivo da completare, vedi [registro di verifica](REDESIGN_VALIDATION.it.md).
 Codice esaminato: `75e8f74`, app 1.0.4+4, schema database v14, formato backup campagna v8.
 Rilascio scelto dall'utente: **1.0.5+5**. La base sopra è storica.
 Regole e politica di eliminazione della Fase 0 sono nel [contratto delle regole verificate](ENCOUNTER_BOARD_RULES.it.md)

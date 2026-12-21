@@ -154,3 +154,16 @@ pressione prolungata e composizione del workspace in entrambi i temi a
 R2/R3 in `build/redesign/`. Sono formati logici su Windows, non prove su
 dispositivi fisici Android/iOS o GPU mobile. Il limite sui frame di R1
 descritto sopra rimane aperto.
+
+## Lavagna incontri (1.0.5+5)
+
+Data: 2026-12-21. Ambiente: Windows, Flutter 3.50.3 stable.
+
+Risultati misurati: `flutter analyze` senza problemi; `flutter test` con 343
+test superati, inclusi `test/features/encounter_board/` (Battle Points, persistenza
+delle lavagne, portabilità, servizio, compositore, schermate lavagna e builder).
+
+**Non verificato** (requisiti di rilascio ancora aperti): misure di fluidità
+p95/p99 su desktop e dispositivo fisico, prova di build dei pacchetti, due sessioni
+complete di gestione incontri e usabilità su mobile fisico. Il rilascio resta in
+anteprima finché non sono registrati.

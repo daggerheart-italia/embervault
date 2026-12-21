@@ -2,7 +2,7 @@
 
 # Encounter Board — implementation and release plan
 
-Date: 2026-12-15. Updated: 2026-12-16. Status: implementation started; release verification pending.
+Date: 2026-12-15. Updated: 2026-12-16. Status: implementation complete and tested (analysis and 343 tests); performance measurements, packages and device checks pending, see the [validation record](REDESIGN_VALIDATION.md).
 Code baseline reviewed: `75e8f74`, app 1.0.4+4, database schema v14, campaign backup format v8.
 Target release set by the user: **1.0.5+5**. The baseline above is historical.
 Phase 0 rules and deletion policy are recorded in [the verified rules contract](ENCOUNTER_BOARD_RULES.md)

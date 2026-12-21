@@ -545,6 +545,31 @@ separate OS window (no multi-window package added). No new `updatedAt`
 columns were added speculatively; that's deferred to whichever future
 milestone actually builds real sync, table by table, as needed.
 
+## Encounter Board and Battle Points
+
+Details: [ADR-018](docs/decisions/ADR-018-encounter-board-and-battle-points.md),
+[rules contract](docs/ENCOUNTER_BOARD_RULES.md),
+[release plan](docs/ENCOUNTER_BOARD_RELEASE_PLAN.md).
+
+- Canvas nodes belong to a board (`story:<campaignId>` default Story Canvas,
+  `encounter:<encounterId>` per encounter); placement is unique per
+  `(boardId, entityType, entityId)`. Coordinates and sizes are validated as
+  finite and bounded before they reach the database.
+- A live card targets the encounter-adversary *instance* ID. Nodes store only
+  layout/display preferences; HP, Stress, conditions and defeated state stay
+  in the encounter repositories, the only combat write path.
+- `EncounterBoardService` opens/creates boards, places unplaced instances and
+  duplicates-and-places; `EncounterComposerService` creates encounter,
+  instances, minion groups and placements in one retry-safe transaction.
+- `battle_points.dart` is a pure, versioned module
+  (`daggerheart-srd-battle-points-v1`) keyed on canonical role codes, never on
+  translated names.
+- Deleting an adversary template still referenced by encounter instances is
+  rejected (`AdversaryInUseException`); archived templates remain resolvable.
+- Schema v15 and backup format v9: boards, drafts and placements round-trip;
+  older formats (including v8) import into the default board. Boards are
+  private and excluded from public publishing/export.
+
 ## Database migrations
 
 Schema changes bump `AppDatabase.schemaVersion` and add a branch to

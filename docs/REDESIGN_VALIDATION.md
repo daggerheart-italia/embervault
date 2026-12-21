@@ -144,3 +144,16 @@ With `EMBERVAULT_SCREENSHOTS=1`, it writes eight R2/R3 images to
 `build/redesign/`. These are logical form factors on Windows, not physical
 Android/iOS device or mobile GPU verification. The R1 frame-time gap above
 remains open.
+
+## Encounter Board (1.0.5+5)
+
+Date: 2026-12-21. Environment: Windows, Flutter 3.50.3 stable.
+
+Measured results: `flutter analyze` reports no issues; `flutter test` passes
+343 tests, including `test/features/encounter_board/` (Battle Points, board
+persistence, portability, service, composer, board and builder screens).
+
+**Not verified** (release requirements still open): p95/p99 frame-time
+measurements on desktop and a physical device, package build checks, two full
+encounter-management sessions and physical mobile usability. The release stays
+in preview until these are recorded.

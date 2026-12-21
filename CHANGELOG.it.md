@@ -7,7 +7,7 @@
 - Prevista lavagna incontri: layout per incontro, schede avversario operative,
   servitori tracciati indipendentemente e assistente Battle Points basato sull'SRD.
 - Regole verificate su pagina 72 dell'SRD 1.0 e pagine 93–94 dell'SRD 2.0;
-  implementazione e verifica del rilascio sono in corso. La sezione non dichiara
+  implementazione completata e testata (343 test); restano da registrare prestazioni, pacchetti e prove su dispositivo. La sezione non dichiara
   una versione già distribuita.
 
 ## 1.0.4 — redesign R0–R10

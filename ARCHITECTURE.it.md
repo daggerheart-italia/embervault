@@ -582,6 +582,33 @@ sono state aggiunte colonne `updatedAt` in via speculativa; ciò è rimandato
 alla futura milestone che costruirà davvero la sincronizzazione, tabella per
 tabella, secondo necessità.
 
+## Lavagna incontri e Battle Points
+
+Dettagli: [ADR-018](docs/decisions/ADR-018-encounter-board-and-battle-points.it.md),
+[contratto delle regole](docs/ENCOUNTER_BOARD_RULES.it.md),
+[piano di rilascio](docs/ENCOUNTER_BOARD_RELEASE_PLAN.it.md).
+
+- I nodi del canvas appartengono a una lavagna (`story:<campaignId>` per lo
+  Story Canvas predefinito, `encounter:<encounterId>` per ogni incontro); il
+  posizionamento è unico per `(boardId, entityType, entityId)`. Coordinate e
+  dimensioni sono validate come finite e limitate prima di arrivare al database.
+- Una scheda operativa punta all'ID dell'**istanza** avversario nell'incontro.
+  I nodi conservano solo layout e preferenze di visualizzazione; PF, Stress,
+  condizioni e stato sconfitto restano nei repository degli incontri, unico
+  percorso di scrittura del combattimento.
+- `EncounterBoardService` apre/crea le lavagne, posiziona le istanze non
+  posizionate e duplica-e-posiziona; `EncounterComposerService` crea incontro,
+  istanze, gruppi di servitori e posizionamenti in un'unica transazione sicura
+  in caso di ripetizione.
+- `battle_points.dart` è un modulo puro e versionato
+  (`daggerheart-srd-battle-points-v1`) basato su codici canonici dei ruoli,
+  mai sui nomi tradotti.
+- L'eliminazione di un modello avversario ancora referenziato da istanze è
+  rifiutata (`AdversaryInUseException`); i modelli archiviati restano risolvibili.
+- Schema v15 e formato di backup v9: lavagne, bozze e posizionamenti fanno il
+  round-trip; i formati precedenti (incluso v8) vengono importati nella lavagna
+  predefinita. Le lavagne sono private ed escluse da pubblicazione/export pubblici.
+
 ## Migrazioni del database
 
 Le modifiche allo schema incrementano `AppDatabase.schemaVersion` e aggiungono
